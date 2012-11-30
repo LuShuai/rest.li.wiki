@@ -1,4 +1,4 @@
-{toc:maxLevel=4}
+
 
 h2. URI Syntax
 
@@ -6,7 +6,7 @@ URIs are described using URI templates as defined in the draft spec: [http://too
 
 h2. Content Types
 
-The content type of pegasus data is {{application/json}}.
+The content type of pegasus data is @application/json@.
 
 h3. Collection Resources
 
@@ -21,15 +21,15 @@ params : associative array
 
 h4. Collection URIs
 
-|| Resource || URI Template || Example || Method || Semantics ||
-| Collection | /\{collection\} | /statuses | POST | CREATE - creates an entity in the collection |
-| Collection | /\{collection\}/\{entity_id\} | /statuses/1 | GET | READ - returns the referenced entity |
-| Collection | /\{collection\}/\{entity_id\} | /statuses/1 | PUT | UPDATE - updates the referenced entity |
-| Collection | /\{collection\}/\{entity_id\} | /statuses/1 | POST | PARTIAL UPDATE - partially updates the referenced entity |
-| Collection | /\{collection\}/\{entity_id\} | /statuses/1 | DELETE | DELETE - deletes the referenced entity |
-| Collection | /\{collection\}?\{ids\} | /statuses?ids=1,2,3 | GET | BATCH_GET - returns a map containing the referenced entities |
-| Collection | /\{collection\}?q=\{finder\} | /statuses?q=search | GET | FINDER - returns a list containing entities satisfying the query |
-| Collection | /\{collection\}?q=\{finder\}\{&params*\} | /statuses?q=search&keywords=linkedin | GET | FINDER - returns a list containing entities satisfying the query |
+|_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
+| Collection | /{collection} | /statuses | POST | CREATE - creates an entity in the collection |
+| Collection | /{collection}/{entity_id} | /statuses/1 | GET | READ - returns the referenced entity |
+| Collection | /{collection}/{entity_id} | /statuses/1 | PUT | UPDATE - updates the referenced entity |
+| Collection | /{collection}/{entity_id} | /statuses/1 | POST | PARTIAL UPDATE - partially updates the referenced entity |
+| Collection | /{collection}/{entity_id} | /statuses/1 | DELETE | DELETE - deletes the referenced entity |
+| Collection | /{collection}?{ids} | /statuses?ids=1,2,3 | GET | BATCH_GET - returns a map containing the referenced entities |
+| Collection | /{collection}?q={finder} | /statuses?q=search | GET | FINDER - returns a list containing entities satisfying the query |
+| Collection | /{collection}?q={finder}{&params*} | /statuses?q=search&keywords=linkedin | GET | FINDER - returns a list containing entities satisfying the query |
 
 h3. Association Resources
 
@@ -64,16 +64,16 @@ followerID=1
 
 h4. Association URIs
 
-|| Resource || URI Template || Example || Method || Semantics ||
-| Association | /\{association\}/\{+assockey\} | /follows/followerID=1&followeeID=1 | GET | READ - returns the referenced association entity |
-| Association | /\{association\}/\{+assockey\} | /follows/followerID=1&followeeID=1 | PUT | UPDATE - updates the referenced association entity |
-| Association | /\{association\}/\{+assockey\} | /follows/followerID=1&followeeID=1 | DELETE | DELETE - deletes the referenced association entity |
-| Association | /\{association\}/\{+assockeys*\} | /follows/?ids=followerID%3D1%26followeeID%3D1&ids=followerID%3D1%26followeeID%3D3&ids=followerID%3D1%26followeeID%3D2 \\
+|_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
+| Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | GET | READ - returns the referenced association entity |
+| Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | PUT | UPDATE - updates the referenced association entity |
+| Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | DELETE | DELETE - deletes the referenced association entity |
+| Association | /{association}/{+assockeys*} | /follows/?ids=followerID%3D1%26followeeID%3D1&ids=followerID%3D1%26followeeID%3D3&ids=followerID%3D1%26followeeID%3D2 \\
 Note: followerID%3D1%26followeeID%3D1 unescapes to followerID=1&followeeID=1 | GET | BATCH_GET - returns a map containing the referenced association entities |
-| Association | /\{association\}?q=\{finder\} | /follows?q=search | GET | FINDER - returns a list containing entities satisfying the query |
-| Association | /\{association\}?q=\{finder\}\{&params*\} | /follows?q=followers&userID=1 | GET | FINDER - returns a list containing entities satisfying the query |
-| Association | /\{association\}/\{+assockey\} | /follows/followerID=1?q=other | GET | FINDER - returns a list containing the entities satisfying the query |
-| Association | /\{association\}/\{+assockey\}?q=\{finder\}\{&params*\} | /follows/followerID=1?q=other&someParam=value | GET | FINDER - returns a list containing the entities satisfying the query |
+| Association | /{association}?q={finder} | /follows?q=search | GET | FINDER - returns a list containing entities satisfying the query |
+| Association | /{association}?q={finder}{&params*} | /follows?q=followers&userID=1 | GET | FINDER - returns a list containing entities satisfying the query |
+| Association | /{association}/{+assockey} | /follows/followerID=1?q=other | GET | FINDER - returns a list containing the entities satisfying the query |
+| Association | /{association}/{+assockey}?q={finder}{&params*} | /follows/followerID=1?q=other&someParam=value | GET | FINDER - returns a list containing the entities satisfying the query |
 
 h3. Finders
 
@@ -84,8 +84,8 @@ finder : simple string identifying a finder
 
 h4. Finder URIs
 
-|| Resource || URI Template || Example || Method || Semantics ||
-| Collection, Association, ActionSet | \{resource\}?q=\{finder\} | /accounts?q=keywordSearch | GET | invokes the specified finder |
+|_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
+| Collection, Association, ActionSet | {resource}?q={finder} | /accounts?q=keywordSearch | GET | invokes the specified finder |
 
 h3. Actions
 
@@ -96,8 +96,8 @@ action : simple string
 
 h4. Action URIs
 
-|| Resource || URI Template || Example || Method || Semantics ||
-| Collection, Association, ActionSet | \{resource\}?action=\{action\} | /accounts?action=register | POST | invokes the specified action |
+|_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
+| Collection, Association, ActionSet | {resource}?action={action} | /accounts?action=register | POST | invokes the specified action |
 
 h3. URI modifiers
 
@@ -112,11 +112,11 @@ fields : list
 
 h4. URIs
 
-|| Feature || Base URI Type || URI Template || Example ||
-| Paging | Finder | \{+finder_uri\}\{&start,count\} | /statuses?q=search&start=0&count=10 |
-| Projection | Get, BatchGet, Finder | \{+base_uri\}\{&fields\} | /groups?q=emailDomain&fields=locale,state |
-| Schema Return | Any | \{+base_uri\}&metaDesc | |
-| Links | Any | \{+base_uri\}&metaLinks | |
+|_. Feature |_. Base URI Type |_. URI Template |_. Example |
+| Paging | Finder | {+finder_uri}{&start,count} | /statuses?q=search&start=0&count=10 |
+| Projection | Get, BatchGet, Finder | {+base_uri}{&fields} | /groups?q=emailDomain&fields=locale,state |
+| Schema Return | Any | {+base_uri}&metaDesc | |
+| Links | Any | {+base_uri}&metaLinks | |
 
 h2. Response Status Codes
 
@@ -134,7 +134,7 @@ Common status codes used in rest.li:
 
 h2. Message Headers
 
-|| Message Type || Header || Semantics || Notes ||
+|_. Message Type |_. Header |_. Semantics |_. Notes |
 | Response | X-LinkedIn-Type | indicates the RecordTemplate type of the JSON entity in the message body. | X-LinkedIn-Type values are Java-style class names. |
 | Response | X-LinkedIn-Sub-Type | indicates the RecordTemplate type of contained JSON entities in the message body, in cases where the body is a map or list. | X-LinkedIn-Sub-Type values are Java-style class names. |
 | Response | X-LinkedIn-Error-Response | indicates whether the message body contains a JSON-serialized ErrorResponse object | The header value is set to "true" when an error response is returned.  The header is omitted otherwise. |
@@ -147,7 +147,7 @@ h2. Request Message Body
 
 h3. Single Entity
 
-Single entities are sent as the JSON serialized DataMap representing that entity.  The {{"Content-Type: application/json"}} header may be included for PUT and POST requests, if omitted, the server will assume the request is content type is {{"application/json"}}.
+Single entities are sent as the JSON serialized DataMap representing that entity.  The @"Content-Type: application/json"@ header may be included for PUT and POST requests, if omitted, the server will assume the request is content type is @"application/json"@.
 
 Create:
 
@@ -418,7 +418,10 @@ key.x[0]=a1&key.x[1]=a2&key.y=123&key~2Ewith~2Edots=val
 
 Where the chars '.[]' are "~ encoded" to their ascii values.  This encoding is the same as "% encoding" except that the escape char is '~' and the only reserved chars are '.[]'.
 
-. -> ~2E, [ -> ~5B, ] -> ~5D, ~ -> ~7E
+. -> ~2E
+[ -> ~5B
+] -> ~5D
+~ -> ~7E
 
 h3. Complex types as query parameter values
 
