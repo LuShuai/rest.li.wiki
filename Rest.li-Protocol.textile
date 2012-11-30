@@ -1,8 +1,7 @@
 
-
 h2. URI Syntax
 
-URIs are described using URI templates as defined in the draft spec: [http://tools.ietf.org/html/draft-gregorio-uritemplate-07]
+URIs are described using URI templates as defined in the "IETF Draft Spec":http://tools.ietf.org/html/draft-gregorio-uritemplate-07
 
 h2. Content Types
 
