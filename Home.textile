@@ -1,28 +1,28 @@
 h1. Quickstart Guides and Examples
 
-h2. Quickstart
+* Quickstart
 
 h1. Documentation
 
-h2. D2
-h2. R2
-h3. Restli
-h4. Server
-h5. Records
-h5. Resources
-h6. Resource Types
-h6. Basic Functions
-h7. Create
-h7. Gets
-h7. Update
-h7. Delete
-h6. Other Functions
-h7. Finders
-h7. Actions
-h4. Client
-h5. Requests
-h5. Responses
-h4. Tools
-h5. IDL generation
-h5. Builder code generation
-h2. Data
+* D2
+* R2
+** Restli
+** Server
+*** Records
+**** Resources
+***** Resource Types
+***** Basic Functions
+****** Create
+****** Gets
+****** Update
+****** Delete
+***** Other Functions
+****** Finders
+****** Actions
+*** Client
+**** Requests
+**** Responses
+*** Tools
+**** IDL generation
+**** Builder code generation
+* Data
