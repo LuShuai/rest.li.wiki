@@ -1,6 +1,6 @@
 {toc:maxLevel=4}
 
-|_. Header |_.
+|_. Header |
 | testing |
 
 h2. URI Syntax
