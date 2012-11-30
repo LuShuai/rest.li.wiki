@@ -1,12 +1,14 @@
-## URI Syntax
+{toc:maxLevel=4}
+
+h2. URI Syntax
 
 URIs are described using URI templates as defined in the draft spec: [http://tools.ietf.org/html/draft-gregorio-uritemplate-07]
 
-## Content Types
+h2. Content Types
 
 The content type of pegasus data is {{application/json}}.
 
-### Collection Resources
+h3. Collection Resources
 
 The URI templates below assume variables with types as follows:
 <pre><code>
@@ -17,7 +19,7 @@ finder : simple string
 params : associative array
 </code></pre>
 
-#### Collection URIs
+h4. Collection URIs
 
 || Resource || URI Template || Example || Method || Semantics ||
 | Collection | /\{collection\} | /statuses | POST | CREATE - creates an entity in the collection |
@@ -29,7 +31,7 @@ params : associative array
 | Collection | /\{collection\}?q=\{finder\} | /statuses?q=search | GET | FINDER - returns a list containing entities satisfying the query |
 | Collection | /\{collection\}?q=\{finder\}\{&params*\} | /statuses?q=search&keywords=linkedin | GET | FINDER - returns a list containing entities satisfying the query |
 
-### Association Resources
+h3. Association Resources
 
 Associations contain entities referenced by compound keys, referred to here as assockeys
 
@@ -44,14 +46,14 @@ finder : simple string
 params : associative array
 </code></pre>
 
-#### assockey syntax
+h4. assockey syntax
 
-##### URI template
+h5. URI template
 <pre><code>
 {firstkey}{&keys*}
 </code></pre>
 
-##### URI examples
+h5. URI examples
 <pre><code>
 Complete key:
 followerID=1&followeeID=3
@@ -60,7 +62,7 @@ Partial key:
 followerID=1
 </code></pre>
 
-#### Association URIs
+h4. Association URIs
 
 || Resource || URI Template || Example || Method || Semantics ||
 | Association | /\{association\}/\{+assockey\} | /follows/followerID=1&followeeID=1 | GET | READ - returns the referenced association entity |
@@ -73,31 +75,31 @@ Note: followerID%3D1%26followeeID%3D1 unescapes to followerID=1&followeeID=1 | G
 | Association | /\{association\}/\{+assockey\} | /follows/followerID=1?q=other | GET | FINDER - returns a list containing the entities satisfying the query |
 | Association | /\{association\}/\{+assockey\}?q=\{finder\}\{&params*\} | /follows/followerID=1?q=other&someParam=value | GET | FINDER - returns a list containing the entities satisfying the query |
 
-### Finders
+h3. Finders
 
 The URI templates below assume variables with types as follows:
 <pre><code>
 finder : simple string identifying a finder
 </code></pre>
 
-#### Finder URIs
+h4. Finder URIs
 
 || Resource || URI Template || Example || Method || Semantics ||
 | Collection, Association, ActionSet | \{resource\}?q=\{finder\} | /accounts?q=keywordSearch | GET | invokes the specified finder |
 
-### Actions
+h3. Actions
 
 The URI templates below assume variables with types as follows:
 <pre><code>
 action : simple string
 </code></pre>
 
-#### Action URIs
+h4. Action URIs
 
 || Resource || URI Template || Example || Method || Semantics ||
 | Collection, Association, ActionSet | \{resource\}?action=\{action\} | /accounts?action=register | POST | invokes the specified action |
 
-### URI modifiers
+h3. URI modifiers
 
 The URI templates below assume variables with types as follows:
 <pre><code>
@@ -108,7 +110,7 @@ count : simple string
 fields : list
 </code></pre>
 
-#### URIs
+h4. URIs
 
 || Feature || Base URI Type || URI Template || Example ||
 | Paging | Finder | \{+finder_uri\}\{&start,count\} | /statuses?q=search&start=0&count=10 |
@@ -116,7 +118,7 @@ fields : list
 | Schema Return | Any | \{+base_uri\}&metaDesc | |
 | Links | Any | \{+base_uri\}&metaLinks | |
 
-## Response Status Codes
+h2. Response Status Codes
 
 Status codes should be interpreted according to the HTTP specification [http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html]
 
@@ -130,7 +132,7 @@ Common status codes used in rest.li:
 * 500 Internal Server Error
 
 
-## Message Headers
+h2. Message Headers
 
 || Message Type || Header || Semantics || Notes ||
 | Response | X-LinkedIn-Type | indicates the RecordTemplate type of the JSON entity in the message body. | X-LinkedIn-Type values are Java-style class names. |
@@ -141,9 +143,9 @@ Common status codes used in rest.li:
 | Response | Content-Type | | The Content-Type is always set to "application/json" |
 | Request | X-RestLi-Method | Set whenever content is POSTed. Can be "GET_ALL", "GET", "BATCH_GET", "CREATE", "BATCH_CREATE", "UPDATE", "PARTIAL_UPDATE", "DELETE", "BATCH_DELETE", "ACTION", "FINDER", "BATCH_PARTIAL_UPDATE" | Is only required for "BATCH_CREATE", "BATCH_PARTIAL_UPDATE", all other method types can be inferred by a RestLi server from the URI string and HTTP Method. |
 
-## Request Message Body
+h2. Request Message Body
 
-### Single Entity
+h3. Single Entity
 
 Single entities are sent as the JSON serialized DataMap representing that entity.  The {{"Content-Type: application/json"}} header may be included for PUT and POST requests, if omitted, the server will assume the request is content type is {{"application/json"}}.
 
@@ -176,7 +178,7 @@ Delete:
 DELETE /widgets/1
 </code></pre>
 
-### Batch Create
+h3. Batch Create
 
 A DataMap with field
 * "elements": A JSON array of the resources to batch create/update and the objects are the json serialized values of each resource to create.
@@ -199,7 +201,7 @@ X-RestLi-Method: BATCH_CREATE
 Note:  Batch create requests must include the HTTP Header: <pre><code>X-RestLi-Method: BATCH_CREATE</code></pre>
 
 
-### Batch Update
+h3. Batch Update
 
 A DataMap with field
 * "entities": A JSON serialized map where the keys are keys of the resources to update and the objects are the json serialized replacement values of each resource to update.
@@ -219,7 +221,7 @@ X-RestLi-Method: BATCH_UPDATE
 }
 </code></pre>
 
-### Partial Update
+h3. Partial Update
 
 Partial update is a set of operations on data object, which is also instance of DataMap. Operations are expressed using fields with reserved word names. Every operation relates to the object that contains it i.e. it's parent. Following sections describe all currently supported operations.  See [ENGS:Partial Update] for details.
 
@@ -240,7 +242,7 @@ Content-Type: application/json
 }
 </code></pre>
 
-### Batch Partial Update
+h3. Batch Partial Update
 
 See Partial Update and Batch Update above for details, here the two are combined.
 
@@ -259,13 +261,13 @@ X-RestLi-Method: BATCH_PARTIAL_UPDATE
 }
 </code></pre>
 
-## Response Message Body
+h2. Response Message Body
 
-### Single Entity
+h3. Single Entity
 
 Single entities are returned as the JSON serialized DataMap representing that entity
 
-### List of Entities
+h3. List of Entities
 
 Lists of entities are returned in a com.linkedin.rest.CollectionResponse wrapper
 
@@ -293,7 +295,7 @@ E.g.
 }
 </code></pre>
 
-### Map of Entities
+h3. Map of Entities
 
 Maps of entities are returned in a com.linkedin.rest.BatchResponse wrapper
 
@@ -302,7 +304,7 @@ BatchResponse fields:
 ** name is the string value of each map key
 ** value is the JSON serialized entity for each map value
 
-### Collection Metadata
+h3. Collection Metadata
 
 <pre><code>
 {"type":"record",
@@ -351,7 +353,7 @@ BatchResponse fields:
 }]}
 </code></pre>
 
-### Error Response
+h3. Error Response
 
 
 <pre><code>
@@ -385,9 +387,9 @@ BatchResponse fields:
 }
 </code></pre>
 
-## Complex types
+h2. Complex types
 
-### Complex types as keys
+h3. Complex types as keys
 
 When DataMaps (any pegasus record type as defined in a .pdsc file) are used as keys, the are represented as a string of the form:
 
@@ -418,6 +420,6 @@ Where the chars '.[]' are "~ encoded" to their ascii values.  This encoding is t
 
 . -> ~2E, [ -> ~5B, ] -> ~5D, ~ -> ~7E
 
-### Complex types as query parameter values
+h3. Complex types as query parameter values
 
 ??
