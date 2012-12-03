@@ -174,7 +174,7 @@ See "#GetMode":#GetMode for more detailed information on how the code generated 
 
 h3. Avro's way to declare optional fields
 
-{color:#ff0000}{*}Do not use union with null to declare an optional field.*{color}
+DO NOT USE UNION WITH NULL TO DECLARE AN OPTIONAL FIELD.
 
 Avro's way to declare an optional field is to use a union type whose values may be null or the desired value type. Pegasus discourages this practice and may in the future remove support for union with null as well as the null type. The reason for this is that declaring an optional field using a union causes the optional field to be always present in the underlying in-memory data structure and serialized data. Absence of a value is represented by a null value. Presence of a value is represented by a value in the union of the value's type.
 
@@ -185,8 +185,8 @@ Avro's way to declare an optional field is to use a union type whose values may 
   "namespace" : "com.linkedin.pegasus.generator.examples",
   "fields" :
   [
-¬†   {
-     ¬†"name"    : "foo",
+    {
+      "name"    : "foo",
       "type"    : " "string", "null" ": "string", "null" 
     }
   ]
@@ -286,8 +286,6 @@ h2. Including fields from another record
 Pegasus implements the "include" attribute. It is used to include all fields from another record into the current record. It does not include any other attribute of the record. Include is transitive, if record A includes record B and record B includes record C, record A contains all the fields declared in record A, record B and record C.
 
 The value of the "include" attribute should be a list of records or typerefs of records. It is an error to specify non-record types in this list.
-
-*Note*: Only available if using version 0.20.4 and later.
 
 <pre><code>
 {
