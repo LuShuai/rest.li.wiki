@@ -9,7 +9,7 @@ The Pegasus Data layer includes:
 
 h1. Schema Definition
 
-The Pegasus schema definition language is inspired by the Avro 1.4.1 specification ("http://avro.apache.org/docs/1.4.1/spec.html":http://avro.apache.org/docs/1.4.1/spec.html).
+The Pegasus schema definition language is inspired by the "Avro 1.4.1 specification":http://avro.apache.org/docs/1.4.1/spec.html.
 * Pegasus leverages Avro's JSON-based schema definition syntax, type system, and JSON serialization format.
 * Pegasus does not implement or use Avro's binary data serialization format, object container files, protocol wire format, and schema resolution.
 * Pegasus does not require or re-use any Avro implementation.
