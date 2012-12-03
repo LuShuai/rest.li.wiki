@@ -32,8 +32,7 @@ Each schema should be stored it is own file with an *.pdsc* extension. The Pegas
 The following are a few example schemas and their file names.
 
 com/linkedin/pegasus/generator/examples/Foo.pdsc
-<pre><code>
-{
+<pre><code>{
   "type" : "record",
   "name" : "Foo",
   "namespace" : "com.linkedin.pegasus.generator.examples",
@@ -77,7 +76,7 @@ com/linkedin/pegasus/generator/examples/Foo.pdsc
         { "type" : "array", "items" : "string" },
         { "type" : "map", "values" : "long" },
         "null"
-      
+      ]
     }
   ]
 }
