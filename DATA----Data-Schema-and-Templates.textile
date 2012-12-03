@@ -147,19 +147,13 @@ The Java binding provides methods to determine if an optional field is present a
   "name" : "Optional",
   "namespace" : "com.linkedin.pegasus.generator.examples",
   "fields" :
-  "
+  [
     {
       "name"     : "foo",
       "type"     : "string",
       "optional" : true
     }
-  ":
-    {
-      "name"     : "foo",
-      "type"     : "string",
-      "optional" : true
-    }
-  
+  ]
 }
 </code></pre>
 
@@ -190,13 +184,10 @@ Avro's way to declare an optional field is to use a union type whose values may 
   "name" : "OptionalWithUnion",
   "namespace" : "com.linkedin.pegasus.generator.examples",
   "fields" :
-  "
+  [
 ¬†   {
      ¬†"name"    : "foo",
-      "type"    : [ "string", "null" ":
-¬†   {
-     ¬†"name"    : "foo",
-      "type"    : [ "string", "null" 
+      "type"    : " "string", "null" ": "string", "null" 
     }
   ]
 }
@@ -228,7 +219,7 @@ A default value may be declared for a required or an optional field. The default
   "name" : "Default",
   "namespace" : "com.linkedin.pegasus.generator.examples",
   "fields" :
-  "
+  [
     {
       "name"     : "mandatoryWithDefault",
       "type"     : "string",
@@ -240,19 +231,7 @@ A default value may be declared for a required or an optional field. The default
       "optional" : true,
       "default"  : "this is the default string"
     }
-  ":
-    {
-      "name"     : "mandatoryWithDefault",
-      "type"     : "string",
-      "default"  : "this is the default string"
-    },
-    {
-      "name"     : "optionalWithDefault",
-      "type"     : "string",
-      "optional" : true,
-      "default"  : "this is the default string"
-    }
-  
+  ]
 }
 </code></pre>
 
@@ -268,13 +247,10 @@ An Avro default value for an union type does not include the member type discrim
 {
   ...
   "fields" :
-  "
+  [
     {
       "name"     : "foo",
-      "type"     : [ "int", "string" ":
-    {
-      "name"     : "foo",
-      "type"     : [ "int", "string" 
+      "type"     : " "int", "string" ": "int", "string" 
       },
       "default"  : 42
     }
@@ -288,13 +264,10 @@ A Pegasus default value for an union type must include the member types discrimi
 {
   ...
   "fields" :
-  "
+  [
     {
       "name"     : "foo",
-      "type"     : [ "int", "string" ":
-    {
-      "name"     : "foo",
-      "type"     : [ "int", "string" 
+      "type"     : " "int", "string" ": "int", "string" 
       },
       "default"  : { "int" : 42 }
     }
@@ -322,33 +295,23 @@ The value of the "include" attribute should be a list of records or typerefs of 
   "type" : "record",
   "name" : "Bar",
   "include" : " "Foo" ": "Foo" ,
-  "fields" : "
+  "fields" : [
     {
       "name"     : "b1",
       "type"     : "string",
     }
-  ":
-    {
-      "name"     : "b1",
-      "type"     : "string",
-    }
-  
+  ]
 }
 
 {
   "type" : "record",
   "name" : "Foo",
-  "fields" : "
+  "fields" : [
     {
       "name"     : "f1",
       "type"     : "string",
     }
-  ":
-    {
-      "name"     : "f1",
-      "type"     : "string",
-    }
-  
+  ]
 }
 </code></pre>
 
@@ -637,7 +600,6 @@ else <br />
 h3. ValidationResult
 
 The result of validation is returned through an instance of the *ValidationResult* class. This class has the following methods:
-
 |_. Method |_. Description <br /> |
 | boolean hasFix() <br /> | Whether any fix-ups (i.e., modification or replacement of input Data layer objects) have been proposed. Fixes may be proposed but not applied because fixes cannot be applied to read-only complex objects. <br /> |
 | boolean hasFixupReadOnlyError() <br /> | Whether any fix-ups could not be applied because of read-only complex objects. <br /> |
@@ -817,9 +779,8 @@ For multi-dimensional maps and arrays, a "Map" or "Array" is appended for each d
 {
   "type" : "record",
   "name" : "a.b.c.d.Foo",
-  "fields" : "
-    { "name" : "members", "type" : { "type" : "array", "items" : [ "int", "string" ":
-    { "name" : "members", "type" : { "type" : "array", "items" : [ "int", "string"  } }
+  "fields" : [
+    { "name" : "members", "type" : { "type" : "array", "items" : " "int", "string" ": "int", "string"  } }
     { "name" : "locations", "type" : { "type" : "map", "values" : " "int", "string" ": "int", "string"  } }
   ]
 }
@@ -845,13 +806,10 @@ public class Foo extends RecordTemplate {
 {
   "type" : "record",
   "name" : "a.b.c.d.Foo",
-  "fields" : "
+  "fields" : [
     { "name" : "members", "type" : { "type" : "array", "items" : "Bar" } }
     { "name" : "locations", "type" : { "type" : "map", "values" : "Bar" } }
-  ":
-    { "name" : "members", "type" : { "type" : "array", "items" : "Bar" } }
-    { "name" : "locations", "type" : { "type" : "map", "values" : "Bar" } }
-  
+  ]
 }
 </code></pre>{*}Java package and class* <br />
 <br />  <pre><code>
