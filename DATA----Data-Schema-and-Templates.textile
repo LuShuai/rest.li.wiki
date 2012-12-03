@@ -87,7 +87,7 @@ com/linkedin/pegasus/generator/examples/Fruits.pdsc
   "type" : "enum",
   "name" : "Fruits",
   "namespace" : "com.linkedin.pegasus.generator.examples",
-  "symbols" : " "APPLE", "BANANA", "ORANGE", "PINEAPPLE" ": "APPLE", "BANANA", "ORANGE", "PINEAPPLE" 
+  "symbols" : [ "APPLE", "BANANA", "ORANGE", "PINEAPPLE" ] 
 }
 </code></pre>
 
@@ -105,12 +105,10 @@ com/linkedin/pegasus/generator/examples/StringList.pdsc
   "type" : "record",
   "name" : "StringList",
   "namespace" : "com.linkedin.pegasus.generator.examples",
-  "fields" : "
+  "fields" : [
     { "name" : "element", "type" : "string" },
     { "name" : "next"   , "type" : "StringList", "optional" : true }
-  ":
-    { "name" : "element", "type" : "string" },
-    { "name" : "next"   , "type" : "StringList", "optional" : true }
+  ]
   
 }
 </code></pre>
