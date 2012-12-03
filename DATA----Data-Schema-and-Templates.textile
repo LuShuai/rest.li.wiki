@@ -31,8 +31,8 @@ Each schema should be stored it is own file with an *.pdsc* extension. The Pegas
 
 The following are a few example schemas and their file names.
 
-<pre><code>
-{
+com/linkedin/pegasus/generator/examples/Foo.pdsc
+<pre><code>{
   "type" : "record",
   "name" : "Foo",
   "namespace" : "com.linkedin.pegasus.generator.examples",
@@ -82,8 +82,8 @@ The following are a few example schemas and their file names.
 }
 </code></pre>
 
-<pre><code>
-{
+com/linkedin/pegasus/generator/examples/Fruits.pdsc
+<pre><code>{
   "type" : "enum",
   "name" : "Fruits",
   "namespace" : "com.linkedin.pegasus.generator.examples",
@@ -91,8 +91,8 @@ The following are a few example schemas and their file names.
 }
 </code></pre>
 
-<pre><code>
-{
+com/linkedin/pegasus/generator/examples/MD5.pdsc
+<pre><code>{
   "type" : "fixed",
   "name" : "MD5",
   "namespace" : "com.linkedin.pegasus.generator.examples",
@@ -100,8 +100,8 @@ The following are a few example schemas and their file names.
 }
 </code></pre>
 
-<pre><code>
-{
+com/linkedin/pegasus/generator/examples/StringList.pdsc
+<pre><code>{
   "type" : "record",
   "name" : "StringList",
   "namespace" : "com.linkedin.pegasus.generator.examples",
