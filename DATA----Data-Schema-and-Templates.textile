@@ -60,7 +60,6 @@ com/linkedin/pegasus/generator/examples/Foo.pdsc
     }
   ]
 }
-{code}
 </code></pre>
 
 com/linkedin/pegasus/generator/examples/Fruits.pdsc
