@@ -1074,12 +1074,13 @@ If the schema cannot be determined, then throw *TemplateOutputCastException*. Th
 | boolean isNull() <br /> | Base class <br /> | Returns whether the value of the union is null. <br /> |
 | Object data() <br /> | Base class | Returns *Data.NULL* if the union has a null value, else return the underlying *DataMap* fronted by the instance. <br /> |
 | String toString() <br /> | Base class | Equivalent to *data().toString()*. <br /> |
+
 The code generator generates the following methods in the generated class for each member type of the union. In the following table, _MemberName_ is the name derived from the (non-fully qualified) name of the member type with the first character capitalized.
 
 |_. Method |_. Description <br /> |
-| boolean is _MemberName_() <br /> | Returns whether the value of the union is of the member type used to derive _MemberName_. <br /> |
-| _T_ get _MemberName_() <br /> | Returns the value of the union if its type matches the type used to derive _MemberName. *T*_ is Java type of the value. If the current value is not of this type, then throw *TemplateOutputCastException*. <br /> |
-| _void_ set _MemberName_ ( _T_ value) <br /> | Sets the specified value into the union. <br /> |
+| boolean is<em>MemberName</em>() <br /> | Returns whether the value of the union is of the member type used to derive _MemberName_. <br /> |
+| _T_ get<em>MemberName</em>() <br /> | Returns the value of the union if its type matches the type used to derive _MemberName. *T*_ is Java type of the value. If the current value is not of this type, then throw *TemplateOutputCastException*. <br /> |
+| _void_ set <em>MemberName</em>(<em>T</em> value) <br /> | Sets the specified value into the union. <br /> |
 
 
 <pre><code>
