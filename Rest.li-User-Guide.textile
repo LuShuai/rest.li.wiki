@@ -71,10 +71,10 @@ h4. @RestLiCollection
 The @@RestLiCollection@ annotation is applied to classes to mark them as providing a Rest.li collection resource.  Collection resources model a collection of entities, where each entity is referenced by a key. See the description of the "Collection Resource Pattern ":https://github.com/linkedin/pegasus/wiki/Modeling-Resources-with-Rest.li for more details.
 
 The supported annotation parameters are:
-* @name@ \- required, defines the name of the resource.
-* @namespace@ \- optional, defines the namespace for the resource.  Default is empty (root namespace).  The namespace of the resource appears in the IDL, and is used as the package name for the generated client builders.
-* @keyName@ \- optional, defines the key name for the resource.  Default is "<ResourceName>Id".
-* @parent@ \- optional, defines the parent resource for this resource.  Default is root.
+* @name@ - required, defines the name of the resource.
+* @namespace@ - optional, defines the namespace for the resource.  Default is empty (root namespace).  The namespace of the resource appears in the IDL, and is used as the package name for the generated client builders.
+* @keyName@ - optional, defines the key name for the resource.  Default is "<ResourceName>Id".
+* @parent@ - optional, defines the parent resource for this resource.  Default is root.
 
 Classes annotated with @@RestLiCollection@ must implement the @CollectionResource@ interface.  The @CollectionResource@ interface requires two generic type parameters:
 * @K@, which is the key type for the resource.
@@ -103,10 +103,10 @@ h4. @RestLiAssociation
 The @@RestLiAssociation@ annotation is applied to classes to mark them as providing a Rest.li association resource.  Association resources model a collection of relationships between entities.  Each relationship is referenced by the keys of the entities it relates, and may define attributes on the relation itself.  See the description of the "Association Resource Pattern ":https://github.com/linkedin/pegasus/wiki/Modeling-Resources-with-Rest.li for more details.
 
 The supported annotation parameters are:
-* @name@ \- required, defines the name of the resource.
-* @namespace@ \- optional, defines the namespace for the resource.  Default is empty (root namespace).  The namespace of the resource appears in the IDL, and is used as the package name for the generated client builders.
-* @parent@ \- optional, defines the parent resource for this resource.  Default is root.
-* @assocKeys@ \- required, defines the list of keys for the association resource.  Each key must declare its name and type.
+* @name@ - required, defines the name of the resource.
+* @namespace@ - optional, defines the namespace for the resource.  Default is empty (root namespace).  The namespace of the resource appears in the IDL, and is used as the package name for the generated client builders.
+* @parent@ - optional, defines the parent resource for this resource.  Default is root.
+* @assocKeys@ - required, defines the list of keys for the association resource.  Each key must declare its name and type.
 
 Classes annotated with @@RestLiAssociation@ must implement the @AssociationResource@ interface.  The @AssociationResource@ interface requires a single generic type parameter:
 * @V@, which is the value type for the resource, a.k.a., the entity type.
@@ -122,8 +122,8 @@ h4. @RestLiActions
 The @@RestLiActions@ annotation is applied to classes to mark them as providing a Rest.li action set resource.  Action set resources do not model any resource pattern - they simply group together a set of custom actions.
 
 The supported annotation parameters are:
-* @name@ \- required, defines the name of the resource.
-* @namespace@ \- optional, defines the namespace for the resource.  Default is empty (root namespace).
+* @name@ - required, defines the name of the resource.
+* @namespace@ - optional, defines the namespace for the resource.  Default is empty (root namespace).
 
 Action set resources do not have a key or value type, and do not need to @implement@ any framework interfaces.
 
@@ -206,9 +206,9 @@ Finder methods must return either:
 * a subclass of one the above
 
 Every parameter of a finder method must be annotated with one of:
-* @@Context@ \- indicates that the parameter provides framework context to the method.  Currently all @@Context@ parameters must be of type @PagingContext@.
-* @@QueryParam@ \- indicates that the value of the parameter is obtained from a request query parameter.  The value of the annotation indicates the name of the query parameter.  Duplicate names are not allowed for the same finder method.
-* @@AssocKey@ \- indicates that the value of the parameter is a partial association key, obtained from the request.  The value of the annotation indicates the name of the association key, which must match the name of an @@Key@ provided in the @assocKeys@ field of the @@RestLiAssociation@ annotation.
+* @@Context@ - indicates that the parameter provides framework context to the method.  Currently all @@Context@ parameters must be of type @PagingContext@.
+* @@QueryParam@ - indicates that the value of the parameter is obtained from a request query parameter.  The value of the annotation indicates the name of the query parameter.  Duplicate names are not allowed for the same finder method.
+* @@AssocKey@ - indicates that the value of the parameter is a partial association key, obtained from the request.  The value of the annotation indicates the name of the association key, which must match the name of an @@Key@ provided in the @assocKeys@ field of the @@RestLiAssociation@ annotation.
 
 Parameters marked with @@QueryParam@ and @@AssocKey@ may also be annotated with @@Optional@, which indicates that the parameter is not required.  The @@Optional@ annotation may specify a String value, which specifies the default value to be used if the parameter is not provided in the request.  If the method parameter is of primitive type, a default value must be specified in the @@Optional@ annotation.
 
@@ -655,7 +655,7 @@ These method signatures can be mixed arbitrarily with the synchronous signatures
 
 As there are currently no asynchronous templates, all asynchronous methods must be annotated with the appropriate Rest.li annotation. If desired, the synchronous resource templates may be mixed with annotated asynchronous methods. Note that the @Promise@ and @Task@ styles have method signatures identical to the synchronous methods, so a different method name should be used.
 
-The Rest.li server will automatically start any @Task@ that is returned by a @Task@\-based method by running it through a ParSeq engine. Also, @Promise@\-based methods are guaranteed to be run through a @Task@ in the ParSeq engine, including those that do not explicitly take a ParSeq @Context@. @Callback@\-based methods do not receive special treatment.
+The Rest.li server will automatically start any @Task@ that is returned by a @Task@-based method by running it through a ParSeq engine. Also, @Promise@-based methods are guaranteed to be run through a @Task@ in the ParSeq engine, including those that do not explicitly take a ParSeq @Context@. @Callback@-based methods do not receive special treatment.
 
 The ParSeq engine is provided to Rest.li by container versions 3.0.57 and later. Consequently, @Promise@ and @Task@ based methods will not work with older container versions.
 
@@ -748,9 +748,9 @@ Most developers should work with the type-safe request builders, unless there is
 
 h2. Depending on a Service's Client Bindings
 
-Usually, owners of a service publish java client bindings for rest.li resources their service provides. &nbsp;By depending on these bindings, any other project is quickly able to use the request builder classes defined in these client bindings to make requests to the resources provided by that service.
+Usually, developers building rest.li services publish java client bindings for rest.li resources their service provides as artifacts into a shared repository such as a maven repo. By adding a dependency to these artifacts, other developers can quickly get their hands on the request builder classes defined in these client bindings to make requests to the resources provided by that service.
 
-To add a dependency from a multi-product, first add artifact containing the rest client bindings to your product_spec.json,  if you are unsure of the name of the artifact, ask the team owning the service (they are usually the artifact with a name ending in \-client, \-api or \-rest).  Note that the "configuration" for the dependency must be set to "restClient":
+To add a dependency from a gradle project, first add artifact containing the rest client bindings to your dependency list,  if you are unsure of the name of the artifact, ask the service owners (they are usually the artifact with a name ending in -client, -api or -rest).  Note that the "configuration" for the dependency must be set to "restClient":
 
 product_spec.json
 <pre><code>
@@ -773,15 +773,6 @@ build.gradle
 <pre><code>
 ...
   compile spec.product.example.restClient
-  ...
-</code></pre>
-
-In network, add a dependency to your build.xml.  Note that the "conf" attribute must be set to "restClient":
-
-build.xml
-<pre><code>
-...
-  <dependency org="com.linkedin.example" name="restClient" conf="restClient" />
   ...
 </code></pre>
 
@@ -808,14 +799,6 @@ build.gradle
 <pre><code>
 ...
   compile spec.product.example.data
-  ...
-</code></pre>
-
-In network,  add a dependency to your build.xml.  E.g.:
-
-<pre><code>
-...
-  <dependency org="com.linkedin.example" name="data" conf="dataTemplate" />
   ...
 </code></pre>
 
