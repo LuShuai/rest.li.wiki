@@ -133,8 +133,8 @@ Typerefs (by default) do not alter the serialization format or in-memory represe
 h2. Record Field Attributes
 
 You can use the following record field attributes, to annotate fields with metadata.
-* @optional@ \- marks the field as optional, meaning it doesn't require a value. See "Optional Fields".
-* @derived@ \- marks the field as derived. A derived field is not persisted; its value is calculated by the service, and cannot be modified.
+* @optional@ - marks the field as optional, meaning it doesn't require a value. See "Optional Fields".
+* @derived@ - marks the field as derived. A derived field is not persisted; its value is calculated by the service, and cannot be modified.
 
 h2. Optional Fields
 
@@ -926,6 +926,7 @@ The methods with somewhat specialized behavior are described below.
 h2. Record Type
 
 The code generator generates a class that extends *com.linkedin.data.template.RecordTemplate*. This class provides the following methods:
+
 |_. Method <br /> |_. Implemented by <br /> |_. Description <br /> |
 | _Constructor_() <br /> | Generated class <br /> | Construct instance that wraps an empty *DataMap*. Even mandatory fields are not present. <br /> |
 | _Constructor_(DataMap map) <br /> | Generated class | Construct instance that wraps the provided *DataMap*. Method invocations on the *RecordTemplate* translates to accesses to the underlying *DataMap*. <br /> |
@@ -944,7 +945,9 @@ The code generator generates the following methods in the generated class for ea
 | _R_ set{_}FieldName_(_T_ value, SetMode mode) | Sets the specified value into the field. The mode parameter allows the client to specify the desired behavior if the provided value is null. Returns this. *{_}R{_}* is the generated Java class. *{_}T{_}* is the Java type of the field. <br /> |
 | _R_ set{_}FieldName_(_T_ value) <br /> | Sets the specified value into the field. This is equivalent to setFieldName(value, SetMode.DISALLOW_NULL). Returns this. *{_}R{_}* is the generated Java class. *{_}T{_}* is the native type rather than the corresponding boxed type where applicable, e.g. int instead of Integer. <br /> |
 
-h3.GetMode
+<a name="GetMode"></a>
+
+h3. GetMode
 
 The available *GetMode*'s are:
 * *NULL*
