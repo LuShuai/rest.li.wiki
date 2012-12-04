@@ -418,7 +418,7 @@ h3. Resource Templates
 
 h4. CollectionResourceTemplate
 
-@CollectionResourceTemplate@ provides a convenient base class for collection resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method, and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see description of "Restspec IDL" below).
+@CollectionResourceTemplate@ provides a convenient base class for collection resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method, and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see "Restspec IDL":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-RestspecIDL for details).
 
 @CollectionResourceTemplate@ defines methods for all of the CRUD operations.  Subclasses may also implement FINDER and ACTION methods, by annotating as described above.
 
@@ -437,7 +437,7 @@ public CreateResponse create(V entity);
 
 h4. AssociationResourceTemplate
 
-@AssociationResourceTemplate@ provides a convenient base class for association resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method, and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see description of "Restspec IDL" below).
+@AssociationResourceTemplate@ provides a convenient base class for association resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method, and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see description of "Restspec IDL":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-RestspecIDL for details).
 
 @AssociationResourceTemplate@ defines methods for all of the CRUD operations except CREATE.  Association resources should implement CREATE by providing up-sert semantics on UPDATE.  Subclasses may also implement FINDER and ACTION methods, by annotating as described above.
 
@@ -684,11 +684,12 @@ To initialize the on-line documentation generator, two properties are used. Both
 
 In container, @serverNodeUri@ is assigned as @com.linkedin.rest.li.server.node.uri@, which is the same value as the @node.uri@ property of @pegasus-d2-server-cmpt@.
 
+<a id="RestspecIDL"></a>
 h1. Restspec IDL
 
 Rest.li uses a custom format called Restspec (short for REST Specification) as its interface description language (IDL).  The Restspec provides a succinct description of the URI paths, HTTP methods, query parameters, and JSON format which form the interface contract between the server and the client.
 
-Restspec files are a JSON format, and use the file suffix \*.restspec.json.
+Restspec files are a JSON format, and use the file suffix *.restspec.json.
 
 At a high level, the restspec contains the following information:
 * name of the resource
@@ -708,7 +709,7 @@ At a high level, the restspec contains the following information:
 ** exception types
 * a description of each subresource, containing the information described above
 
-Additional details on the Restspec format may be found in the "design documents ":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/rest.li+.restspec.json+Format.  The Restspec format is formally described by the .pdsc schema files in "com.linkedin.restli.restspec.\* ":http://viewvc.corp.linkedin.com/viewvc/netrepo/pegasus/trunk/restli-common/src/main/pegasus/com/linkedin/restli/restspec/, distributed in the restli-common module.
+Additional details on the Restspec format may be found in the "design documents ":https://github.com/linkedin/pegasus/wiki/Rest.li-.restspec.json-Format.  The Restspec format is formally described by the .pdsc schema files in "com.linkedin.restli.restspec.* " distributed in the restli-common module.
 
 h2. IDL Generator Tool
 
