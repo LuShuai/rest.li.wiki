@@ -697,14 +697,14 @@ Class name is the name of the named schema type. <br />
 *Example Schema* <pre><code>
 { "type" : "record", "name" : "a.b.c.d.Foo", "fields" : ... }
 { "type" : "enum", "name" : "Bar", "namespace" : "x.y.z", "symbols" : ... }
-</code></pre>
-*Java package and class{*}<pre><code>
+</code></pre> 
+*Java package and class*<pre><code>
 package a.b.c.d;
 public class Foo extends RecordTemplate ...
-
+ 
 package x.y.z;
 public enum class Bar ...
-</code></pre><br /> |
+</code></pre>|
 | maps and arrays of enum, fixed, record <br />
 (maps and arrays of named schema types) <br /> | Package name is the namespace of the named schema type. <br />
 Class name is computed by appending "Map" or "Array" to name of generated class for the named schema type. <br />
@@ -713,17 +713,17 @@ For multi-dimensional maps and arrays, a "Map" or "Array" is appended for each d
 *Example Schema* <pre><code>
 { "type" : "map", "values" : "a.b.c.d.Foo" }
 { "type" : "map", "values" : { "type" : "array", "items" : "a.b.c.d.Foo" } }
-
+ 
 { "type" : "array", "items" : "x.y.z.Bar" }
 { "type" : "array", "items" : { "type" : "map", "values" : "x.y.z.Bar" } }
 </code></pre>
 *Java package and class*
 <pre><code>
 package a.b.c.d;
-
+ 
 public class FooMap extends WrappingMapTemplate<Foo> ...
 public class FooArrayMap extends WrappingMapTemplate<Foo> ...
-
+ 
 package x.y.z;
 public class BarArray extends DirectArrayTemplate<Bar> ...
 public class BarMapArray extends DirectArrayTemplate<Bar> ...</code></pre> |
@@ -747,7 +747,7 @@ package a.b.c.d;
 public class Foo extends RecordTemplate {
   public class Bar extends UnionTemplate ...
 }
-</code></pre>{*}2. Union with typeref* <br />
+</code></pre>*2. Union with typeref* <br />
 If there is a typeref for the union, the code generator will use the name of typeref for the generated union class. <br />
 Package name is the namespace of the typeref. <br />
 Class name is the name of the typeref.*Example Schema* <br />  <pre><code>
@@ -756,7 +756,7 @@ Class name is the name of the typeref.*Example Schema* <br />  <pre><code>
   "name" : "a.b.c.d.Bar",
   "ref"  : " "int", "string" ": "int", "string" 
 }
-</code></pre>{*}Java package and class* <br />
+</code></pre>*Java package and class* <br />
 <br />  <pre><code>
 package a.b.c.d;
 public class Bar extends UnionTemplate {
@@ -787,17 +787,17 @@ public class Foo extends RecordTemplate {
   public class MembersArray extends WrappingArrayTemplate<Members> ...
   public class Locations extends UnionTemplate ...
   public class LocationsMap extends WrappingMapTemplate<Locations> ...
-
+ 
   public MembersArray getMembers() ...
   public LocationsMap getLocations() ...
 }
-</code></pre>{*}2. Union with typeref{*}{*}Example Schema* <br />  <pre><code>
+</code></pre>*2. Union with typeref**Example Schema* <br />  <pre><code>
 {
   "type" : "typeref",
   "name" : "a.b.c.d.Bar",
   "ref"  : " "int", "string" ": "int", "string" 
 }
-
+ 
 {
   "type" : "record",
   "name" : "a.b.c.d.Foo",
@@ -809,11 +809,11 @@ public class Foo extends RecordTemplate {
 </code></pre>{*}Java package and class* <br />
 <br />  <pre><code>
 package a.b.c.d;
-
+ 
 public class Bar extends UnionTemplate ...
 public class BarArray extends WrappingArrayTemplate<Bar> ...
 public class BarMap extends WrappingMapTemplate<Bar> ...
-
+ 
 public class Foo extends RecordTemplate
 {
   public BarArray getMembers() ...
