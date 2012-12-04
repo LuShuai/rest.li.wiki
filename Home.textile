@@ -8,23 +8,23 @@ h1. Documentation
 
 * D2
 * R2
-* "Data":DATA-Data-Schema-and-Templates
-* "Restli":Rest.li-User-Guide
-** "Server":Rest.li-User-Guide#wiki-Server
+* "Data":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates
+* "Restli":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide
+** "Server":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-Server
 *** Records
 *** Resources
 **** Resource Types
 **** Basic Functions
-***** "Create":Rest.li-User-Guide#wiki-CREATE
-***** "Gets":Rest.li-User-Guide#wiki-GET
-***** "Update":Rest.li-User-Guide#wiki-UPDATE
-***** "Delete":Rest.li-User-Guide#wiki-DELETE
+***** "Create":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-CREATE
+***** "Gets":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-GET
+***** "Update":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-UPDATE
+***** "Delete":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-DELETE
 **** Other Functions
 ***** Finders
 ***** Actions
-** "Client"::Rest.li-User-Guide#wiki-Client
+** "Client"::https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-Client
 *** Requests
 *** Responses
 ** Tools
-*** "IDL generation":Rest.li-User-Guide#wiki-IDLGenerationTool
-*** "Builder code generation":Rest.li-User-Guide#wiki-ClientCodeGenerationTool
+*** "IDL generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-IDLGenerationTool
+*** "Builder code generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ClientCodeGenerationTool
