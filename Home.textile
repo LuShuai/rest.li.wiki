@@ -22,9 +22,9 @@ h1. Documentation
 **** Other Functions
 ***** Finders
 ***** Actions
-** "Client"::https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-Client
+** "Client":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-Client
 *** Requests
 *** Responses
 ** Tools
-*** "IDL generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-IDLGenerationTool
-*** "Builder code generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ClientCodeGenerationTool
+*** "IDL generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-IDLGeneratorTool
+*** "Builder code generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool
