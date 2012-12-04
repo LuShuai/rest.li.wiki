@@ -927,19 +927,19 @@ The code generator generates a class that extends *com.linkedin.data.template.Re
 | _Constructor_() <br /> | Generated class <br /> | Construct instance that wraps an empty *DataMap*. Even mandatory fields are not present. <br /> |
 | _Constructor_(DataMap map) <br /> | Generated class | Construct instance that wraps the provided *DataMap*. Method invocations on the *RecordTemplate* translates to accesses to the underlying *DataMap*. <br /> |
 | RecordDataSchema schema() <br /> | Generated class | Returns the *DataSchema* of this instance. The fields of the record can be obtained from this schema. <br /> |
-| static Fields fields() <br /> | Generated class | Returns a generated *Fields* class that Ôªøprovides identifiers for fields of this record and certain nested types. See Fields section below. <br /> |
+| static Fields fields() <br /> | Generated class | Returns a generated *Fields* class that provides identifiers for fields of this record and certain nested types. See Fields section below. <br /> |
 | DataMap data() <br /> | Base class | Returns the underlying *DataMap* wrapped by this instance. <br /> |
 | String toString() <br /> | Base class | Equivalent to *data().toString()*. <br /> |
 
 The code generator generates the following methods in the generated class for each field. _FieldName_ is the name of field with the first character capitalized.
 
 |_. Method |_. Description <br /> |
-| boolean has{_}FieldName_() <br /> | Returns whether the field is present in the underlying *DataMap*. <br /> |
-| void remove{_}FieldName_() <br /> | Removes the field from the underlying *DataMap*. <br /> |
-| _T_ get{_}FieldName_(GetMode mode) <br /> | Returns the value of the field. The mode parameter allows the client to specify the desired behavior if the field is not present. *{_}T{_}* is the Java type of the field. |
-| _T_ get{_}FieldName_() <br /> | Returns the value of the field. This is equivalent to get{_}FieldName_(GetMode.STRICT). *{_}T{_}* is the Java type of the field. <br /> |
-| _R_ set{_}FieldName_(_T_ value, SetMode mode) | Sets the specified value into the field. The mode parameter allows the client to specify the desired behavior if the provided value is null. Returns this. *{_}R{_}* is the generated Java class. *{_}T{_}* is the Java type of the field. <br /> |
-| _R_ set{_}FieldName_(_T_ value) <br /> | Sets the specified value into the field. This is equivalent to setFieldName(value, SetMode.DISALLOW_NULL). Returns this. *{_}R{_}* is the generated Java class. *{_}T{_}* is the native type rather than the corresponding boxed type where applicable, e.g. int instead of Integer. <br /> |
+| boolean has<em>FieldName</em>() <br /> | Returns whether the field is present in the underlying *DataMap*. <br /> |
+| void remove<em>FieldName</em>() <br /> | Removes the field from the underlying *DataMap*. <br /> |
+| _T_ get<em>FieldName</em>(GetMode mode) <br /> | Returns the value of the field. The mode parameter allows the client to specify the desired behavior if the field is not present. _*T*_ is the Java type of the field. |
+| _T_ get<em>FieldName</em>() <br /> | Returns the value of the field. This is equivalent to get<em>FieldName</em>(GetMode.STRICT). _*T*_ is the Java type of the field. <br /> |
+| _R_ set<em>FieldName</em>(_T_ value, SetMode mode) | Sets the specified value into the field. The mode parameter allows the client to specify the desired behavior if the provided value is null. Returns this. _*R*_ is the generated Java class. _*T*_ is the Java type of the field. <br /> |
+| _R_ set<em>FieldName</em>(_T_ value) <br /> | Sets the specified value into the field. This is equivalent to setFieldName(value, SetMode.DISALLOW_NULL). Returns this. _*R*_ is the generated Java class. _*T*_ is the native type rather than the corresponding boxed type where applicable, e.g. int instead of Integer. <br /> |
 
 <a name="GetMode"></a>
 
@@ -979,7 +979,7 @@ public class Foo extends RecordTemplate
     public Foo(DataMap data) ...
     ...
 
-   ¬†// intField - field of int type
+    // intField - field of int type
     public boolean hasIntField() ...
     public void removeIntField() ...
     public Integer getIntField(GetMode mode) ...
@@ -1006,7 +1006,7 @@ public class Foo extends RecordTemplate
     public Foo setFruitsField(Fruits value, SetMode mode) { ... ; return this; }
     ...
 
-   ¬†// intArrayField - field of { "type" : "array", "items" : "int" }
+    // intArrayField - field of { "type" : "array", "items" : "int" }
     public boolean hasIntArrayField() ...
     public void removeIntArrayField() ...
     public IntegerArray getIntArrayField(GetMode mode) ...
@@ -1021,7 +1021,7 @@ public class Foo extends RecordTemplate
     public StringMap getStringMapField() { return getIntStringMapField(GetMode.STRICT); }
     public Foo setStringMapField(StringMap value) { ... ; return this; }
     public Foo setStringMapField(StringMap value, SetMode mode) { ... ; return this; }
-   ¬†...
+    ...
 
     // unionField - field of union
     public boolean hasUnionField() ...
@@ -1033,21 +1033,21 @@ public class Foo extends RecordTemplate
 
     // get fields
     public static Foo.Fields fields() {
-¬†¬†¬†¬†¬†¬†¬† ...;
-¬†¬†¬† }
+        ...;
+    }
 
     public static class Fields
-¬†¬†¬†¬†¬†¬†¬† extends PathSpec
-¬†¬†¬† {
-¬†¬†¬†¬†¬†¬†  ...
-¬†¬†¬†¬†¬†¬†¬† public PathSpec intField() { ... }
-¬†¬†¬†¬†¬†¬†¬† public PathSpec longField() { ... }
+        extends PathSpec
+    {
+        ...
+        public PathSpec intField() { ... }
+        public PathSpec longField() { ... }
         public PathSpec bytesField() { ... }
         public PathSpec fruitsField() { ... }
         public PathSpec intArrayField() { ... }
         public PathSpec stringMapField() { ... }
         public Foo.UnionField.Fields unionField() { ... }
-¬†¬†¬† }
+    }
 }
 </code></pre>
 
