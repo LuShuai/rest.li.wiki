@@ -275,9 +275,7 @@ A Pegasus default value for an union type must include the member types discrimi
 
 *Note*: The Avro syntax optimizes the most common union with null pattern that is used to  represent optional fields to be less verbose. However, Pegasus has  explicit support for optional fields and discourages the use of union  with null. This significantly reduces the syntactical sugar benefit of  the Avro optimization.
 
-{info:title=Default values for union types}
 If an union type may be translated to Avro, all default values provided for the union type must be of the first member type in the list of member types. This restriction is because Avro requires default values of an union type to be of the first member type of the union.
-{info}
 
 h2. Including fields from another record
 
@@ -474,6 +472,7 @@ The Data Schema layer provides the in-memory representation of the data schema. 
 * Validate a Data object against a schema.
 
 Their common base class for Data Schema classes is *com.linkedin.data.schema.DataSchema*. It defines the following methods:
+
 |_. Method <br /> |_. Description <br /> |
 | Type getType() <br /> | Provide the type of the schema, can be BOOLEAN, INT, LONG, FLOAT, DOUBLE, BYTES, STRING, FIXED, ENUM, NULL, ARRAY, RECORD, MAP, UNION. <br /> |
 | boolean hasError() <br /> | Whether the schema definition contains at least one error. <br /> |
@@ -596,6 +595,7 @@ else <br />
 h3. ValidationResult
 
 The result of validation is returned through an instance of the *ValidationResult* class. This class has the following methods:
+
 |_. Method |_. Description <br /> |
 | boolean hasFix() <br /> | Whether any fix-ups (i.e., modification or replacement of input Data layer objects) have been proposed. Fixes may be proposed but not applied because fixes cannot be applied to read-only complex objects. <br /> |
 | boolean hasFixupReadOnlyError() <br /> | Whether any fix-ups could not be applied because of read-only complex objects. <br /> |
@@ -691,8 +691,7 @@ package com.linkedin.data.templates;
 public class BooleanMap extends DirectArrayTemplate<Boolean> ...
 public class StringMapArray extends DirectArrayTemplate<StringMap> ...
 </code></pre><br /> |
-| enum, fixed, record types <br />
-(named schema types) | Package name is the namespace of the named schema type. <br />
+| enum, fixed, record types <br /> (named schema types) | Package name is the namespace of the named schema type. <br />
 Class name is the name of the named schema type. <br />
 <br />
 *Example Schema* <pre><code>
