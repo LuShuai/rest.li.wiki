@@ -1063,6 +1063,7 @@ Error types are specialized record types. The code generator generates a class t
 h2. Union Type
 
 The code generator generates a class that extends *com.linkedin.data.template.UnionTemplate*. This class provides the following methods:
+
 |_. Method <br /> |_. Implemented by <br /> |_. Description <br /> |
 | _Constructor_() <br /> | Generated class <br /> | Construct a union with null as it value. An instance with null as its value cannot be assigned another value. <br /> |
 | _Constructor_(DataMap map) <br /> | Generated class | If the argument is null or *Data.NULL*, then construct a union with a null value. <br />
@@ -1128,12 +1129,11 @@ public class Foo extends RecordTemplate
         public void setMap(LongMap value) ...
     }
 
-    public static class Fields
-¬†¬†¬†¬†¬†¬†¬† extends PathSpec
-¬†¬†¬† {
-¬†¬†¬†¬†¬†¬†  ...
+    public static class Fields extends PathSpec
+    {
+        ...
         public Foo.Fields Foo() { ... }
-¬†¬†¬† }
+    }
 }
 </code></pre>
 
@@ -1263,5 +1263,5 @@ When symbols such as schema names or enum symbol names are the same as one of th
 
 h2. Exceptions
 
-* *java.lang.ClassCastException* \- This exception is thrown if the input argument to a method is not the expected type, cannot be cast or coerced to the expected type.
-* *com.linkedin.data.TemplateOutputCastException* \- This exception if the underlying data cannot be wrapped, cast or coerced to the type to type of the output argument.
+* *java.lang.ClassCastException* - This exception is thrown if the input argument to a method is not the expected type, cannot be cast or coerced to the expected type.
+* *com.linkedin.data.TemplateOutputCastException* - This exception if the underlying data cannot be wrapped, cast or coerced to the type to type of the output argument.
