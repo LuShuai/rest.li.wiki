@@ -37,7 +37,7 @@ As described above, the Rest.li framework uses an inversion-of-control model to 
 # Response (HTTP + JSON) is built using information from the application result
 # Response is sent to the R2 layer
 
-It is important to understand how the application resource fits into this lifecycle.  In particular, note that in step #4, the framework constructs a new instance of the application resource to handle each request.  This means that resource objects cannot store state across multiple requests.  Any long-lived resources should be managed separately (see "Dependency Injection ":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/Rest.li+User+Guide#Rest.liUserGuide-DependencyInjection).
+It is important to understand how the application resource fits into this lifecycle.  In particular, note that in step #4, the framework constructs a new instance of the application resource to handle each request.  This means that resource objects cannot store state across multiple requests.  Any long-lived resources should be managed separately (see "Dependency Injection" below).
 
 The sections below will explain how to implement Rest.li resources.
 
@@ -59,7 +59,7 @@ Remember that the framework does not automatically use the names of your Java id
 
 h3. Resource Annotations
 
-Resource annotations are used to mark a class as providing as Rest.li resource.  One of a number of annotations may be used, depending on the "Interface Pattern":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/HOW-TO+Model+Your+Resources+in+Rest.li which the resource is intended to implement, briefly, the options are:
+Resource annotations are used to mark a class as providing as Rest.li resource.  One of a number of annotations may be used, depending on the "Interface Pattern":https://github.com/linkedin/pegasus/wiki/Modeling-Resources-with-Rest.li which the resource is intended to implement, briefly, the options are:
 
 |_. Resource type |_. Annotation |_. Interface or Base class |
 | Collection | @RestLiCollection | For simple keys implement @CollectionResource@ or extend @CollectionResourceTemplate@,  for complex key implement @ComplexKeyResource@ or extend @ComplexKeyResourceTemplate@, or implement @KeyValueResource@ for use cases requiring extensive customization |
@@ -68,7 +68,7 @@ Resource annotations are used to mark a class as providing as Rest.li resource. 
 
 h4. @RestLiCollection
 
-The @@RestLiCollection@ annotation is applied to classes to mark them as providing a Rest.li collection resource.  Collection resources model a collection of entities, where each entity is referenced by a key. See the description of the "Collection Resource Pattern ":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/HOW-TO+Model+Your+Resources+in+Rest.li#HOW-TOModelYourResourcesinRest.li-Collection for more details.
+The @@RestLiCollection@ annotation is applied to classes to mark them as providing a Rest.li collection resource.  Collection resources model a collection of entities, where each entity is referenced by a key. See the description of the "Collection Resource Pattern ":https://github.com/linkedin/pegasus/wiki/Modeling-Resources-with-Rest.li for more details.
 
 The supported annotation parameters are:
 * @name@ \- required, defines the name of the resource.
@@ -100,7 +100,7 @@ A variation of a Collection resource implementation can make use of arbitrarily 
 
 h4. @RestLiAssociation
 
-The @@RestLiAssociation@ annotation is applied to classes to mark them as providing a Rest.li association resource.  Association resources model a collection of relationships between entities.  Each relationship is referenced by the keys of the entities it relates, and may define attributes on the relation itself.  See the description of the "Association Resource Pattern ":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/HOW-TO+Model+Your+Resources+in+Rest.li#HOW-TOModelYourResourcesinRest.li-Association for more details.
+The @@RestLiAssociation@ annotation is applied to classes to mark them as providing a Rest.li association resource.  Association resources model a collection of relationships between entities.  Each relationship is referenced by the keys of the entities it relates, and may define attributes on the relation itself.  See the description of the "Association Resource Pattern ":https://github.com/linkedin/pegasus/wiki/Modeling-Resources-with-Rest.li for more details.
 
 The supported annotation parameters are:
 * @name@ \- required, defines the name of the resource.
@@ -432,7 +432,7 @@ h3. Resource Templates
 
 h4. CollectionResourceTemplate
 
-@CollectionResourceTemplate@ provides a convenient base class for collection resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method, and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see description of "Restspec IDL ":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/Rest.li+User+Guide#Rest.liUserGuide-RestspecIDL.
+@CollectionResourceTemplate@ provides a convenient base class for collection resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method, and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see description of "Restspec IDL" below).
 
 @CollectionResourceTemplate@ defines methods for all of the CRUD operations.  Subclasses may also implement FINDER and ACTION methods, by annotating as described above.
 
@@ -451,7 +451,7 @@ public CreateResponse create(V entity);
 
 h4. AssociationResourceTemplate
 
-@AssociationResourceTemplate@ provides a convenient base class for association resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method, and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see description of "Restspec IDL ":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/Rest.li+User+Guide#Rest.liUserGuide-RestspecIDL.
+@AssociationResourceTemplate@ provides a convenient base class for association resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method, and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see description of "Restspec IDL" below).
 
 @AssociationResourceTemplate@ defines methods for all of the CRUD operations except CREATE.  Association resources should implement CREATE by providing up-sert semantics on UPDATE.  Subclasses may also implement FINDER and ACTION methods, by annotating as described above.
 
@@ -1098,7 +1098,7 @@ The code generator is available as part of the restli-tools JAR, as @com.linkedi
 In addition, the generator recognizes the following system properties:
 * @generator.rest.generate.datatemplates@ \- boolean property indicating whether the generator should generate Java RecordTemplate classes for the .pdsc schemas referenced by the IDL file.
 * @generator.default.package@ \- the default package name for generated classes
-* @generator.resolver.path@ \- a colon-separated list of filesystem paths to search when resolving references to named schemas.  See "Data Template Generator":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/DATA+-+Data+Schema+and+Templates for more details.
+* @generator.resolver.path@ \- a colon-separated list of filesystem paths to search when resolving references to named schemas.  See "Data Template Generator": for more details.
 
 The Rest.li client code generator is integrated as part of the @li-pegasus2@ gradle plugin.
 
