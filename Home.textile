@@ -11,20 +11,20 @@ h1. Documentation
 ** Restli
 ** Server
 *** Records
-**** Resources
-***** Resource Types
-***** Basic Functions
-****** Create
-****** Gets
-****** Update
-****** Delete
-***** Other Functions
-****** Finders
-****** Actions
-*** Client
-**** Requests
-**** Responses
-*** Tools
-**** IDL generation
-**** Builder code generation
+*** Resources
+**** Resource Types
+**** Basic Functions
+***** Create
+***** Gets
+***** Update
+***** Delete
+**** Other Functions
+***** Finders
+***** Actions
+** Client
+*** Requests
+*** Responses
+** Tools
+*** IDL generation
+*** Builder code generation
 * "Data":DATA-Data-Schema-and-Templates
