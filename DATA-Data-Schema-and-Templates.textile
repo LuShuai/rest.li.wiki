@@ -158,12 +158,14 @@ The Java binding provides methods to determine if an optional field is present a
 }
 </code></pre>
 
+Optional field present
 <pre><code>
 {
   "foo" : "abcd"
 }
 </code></pre>
 
+Optional field absent
 <pre><code>
 {
 }
@@ -193,12 +195,14 @@ Avro's way to declare an optional field is to use a union type whose values may 
 }
 </code></pre>
 
+optional field present
 <pre><code>
 {
   "foo" : { "string" : "abcd" }
 }
 </code></pre>
 
+optional field absent
 <pre><code>
 {
   "foo" : null
