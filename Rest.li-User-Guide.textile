@@ -1,0 +1,1117 @@
+
+
+h2. About this User Guide
+
+This user guide is intended as a comprehensive reference to the Rest.li framework.  
+
+If you are new to Rest.li, we recommend starting with the "Beginner's guide to Rest.li":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/rest.li+example+-+Beginner%27s+guide+to+Multiproduct.
+
+It is not necessary to read this entire document before using Rest.li.  Most readers will refer to specific sections of this guide when they have questions.
+
+h2. Development Flow
+
+The major steps in using the Rest.li framework are illustrated below:
+
+TODO: add image
+!RestLiDeveloperWorkflow.png|border=0!
+
+The top of the diagram illustrates the use of "Pegasus Data Schemas":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/DATA+-+Data+Schema+and+Templates to define RecordTemplate classes which are used on both the client and server to represent entity data.
+
+The bottom half of the diagram illustrates the use of Rest.li to create and consume resources.  On the left, the Rest.li Server framework is used to implement Rest.li resource classes.  The IDL generation tool is used to create an interface description which provides a simple, textual, machine-readable specification of the server resource.  The IDL is considered the source of truth for the interface contract between the server and its clients.  The IDL itself is a language-agnostic JSON format - although it is generated from the server code as a convenience, it is entirely possible to write the IDL by hand.
+
+This IDL is used as input to the client generation tool, which creates Java source code for type-safe client classes.  These client classes provide convenient methods to build HTTP requests which conform to the interface described by the IDL.
+
+Each of these areas is described in more detail below.
+
+h1. Rest.li Server Framework
+
+The Rest.li server framework provides support for building RESTful resources, without needing to worry too much about the details of HTTP or JSON.
+
+The server framework consists of libraries which provide annotations and helper classes for describing your resources, as well as an inversion-of-control dispatcher which will handle incoming requests and invoke the appropriate methods in your resources.
+
+h2. Server Request Lifecycle
+
+As described above, the Rest.li framework uses an inversion-of-control model to handle requests.  This means that the framework is responsible for invoking your application code.  The steps which the framework uses to handle a request are:
+
+# Request (HTTP + JSON) is received from R2 layer
+# Routing logic inspects request URI path and determines target resource
+# Request is parsed to obtain parameters
+# New instance of application resource object is instantiated
+# Application resource's method is invoked, passing the necessary Java parameters and returning a result object
+# Response (HTTP + JSON) is built using information from the application result
+# Response is sent to the R2 layer
+
+It is important to understand how the application resource fits into this lifecycle.  In particular, note that in step #4, the framework constructs a new instance of the application resource to handle each request.  This means that resource objects cannot store state across multiple requests.  Any long-lived resources should be managed separately (see "Dependency Injection ":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/Rest.li+User+Guide#Rest.liUserGuide-DependencyInjection).
+
+The sections below will explain how to implement Rest.li resources.
+
+h2. Writing Resources
+
+In Rest.li, "resource classes" define the RESTful endpoints which your server will provide.  You create a "resource class" by adding a class level annotation and by implementing or extending a Rest.li's interface or base classe corresponding to the annotation.  The annotations help describe the mapping from your Java code to the REST interface protocol.  When possible, the framework uses conventions to help minimize the annotations you need to write.
+
+Steps to define a resource class:
+* The class must be annotated with one of the Resource Annotations
+* If required by the annotation, the class must @implement@ the necessary Resource interface or extend one of the convenience base classes that implements the interface
+* To expose methods on the resource, each method must either:
+** Override a standard method from the Resource interface
+** Include the necessary method-level annotation as described in the Resource Methods section below
+* For each exposed method, each parameter must either:
+** Be part of the standard signature, for overridden methods
+** Be annotated with one of the parameter-level annotations described for the Resource Method.
+
+Remember that the framework does not automatically use the names of your Java identifiers - class names, method names, and parameter names have no direct bearing on the interface your resource exposes.
+
+h3. Resource Annotations
+
+Resource annotations are used to mark a class as providing as Rest.li resource.  One of a number of annotations may be used, depending on the "Interface Pattern":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/HOW-TO+Model+Your+Resources+in+Rest.li which the resource is intended to implement, briefly, the options are:
+
+|_. Resource type |_. Annotation |_. Interface or Base class |
+| Collection | @RestLiCollection | For simple keys implement @CollectionResource@ or extend @CollectionResourceTemplate@,  for complex key implement @ComplexKeyResource@ or extend @ComplexKeyResourceTemplate@, or implement @KeyValueResource@ for use cases requiring extensive customization |
+| Association | @RestLiAssociation | Implement @AssociationResource@ or extend @AssociationResourceTemplate@, or implement @KeyValueResource@ for use cases requiring extensive customization |
+| Actions | @RestLiActions | N/A |
+
+h4. @RestLiCollection
+
+The @@RestLiCollection@ annotation is applied to classes to mark them as providing a Rest.li collection resource.  Collection resources model a collection of entities, where each entity is referenced by a key. See the description of the "Collection Resource Pattern ":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/HOW-TO+Model+Your+Resources+in+Rest.li#HOW-TOModelYourResourcesinRest.li-Collection for more details.
+
+The supported annotation parameters are:
+* @name@ \- required, defines the name of the resource.
+* @namespace@ \- optional, defines the namespace for the resource.  Default is empty (root namespace).  The namespace of the resource appears in the IDL, and is used as the package name for the generated client builders.
+* @keyName@ \- optional, defines the key name for the resource.  Default is "<ResourceName>Id".
+* @parent@ \- optional, defines the parent resource for this resource.  Default is root.
+
+Classes annotated with @@RestLiCollection@ must implement the @CollectionResource@ interface.  The @CollectionResource@ interface requires two generic type parameters:
+* @K@, which is the key type for the resource.
+* @V@, which is the value type for the resource, a.k.a., the entity type.
+
+The key type for a collection resource must be one of:
+* @String@
+* @Boolean@
+* @Integer@
+* @Long@
+* @Enum@
+* Custom Type (see below for details)
+* Complex Key (A pegasus record, any subclass of @RecordTemplate@ generated from a @.pdsc@ schema)
+
+The value type for a collection resource must be a pegasus record, any subclass of @RecordTemplate@ generated from a @.pdsc@ schema.
+
+For convenience, Collection resources may extend @CollectionResourceTemplate@ rather than directly implementing the @CollectionResource@ interface.
+
+h4. @RestLiCollection with Complex Key (aka. RecordTemplate-derived key)
+
+A variation of a Collection resource implementation can make use of arbitrarily complex key type, which consists of Key and Parameters parts, each  extending RecordTemplate and, similarly to Rest.li resources, generated from pdsc schema. The implementation of such a Collection is identical to the regular RestLiCollection with the exception that it extends @ComplexKeyResourceTemplate@ (or directly implements @ComplexKeyResource@), and takes three ﻿type parameters instead of two - key type, key parameter type and value type, each extending @RecordTemplate.@ It follows that  to implement such a collection one needs to define pdsc schemas for Key and Key Parameter, and generate corresponding RecordTemplate-derived classes.
+
+
+h4. @RestLiAssociation
+
+The @@RestLiAssociation@ annotation is applied to classes to mark them as providing a Rest.li association resource.  Association resources model a collection of relationships between entities.  Each relationship is referenced by the keys of the entities it relates, and may define attributes on the relation itself.  See the description of the "Association Resource Pattern ":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/HOW-TO+Model+Your+Resources+in+Rest.li#HOW-TOModelYourResourcesinRest.li-Association for more details.
+
+The supported annotation parameters are:
+* @name@ \- required, defines the name of the resource.
+* @namespace@ \- optional, defines the namespace for the resource.  Default is empty (root namespace).  The namespace of the resource appears in the IDL, and is used as the package name for the generated client builders.
+* @parent@ \- optional, defines the parent resource for this resource.  Default is root.
+* @assocKeys@ \- required, defines the list of keys for the association resource.  Each key must declare its name and type.
+
+Classes annotated with @@RestLiAssociation@ must implement the @AssociationResource@ interface.  The @AssociationResource@ interface requires a single generic type parameter:
+* @V@, which is the value type for the resource, a.k.a., the entity type.
+
+The value type for an association resource must be a subclass of @RecordTemplate@ generated from a @.pdsc@ schema.
+
+Note that for association resources, they key type is always @CompoundKey@, with key parts as defined in the @assocKeys@ parameter of the class's annotation.
+
+For convenience, Association resources may extend @AssociationResourceTemplate@ rather than directly implementing the @AssociationResource@ interface.
+
+h4. @RestLiActions
+
+The @@RestLiActions@ annotation is applied to classes to mark them as providing a Rest.li action set resource.  Action set resources do not model any resource pattern - they simply group together a set of custom actions.
+
+The supported annotation parameters are:
+* @name@ \- required, defines the name of the resource.
+* @namespace@ \- optional, defines the namespace for the resource.  Default is empty (root namespace).
+
+Action set resources do not have a key or value type, and do not need to @implement@ any framework interfaces.
+
+h3. Resource Methods
+
+Resource methods are operations which a resource can perform.  Rest.li defines a standard set of resource methods, each with its own interface pattern and intended semantics.
+
+The set of possible resource methods is constrained by the resource type, as described in the table below:
+
+|_. Resource Type |_. GET / BATCH_GET |_. FINDER |_. CREATE / BATCH_CREATE |_. UPDATE / BATCH_UPDATE |_. PARTIAL_UPDATE / BATCH_PARTIAL_UPDATE |_. DELETE / BATCH_DELETE |_. ACTION |
+| Collection | -  | -  | -  | -  | -  | -  | -  |
+| Association | -  | -  | | -  | -  | -  | -  |
+| Action Set | | | | | | | -  |
+
+In the section below, @K@ is used to denote the resource's key type, and @V@ is used to denote the resource's value type.  Remember that for association resources, @K@ is always @CompoundKey@.
+
+h4. GET
+
+The GET resource method is intended to retrieve a single entity representation based upon its key.  GET should not have any visible side effects, i.e., it should be safe to call whenever the client wishes.
+
+Resources providing the GET resource method must override the following method signature:
+<pre><code>
+public V get(K key);
+</code></pre>
+
+As of Pegasus 1.5.8, GET supports a method signature with a wrapper return type:
+<pre><code>
+@RestMethod.Get
+public GetResult<V> getWithStatus(K key);
+</code></pre>
+The return type @GetResult<V>@ allows users to set arbitrary HTTP status code for response. For more information about the @RestMethod.Get@ annotation, see "Free-form Resources":#FreeformResources.
+
+h4. BATCH_GET
+
+The BATCH_GET resource method is intended to retrieve multiple entity representations given their keys.  BATCH_GET should not have any visible side effects, i.e., it should be safe to call whenever the client wishes.
+
+Resources providing the BATCH_GET resource method must override the following method signature:
+<pre><code>
+public Map<K, V> batchGet(Set<K> ids);
+</code></pre>
+
+Resources may also return @BatchResult@, which allows errors to be returned along with entities which were successfully retrieved.
+
+h4. FINDER
+
+FINDER methods are intended to model query operations, i.e., they retrieve a list of 0 or more entities based on criteria specified in the query parameters.  Like GET methods, FINDER methods should not have side effects.
+
+Resources may provide zero or more FINDER resource methods.  Each finder method must be annotated with the @@Finder@ annotation
+
+The @@Finder@ annotation takes a single required parameter, which indicates the name of the finder method.
+
+For example:
+
+<pre><code>
+// You can access this FINDER method via /resources/order?q=findOrder&buyerType=1&buyerId=309&orderId=1208210101
+
+
+@RestLiCollection(name="order",keyName="orderId")
+public class OrderResource extends CollectionResourceTemplate<Integer,Order>
+{
+
+
+  @Finder("findOrder")
+  public List<Order> findOrder(@Context PagingContext ctx,
+                               @QueryParam("buyerId") Integer buyerId,
+                               @QueryParam("buyerType") Integer buyerType,
+                               @QueryParam("orderId") Integer orderId)
+      throws InternalException
+  {
+    ...
+  }
+
+
+  ...
+</code></pre>
+Finder methods must return either:
+* @List<V>@
+* @CollectionResult<V, MetaData>@
+* @BasicCollectionResult<V>@, a subclass of @CollectionResult@
+* a subclass of one the above
+
+Every parameter of a finder method must be annotated with one of:
+* @@Context@ \- indicates that the parameter provides framework context to the method.  Currently all @@Context@ parameters must be of type @PagingContext@.
+* @@QueryParam@ \- indicates that the value of the parameter is obtained from a request query parameter.  The value of the annotation indicates the name of the query parameter.  Duplicate names are not allowed for the same finder method.
+* @@AssocKey@ \- indicates that the value of the parameter is a partial association key, obtained from the request.  The value of the annotation indicates the name of the association key, which must match the name of an @@Key@ provided in the @assocKeys@ field of the @@RestLiAssociation@ annotation.
+
+Parameters marked with @@QueryParam@ and @@AssocKey@ may also be annotated with @@Optional@, which indicates that the parameter is not required.  The @@Optional@ annotation may specify a String value, which specifies the default value to be used if the parameter is not provided in the request.  If the method parameter is of primitive type, a default value must be specified in the @@Optional@ annotation.
+
+Valid types for query parameters are:
+* @String@
+* @boolean@ / @Boolean@
+* @int@ / @Integer@
+* @long@ / @Long@
+* @float@ / @Float@
+* @double@ / @Double@
+* @Enum@
+* Custom types (see the bottom of this section)
+* Record template types (any subclass of @RecordTemplate@ generated from a @.pdsc@ schema)
+* Arrays of one of the types above
+
+<pre><code>
+@Finder("simpleFinder")
+public List<V> simpleFind(@Context PagingContext context);
+
+@Finder("complexFinder")
+public CollectionResult<V, MyMetaData> complexFinder(@Context(defaultStart = 10, defaultCount = 100) PagingContext context, @AssocKey("key1") Long key, @QueryParam("param1") String requiredParam, @QueryParam("param2") @Optional String optionalParam);
+</code></pre>
+
+h5. Custom Types
+
+Custom types can be any java type so long as it has a coercer and a typeref schema.  To create a query parameter that uses a custom type, you will need to write a coercer and a typeref schema for the type you want to use.  See the "typeref documentation":ENGS:DATA - Data Schema and Templates#DATA-DataSchemaandTemplates-Typeref for details.
+
+First, for the coercer you will need to write an implementation of DirectCoercer that converts between your custom type and some simpler underlying type, like String or Double.  By convention, the coercer should be an internal class of the custom type it coerces.  Additionally, the custom type should register its own coercer in a static code block.
+
+If this is not possible (for example, if you want to use a java built-in class like Date or URI as a custom type) then you can write a separate coercer class and register the coercer with the private variable declaration
+
+<pre><code>
+private static final Object REGISTER_COERCER = Custom.registerCoercer(new ObjectCoercer(), CustomObject.class);
+</code></pre>
+
+Typeref Schema
+
+The purpose of the typeref schemas is to keep track of the underlying type of the custom Type, and the location of the custom type's class, and, if neccessary, the location of its coercer.  The basic appearace of the typeref schema is shown below:
+
+<pre><code>
+{
+   "type" : "typeref",
+   "name" : "CustomObjectRef",
+   "namespace" : "com.linkedin.example"  // namespace of the typeref
+   "ref" : "string",  // underlying type that the coercer converts to/from
+   "java" : {
+      "class" : "com.linkedin.example.CustomObject", // location of the custom type class
+      "coercerClass" : "com.linkedin.example.CustomObjectCoercer" // only needed if the custom type itself cannot contain the coercer as an internal class.
+   }
+}
+</code></pre>
+
+At this point writing the actual query parameter is very simple:
+
+<pre><code>
+@QueryParam(value="o", typeref=CustomObjectRef.class) CustomObject o
+
+@QueryParam(value="oArray", typeref=CustomObjectRef.class) CustomObject[] oArray
+</code></pre>
+
+
+h4. CREATE
+
+CREATE methods are intended to model creation of new entities from their representation.  In CREATE, the resource implementation is responsible for assigning a new key to the created entity.  CREATE methods are neither safe nor idempotent.
+
+Resources providing the CREATE resource method must override the following method signature:
+<pre><code>
+public CreateResponse create(V entity);
+</code></pre>
+
+The returned @CreateResponse@ object indicates the HTTP status code to be returned (defaults to 201 CREATED), as well as an optional id for the newly created entity.  If provided, the id will be written into the "X-LinkedIn-Id" header by calling @toString()@ on the id object.
+
+h4. BATCH_CREATE
+
+BATCH_CREATE methods are intended to model creation of a group of new entities from their representations.  In BATCH_CREATE, the resource implementation is responsible for assigning a new key to each created entity.  BATCH_CREATE methods are neither safe nor idempotent.
+
+Resources providing the BATCH_CREATE resource method must override the following method signature:
+<pre><code>
+public BatchCreateResult<K, V> batchCreate(BatchCreateRequest<K, V> entities);
+</code></pre>
+
+The @BatchCreateRequest@ object wraps a list of entity representations of type @V@.
+
+The returned @BatchCreateResult@ object wraps a list of @CreateResponse@ objects (see CREATE).  The @CreateResponse@ objects are expected to be returned in the same order and position as the respective input objects.
+
+@BatchCreateRequest@ and @BatchCreateResult@ support the generic type parameter @K@ to allow for future extension.
+
+h4. UPDATE
+
+UPDATE methods are intended to model updating an entity with a given key by setting its value (overwriting the entire entity).  UPDATE has side effects, but is idempotent, i.e., repeating the same update operation has the same effect as calling it once.
+
+Resources may choose whether to allow an UPDATE of an entity that does not already exist, in which case it should be created.  This is different from CREATE because the client specifies the key for the entity to be created.
+
+Resources providing the UPDATE resource method must override the following method signature:
+<pre><code>
+public UpdateResponse update(K key, V entity);
+</code></pre>
+
+The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
+
+h4. BATCH_UPDATE
+
+BATCH_UPDATE methods are intended to model updating a set of entities with specified keys by setting their values (overwriting each entity entirely).  BATCH_UPDATE has side effects, but is idempotent, i.e., repeating the same batch update operation has the same effect as calling it once.
+
+Resources may choose whether to allow BATCH_UPDATE for entities which do not already exist, in which case each entity should be created.  This is different from BATCH_CREATE because the client specifies the keys for the entities to be created.
+
+Resources providing the BATCH_UPDATE resource method must override the following method signature:
+<pre><code>
+public BatchUpdateResult<K, V> batchUpdate(BatchUpdateRequest<K, V> entities);
+</code></pre>
+
+@BatchUpdateRequest@ contains a map of entity key to entity value.
+
+The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each key in the @BatchUpdateRequest@.  In the case of failures, @RestLiServiceException@ objects may be added to the @BatchUpdateResult@ for the failed keys.
+
+h4. PARTIAL_UPDATE
+
+PARTIAL_UPDATE methods are intended to model updating part of the entity with a given key.  PARTIAL_UPDATE has side effects, and in general is not guaranteed to be idempotent.
+
+Resources providing the PARTIAL_UPDATE resource method must override the following method signature:
+<pre><code>
+public UpdateResponse update(K key, PatchRequest<V> patch);
+</code></pre>
+
+The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
+
+h4. BATCH_PARTIAL_UPDATE
+
+BATCH_PARTIAL_UPDATE methods are intended to model partial updates of multiple entities given their keys.  BATCH_PARTIAL_UPDATE has side effects, and in general is not guaranteed to be idempotent.
+
+Resources providing the BATCH_PARTIAL_UPDATE resource method must override the following method signature:
+<pre><code>
+public BatchUpdateResult<K, V> batchUpdate(BatchPatchRequest<K, V> patches);
+</code></pre>
+
+The @BatchPatchRequest@ input contains a map of entity key to @PatchRequest@.
+
+The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each key in the @BatchPatchRequest@.  In the case of failures, @RestLiServiceException@ objects may be added to the @BatchUpdateResult@ for the failed keys.
+
+h4. DELETE
+
+DELETE methods are intended to model deleting (removing) an entity with a given key.  DELETE has side effects, but is idempotent.
+
+Resources providing the DELETE resource method must override the following method signature:
+<pre><code>
+public UpdateResponse delete(K key);
+</code></pre>
+
+The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
+
+h4. BATCH_DELETE
+
+BATCH_DELETE methods are intended to model deleting (removing) multiple entities given their keys.  BATCH_DELETE has side effects, but is idempotent.
+
+Resources providing the BATCH_DELETE resource method must override the following method signature:
+<pre><code>
+public BatchUpdateResult<K, V> batchDelete(BatchDeleteRequest<K, V> ids);
+</code></pre>
+
+The @BatchDeleteRequest@ input contains the list of keys to be deleted. @BatchDeleteRequest@ accepts a generic type parameter @V@ for future extension.
+
+The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each key in the @BatchDeleteRequest@.  In the case of failures, @RestLiServiceException@ objects may be added to the @BatchUpdateResult@ for the failed keys.
+
+h4. ACTION
+
+ACTION methods are very flexible, but do not specify any standard behavior.
+
+Resources may provide zero or more ACTION resource methods.  Each action must be annotated with the @@Action@ annotation.
+
+The @@Action@ annotation supports the following parameters:
+* @name@ Required, the name of the action resource method.
+* @resourceLevel@ Optional, defaults to @ResourceLevel.COLLECTION@, which indicates that the action does not support an entity key as a URI parameter. @ResourceLevel.ENTITY@ indicates that the action requires an entity key as a URI parameter.
+* @returnTyperef@ Optional, defaults to no typeref.  Indicates a Typeref to be used in the IDL for the action's return parameter.  Useful for actions which return primitive types.
+
+Each parameter to an action method must be annotated with @@ActionParam@, which takes the following annotation parameters:
+* @value@ Required, string name for the action parameter.  If this is the only annotation, parameter, it may be specified without being explicitly named, e.g., @@ActionParam("paramName")@
+* @typeref@ Optional, Typeref to be used in the IDL for the parameter.
+
+Parameters of action methods may also be annotated with @@Optional@, which indicates that the parameter is not required in the request.  The @@Optional@ annotation may specify a String value, which specifies the default value to be used if the parameter is not provided in the request.  If the method parameter is of primitive type, a default value must be specified in the @@Optional@ annotation.
+
+Valid parameter types and return types for action are:
+* @String@
+* @boolean@ / @Boolean@
+* @int@ / @Integer@
+* @long@ / @Long@
+* @float@ / @Float@
+* @double@ / @Double@
+* @ByteString@
+* @Enum@
+* @RecordTemplate@ or a subclass of @RecordTemplate@
+* @FixedTemplate@ or a subclass of @FixedTemplate@
+* @AbstractArrayTemplate@ or a subclass of @AbstractArrayTemplate@, e.g., @StringArray@, @LongArray@, etc.
+* @AbstractMapTemplate@ or a subclass of @AbstractMapTemplate@, e.g., @StringMap@, @LongMap@, etc.
+
+Similar to @GetResult<V>@, since 1.5.8, Pegasus supports an @ActionResult<V>@ wrapper return type, which allows you to specify an arbitrary HTTP status code for the response.
+
+Simple example:
+<pre><code>
+@Action(name="action")
+public void doAction();
+</code></pre>
+
+A more complex example, illustrating multiple parameters:
+<pre><code>
+@Action(name="sendTestAnnouncement",
+        resourceLevel= ResourceLevel.ENTITY)
+public void sendTestAnnouncement(@ActionParam("subject") String subject,
+                                  @ActionParam("message") String message,
+                                  @ActionParam("emailAddress") String emailAddress)
+</code></pre>
+
+h3. ResourceContext
+
+@ResourceContext@ provides access to the context of the current request. @ResourceContext@ is injected into resources which implement the @BaseResource@ interface, by calling @setContext()@.
+
+For resources extending @CollectionResourceTemplate@, @AssociationResourceTemplate@, or @ResourceContextHolder@, the current context is available by calling @getContext()@.
+
+@ResourceContext@ provides methods to access the raw request, as well as parsed values from the request. @ResourceContext@ also provides some control over the generated response, such as the ability to set response headers.
+
+h3. Resource Templates
+
+h4. CollectionResourceTemplate
+
+@CollectionResourceTemplate@ provides a convenient base class for collection resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method, and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see description of "Restspec IDL ":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/Rest.li+User+Guide#Rest.liUserGuide-RestspecIDL.
+
+@CollectionResourceTemplate@ defines methods for all of the CRUD operations.  Subclasses may also implement FINDER and ACTION methods, by annotating as described above.
+
+<pre><code>
+public CreateResponse create(V entity);
+  public BatchCreateResult<K, V> batchCreate(BatchCreateRequest<K, V> entities);
+  public V get(K key);
+  public Map<K, V> batchGet(Set<K> ids);
+  public UpdateResponse update(K key, V entity);
+  public BatchUpdateResult<K, V> batchUpdate(BatchUpdateRequest<K, V> entities);
+  public UpdateResponse update(K key, PatchRequest<V> patch);
+  public BatchUpdateResult<K, V> batchUpdate(BatchPatchRequest<K, V> patches);
+  public UpdateResponse delete(K key);
+  public BatchUpdateResult<K, V> batchDelete(BatchDeleteRequest<K, V> ids);
+</code></pre>
+
+h4. AssociationResourceTemplate
+
+@AssociationResourceTemplate@ provides a convenient base class for association resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method, and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see description of "Restspec IDL ":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/Rest.li+User+Guide#Rest.liUserGuide-RestspecIDL.
+
+@AssociationResourceTemplate@ defines methods for all of the CRUD operations except CREATE.  Association resources should implement CREATE by providing up-sert semantics on UPDATE.  Subclasses may also implement FINDER and ACTION methods, by annotating as described above.
+
+<pre><code>
+public CreateResponse create(V entity);
+  public BatchCreateResult<CompoundKey, V> batchCreate(BatchCreateRequest<CompoundKey, V> entities);
+  public V get(CompoundKey key);
+  public Map<CompoundKey, V> batchGet(Set<CompoundKey> ids);
+  public UpdateResponse update(CompoundKey key, V entity);
+  public BatchUpdateResult<CompoundKey, V> batchUpdate(BatchUpdateRequest<CompoundKey, V> entities);
+  public UpdateResponse update(CompoundKey key, PatchRequest<V> patch);
+  public BatchUpdateResult<CompoundKey, V> batchUpdate(BatchPatchRequest<CompoundKey, V> patches);
+  public UpdateResponse delete(CompoundKey key);
+  public BatchUpdateResult<CompoundKey, V> batchDelete(BatchDeleteRequest<CompoundKey, V> ids);
+</code></pre>
+
+h3. Free-form Resources
+
+Resource Templates provide a convenient way to implement the recommended signatures for the basic CRUD operations (CREATE, GET, UPDATE, PARTIAL_UPDATE, DELETE, and respective batch operations).  When possible, we recommend using the resource templates to ensure that your interface remains simple and uniform.
+
+However, it is sometimes necessary to add custom parameters to CRUD operations.  In these cases, the fixed signatures of resource templates are too constraining.  The solution is to implement a free-form resource by implementing the @KeyValueResource@ marker interface and annotating CRUD methods with @@RestMethod.\*@ annotations.
+
+<pre><code>
+public class FreeFormResource implements KeyValueResource<K, V>
+{
+  @RestMethod.Create
+  public CreateResponse myCreate(V entity);
+
+  @RestMethod.BatchCreate
+  public BatchCreateResult<K, V> myBatchCreate(BatchCreateRequest<K, V> entities);
+
+  @RestMethod.Get
+  public V myGet(K key);
+
+  @RestMethod.BatchGet
+  public Map<K, V> myBatchGet(Set<K> ids);
+
+  @RestMethod.Update
+  public UpdateResponse myUpdate(K key, V entity);
+
+  @RestMethod.BatchUpdate
+  public BatchUpdateResult<K, V> myBatchUpdate(BatchUpdateRequest<K, V> entities);
+
+  @RestMethod.PartialUpdate
+  public UpdateResponse myUpdate(K key, PatchRequest<V> patch);
+
+  @RestMethod.BatchPartialUpdate
+  public BatchUpdateResult<K, V> myBatchUpdate(BatchPatchRequest<K, V> patches);
+
+  @RestMethod.Delete
+  public UpdateResponse myDelete(K key);
+
+  @RestMethod.BatchDelete
+  public BatchUpdateResult<K, V> myBatchDelete(BatchDeleteRequest<K, V> ids);
+}
+</code></pre>
+
+The advantage of explicitly annotating each resource method is that you can add custom query parameters (see description of @@QueryParam@ for FINDER resource method) and take advantage of wrapper return types. Custom query parameters must be defined *after* the fixed parameters shown above.
+
+<pre><code>
+@RestMethod.Get
+public V myGet(K key, @QueryParam("myParam") String myParam);
+
+@RestMethod.Get
+public GetResult<V> getWithStatus(K key);
+</code></pre>
+
+Note that each resource may only provide one implementation of each CRUD method, e.g., it is invalid to annotate two different methods with @@RestMethod.Get@.
+
+{info:title=Things to Remember about Free-form Resources}
+* Free-form resources allow you to add query parameters to CRUD methods
+* Resource Templates should be used when possible
+* Free-form resources must implement the @KeyValueResource@ marker interface
+* Methods in free-form resources must be annotated with appropriate @@RestMethod.\*@ annotations.
+* Methods in free-form resources must use the same return type and initial signature as the corresponding Resource Template method
+* Methods in free-form resources may add additional parameters *after* the fixed parameters
+* Free-form resources may not define multiple implementations of the same resource method.
+{info}
+
+h3. Returning Errors
+
+There are several mechanisms available for resources to report errors to be returned to the caller.  Regardless of which mechanism is used, resources should be aware of the resulting HTTP status code, and ensure that meaningful status codes are used.  Remember that @4xx@ codes should be used to report client errors (errors which the client may be able to resolve), and @5xx@ codes should be used to report server errors.
+
+h4. Return @null@
+
+If a resource method returns @null@, the framework will automatically generate a @404@ response to be sent to the client.
+
+h4. Return 4xx/5xx in CreateResponse/UpdateResponse
+
+@CreateResponse@ and @UpdateResponse@ allow an HTTP status code to be provided.  Status codes in the @4xx@ and @5xx@ ranges may be used to report errors.
+
+h4. Throw RestLiServiceException
+
+The framework defines a special exception class, @RestLiServiceException@, which contains an HTTP status field, as well as other fields which are returned to the client in the body of the HTTP response.  Resources may throw @RestLiServiceException@ or a subclass to prompt the framework to return an HTTP error response.
+
+h4. Throw another exception
+
+All exceptions originating in application code are caught by the framework and used to generate an HTTP response.  If the exception does not extend @RestLiServiceException@, an HTTP @500@ response will be sent.
+
+h4. Return errors as part of a BatchResult
+
+BATCH_GET methods may return errors for individual items as part of a @BatchResult@ object.  Each error is represented as a @RestLiServiceException@ object.  In this case, the overall status will still be an HTTP @200@.
+
+<pre><code>
+public BatchResult<K, V> batchGet((Set<K> ids)
+{
+  Map<K, V> results = ...
+  Map<K, RestLiServiceException> errors = ...
+  ...
+  return new BatchResult(results, errors);
+}
+</code></pre>
+
+
+h3. Field Projection
+
+Rest.li provides built-in support for "field projection":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/Projections , i.e., structural filtering of responses.  The Rest.li server framework recognizes the @"fields"@ query parameter in the request, and parses its value as a @MaskTree@.  The resulting @MaskTree@ is available through the @ResourceContext@ (see above).  The projection @MaskTree@ is also automatically applied to the response object before it is transmitted.  The projection is applied separately to each entity object in the response, i.e., to the value-type of the @CollectionResource@ or @AssociationResource@.  If the invoked method is a FINDER which returns a List<V>, the projection is applied to each element of the list individually.  Likewise, if the invoked method is a BATCH_GET which returns a Map<K, V>, the projection is applied to each value in the map individually.
+
+h3. Collection Pagination
+
+Rest.li provides helper methods to implement collection pagination, but requires each resource to implement core pagination logic itself.  Rest.li pagination uses positional indices to specify page boundaries.
+
+The Rest.li server framework automatically recognizes the @"start"@ and @"count"@ parameters for pagination, parses the values of these parameters, and makes them available through a @PagingContext@ object.  FINDER methods may request the @PagingContext@ by declaring a method parameter annotated with @@Context@ (see above).
+
+FINDER methods are expected to honor the @PagingContext@ requirements, i.e., to return only the subset of results with logical indices @>= start@ and @< start+count@.
+
+The Rest.li server framework also includes support for returning CollectionMetadata as part of the response.  CollectionMetadata includes pagination info such as:
+* The requested @start@
+* The requested @count@
+* The @total@ number of results (before pagination)
+* Links to the previous and next pages of results
+
+FINDER methods which can provide the @total@ number of matching results should do so by returning an appropriate @CollectionResult@ or @BasicCollectionResult@ object.
+
+The Rest.li server framework will automatically construct @Link@ objects to the previous page (if start > 0) and the next page (if the response includes count results).
+
+Example request illustrating use of start & count pagination parameters, and resulting links in CollectionMetadata:
+<pre><code>
+$ curl "http://localhost:1338/greetings?q=search&start=4&count=2"
+{
+    "elements": [ ... ],
+    "paging": {
+        "count": 2,
+        "links": [^lifw-network.tar],
+        "start": 4
+    }
+}
+</code></pre>
+
+h3. Dependency Injection
+
+The Rest.li server framework controls the lifecycle of instances of Resource classes, instantiating a new Resource object for each request.  It is therefore frequently necessary/desirable for resources to use a dependency-injection mechanism to obtain the objects which they depend upon, e.g., database connections or other resources.
+
+Rest.li provides an extensible dependency-injection mechanism, through the @ResourceFactory@ interface.
+
+The most broadly used dependency injection mechanism is based on mapping JSR-330 annotations to the Spring ApplicationContext, and is provided by the @InjectResourceFactory@ from @restli-contrib-spring@.  This is the recommended approach, described below.
+
+Resource classes may annotate fields with @@Inject@ or @@Named@.  If only @@Inject@ is specified, the field will be bound to a bean from the Spring ApplicationContext based on the type of the field.  If @@Named@ is used, the field will be bound to a bean with the same name.  All beans must be in the root Spring context.
+
+h3. Asynchronous resources
+{note:title=Experimental feature}
+The asynchronous resource API was added in pegasus 1.20 and is subject to change. This feature requires container version 3.0.57.
+{note}
+
+
+Rest.li allows resources to return results asynchronously through a @"Promise":ENGS:ParSeq Users Guide@, @"Task":ENGS:ParSeq Users Guide@, or @Callback@. For example, a getter can be declared in any of the following ways:
+<pre><code>
+@RestMethod.Get
+public Promise<Greeting> get(Long key)
+{
+  // return a promise (e.g. SettablePromise) and set it asynchronously
+}
+</code></pre>
+<pre><code>
+@RestMethod.Get
+public Task<Greeting> get(Long key)
+{
+  // set up some ParSeq tasks and return the final Task
+  return Tasks.seq(Tasks.par(...), ...);
+}
+</code></pre>
+<pre><code>
+@RestMethod.Get
+public void get(Long key, @CallbackParam Callback<Greeting> callback)
+{
+  // use the callback asynchronously
+}
+</code></pre>
+Furthermore, a @Promise@ based method can take a ParSeq context as an argument.
+<pre><code>
+@RestMethod.Get
+public Promise<Greeting> get(final Long a, @ParSeqContext final Context psContext)
+{
+  psContext.run(some task, some other task);
+  psContext.after(prereq).run(dependency);
+  // return a promise that your task completes
+}
+</code></pre>
+These method signatures can be mixed arbitrarily with the synchronous signatures, including in the same resource class. For instance, simple methods can be implemented synchronously and slow methods can be implemented asynchronously. However, multiple implementations of the same REST method with different signatures may not be provided.
+
+
+As there are currently no asynchronous templates, all asynchronous methods must be annotated with the appropriate Rest.li annotation. If desired, the synchronous resource templates may be mixed with annotated asynchronous methods. Note that the @Promise@ and @Task@ styles have method signatures identical to the synchronous methods, so a different method name should be used.
+
+The Rest.li server will automatically start any @Task@ that is returned by a @Task@\-based method by running it through a ParSeq engine. Also, @Promise@\-based methods are guaranteed to be run through a @Task@ in the ParSeq engine, including those that do not explicitly take a ParSeq @Context@. @Callback@\-based methods do not receive special treatment.
+
+The ParSeq engine is provided to Rest.li by container versions 3.0.57 and later. Consequently, @Promise@ and @Task@ based methods will not work with older container versions.
+
+h2. On-line Documentation
+
+Rest.li has built in an on-line documentation generator that dynamically generates resource IDL and pdsc schemas hosted in the server. The documentation is available in both HTML and JSON formats, and there are 3 approaches to access the documentation:
+
+# HTML. The relative path to HTML documentation is @restli/docs/@. For example, the documentation URI for resource @"http://host:port/":http://host:port/@@<context-path>/<resource>@ is @GET@ @"http://host:port/":http://host:port/@@<context-path>/restli/docs/<resource>@ (GET is the "HTTP GET method":http://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.3, which is the default for web browser). The root URL displays list of all accessible resources and data schemas in the server. Use it as a starting point for HTML documentation. Remember to remove the @<context-path>@ part if there is no context path.
+# JSON. There are 2 alternative ways to access the raw JSON data:
+## Use the @format=json@ query parameter on any of the HTML pages above. For example, @GET@ @"http://host:port/":http://host:port/@@<context-path>/restli/docs/rest/<resource>?format=json@ for resource documentation and @GET@ @"http://host:port/":http://host:port/@@<context-path>/restli/docs/data/<full_name_of_data_schema>?format=json@ for schema documentation. Homepage @GET@ @"http://host:port/":http://host:port/@@<context-path>/restli/docs/?format=json@ is also available, which aggregates all resources and data schemas.
+## Use the "HTTP OPTIONS method":http://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.2. Simply replace the HTTP GET method with the OPTIONS method when accessing a resource without using the @format@ query parameter. This approach only works for resources, and there is no need for the special @restli/docs/@ path. For example, @OPTIONS@ @"http://host:port/":http://host:port/@@<context-path>/<resource>@.
+
+The JSON format is structured as following:
+
+<pre><code>
+{
+  "models": {
+    "<full_name_of_data_schema_1>": { <pdsc_of_data_schema_1> },
+    "<full_name_of_data_schema_2>": { <pdsc_of_data_schema_2> }
+  }
+  "resources": {
+    "<resource_1>": { <idl_of_resource_1> },
+    "<resource_2>": { <idl_of_resource_2> }
+  }
+}
+</code></pre>
+
+When accessing the JSON format of data schema, the @resources@ key exists but the value is always empty.
+
+h4. Version requirement
+
+The on-line documentation feature is formally introduced in Pegasus 1.5.1 as @restli-docgen@. @container@ integrates @restli-docgen@ as default in version 3.2.4. @network@ is upgraded to use @container@ 3.2.9 in revision 501314. If you experience HTTP 404, routing exception or bad key format, make sure the war has been built afresh.
+
+h4. Initialize on-line documentation generator
+
+To initialize the on-line documentation generator, two properties are used. Both of them are passed through the @RestLiConfig@ class. The container multiproduct wires appropriate values of the properties in both Spring component (@pegasus-restli-server-cmpt@) and offspring factory (@pegasus-restli-server-factory@). Therefore, you could skip the rest of the section if you use container.
+
+* @documentationRequestHandler@: instance of @RestLiDocumentationRequestHandler@ class, default to null. Specify which implementation of documentation generator is used in the server. If null, the on-line documentation feature is disabled.
+* @serverNodeUri@: URI prefix of the server without trailing slash, default to empty string (""). The URI prefix is mainly used in the HTML documents by @DefaultDocumentationRequestHandler@ to properly generate links. Usually this should be an absolute path.
+
+In container, @serverNodeUri@ is assigned as @com.linkedin.rest.li.server.node.uri@, which is the same value as the @node.uri@ property of @pegasus-d2-server-cmpt@.
+
+h1. Restspec IDL
+
+Rest.li uses a custom format called Restspec (short for REST Specification) as its interface description language (IDL).  The Restspec provides a succinct description of the URI paths, HTTP methods, query parameters, and JSON format which form the interface contract between the server and the client.
+
+Restspec files are a JSON format, and use the file suffix \*.restspec.json.
+
+At a high level, the restspec contains the following information:
+* name of the resource
+* path to the resource
+* schema type (value type) of the resource
+* resource pattern (collection / association / actionSet)
+* name and type of the resource key(s)
+* list of supported CRUD methods (CREATE, GET, UPDATE, PARTIAL_UPDATE, DELETE, and corresponding batch methods)
+* description of each FINDER, including
+** name
+** parameter names, types, and optionality
+** response metadata type (if applicable)
+* description of each ACTION, including
+** name
+** parameter names, types, and optionality
+** response type
+** exception types
+* a description of each subresource, containing the information described above
+
+Additional details on the Restspec format may be found in the "design documents ":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/rest.li+.restspec.json+Format.  The Restspec format is formally described by the .pdsc schema files in "com.linkedin.restli.restspec.\* ":http://viewvc.corp.linkedin.com/viewvc/netrepo/pegasus/trunk/restli-common/src/main/pegasus/com/linkedin/restli/restspec/, distributed in the restli-common module.
+
+h2. IDL Generator Tool
+
+The IDL generator is used to create the language-independent interface description (IDL) from Rest.li resource implementations (annotated java code).
+
+The IDL generator is available as part of the restli-tools JAR, as the @com.linkedin.restli.tools.idlgen.RestLiResourceModelExporterCmdLineApp@ class.
+
+The IDL generator is integrated into the @li-pegasus2@ gradle plug-in for multiproducts, and the ant @bldshared@ infrastructure for network.
+
+In network, the convention is to have an ant target named "codegen-restli-idl" in the \*-impl/build.xml file.
+
+h1. Rest.li Client Framework
+
+The Rest.li client framework provides support for accessing resources defined using Rest.li.  The client framework consists of two parts:
+* Request Builder classes, which provide an interface for creating REST requests to access a specific method of a resource.  Request builders work entirely in-memory, and do not communicate with remote endpoints.
+* Rest Client classes, which provide an interface for sending requests to remote endpoints and receiving responses.
+
+The request builder portion of the framework can be further divided into two layers:
+* Built-in request builder classes, which provide generic support for accessing Rest.li resources.  The built-in request builders understand how to construct requests for the different Rest.li resource methods, but do not have knowledge of any specific resources or the methods they support.  Therefore the built-in request builders cannot validate that a request will be supported by the remote endpoint.
+* Type-safe request builder classes, which are generated from the server resource's IDL.  The type-safe request builders are tailored to the specific resource methods supported by each resource.  The type-safe builders provide an API that guides the developer towards constructing valid requests.
+
+Most developers should work with the type-safe request builders, unless there is a specific need to work with arbitrary resources whose interfaces are unknown at the time the code is written.
+
+h2. Depending on a Service's Client Bindings
+
+Usually, owners of a service publish java client bindings for rest.li resources their service provides. &nbsp;By depending on these bindings, any other project is quickly able to use the request builder classes defined in these client bindings to make requests to the resources provided by that service.
+
+To add a dependency from a multi-product, first add artifact containing the rest client bindings to your product_spec.json,  if you are unsure of the name of the artifact, ask the team owning the service (they are usually the artifact with a name ending in \-client, \-api or \-rest).  Note that the "configuration" for the dependency must be set to "restClient":
+
+product_spec.json
+<pre><code>
+...
+﻿    "example": {
+      "restClient": {
+        "group": "com.linkedin.example",
+        "name": "rest-client",
+      	"version": "@spec.product.example.version@",
+      	"configuration": "restClient"
+      },
+      "version": "0.0.1"
+    }
+  ...
+</code></pre>
+
+Then add the dependency to the build.gradle of a module:
+
+build.gradle
+<pre><code>
+...
+  compile spec.product.example.restClient
+  ...
+</code></pre>
+
+In network, add a dependency to your build.xml.  Note that the "conf" attribute must be set to "restClient":
+
+build.xml
+<pre><code>
+...
+  <dependency org="com.linkedin.example" name="restClient" conf="restClient" />
+  ...
+</code></pre>
+
+h2. Depending on data templates
+
+To add a dependency to java bindings for data models add a "dataTemplate" configured dependency in your product-spec.json and then add a compile dependency in your build.gradle, e.g.:
+
+product_spec.json
+<pre><code>
+...
+﻿    "example": {
+      "restClient": {
+        "group": "com.linkedin.example",
+        "name": "data",
+      	"version": "@spec.product.example.version@",
+      	"configuration": "dataTemplate"
+      },
+      "version": "0.0.1"
+    }
+  ...
+</code></pre>
+
+build.gradle
+<pre><code>
+...
+  compile spec.product.example.data
+  ...
+</code></pre>
+
+In network,  add a dependency to your build.xml.  E.g.:
+
+<pre><code>
+...
+  <dependency org="com.linkedin.example" name="data" conf="dataTemplate" />
+  ...
+</code></pre>
+
+Note that you should not usually need to add such a dependency when adding a "restClient" dependency as the "restClient" should bring in the "dataTemplate" transitively.
+
+Note:   If you are writing pegasus schemas (.pdsc files) and need to add a dependency on other pegasus schemas, then the build.gradle dependency should be:
+
+build.gradle
+<pre><code>
+...
+  dataModel spec.product.example.data
+  ...
+</code></pre>
+
+h2. Type-safe Builders
+
+The client-framework includes a code-generation tool which reads the IDL and generates type-safe Java binding for each resource and its supported methods.  The bindings are represented as RequestBuilder classes.
+
+h4. Resource builder factory
+
+For each resource described in an IDL file, a corresponding builder factory will be generated, named @<Resource>Builders@.  The factory contains a factory method for each resource method supported by the resource.  The factory method returns a request builder object with type-safe bindings for the given method.
+
+Standard CRUD methods are named @create()@, @get()@, @update()@, @partialUpdate()@, @delete()@, and @batchGet()@.  Action methods use the name of the action, prefixed by "action", @action<ActionName>()@.  Finder methods use the name of the finder, prefixed by "findBy", @findBy<FinderName>()@
+
+An example for a resource named "Greetings" is shown below:
+<pre><code>
+public class GreetingsBuilders {
+    public GreetingsBuilders()
+    public GreetingsBuilders(String primaryResourceName)
+    public GreetingsCreateBuilder create()
+    public GreetingsGetBuilder get()
+    public GreetingsUpdateBuilder update()
+    public GreetingsPartialUpdateBuilder partialUpdate()
+    public GreetingsDeleteBuilder delete()
+    public GreetingsBatchGetBuilder batchGet()
+    public GreetingsBatchCreateBuilder batchCreate()
+    public GreetingsBatchUpdateBuilder batchUpdate()
+    public GreetingsBatchPartialUpdateBuilder batchPartialUpdate()
+    public GreetingsBatchDeleteBuilder batchDelete()
+    public GreetingsDoSomeActionBuilder actionSomeAction()
+    public FindRequestBuilder<Long, com.linkedin.restli.examples.greetings.api.Greeting> find()
+    public GreetingsFindBySearchBuilder findBySearch()
+}
+</code></pre>
+
+h4. GET request builder
+
+The generated GET request builder for a resource is named @<Resource>GetBuilder@.  The generated builder supports the full interface of the built-in @GetRequestBuilder@.
+
+If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
+<pre><code>
+public <BuilderType> <pathKeyName>Key(<KeyType> key);
+</code></pre>
+e.g., for a parent pathKey named "groupId" of type @Integer@ in the "Contacts" resource, the binding method would be:
+<pre><code>
+public ContactsGetBuilder groupIdKey(Integer key)
+</code></pre>
+
+h4. BATCH_GET request builder
+
+The generated BATCH_GET request builder for a resource is named @<Resource>BatchGetBuilder@.  The generated builder supports the full interface of the built-in @BatchGetRequestBuilder@.
+
+If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
+<pre><code>
+public <BuilderType> <pathKeyName>Key(<KeyType> key);
+</code></pre>
+e.g., for a parent pathKey named "groupId" of type @Integer@ in the "Contacts" resource, the binding method would be:
+<pre><code>
+public ContactsBatchGetBuilder groupIdKey(Integer key)
+</code></pre>
+
+h4. FINDER request builder
+
+The generated FINDER request builder for a resource is named @<Resource>FindBy<FinderName>Builder@.  The generated builder supports the full interface of the built-in @FindRequestBuilder@.
+
+If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
+<pre><code>
+public <BuilderType> <pathKeyName>Key(<KeyType> key);
+</code></pre>
+
+The generated builder will contain a method to set each of the finder's query parameters, of the form:
+<pre><code>
+public <BuilderType> <paramName>Param(<ParamType> value);
+</code></pre>
+
+If the finder specifies @AssocKey@ parameters, the builder will contain a method to set each of them, of the form:
+<pre><code>
+public <BuilderType> <assocKeyName>Key(<AssocKeyType> value);
+</code></pre>
+
+h4. CREATE request builder
+
+The generated CREATE request builder for a resource is named @<Resource>CreateBuilder@.  The generated builder supports the full interface of the built-in @CreateRequestBuilder@.
+
+If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
+<pre><code>
+public <BuilderType> <pathKeyName>Key(<KeyType> key);
+</code></pre>
+
+h4. BATCH_CREATE request builder
+
+The generated BATCH_CREATE request builder for a resource is named @<Resource>BatchCreateBuilder@.  The generated builder supports the full interface of the built-in @BatchCreateRequestBuilder@.
+
+If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
+<pre><code>
+public <BuilderType> <pathKeyName>Key(<KeyType> key);
+</code></pre>
+
+h4. PARTIAL_UPDATE request builder
+
+The generated PARTIAL_UPDATE request builder for a resource is named @<Resource>PartialUpdateBuilder@.  The generated builder supports the full interface of the built-in @PartialUpdateRequestBuilder@.
+
+If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
+<pre><code>
+public <BuilderType> <pathKeyName>Key(<KeyType> key);
+</code></pre>
+
+h4. BATCH_PARTIAL_UPDATE request builder
+
+The generated BATCH_PARTIAL_UPDATE request builder for a resource is named @<Resource>BatchPartialUpdateBuilder@.  The generated builder supports the full interface of the built-in @BatchPartialUpdateRequestBuilder@.
+
+If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
+<pre><code>
+public <BuilderType> <pathKeyName>Key(<KeyType> key);
+</code></pre>
+
+h4. UPDATE request builder
+
+The generated UPDATE request builder for a resource is named @<Resource>UpdateBuilder@.  The generated builder supports the full interface of the built-in @UpdateRequestBuilder@.
+
+If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
+<pre><code>
+public <BuilderType> <pathKeyName>Key(<KeyType> key);
+</code></pre>
+
+h4. BATCH_UPDATE request builder
+
+The generated BATCH_UPDATE request builder for a resource is named @<Resource>BatchUpdateBuilder@.  The generated builder supports the full interface of the built-in @BatchUpdateRequestBuilder@.
+
+If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
+<pre><code>
+public <BuilderType> <pathKeyName>Key(<KeyType> key);
+</code></pre>
+
+h4. DELETE request builder
+
+The generated DELETE request builder for a resource is named @<Resource>DeleteBuilder@.  The generated builder supports the full interface of the built-in @DeleteRequestBuilder@.
+
+If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
+<pre><code>
+public <BuilderType> <pathKeyName>Key(<KeyType> key);
+</code></pre>
+
+h4. BATCH_DELETE request builder
+
+The generated BATCH_DELETE request builder for a resource is named @<Resource>BatchDeleteBuilder@.  The generated builder supports the full interface of the built-in @BatchDeleteRequestBuilder@.
+
+If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
+<pre><code>
+public <BuilderType> <pathKeyName>Key(<KeyType> key);
+</code></pre>
+
+h4. ACTION request builder
+
+The generated ACTION request builder for a resource is named @<Resource>Do<ActionName>Builder@.  The generated builder supports the full interface of the built-in @ActionRequestBuilder@.
+
+If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
+<pre><code>
+public <BuilderType> <pathKeyName>Key(<KeyType> key);
+</code></pre>
+
+The generated builder will contain a method to set each of the finder's query parameters, of the form:
+<pre><code>
+public <BuilderType> param<ParamName>(<ParamType> value);
+</code></pre>
+
+h2. Built-in Request and RequestBuilder classes
+
+The built-in RequestBuilder classes provide generic support for constructing Rest.li requests.  This layer is independent of the IDL for specific resources, and therefore the interface does not enforce that only "valid" requests are constructed.
+
+There is one RequestBuilder subclass for each of the Rest.li resource methods.  Each RequestBuilder provides a @.build()@ method which constructs a @Request@ object which can be used to invoke the corresponding resource method.  Each RequestBuilder constructs the @Request@ subclass which corresponds to the Rest.li method, e.g., @BatchGetRequestBuilder.build()@ returns a @BatchGetRequest@.  The @Request@ subclasses allow framework code to introspect the original type and parameters for a given request.
+
+Each RequestBuilder class supports a subset of the following methods, as appropriate for the corresponding resource method:
+* @header(String key, String value)@ \- sets a request header.
+* @id(K id)@ \- sets the entity key for the resource.
+* @ids(Collection<K> ids)@ \- sets a list of entity keys
+* @name(String name)@ \- sets the name for a named resource method
+* @param(String key, Object value)@ \- sets a named parameter
+* @reqParam(String key, Object value)@ \- sets a required parameter
+* @assocKey(String key, Object value)@ \- sets an association key parameter
+* @pathKey(String key, Object value)@ \- sets a path key parameter (entity key of a parent resource)
+* @paginate(int start, int count)@ \- sets pagination parameters
+* @fields(PathSpec... fieldPaths)@ \- sets the fields projection mask
+* @input(V entity)@ \- sets the input payload for the request
+* @inputs(Map<K, V> entities)@ \- sets the input payloads for batch requests
+
+The following table summarizes the methods supported by each RequestBuilder type.
+
+|_. Request Builder |_. header |_. id |_. ids |_. name |_. param |_. reqParam |_. assocKey |_. pathKey |_. paginate |_. fields |_. input |_. inputs |
+| Action | -  | -  | | -  | -  | | | -  | | | | |
+| Find | -  | | | -  | -  | -  | -  | -  | -  | -  | | |
+| Get | -  | -  | | | -  | -  | | -  | | -  | | |
+| Create | -  | | | | -  | -  | | -  | | | -  | |
+| Delete | -  | -  | | | -  | -  | | -  | | | | |
+| PartialUpdate | -  | -  | | | -  | -  | | -  | | | -  | |
+| Update | -  | -  | | | -  | -  | | -  | | | -  | |
+| BatchGet | -  | | -  | | -  | -  | | -  | | -  | | |
+| BatchCreate | -  | | | | -  | -  | | -  | | | | -  |
+| BatchDelete | -  | | -  | | -  | -  | | -  | | | | |
+| BatchPartialUpdate | -  | | | | -  | -  | | -  | | | | -  |
+| BatchUpdate | -  | | | | -  | -  | | -  | | | | -  |
+
+Please refer to the JavaDocs for specific details of RequestBuilder and Request interfaces.
+
+h2. RestClient
+
+@RestClient@ encapsulates the communication with the remote resource. @RestClient@ accepts a @Request@ object as input, and provides a @Response@ object and output.  Since the @RestClient@ interface is fundamentally asynchronous, the @Response@ must be obtained through either a future or a callback (both options are supported).
+
+@RestClient@ is a simple wrapper around an R2 transport client.  For standalone / test use cases, the transport client can be obtained directly from R2, e.g., via the @HttpClientFactory@.  However, in most LinkedIn use cases, application code should use a client adapter which is D2 aware.  The most common mechanism to obtain a D2-aware client is to create a bean which implements the @ClientAware@ interface, which triggers automatic injection of the appropriate @Client@ instance.
+
+The @RestClient@ constructor also requires a URI prefix which is prepended to the URIs generated by the Request Builders.  When using D2, a prefix of @"d2://"@ should be provided, which results in URIs using the D2 scheme.
+
+h3. ResponseFuture
+
+The @RestClient@ future-based interface returns @ResponseFuture@, which implements the standard @Future@ interface, and extends it with a @getResponse()@ method.  The advantage of @getResponse()@ is that it is aware of Rest.li exception semantics, throwing @RemoteInvocationException@ instead of @ExecutionException@.
+
+h3. Error Semantics
+
+The following diagram illustrates the request/response flow for a client/server interaction.  The call may fail at any point during this flow, as described below.
+!RequestFlow.png|border=1!
+
+The following list describes the failures scenarios as observed by a client calling @ResponseFuture.getResponse()@
+
+Failure Scenarios
+* Client Framework (outbound)
+** @ServiceUnavailableException@ \- if D2 cannot locate a node for the requested service URI
+** @RemoteInvocationException@ \- if R2 cannot connect to the remote endpoint or send the request
+* Network Transport (outbound)
+** @TimeoutException@ \- if a network failure prevents the request from reaching the server
+* Server Framework (inbound)
+** @RestLiResponseException@ \- if an error occurs within the framework, resulting in a non-200 response
+** @TimeoutException@ \- if an error prevents the server from sending a response
+* Server Application
+** @RestLiResponseException@ \- if the application throws an exception the server framework will convert it into a non-200 response
+** @TimeoutException@ \- if an application error prevents the server from sending a response in a timely manner
+* Server Framework (outbound)
+** @RestLiResponseException@ \- if an error occurs within the framework, resulting in a non-200 response
+** @TimeoutException@ \- if an error prevents the server from sending a response
+* Network Transport (inbound)
+** @TimeoutException@ \- if a network failure prevents the response from reaching the client
+* Client Framework (inbound)
+** @RestLiDecodingException@ \- if the client framework cannot decode the response document
+** @RemoteInvocationException@ \- if an error occurs within the client framework while processing the response.
+
+h3. ParSeq integrated client
+
+{note:title=Experimental feature}
+The ParSeq REST client was added in pegasus 1.20 and is subject to change.
+{note}
+
+The {﻿{ParSeqRestClient}} wrapper facilitates usage with ParSeq by providing methods that return a @Promise@ or a @Task@. For example, users can create multiple requests and use ParSeq to send them in parallel. This feature is independent of the asynchronous resources; in particular, the server resource does not have to be asynchronous.
+
+<pre><code>
+ParSeqRestClient client = new ParSeqRestClient(plain rest client);
+// send some requests in parallel
+Task<Response<?>> task1 = client.createTask(request1);
+Task<Response<?>> task2 = client.createTask(request2);
+Task<Response<?>> combineResults = ...;
+// after we get our parallel requests, combine them
+engine.run(Tasks.seq(Tasks.par(task1, task2), combineResults))
+</code></pre>
+Users of @createTask@ are required to instantiate their own ParSeq engine and start the task themselves.
+
+h2. Client Code Generator Tool
+
+As described above, the Rest.li client framework includes a code-generation tool which creates type-safe Request Builder classes based on resource IDL files.
+
+The code generator is available as part of the restli-tools JAR, as @com.linkedin.restli.tools.clientgen.RestRequestBuilderGenerator@.  The generator is invoked by providing an output directory and a list of input IDL files as command-line arguments.
+
+In addition, the generator recognizes the following system properties:
+* @generator.rest.generate.datatemplates@ \- boolean property indicating whether the generator should generate Java RecordTemplate classes for the .pdsc schemas referenced by the IDL file.
+* @generator.default.package@ \- the default package name for generated classes
+* @generator.resolver.path@ \- a colon-separated list of filesystem paths to search when resolving references to named schemas.  See "Data Template Generator":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/DATA+-+Data+Schema+and+Templates for more details.
+
+The Rest.li client code generator is integrated as part of the @li-pegasus2@ gradle plugin.
+
+h2. restli-extras
+
+As part of "Pegasus":Pegasus, Rest.li can be used with the D2 layer for dynamic discovery and client-side load balancing.  The use of D2 is normally transparent at the Rest.li layer.  However, for applications wishing to make more sophisticated use of Rest.li and D2, the @restli-extras@ module is provided.
+
+h3. Scatter / Gather
+
+The main feature supported in @restli-extras@ is the ability to make parallel "scatter/gather" requests across all the nodes in a cluster.  Currently, scatter/gather functionality is only supported for BATCH_GET methods.
+
+Scatter/gather makes use of D2's support for consistent hashing, to ensure that a given key is routed to the same server node when possible.  The @ScatterGatherBuilder@ interface can be used to partition a single large @BatchGetRequest@ into @N@ @BatchGetRequests@, one for each node in the cluster.  The key partitioning is done according to the D2 consistent hashing policy, using a @KeyMapper@ object obtained from the D2 @Facilities@ interface.
