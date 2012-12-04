@@ -1077,9 +1077,9 @@ If the schema cannot be determined, then throw *TemplateOutputCastException*. Th
 The code generator generates the following methods in the generated class for each member type of the union. In the following table, _MemberName_ is the name derived from the (non-fully qualified) name of the member type with the first character capitalized.
 
 |_. Method |_. Description <br /> |
-| boolean is{_}MemberName_() <br /> | Returns whether the value of the union is of the member type used to derive _MemberName_. <br /> |
-| _T_ get{_}MemberName_() <br /> | Returns the value of the union if its type matches the type used to derive _MemberName_. *{_}T{_}* is Java type of the value. If the current value is not of this type, then throw *TemplateOutputCastException*. <br /> |
-| _void_ set{_}MemberName_(_T_ value) <br /> | Sets the specified value into the union. <br /> |
+| boolean is_MemberName_() <br /> | Returns whether the value of the union is of the member type used to derive _MemberName_. <br /> |
+| _T_ get_MemberName_() <br /> | Returns the value of the union if its type matches the type used to derive _MemberName_. *_T_* is Java type of the value. If the current value is not of this type, then throw *TemplateOutputCastException*. <br /> |
+| _void_ set_MemberName_(_T_ value) <br /> | Sets the specified value into the union. <br /> |
 
 
 <pre><code>
