@@ -944,7 +944,7 @@ The code generator generates the following methods in the generated class for ea
 | _R_ set{_}FieldName_(_T_ value, SetMode mode) | Sets the specified value into the field. The mode parameter allows the client to specify the desired behavior if the provided value is null. Returns this. *{_}R{_}* is the generated Java class. *{_}T{_}* is the Java type of the field. <br /> |
 | _R_ set{_}FieldName_(_T_ value) <br /> | Sets the specified value into the field. This is equivalent to setFieldName(value, SetMode.DISALLOW_NULL). Returns this. *{_}R{_}* is the generated Java class. *{_}T{_}* is the native type rather than the corresponding boxed type where applicable, e.g. int instead of Integer. <br /> |
 
-h3. GetMode
+h3(#GetMode). GetMode
 
 The available *GetMode*'s are:
 * *NULL*
