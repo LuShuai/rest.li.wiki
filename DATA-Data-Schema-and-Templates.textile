@@ -400,7 +400,7 @@ The Data layer implements the following constraints.
 * It permits only allowed types to be stored as values.
 * All non-container values (not @DataMap@ and not @DataList@) are immutable.
 * Null is not a value. The @Data.NULL@ constant is used to represent null deserialized from or to be serialized to JSON. Avoiding null Java values reduces complexity by reducing the number of states a field may have. Without null values, a field can have two states, "absent" or "has valid value". If null values are permitted, a field can have three states, "absent", "has null value", and "has valid value".
-* The object graph is always acyclic. The object graph is the graph of objects connected by @DataMap@s and @DataList@s.
+* The object graph is always acyclic. The object graph is the graph of objects connected by DataMaps and DataLists.
 * The key type for a @DataMap@ is always @java.lang.String@.
 
 h3. Additional Features
@@ -523,7 +523,7 @@ The *ValidateDataAgainstSchema* class provides methods for validating of Data la
 
 h3. RequiredMode
 
-The available @RequiredMode@s are:
+The available RequiredModes are:
 
 * @IGNORE@
 Required fields may be absent. Do not indicate a validation error if a required field is absent.
@@ -536,7 +536,7 @@ If a required field is absent and it cannot be fixed-up with a default value, th
 This mode will attempt to modify an absent field to provide it with the field's default value.
 If the field does not have a default value, validation fails.
 If the field has a default value, validation will attempt to set the field's value to the default value.
-This attempt may fail if fixup is not enabled or the *DataMap* containing the field cannot be modified because it is read-only.
+This attempt may fail if fixup is not enabled or the @DataMap@ containing the field cannot be modified because it is read-only.
 The provided default value will be read-only.
 
 h3. CoercionMode
@@ -545,7 +545,7 @@ Since JSON does not have or encode enough information on the actual types of pri
 
 When the data is accessed via schema aware language binding like the Java binding, the conversion/coercion can occur at the language binding layer. In cases when the language binding is not used, it may be desirable to fix-up a Data layer object by coercing it the Java type corresponding to the object's schema. For example, the appropriate Java type the above example would be a @Long@. Another fix-up would be to fixup Avro-specified string encoding of binary data (bytes or fixed) into a ByteString. In another case, it may be desirable to coerce the string representation of a value to the Java type corresponding to the object's schema. For example, coerce "65" to 65, the integer, if the schema type is "int".
 
-Whether an how coercion is performed is specified by @CoercionMode@. The available @CoercionMode@s are:
+Whether an how coercion is performed is specified by @CoercionMode@. The available CoercionModes are:
 * @OFF@
 No coercion is performed.
 * @NORMAL@
@@ -951,7 +951,7 @@ The code generator generates the following methods in the generated class for ea
 
 h3. GetMode
 
-The available @GetMode@s are:
+The available GetModes are:
 * @NULL@
 If the field is present, then return the value of the field. If the field is not present, then return null (even if there is a default value).
 * @DEFAULT@
@@ -964,7 +964,7 @@ If the field is not present and the field is optional, then return null.
 
 h3. SetMode
 
-The available @SetMode@s are:
+The available SetModes are:
 * @IGNORE_NULL@
 If the provided value is null, then do nothing i.e. the value of the field is not changed. The field may or may be present.
 * @REMOVE_IF_NULL@
