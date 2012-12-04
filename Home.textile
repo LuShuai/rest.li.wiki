@@ -6,10 +6,10 @@ h1. Quickstart Guides and Examples
 
 h1. Documentation
 
-* D2
-* R2
-* "Data":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates
-* "Restli":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide
+* Request/Response (R2)
+* Dynamic Discovery (D2)
+* "Data Schema and Templates":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates
+* "Rest.li":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide
 ** "Server":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-Server
 *** Records
 *** Resources
