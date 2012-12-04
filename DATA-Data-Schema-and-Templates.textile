@@ -398,10 +398,10 @@ h3. Constraints
 The Data layer implements the following constraints.
 
 * It permits only allowed types to be stored as values.
-* All non-container values (not *DataMap* and not *DataList*) are immutable.
-* Null is not a value. The *Data.NULL* constant is used to represent null deserialized from or to be serialized to JSON. Avoiding null Java values reduces complexity by reducing the number of states a field may have. Without null values, a field can have two states, "absent" or "has valid value". If null values are permitted, a field can have three states, "absent", "has null value", and "has valid value".
-* The object graph is always acyclic. The object graph is the graph of objects connected by <b>DataMap</b>s and <b>DataList</b>s.
-* The key type for a *DataMap* is always *java.lang.String*.
+* All non-container values (not @DataMap@ and not @DataList@) are immutable.
+* Null is not a value. The @Data.NULL@ constant is used to represent null deserialized from or to be serialized to JSON. Avoiding null Java values reduces complexity by reducing the number of states a field may have. Without null values, a field can have two states, "absent" or "has valid value". If null values are permitted, a field can have three states, "absent", "has null value", and "has valid value".
+* The object graph is always acyclic. The object graph is the graph of objects connected by @DataMap@s and @DataList@s.
+* The key type for a @DataMap@ is always @java.lang.String@.
 
 h3. Additional Features
 
@@ -523,15 +523,15 @@ The *ValidateDataAgainstSchema* class provides methods for validating of Data la
 
 h3. RequiredMode
 
-The available <b>RequiredMode</b>s are:
+The available @RequiredMode@s are:
 
-* *IGNORE*
+* @IGNORE@
 Required fields may be absent. Do not indicate a validation error if a required field is absent.
-* *MUST_BE_PRESENT*
+* @MUST_BE_PRESENT@
 If a required field is absent, then validation fails. Validation will fail even if the required field has been declared with a default value.
-* *CAN_BE_ABSENT_IF_HAS_DEFAULT*
+* @CAN_BE_ABSENT_IF_HAS_DEFAULT@
 If a required field is absent and the field has not been declared with a default value, then validation fails. Validation will not attempt to modify the field to provide it with the default value.
-* *FIXUP_ABSENT_WITH_DEFAULT*
+* @FIXUP_ABSENT_WITH_DEFAULT@
 If a required field is absent and it cannot be fixed-up with a default value, then validation fails.
 This mode will attempt to modify an absent field to provide it with the field's default value.
 If the field does not have a default value, validation fails.
@@ -543,19 +543,19 @@ h3. CoercionMode
 
 Since JSON does not have or encode enough information on the actual types of primitives, and schema types like bytes and fixed are not represented by native types in JSON, the initial de-serialized in-memory representation of instances of these types may not be the actual type specified in the schema. For example, when de-serializing the number 52, it will be de-serialized into an Integer even though the schema type may be a Long. This is because a schema is not required to serialize or de-serialize.
 
-When the data is accessed via schema aware language binding like the Java binding, the conversion/coercion can occur at the language binding layer. In cases when the language binding is not used, it may be desirable to fix-up a Data layer object by coercing it the Java type corresponding to the object's schema. For example, the appropriate Java type the above example would be a *Long*. Another fix-up would be to fixup Avro-specified string encoding of binary data (bytes or fixed) into a ByteString. In another case, it may be desirable to coerce the string representation of a value to the Java type corresponding to the object's schema. For example, coerce "65" to 65, the integer, if the schema type is "int".
+When the data is accessed via schema aware language binding like the Java binding, the conversion/coercion can occur at the language binding layer. In cases when the language binding is not used, it may be desirable to fix-up a Data layer object by coercing it the Java type corresponding to the object's schema. For example, the appropriate Java type the above example would be a @Long@. Another fix-up would be to fixup Avro-specified string encoding of binary data (bytes or fixed) into a ByteString. In another case, it may be desirable to coerce the string representation of a value to the Java type corresponding to the object's schema. For example, coerce "65" to 65, the integer, if the schema type is "int".
 
-Whether an how coercion is performed is specified by *CoercionMode*. The available <b>CoercionMode</b>s are:
-* *OFF*
+Whether an how coercion is performed is specified by @CoercionMode@. The available @CoercionMode@s are:
+* @OFF@
 No coercion is performed.
-* *NORMAL*
+* @NORMAL@
 Numeric types are coerced to the schema's corresponding Java numeric type. Avro-encoded binary string are coerced to ByteString if the schema type is bytes or fixed.
-* *STRING_TO_PRIMITIVE*
-Includes all the coercions performed by NORMAL. In addition, also coerces string representation of numbers to schema's corresponding numeric type, and string representation of booleans ("true" or "false" case-insenstive) to *Boolean*.
+* @STRING_TO_PRIMITIVE@
+Includes all the coercions performed by @NORMAL@. In addition, also coerces string representation of numbers to schema's corresponding numeric type, and string representation of booleans ("true" or "false" case-insenstive) to @Boolean@.
 
-h4. NORMAL Coercion Mode
+h4. @NORMAL@ Coercion Mode
 
-The following table provides additional details on the *NORMAL* validation and coercion mode.
+The following table provides additional details on the @NORMAL@ validation and coercion mode.
 
 |_. Schema Type <br /> |_. Post-coercion Java Type <br /> |_. Pre-coercion Input Java Types <br /> |_. Validation Performed <br /> |_. Coercion Method |
 | int <br /> | java.lang.Integer <br /> | java.lang.Number (1) <br /> | Value must be a Number. <br /> | Number.intValue() <br /> |
@@ -940,39 +940,39 @@ The code generator generates a class that extends *com.linkedin.data.template.Re
 The code generator generates the following methods in the generated class for each field. _FieldName_ is the name of field with the first character capitalized.
 
 |_. Method |_. Description <br /> |
-| boolean has<em>FieldName</em>() <br /> | Returns whether the field is present in the underlying *DataMap*. <br /> |
-| void remove<em>FieldName</em>() <br /> | Removes the field from the underlying *DataMap*. <br /> |
-| _T_ get<em>FieldName</em>(GetMode mode) <br /> | Returns the value of the field. The mode parameter allows the client to specify the desired behavior if the field is not present. _*T*_ is the Java type of the field. |
-| _T_ get<em>FieldName</em>() <br /> | Returns the value of the field. This is equivalent to get<em>FieldName</em>(GetMode.STRICT). _*T*_ is the Java type of the field. <br /> |
-| _R_ set<em>FieldName</em>(_T_ value, SetMode mode) | Sets the specified value into the field. The mode parameter allows the client to specify the desired behavior if the provided value is null. Returns this. _*R*_ is the generated Java class. _*T*_ is the Java type of the field. <br /> |
-| _R_ set<em>FieldName</em>(_T_ value) <br /> | Sets the specified value into the field. This is equivalent to setFieldName(value, SetMode.DISALLOW_NULL). Returns this. _*R*_ is the generated Java class. _*T*_ is the native type rather than the corresponding boxed type where applicable, e.g. int instead of Integer. <br /> |
+| @boolean hasFieldName()@ <br /> | Returns whether the field is present in the underlying @DataMap@. <br /> |
+| @void removeFieldName()@ <br /> | Removes the field from the underlying @DataMap@. <br /> |
+| @T get<em>FieldName</em>(GetMode mode)@ <br /> | Returns the value of the field. The mode parameter allows the client to specify the desired behavior if the field is not present. @T@ is the Java type of the field. |
+| @T getFieldName()@ <br /> | Returns the value of the field. This is equivalent to @getFieldName(GetMode.STRICT)@. @T@ is the Java type of the field. <br /> |
+| @R setFieldName(T value, SetMode mode)@ | Sets the specified value into the field. The mode parameter allows the client to specify the desired behavior if the provided value is null. Returns this. @R@ is the generated Java class. @T@ is the Java type of the field. <br /> |
+| @R setFieldName(T value)@ <br /> | Sets the specified value into the field. This is equivalent to @setFieldName(value, SetMode.DISALLOW_NULL)@. Returns this. @R@ is the generated Java class. @T@ is the native type rather than the corresponding boxed type where applicable, e.g. @int@ instead of @Integer@. <br /> |
 
 <a name="GetMode"></a>
 
 h3. GetMode
 
-The available <b>GetMode</b>s are:
-* *NULL*
+The available @GetMode@s are:
+* @NULL@
 If the field is present, then return the value of the field. If the field is not present, then return null (even if there is a default value).
-* *DEFAULT*
+* @DEFAULT@
 If the field is present, then return the value of the field. If the field is not present and there is a default value, then return the default value. If the field is not present and there is no default value, then return null.
-* *STRICT*
+* @STRICT@
 If the field is present, then return the value of the field.
 If the field is not present and the field has a default value, then return the default value.
-If the field is not present and the field is not optional, then throw *com.linkedin.data.template.RequiredFieldNotPresentException*.
+If the field is not present and the field is not optional, then throw @com.linkedin.data.template.RequiredFieldNotPresentException@.
 If the field is not present and the field is optional, then return null.
 
 h3. SetMode
 
-The available SetMode's are:
-* *IGNORE_NULL*
+The available @SetMode@s are:
+* @IGNORE_NULL@
 If the provided value is null, then do nothing i.e. the value of the field is not changed. The field may or may be present.
-* *REMOVE_IF_NULL*
+* @REMOVE_IF_NULL@
 If the provided value is null, then remove the field. This occurs regardless of whether the field is optional.
-* *REMOVE_OPTIONAL_IF_NULL*
-If the provided value is null and the field is an optional field, then remove the field. If the provided value is null and the field is a mandatory field, then throw *java.lang.IllegalArgumentException*.
-* *DISALLOW_NULL*
-The provided value cannot be null. If the provided value is null, then throw *java.lang.NullPointerException*.
+* @REMOVE_OPTIONAL_IF_NULL@
+If the provided value is null and the field is an optional field, then remove the field. If the provided value is null and the field is a mandatory field, then throw @java.lang.IllegalArgumentException@.
+* @DISALLOW_NULL@
+The provided value cannot be null. If the provided value is null, then throw @java.lang.NullPointerException@.
 
 <pre><code>
 package com.linkedin.pegasus.generator.examples;
