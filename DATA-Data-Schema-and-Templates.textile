@@ -1240,6 +1240,7 @@ If there are nested complex types, a path to a particular nested field may be ob
 
 
 The following table summarizes which complex types will have a generated *Fields* class and the content of the *Fields* class.
+
 |_. Complex type <br /> |_. Whether type will have a generated Fields class <br /> |_. Content of generated Fields class <br /> |
 | record <br /> | A *Fields* class always generated. <br /> | A method returning a *PathSpec* will be generated for each field of the record. <br /> |
 | union <br /> | A *Fields* class always generated. <br /> | A method returning a *PathSpec* will be generated for each member of the union. <br /> |
