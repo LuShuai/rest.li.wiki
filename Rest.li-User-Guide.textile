@@ -134,9 +134,9 @@ Resource methods are operations which a resource can perform.  Rest.li defines a
 The set of possible resource methods is constrained by the resource type, as described in the table below:
 
 |_. Resource Type |_. GET / BATCH_GET |_. FINDER |_. CREATE / BATCH_CREATE |_. UPDATE / BATCH_UPDATE |_. PARTIAL_UPDATE / BATCH_PARTIAL_UPDATE |_. DELETE / BATCH_DELETE |_. ACTION |
-| Collection | -  | -  | -  | -  | -  | -  | -  |
-| Association | -  | -  | | -  | -  | -  | -  |
-| Action Set | | | | | | | -  |
+| Collection | x  | x  | x  | x  | x  | x  | x  |
+| Association | x  | x  | | x  | x  | x  | x  |
+| Action Set | | | | | | | x |
 
 In the section below, @K@ is used to denote the resource's key type, and @V@ is used to denote the resource's value type.  Remember that for association resources, @K@ is always @CompoundKey@.
 
@@ -145,13 +145,11 @@ h4. GET
 The GET resource method is intended to retrieve a single entity representation based upon its key.  GET should not have any visible side effects, i.e., it should be safe to call whenever the client wishes.
 
 Resources providing the GET resource method must override the following method signature:
-<pre><code>
-public V get(K key);
+<pre><code>public V get(K key);
 </code></pre>
 
 As of Pegasus 1.5.8, GET supports a method signature with a wrapper return type:
-<pre><code>
-@RestMethod.Get
+<pre><code>@RestMethod.Get
 public GetResult<V> getWithStatus(K key);
 </code></pre>
 The return type @GetResult<V>@ allows users to set arbitrary HTTP status code for response. For more information about the @RestMethod.Get@ annotation, see "Free-form Resources":#FreeformResources.
@@ -161,8 +159,7 @@ h4. BATCH_GET
 The BATCH_GET resource method is intended to retrieve multiple entity representations given their keys.  BATCH_GET should not have any visible side effects, i.e., it should be safe to call whenever the client wishes.
 
 Resources providing the BATCH_GET resource method must override the following method signature:
-<pre><code>
-public Map<K, V> batchGet(Set<K> ids);
+<pre><code>public Map<K, V> batchGet(Set<K> ids);
 </code></pre>
 
 Resources may also return @BatchResult@, which allows errors to be returned along with entities which were successfully retrieved.
@@ -234,22 +231,20 @@ public CollectionResult<V, MyMetaData> complexFinder(@Context(defaultStart = 10,
 
 h5. Custom Types
 
-Custom types can be any java type so long as it has a coercer and a typeref schema.  To create a query parameter that uses a custom type, you will need to write a coercer and a typeref schema for the type you want to use.  See the "typeref documentation":ENGS:DATA - Data Schema and Templates#DATA-DataSchemaandTemplates-Typeref for details.
+Custom types can be any java type so long as it has a coercer and a typeref schema.  To create a query parameter that uses a custom type, you will need to write a coercer and a typeref schema for the type you want to use.  See the "typeref documentation":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates for details.
 
 First, for the coercer you will need to write an implementation of DirectCoercer that converts between your custom type and some simpler underlying type, like String or Double.  By convention, the coercer should be an internal class of the custom type it coerces.  Additionally, the custom type should register its own coercer in a static code block.
 
 If this is not possible (for example, if you want to use a java built-in class like Date or URI as a custom type) then you can write a separate coercer class and register the coercer with the private variable declaration
 
-<pre><code>
-private static final Object REGISTER_COERCER = Custom.registerCoercer(new ObjectCoercer(), CustomObject.class);
+<pre><code>private static final Object REGISTER_COERCER = Custom.registerCoercer(new ObjectCoercer(), CustomObject.class);
 </code></pre>
 
 Typeref Schema
 
 The purpose of the typeref schemas is to keep track of the underlying type of the custom Type, and the location of the custom type's class, and, if neccessary, the location of its coercer.  The basic appearace of the typeref schema is shown below:
 
-<pre><code>
-{
+<pre><code>{
    "type" : "typeref",
    "name" : "CustomObjectRef",
    "namespace" : "com.linkedin.example"  // namespace of the typeref
@@ -263,8 +258,7 @@ The purpose of the typeref schemas is to keep track of the underlying type of th
 
 At this point writing the actual query parameter is very simple:
 
-<pre><code>
-@QueryParam(value="o", typeref=CustomObjectRef.class) CustomObject o
+<pre><code>@QueryParam(value="o", typeref=CustomObjectRef.class) CustomObject o
 
 @QueryParam(value="oArray", typeref=CustomObjectRef.class) CustomObject[] oArray
 </code></pre>
@@ -275,8 +269,7 @@ h4. CREATE
 CREATE methods are intended to model creation of new entities from their representation.  In CREATE, the resource implementation is responsible for assigning a new key to the created entity.  CREATE methods are neither safe nor idempotent.
 
 Resources providing the CREATE resource method must override the following method signature:
-<pre><code>
-public CreateResponse create(V entity);
+<pre><code>public CreateResponse create(V entity);
 </code></pre>
 
 The returned @CreateResponse@ object indicates the HTTP status code to be returned (defaults to 201 CREATED), as well as an optional id for the newly created entity.  If provided, the id will be written into the "X-LinkedIn-Id" header by calling @toString()@ on the id object.
@@ -286,8 +279,7 @@ h4. BATCH_CREATE
 BATCH_CREATE methods are intended to model creation of a group of new entities from their representations.  In BATCH_CREATE, the resource implementation is responsible for assigning a new key to each created entity.  BATCH_CREATE methods are neither safe nor idempotent.
 
 Resources providing the BATCH_CREATE resource method must override the following method signature:
-<pre><code>
-public BatchCreateResult<K, V> batchCreate(BatchCreateRequest<K, V> entities);
+<pre><code>public BatchCreateResult<K, V> batchCreate(BatchCreateRequest<K, V> entities);
 </code></pre>
 
 The @BatchCreateRequest@ object wraps a list of entity representations of type @V@.
@@ -303,8 +295,7 @@ UPDATE methods are intended to model updating an entity with a given key by sett
 Resources may choose whether to allow an UPDATE of an entity that does not already exist, in which case it should be created.  This is different from CREATE because the client specifies the key for the entity to be created.
 
 Resources providing the UPDATE resource method must override the following method signature:
-<pre><code>
-public UpdateResponse update(K key, V entity);
+<pre><code>public UpdateResponse update(K key, V entity);
 </code></pre>
 
 The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
@@ -316,8 +307,7 @@ BATCH_UPDATE methods are intended to model updating a set of entities with speci
 Resources may choose whether to allow BATCH_UPDATE for entities which do not already exist, in which case each entity should be created.  This is different from BATCH_CREATE because the client specifies the keys for the entities to be created.
 
 Resources providing the BATCH_UPDATE resource method must override the following method signature:
-<pre><code>
-public BatchUpdateResult<K, V> batchUpdate(BatchUpdateRequest<K, V> entities);
+<pre><code>public BatchUpdateResult<K, V> batchUpdate(BatchUpdateRequest<K, V> entities);
 </code></pre>
 
 @BatchUpdateRequest@ contains a map of entity key to entity value.
@@ -329,8 +319,7 @@ h4. PARTIAL_UPDATE
 PARTIAL_UPDATE methods are intended to model updating part of the entity with a given key.  PARTIAL_UPDATE has side effects, and in general is not guaranteed to be idempotent.
 
 Resources providing the PARTIAL_UPDATE resource method must override the following method signature:
-<pre><code>
-public UpdateResponse update(K key, PatchRequest<V> patch);
+<pre><code>public UpdateResponse update(K key, PatchRequest<V> patch);
 </code></pre>
 
 The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
@@ -340,8 +329,7 @@ h4. BATCH_PARTIAL_UPDATE
 BATCH_PARTIAL_UPDATE methods are intended to model partial updates of multiple entities given their keys.  BATCH_PARTIAL_UPDATE has side effects, and in general is not guaranteed to be idempotent.
 
 Resources providing the BATCH_PARTIAL_UPDATE resource method must override the following method signature:
-<pre><code>
-public BatchUpdateResult<K, V> batchUpdate(BatchPatchRequest<K, V> patches);
+<pre><code>public BatchUpdateResult<K, V> batchUpdate(BatchPatchRequest<K, V> patches);
 </code></pre>
 
 The @BatchPatchRequest@ input contains a map of entity key to @PatchRequest@.
@@ -353,8 +341,7 @@ h4. DELETE
 DELETE methods are intended to model deleting (removing) an entity with a given key.  DELETE has side effects, but is idempotent.
 
 Resources providing the DELETE resource method must override the following method signature:
-<pre><code>
-public UpdateResponse delete(K key);
+<pre><code>public UpdateResponse delete(K key);
 </code></pre>
 
 The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
@@ -364,8 +351,7 @@ h4. BATCH_DELETE
 BATCH_DELETE methods are intended to model deleting (removing) multiple entities given their keys.  BATCH_DELETE has side effects, but is idempotent.
 
 Resources providing the BATCH_DELETE resource method must override the following method signature:
-<pre><code>
-public BatchUpdateResult<K, V> batchDelete(BatchDeleteRequest<K, V> ids);
+<pre><code>public BatchUpdateResult<K, V> batchDelete(BatchDeleteRequest<K, V> ids);
 </code></pre>
 
 The @BatchDeleteRequest@ input contains the list of keys to be deleted. @BatchDeleteRequest@ accepts a generic type parameter @V@ for future extension.
