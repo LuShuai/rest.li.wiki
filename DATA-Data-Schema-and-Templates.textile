@@ -1215,7 +1215,9 @@ public class CustomPoint
     {
       if (object instanceof String == false)
       {
-        throw new TemplateOutputCastException("Output " + object + " is not a string, and cannot be coerced to " + CustomPoint.class.getName());
+        throw new TemplateOutputCastException("Output " + object + 
+                                              " is not a string, and cannot be coerced to " + 
+                                              CustomPoint.class.getName());
       }
       return new CustomPoint((String) object);
     }
