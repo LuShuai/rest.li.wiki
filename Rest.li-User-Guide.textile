@@ -1,7 +1,3 @@
-
-
-h2. About this User Guide
-
 This user guide is intended as a comprehensive reference to the Rest.li framework.  
 
 If you are new to Rest.li, we recommend starting with the "Beginner's guide to Rest.li":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/rest.li+example+-+Beginner%27s+guide+to+Multiproduct.
