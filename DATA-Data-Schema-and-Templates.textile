@@ -19,7 +19,7 @@ The Pegasus schema differs from Avro in the following ways:
 * Pegasus used "optional" to indicate that a field in a record is optional. Union with null should not be used to indicate an optional field. Future versions of pegasus may remove the null type from the schema definition language. For a more detailed discussion, see [[Pegasus and Avro Schema]].
 * Pegasus default values for union types must include the member type discriminator. Avro default values for union types do not include member type discriminator. The type of the Avro union default value is always the 1st member type of the union.
 * Pegasus implements a mechanism for including all the fields from another record into the current current.
-* Pegasus schema files have file names that ends with *.pdsc* instead of *.avsc*.
+* Pegasus schema files have file names that ends with _.pdsc_ instead of _.avsc_.
 * The Pegasus code generator also implements resolvers similar to Java class loaders that allows each named schema to be specified in a different source file.
 (Note: The Avro code generator requires all referenced named schemas to be in the same source file. The schema resolver of the Pegasus code generator unrelated to the schema resolution feature of Avro.)
 * Pegasus ignores the aliases (but allows them in the schema definition). Future versions of Pegasus may remove aliases.
@@ -27,7 +27,7 @@ The Pegasus schema differs from Avro in the following ways:
 
 h2. Creating a Schema
 
-Each schema should be stored it is own file with an *.pdsc* extension. The Pegasus code generator implements a resolver that is similar to Java class loaders. If there is a reference to a named schema, the code generator will try to look for a file in the code generator's resolver path. The resolver path is similar to a Java classpath. The fully qualified name of the named schema will be translated to a relative file name. The relative file name is computed by replacing dots (".") in the fully qualified name by the directory path separator (typically "/") and appending an *.pdsc* extension. This relative file name is appended to each path in the resolver path. The resolver opens each of these files until it finds a file that contains the named schema.
+Each schema should be stored it is own file with an _.pdsc_ extension. The Pegasus code generator implements a resolver that is similar to Java class loaders. If there is a reference to a named schema, the code generator will try to look for a file in the code generator's resolver path. The resolver path is similar to a Java classpath. The fully qualified name of the named schema will be translated to a relative file name. The relative file name is computed by replacing dots (".") in the fully qualified name by the directory path separator (typically "/") and appending an _.pdsc_ extension. This relative file name is appended to each path in the resolver path. The resolver opens each of these files until it finds a file that contains the named schema.
 
 The following are a few example schemas and their file names.
 
@@ -102,10 +102,10 @@ Pegasus schema includes a new schema type known as a typeref. A typeref is like 
 
 Typerefs use the type name "typeref" and support the following attributes:
 
-* name: a JSON string providing the name of the typeref (required).
-* _namespace_, a JSON string that qualifies the name;
-* doc: a JSON string providing documentation to the user of this schema (optional).
-* ref: the schema that the typeref refers to.
+* @name@ a JSON string providing the name of the typeref (required).
+* @namespace@ a JSON string that qualifies the name;
+* @doc@ a JSON string providing documentation to the user of this schema (optional).
+* @ref@ the schema that the typeref refers to.
 
 Here are a few examples:
 
@@ -133,8 +133,10 @@ Typerefs (by default) do not alter the serialization format or in-memory represe
 h2. Record Field Attributes
 
 You can use the following record field attributes, to annotate fields with metadata.
-* @optional@ - marks the field as optional, meaning it doesn't require a value. See "Optional Fields".
+* @optional@ - marks the field as optional, meaning it doesn't require a value. See "Optional Fields":#OptionalFields.
 * @derived@ - marks the field as derived. A derived field is not persisted; its value is calculated by the service, and cannot be modified.
+
+<a name="OptionalFields"></a>
 
 h2. Optional Fields
 
@@ -315,34 +317,34 @@ The value of the "include" attribute should be a list of records or typerefs of 
 
 h2. Running the Code Generator
 
-The code generator that generates the Java bindings is the *com.linkedin.pegasus.generator.PegasusDataTemplateGenerator* class.
+The code generator that generates the Java bindings is the @com.linkedin.pegasus.generator.PegasusDataTemplateGenerator@ class.
 
-The arguments to the main method of this class are "*targetDirectoryPath [sourceFile or schemaName]\+*".
-* *targetDirectoryPath* provides the root of the output directory for Java source files generated by the code generator. The output directory structure will follow the Java convention, with Java source files residing in sub-directories corresponding to the package name of the classes in the Java source files.
-* *sourceFile* provides the name of a file. Files containing schemas should have an *.pdsc* extension. Although a file name provided as an argument to the code generator need not end with *.pdsc*, only *.pdsc* files will be read by the schema resolver when trying to resolve a name to schema. Java type: String.
-* *schemaName* provides the fully qualified name of a schema. The schema resolver computes a relative path name from this argument and enumerate through resolver paths to locate a file with this relative name. If a file is found, the code generator will parse the file looking for a schema with the specified name. Java type: String[].
+The arguments to the main method of this class are @targetDirectoryPath [sourceFile or schemaName]\+@".
+* @targetDirectoryPath@ provides the root of the output directory for Java source files generated by the code generator. The output directory structure will follow the Java convention, with Java source files residing in sub-directories corresponding to the package name of the classes in the Java source files.
+* @sourceFile@ provides the name of a file. Files containing schemas should have an _.pdsc_ extension. Although a file name provided as an argument to the code generator need not end with _.pdsc_, only _.pdsc_ files will be read by the schema resolver when trying to resolve a name to schema. Java type: @String@.
+* @schemaName@ provides the fully qualified name of a schema. The schema resolver computes a relative path name from this argument and enumerate through resolver paths to locate a file with this relative name. If a file is found, the code generator will parse the file looking for a schema with the specified name. Java type: @String[]@.
 
-The resolver path is provided by the "generator.resolver.path" property. Its format is the same as the format for Java classpath. Each path is separated by a colon (":"). Only file system directory paths may be specified (i.e. the resolver does not comprehend *.jar* files in the resolver path.). You can set this in java by System.setProperty().
+The resolver path is provided by the "generator.resolver.path" property. Its format is the same as the format for Java classpath. Each path is separated by a colon (":"). Only file system directory paths may be specified (i.e. the resolver does not comprehend _.jar_ files in the resolver path.). You can set this in java by System.setProperty().
 
 The dependencies of the code generator are:
-* "com.sun.codemodel:codemodel:2.2"
-* "org.codehaus.jackson-core-asl:jackson-core-asl:1.4.0"
-* "com.linkedin.pegasus:cow"
-* "com.linkedin.pegasus:r2"
-* "com.linkedin.pegasus:generator"
+* @com.sun.codemodel:codemodel:2.2@
+* @org.codehaus.jackson-core-asl:jackson-core-asl:1.4.0@
+* @com.linkedin.pegasus:cow@
+* @com.linkedin.pegasus:r2@
+* @com.linkedin.pegasus:generator@
 
 h3. Running the Code Generator from Command Line
 
 h3. Running the Code Generator with Gradle
 
-The Code Generator has been integrated into Multiproduct branches through the use of a gradle plugin. To use this plugin, you need to do is add this to your build.gradle file:
+The Code Generator has been integrated into Multiproduct branches through the use of a gradle plugin. To use this plugin, you need to do is add this to your @build.gradle@ file:
 
 
 <pre><code>
 apply plugin: "li-pegasus"
 </code></pre>
 
-and put the *.pdsc* files in a directory structure of the form: 'src/<sourceset>/pegasus', where typically it would be src/main/pegasus. The plugin is set to trigger on this sort of directory structure and have the files laid out like a java source tree, ie if the namespace of my foo schema is "com.linkedin.foo.rest.api", the file would be located at src/main/pegasus/com/linkedin/foo/rest/api/Foo.pdsc. See janus-rest-api submodule in the frameworks multi-product for an example. There is also an example in the pegasus branch. This plugin will generate the required Java classes before the compileJava task, so that other classes can refer to it.
+and put the _.pdsc_ files in a directory structure of the form: 'src/<sourceset>/pegasus', where typically it would be src/main/pegasus. The plugin is set to trigger on this sort of directory structure and have the files laid out like a java source tree, ie if the namespace of my foo schema is "com.linkedin.foo.rest.api", the file would be located at src/main/pegasus/com/linkedin/foo/rest/api/Foo.pdsc. See janus-rest-api submodule in the frameworks multi-product for an example. There is also an example in the pegasus branch. This plugin will generate the required Java classes before the compileJava task, so that other classes can refer to it.
 
 Note: this will only generate the data templates, but that further steps will be needed to generate the rest.li IDL and the clientModel.
 
@@ -386,7 +388,7 @@ There are three architectural layers that defines how data is stored in-memory a
 
 h2. The Data Layer
 
-At the conceptual level, the Data layer provides generic in-memory representation of JSON object and arrays. A *DataMap* and a *DataList* provide the in-memory representation of a JSON object and a JSON array respectively. These *DataMap* s and *DataList* s are the primary in-memory data structures that store and manage data belonging to instances of complex schema types. This layer allows data to be serialized and de-serialized into in-memory representations without requiring the schema to be known. In fact, the Data layer is not aware of schemas and do not require a schema to access the underlying data.
+At the conceptual level, the Data layer provides generic in-memory representation of JSON object and arrays. A @DataMap@ and a @DataList@ provide the in-memory representation of a JSON object and a JSON array respectively. These DataMaps and DataLists are the primary in-memory data structures that store and manage data belonging to instances of complex schema types. This layer allows data to be serialized and de-serialized into in-memory representations without requiring the schema to be known. In fact, the Data layer is not aware of schemas and do not require a schema to access the underlying data.
 
 The main motivations behind the Data layer are:
 * To allow generic access to the underlying data for building generic assembly and query engines. These engines need a generic data representation to data access. Furthermore, they may need to construct new instances from dynamically executed expressions, such as joins and projections. The schema of these instances depend on the expression executed, and could not be known in advance. (Notes: This similar to what ContentMap facilitates in Janus.)
@@ -407,66 +409,66 @@ h3. Additional Features
 
 The Data layer provides the following additional features (above and beyond what Java library provides.)
 
-* A *DataMap* and *DataList* may be made read-only. Once it is read-only, mutations will no longer be allowed and will throw *java.lang.UnsupportedOperationException*. There is no way to revert a read-only instance to read-write.
-* Access instrumentation. See *com.linkedin.data.Instrumentable* for details.
+* A @DataMap@ and @DataList@ may be made read-only. Once it is read-only, mutations will no longer be allowed and will throw @java.lang.UnsupportedOperationException@. There is no way to revert a read-only instance to read-write.
+* Access instrumentation. See @com.linkedin.data.Instrumentable@ for details.
 * Implements deep copy that should return a object graph that is isomorphic with the source, i.e. the copy will retain the directed acyclic graph structure of the source.
 
 h3. Allowed Value Types
 
-* *java.lang.Integer*
-* *java.lang.Long*
-* *java.lang.Float*
-* *java.lang.Double*
-* *java.lang.Boolean*
-* *java.lang.String*
-* *com.linkedin.data.ByteString*
-* *com.linkedin.data.DataMap*
-* *com.linkedin.data.DataList*
+* @java.lang.Integer@
+* @java.lang.Long@
+* @java.lang.Float@
+* @java.lang.Double@
+* @java.lang.Boolean@
+* @java.lang.String@
+* @com.linkedin.data.ByteString@
+* @com.linkedin.data.DataMap@
+* @com.linkedin.data.DataList@
 
 Note: Enum types are not allowed because enum types are not generic and portable. Enum values are stored as a string.
 
 h3. DataComplex
 
-Both *DataMap* and *DataList* implement the *com.linkedin.data.DataComplex* interface. This interface declares the methods that supports the additional features common to a *DataMap* and a *DataList*. These methods are:
+Both @DataMap@ and @DataList@ implement the @com.linkedin.data.DataComplex@ interface. This interface declares the methods that supports the additional features common to a @DataMap@ and a @DataList@. These methods are:
 
 |_. Method |_. Declared by <br /> |_. Description <br /> |
 | DataComplex clone() <br /> | DataComplex <br /> | A shallow copy of the instance. <br />
 The read-only state is not copied, the clone will be mutable. <br />
 The instrumentation state is also not copied. <br />
-Although *java.lang.CloneNotSupportedException* is declared in the throws clause, the method should not throw this exception. <br /> |
+Although @java.lang.CloneNotSupportedException@ is declared in the throws clause, the method should not throw this exception. <br /> |
 | DataComplex copy() <br /> | DataComplex <br /> | A deep copy of the object graph rooted at the instance. The copy will be isomorphic to the original. <br />
-The read-only state is not deep copied, and the new *DataComplex* copies will be mutable. <br />
+The read-only state is not deep copied, and the new @DataComplex@ copies will be mutable. <br />
 The instrumentation state is also not copied. <br />
-Although *java.lang.CloneNotSupportedException* is declared in the throws clause, the method should not throw this exception. |
-| void setReadOnly() <br /> | CowCommon <br /> | Make the instance read-only. It does not affect the read-only state of contained *DataComplex* values. <br /> |
+Although @java.lang.CloneNotSupportedException@ is declared in the throws clause, the method should not throw this exception. |
+| void setReadOnly() <br /> | CowCommon <br /> | Make the instance read-only. It does not affect the read-only state of contained @DataComplex@ values. <br /> |
 | boolean isReadOnly() <br /> | CowCommon <br /> | Whether the instance is in read-only state. <br /> |
 | void makeReadOnly() <br /> | DataComplex <br /> | Make the object graph rooted at this instance read-only. <br /> |
 | void isMadeReadOnly() <br /> | DataComplex <br /> | Whether the object graph rooted at this instance has been made read-only. <br /> |
-| Collection<Object> values() <br /> | DataComplex <br /> | Returns the values stored in the *DataComplex* instance, i.e. returns the values of a *DataMap* or the elements of a *DataList*. <br /> |
+| Collection<Object> values() <br /> | DataComplex <br /> | Returns the values stored in the *DataComplex* instance, i.e. returns the values of a @DataMap@ or the elements of a @DataList@. <br /> |
 | void startInstrumentatingAccess() <br /> | Instrumentable <br /> | Starts instrumenting access. <br /> |
 | void stopInstrumentingAccess() <br /> | Instrumentable <br /> | Stops instrumenting access. <br /> |
 | void clearInstrumentedData() <br /> | Instrumentable <br /> | Clears instrumentation data collected. <br /> |
 | void collectInstrumentedData(...) <br /> | Instrumentable <br /> | Collect data gathered when instrumentation was enabled. <br /> |
 
 
-Note: Details on *CowCommon*, *CowMap*, and *CowList* have been omitted or covered under *DataComplex*. Cow provides copy-on-write functionality. The semantics of *CowMap* and *CowList* is similar to *HashMap* and *ArrayList*.
+Note: Details on @CowCommon@, @CowMap@, and @CowList@ have been omitted or covered under @DataComplex@. Cow provides copy-on-write functionality. The semantics of @CowMap@ and @CowList@ is similar to @HashMap@ and @ArrayList@.
 
 
 h3. DataMap
 
-The *com.linkedin.data.DataMap* class has the following characteristics.
+The @com.linkedin.data.DataMap@ class has the following characteristics.
 
-* *DataMap* implements *java.util.Map<String, Object>*.
-* Its *entrySet()*, *keySet()*, and *values()* methods return unmodifiable set and collection views.
-* Its *clone()* and *copy()* methods returns a *DataMap*.
+* @DataMap@ implements @java.util.Map<String, Object>@.
+* Its @entrySet()@, @keySet()@, and @values()@ methods return unmodifiable set and collection views.
+* Its @clone()@ and @copy()@ methods returns a @DataMap@.
 
 
 h3. DataList
 
-The *com.linkedin.data.DataList* class has the following characteristics.
+The @com.linkedin.data.DataList@ class has the following characteristics.
 
-* *DataList* implements *java.util.List<Object>*.
-* Its *clone()* and *copy()* method return a *DataList*.
+* @DataList@ implements @java.util.List<Object>@.
+* Its @clone()@ and @copy()@ method return a @DataList@.
 
 
 h2. The Data Schema Layer
@@ -475,7 +477,7 @@ The Data Schema layer provides the in-memory representation of the data schema. 
 * Parse a JSON encoded schema into in-memory representation using classes in this layer.
 * Validate a Data object against a schema.
 
-Their common base class for Data Schema classes is *com.linkedin.data.schema.DataSchema*. It defines the following methods:
+Their common base class for Data Schema classes is @com.linkedin.data.schema.DataSchema@. It defines the following methods:
 
 |_. Method <br /> |_. Description <br /> |
 | Type getType() <br /> | Provide the type of the schema, can be BOOLEAN, INT, LONG, FLOAT, DOUBLE, BYTES, STRING, FIXED, ENUM, NULL, ARRAY, RECORD, MAP, UNION. <br /> |
@@ -517,9 +519,9 @@ DataSchema getType(String type) <br /> |
 
 h2. Data to Schema Validation
 
-The *ValidateDataAgainstSchema* class provides methods for validating of Data layer instances with a Data Schema. The *ValidationOption* class is used to specify how validation should be performed and how to fix-up the input Data layer objects to conform to the schema. There are two independently configuration options:
-* *RequiredMode* option indicates how required fields should be handled during validation.
-* *CoercionMode* option indicates how to coerce Data layer objects to the Java type corresponding to their schema type.
+The @ValidateDataAgainstSchema@ class provides methods for validating of Data layer instances with a Data Schema. The @ValidationOption@ class is used to specify how validation should be performed and how to fix-up the input Data layer objects to conform to the schema. There are two independently configuration options:
+* @RequiredMode@ option indicates how required fields should be handled during validation.
+* @CoercionMode@ option indicates how to coerce Data layer objects to the Java type corresponding to their schema type.
 
 h3. RequiredMode
 
