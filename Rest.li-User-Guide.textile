@@ -20,6 +20,7 @@ This IDL is used as input to the client generation tool, which creates Java sour
 Each of these areas is described in more detail below.
 
 <a id="Server"></a>
+
 h1. Rest.li Server Framework
 
 The Rest.li server framework provides support for building RESTful resources, without needing to worry too much about the details of HTTP or JSON.
