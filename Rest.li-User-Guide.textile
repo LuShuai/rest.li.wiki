@@ -143,6 +143,7 @@ The set of possible resource methods is constrained by the resource type, as des
 In the section below, @K@ is used to denote the resource's key type, and @V@ is used to denote the resource's value type.  Remember that for association resources, @K@ is always @CompoundKey@.
 
 <a id="GET"></a>
+
 h4. GET
 
 The GET resource method is intended to retrieve a single entity representation based upon its key.  GET should not have any visible side effects, i.e., it should be safe to call whenever the client wishes.
@@ -158,6 +159,7 @@ public GetResult<V> getWithStatus(K key);
 The return type @GetResult<V>@ allows users to set arbitrary HTTP status code for response. For more information about the @RestMethod.Get@ annotation, see "Free-form Resources":#FreeformResources.
 
 <a id="BATCH_GET"></a>
+
 h4. BATCH_GET
 
 The BATCH_GET resource method is intended to retrieve multiple entity representations given their keys.  BATCH_GET should not have any visible side effects, i.e., it should be safe to call whenever the client wishes.
@@ -169,6 +171,7 @@ Resources providing the BATCH_GET resource method must override the following me
 Resources may also return @BatchResult@, which allows errors to be returned along with entities which were successfully retrieved.
 
 <a id="FINDER"></a>
+
 h4. FINDER
 
 FINDER methods are intended to model query operations, i.e., they retrieve a list of 0 or more entities based on criteria specified in the query parameters.  Like GET methods, FINDER methods should not have side effects.
@@ -269,6 +272,7 @@ At this point writing the actual query parameter is very simple:
 </code></pre>
 
 <a id="CREATE"></a>
+
 h4. CREATE
 
 CREATE methods are intended to model creation of new entities from their representation.  In CREATE, the resource implementation is responsible for assigning a new key to the created entity.  CREATE methods are neither safe nor idempotent.
@@ -280,6 +284,7 @@ Resources providing the CREATE resource method must override the following metho
 The returned @CreateResponse@ object indicates the HTTP status code to be returned (defaults to 201 CREATED), as well as an optional id for the newly created entity.  If provided, the id will be written into the "X-LinkedIn-Id" header by calling @toString()@ on the id object.
 
 <a id="BATCH_CREATE"></a>
+
 h4. BATCH_CREATE
 
 BATCH_CREATE methods are intended to model creation of a group of new entities from their representations.  In BATCH_CREATE, the resource implementation is responsible for assigning a new key to each created entity.  BATCH_CREATE methods are neither safe nor idempotent.
@@ -295,6 +300,7 @@ The returned @BatchCreateResult@ object wraps a list of @CreateResponse@ objects
 @BatchCreateRequest@ and @BatchCreateResult@ support the generic type parameter @K@ to allow for future extension.
 
 <a id="UPDATE"></a>
+
 h4. UPDATE
 
 UPDATE methods are intended to model updating an entity with a given key by setting its value (overwriting the entire entity).  UPDATE has side effects, but is idempotent, i.e., repeating the same update operation has the same effect as calling it once.
@@ -308,6 +314,7 @@ Resources providing the UPDATE resource method must override the following metho
 The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
 
 <a id="BATCH_UPDATE"></a>
+
 h4. BATCH_UPDATE
 
 BATCH_UPDATE methods are intended to model updating a set of entities with specified keys by setting their values (overwriting each entity entirely).  BATCH_UPDATE has side effects, but is idempotent, i.e., repeating the same batch update operation has the same effect as calling it once.
@@ -323,6 +330,7 @@ Resources providing the BATCH_UPDATE resource method must override the following
 The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each key in the @BatchUpdateRequest@.  In the case of failures, @RestLiServiceException@ objects may be added to the @BatchUpdateResult@ for the failed keys.
 
 <a id="PARTIAL_UPDATE"></a>
+
 h4. PARTIAL_UPDATE
 
 PARTIAL_UPDATE methods are intended to model updating part of the entity with a given key.  PARTIAL_UPDATE has side effects, and in general is not guaranteed to be idempotent.
@@ -334,6 +342,7 @@ Resources providing the PARTIAL_UPDATE resource method must override the followi
 The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
 
 <a id="BATCH_PARTIAL_UPDATE"></a>
+
 h4. BATCH_PARTIAL_UPDATE
 
 BATCH_PARTIAL_UPDATE methods are intended to model partial updates of multiple entities given their keys.  BATCH_PARTIAL_UPDATE has side effects, and in general is not guaranteed to be idempotent.
@@ -347,6 +356,7 @@ The @BatchPatchRequest@ input contains a map of entity key to @PatchRequest@.
 The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each key in the @BatchPatchRequest@.  In the case of failures, @RestLiServiceException@ objects may be added to the @BatchUpdateResult@ for the failed keys.
 
 <a id="DELETE"></a>
+
 h4. DELETE
 
 DELETE methods are intended to model deleting (removing) an entity with a given key.  DELETE has side effects, but is idempotent.
@@ -358,6 +368,7 @@ Resources providing the DELETE resource method must override the following metho
 The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
 
 <a id="BATCH_DELETE"></a>
+
 h4. BATCH_DELETE
 
 BATCH_DELETE methods are intended to model deleting (removing) multiple entities given their keys.  BATCH_DELETE has side effects, but is idempotent.
@@ -371,6 +382,7 @@ The @BatchDeleteRequest@ input contains the list of keys to be deleted. @BatchDe
 The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each key in the @BatchDeleteRequest@.  In the case of failures, @RestLiServiceException@ objects may be added to the @BatchUpdateResult@ for the failed keys.
 
 <a id="ACTION"></a>
+
 h4. ACTION
 
 ACTION methods are very flexible, but do not specify any standard behavior.
@@ -698,6 +710,7 @@ To initialize the on-line documentation generator, two properties are used. Both
 In container, @serverNodeUri@ is assigned as @com.linkedin.rest.li.server.node.uri@, which is the same value as the @node.uri@ property of @pegasus-d2-server-cmpt@.
 
 <a id="RestspecIDL"></a>
+
 h1. Restspec IDL
 
 Rest.li uses a custom format called Restspec (short for REST Specification) as its interface description language (IDL).  The Restspec provides a succinct description of the URI paths, HTTP methods, query parameters, and JSON format which form the interface contract between the server and the client.
@@ -725,6 +738,7 @@ At a high level, the restspec contains the following information:
 Additional details on the Restspec format may be found in the "design documents ":https://github.com/linkedin/pegasus/wiki/Rest.li-.restspec.json-Format.  The Restspec format is formally described by the .pdsc schema files in "com.linkedin.restli.restspec.* " distributed in the restli-common module.
 
 <a id="IDLGeneratorTool"></a>
+
 h2. IDL Generator Tool
 
 The IDL generator is used to create the language-independent interface description (IDL) from Rest.li resource implementations (annotated java code).
@@ -736,6 +750,7 @@ The IDL generator is integrated into the @li-pegasus2@ gradle plug-in for multip
 In network, the convention is to have an ant target named "codegen-restli-idl" in the \*-impl/build.xml file.
 
 <a id="Client"></a>
+
 h1. Rest.li Client Framework
 
 The Rest.li client framework provides support for accessing resources defined using Rest.li.  The client framework consists of two parts:
@@ -1016,6 +1031,7 @@ The following table summarizes the methods supported by each RequestBuilder type
 Please refer to the JavaDocs for specific details of RequestBuilder and Request interfaces.
 
 <a id="RestClient"></a>
+
 h2. RestClient
 
 @RestClient@ encapsulates the communication with the remote resource. @RestClient@ accepts a @Request@ object as input, and provides a @Response@ object and output.  Since the @RestClient@ interface is fundamentally asynchronous, the @Response@ must be obtained through either a future or a callback (both options are supported).
@@ -1077,6 +1093,7 @@ engine.run(Tasks.seq(Tasks.par(task1, task2), combineResults))
 Users of @createTask@ are required to instantiate their own ParSeq engine and start the task themselves.
 
 <a id="ClientCodeGeneratorTool"></a>
+
 h2. Client Code Generator Tool
 
 As described above, the Rest.li client framework includes a code-generation tool which creates type-safe Request Builder classes based on resource IDL files.
