@@ -11,7 +11,7 @@ The major steps in using the Rest.li framework are illustrated below:
 !https://github.com/linkedin/pegasus/wiki/RestLiDeveloperWorkflow.png(Rest.li Developer Workflow)!
 
 
-The top of the diagram illustrates the use of "Pegasus Data Schemas":https://iwww.corp.linkedin.com/wiki/cf/display/ENGS/DATA+-+Data+Schema+and+Templates to define RecordTemplate classes which are used on both the client and server to represent entity data.
+The top of the diagram illustrates the use of "Pegasus Data Schemas":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates to define RecordTemplate classes which are used on both the client and server to represent entity data.
 
 The bottom half of the diagram illustrates the use of Rest.li to create and consume resources.  On the left, the Rest.li Server framework is used to implement Rest.li resource classes.  The IDL generation tool is used to create an interface description which provides a simple, textual, machine-readable specification of the server resource.  The IDL is considered the source of truth for the interface contract between the server and its clients.  The IDL itself is a language-agnostic JSON format - although it is generated from the server code as a convenience, it is entirely possible to write the IDL by hand.
 
