@@ -382,7 +382,7 @@ There are three architectural layers that defines how data is stored in-memory a
 
 h2. The Data Layer
 
-At the conceptual level, the Data layer provides generic in-memory representation of JSON object and arrays. A *DataMap* and a *DataList* provide the in-memory representation of a JSON object and a JSON array respectively. These *DataMap*'s and *DataList*'s are the primary in-memory data structures that store and manage data belonging to instances of complex schema types. This layer allows data to be serialized and de-serialized into in-memory representations without requiring the schema to be known. In fact, the Data layer is not aware of schemas and do not require a schema to access the underlying data.
+At the conceptual level, the Data layer provides generic in-memory representation of JSON object and arrays. A *DataMap* and a *DataList* provide the in-memory representation of a JSON object and a JSON array respectively. These *DataMap* s and *DataList* s are the primary in-memory data structures that store and manage data belonging to instances of complex schema types. This layer allows data to be serialized and de-serialized into in-memory representations without requiring the schema to be known. In fact, the Data layer is not aware of schemas and do not require a schema to access the underlying data.
 
 The main motivations behind the Data layer are:
 * To allow generic access to the underlying data for building generic assembly and query engines. These engines need a generic data representation to data access. Furthermore, they may need to construct new instances from dynamically executed expressions, such as joins and projections. The schema of these instances depend on the expression executed, and could not be known in advance. (Notes: This similar to what ContentMap facilitates in Janus.)
@@ -396,8 +396,8 @@ The Data layer implements the following constraints.
 * It permits only allowed types to be stored as values.
 * All non-container values (not *DataMap* and not *DataList*) are immutable.
 * Null is not a value. The *Data.NULL* constant is used to represent null deserialized from or to be serialized to JSON. Avoiding null Java values reduces complexity by reducing the number of states a field may have. Without null values, a field can have two states, "absent" or "has valid value". If null values are permitted, a field can have three states, "absent", "has null value", and "has valid value".
-* The object graph is always acyclic. The object graph is the graph of objects connected by *DataMap*'s and *DataList*'s.
-* The key type for *DataMap*'s is always *java.lang.String*.
+* The object graph is always acyclic. The object graph is the graph of objects connected by <b>DataMap</b>s and <b>DataList</b>s.
+* The key type for a *DataMap* is always *java.lang.String*.
 
 h3. Additional Features
 
@@ -519,7 +519,7 @@ The *ValidateDataAgainstSchema* class provides methods for validating of Data la
 
 h3. RequiredMode
 
-The available *RequiredMode*'s are:
+The available <b>RequiredMode</b>s are:
 
 * *IGNORE*
 Required fields may be absent. Do not indicate a validation error if a required field is absent.
@@ -541,7 +541,7 @@ Since JSON does not have or encode enough information on the actual types of pri
 
 When the data is accessed via schema aware language binding like the Java binding, the conversion/coercion can occur at the language binding layer. In cases when the language binding is not used, it may be desirable to fix-up a Data layer object by coercing it the Java type corresponding to the object's schema. For example, the appropriate Java type the above example would be a *Long*. Another fix-up would be to fixup Avro-specified string encoding of binary data (bytes or fixed) into a ByteString. In another case, it may be desirable to coerce the string representation of a value to the Java type corresponding to the object's schema. For example, coerce "65" to 65, the integer, if the schema type is "int".
 
-Whether an how coercion is performed is specified by *CoercionMode*. The available *CoercionMode*'s are:
+Whether an how coercion is performed is specified by *CoercionMode*. The available <b>CoercionMode</b>s are:
 * *OFF*
 No coercion is performed.
 * *NORMAL*
@@ -570,6 +570,7 @@ If the value is a ByteString, the ByteString must be the correct size for the fi
 If the required validation option is enabled, then all required fields must also be present. <br /> | |
 | union <br /> | com.linkedin.data.DataMap <br /> | java.lang.String, com.linkedin.data.DataMap (2) <br /> | f the value is a String, the value must be Data.NULL. <br />
 If the value is a DataMap, then the DataMap must have exactly one entry. The key of the entry must identify a member of the union schema, and the value must be a valid type for the identified union member's type. <br /> | |
+
 (1) Even though Number type is allowed and used for fixing up to the desired type, the Data layer only allows Integer, Long, Float, and Double values to be held in a *DataMap* or *DataList*.
 (2) No fix-up is performed.
 (3) String must be a valid encoding of binary data as specified by the Avro specification for encoding bytes into a JSON string.
@@ -661,6 +662,7 @@ The following table shows relationship among types defined in the data schema, t
 | record <br /> | com.linkedin.data.DataMap <br /> | Generated class that derives from *RecordTemplate* <br /> |
 | error <br /> | com.linkedin.data.DataMap <br /> | Generated class that derives from *ExceptionTemplate* <br /> |
 | union <br /> | com.linkedin.data.DataMap <br /> | Generated class that derives from *UnionTemplate* <br /> |
+
 (1) When a JSON object is deserialized, the actual schema type is not known. Typically, the smallest sized type that can represent the deserialized value will be used to store the value in-memory.
 (2) Depending on the method, un-boxed types will be preferred to boxed types if applicable and the input or output arguments can never be null.
 (3) When a JSON object is deserialized, the actual schema type is not known for bytes and fixed. Values of bytes and fixed types are stored as strings as serialized representation is a string. However, *ByteString* is an equally valid Java type for these schema types.
@@ -806,7 +808,7 @@ public class Foo extends RecordTemplate {
     { "name" : "locations", "type" : { "type" : "map", "values" : "Bar" } }
   ]
 }
-</code></pre>{*}Java package and class* <br />
+</code></pre>*Java package and class* <br />
 <br />  <pre><code>
 package a.b.c.d;
  
@@ -890,7 +892,7 @@ The methods with more specific behavior are described below.
 | _Constructor_(DataList list) | Generated class | Constructs an array that wraps the provided *DataList*. <br /> |
 | ArrayDataSchema schema() | Generated class | Returns the *DataSchema* of the instance. The schema of the items in the array can be obtained from this schema. |
 | int hashCode() <br /> | Base class <br /> | Returns the *hashCode()* of the underlying *DataList* wrapped by this instance. <br /> |
-| boolean equals(Object object) <br /> | Base class <br /> | If object is an instance of *AbstractArrayTemplate*, invoke equals on the underlying *DataList* of this instance and the object's underlying *DataList*. Otherwise, invoke super.equals(object) which is *AbstractMap*'s equals method. <br /> |
+| boolean equals(Object object) <br /> | Base class <br /> | If object is an instance of *AbstractArrayTemplate*, invoke equals on the underlying *DataList* of this instance and the object's underlying *DataList*. Otherwise, invoke super.equals(object) which is *AbstractMap* s equals method. <br /> |
 | String toString() <br /> | Base class <br /> | Returns the result of calling *toString()* on the underlying *DataList* wrapped by this instance. <br /> |
 | _java.util.List methods_ | Base class <br /> | See *java.util.List*. <br /> |
 
@@ -914,7 +916,7 @@ The methods with somewhat specialized behavior are described below.
 | _Constructor_(DataMap map) | Generated class | Constructs an array that wraps the provided *DataMap*. <br /> |
 | MapDataSchema schema() | Generated class | Returns the *DataSchema* of the instance. The schema of the values in the map can be obtained from this schema. |
 | int hashCode() <br /> | Base class <br /> | Returns the *hashCode()* of the underlying *DataMap* wrapped by this instance. <br /> |
-| boolean equals(Object object) <br /> | Base class <br /> | If object is an instance of *AbstractMapTemplate*, invoke equals on the underlying *DataMap* of this instance and the object's underlying *DataMap*. Otherwise, invoke super.equals(object) which is *AbstractMap*'s equals method. <br /> |
+| boolean equals(Object object) <br /> | Base class <br /> | If object is an instance of *AbstractMapTemplate*, invoke equals on the underlying *DataMap* of this instance and the object's underlying *DataMap*. Otherwise, invoke super.equals(object) which is *AbstractMap* s equals method. <br /> |
 | String toString() <br /> | Base class <br /> | Returns the result of calling *toString()* on the underlying *DataMap* wrapped by this instance. <br /> |
 | _java.util.Map methods_ | Base class <br /> | See *java.util.Map*. <br /> |
 
