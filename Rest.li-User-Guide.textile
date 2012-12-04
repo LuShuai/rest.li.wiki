@@ -68,7 +68,7 @@ Resource annotations are used to mark a class as providing as Rest.li resource. 
 
 h4. @RestLiCollection
 
-The @@RestLiCollection@ annotation is applied to classes to mark them as providing a Rest.li collection resource.  Collection resources model a collection of entities, where each entity is referenced by a key. See the description of the "Collection Resource Pattern ":https://github.com/linkedin/pegasus/wiki/Modeling-Resources-with-Rest.li for more details.
+The @@RestLiCollection@ annotation is applied to classes to mark them as providing a Rest.li collection resource.  Collection resources model a collection of entities, where each entity is referenced by a key. See the description of the "Collection Resource Pattern":https://github.com/linkedin/pegasus/wiki/Modeling-Resources-with-Rest.li#wiki-Collection for more details.
 
 The supported annotation parameters are:
 * @name@ - required, defines the name of the resource.
@@ -100,7 +100,7 @@ A variation of a Collection resource implementation can make use of arbitrarily 
 
 h4. @RestLiAssociation
 
-The @@RestLiAssociation@ annotation is applied to classes to mark them as providing a Rest.li association resource.  Association resources model a collection of relationships between entities.  Each relationship is referenced by the keys of the entities it relates, and may define attributes on the relation itself.  See the description of the "Association Resource Pattern ":https://github.com/linkedin/pegasus/wiki/Modeling-Resources-with-Rest.li for more details.
+The @@RestLiAssociation@ annotation is applied to classes to mark them as providing a Rest.li association resource.  Association resources model a collection of relationships between entities.  Each relationship is referenced by the keys of the entities it relates, and may define attributes on the relation itself.  See the description of the "Association Resource Pattern":https://github.com/linkedin/pegasus/wiki/Modeling-Resources-with-Rest.li#wiki-Association for more details.
 
 The supported annotation parameters are:
 * @name@ - required, defines the name of the resource.
