@@ -1,0 +1,592 @@
+This RESTSpec JSON schema is the interface definition language (IDL) used by Rest.li.
+
+See "http://tools.ietf.org/html/draft-zyp-json-schema":http://tools.ietf.org/html/draft-zyp-json-schema for explanation of JSON schema notation.
+
+h2. Resources Schema
+
+(this object is used to wrap multiple non-split resources in one .restspec.json)
+
+JSON Schema:
+
+<pre><code>
+{
+  "name" : "ResourcesSchema",
+  "properties" : {
+    "resources" : {
+      "type" : "array",
+      "items" : {
+        "type" : {"$ref" : "#ResourceSchema" }
+      },
+      "description" : "list of resources described by this IDL"
+    }
+  }
+}
+</code></pre>
+
+h2. Resource Schema
+
+JSON schema:
+<pre><code>
+{
+  "name" : "ResourceSchema",
+  "properties" : {
+    "name" : {
+      "type" : "string",
+      "required" : true,
+      "description" : "name of the resource"
+    }
+    "namespace" : {
+      "type" : "string",
+      "description" : "namespace of the resource"
+    }
+    "path" : {
+      "type" : "string",
+      "required" : true,
+      "description" : "URI template for accessing the resource"
+    }
+    "schema" : {
+      "type" : "string",
+      "required" : true,
+      "description" : "Java-style fully-qualified class name for entities of this resource"
+    }
+    "collection" : {
+      "type" : {"$ref" : "#CollectionSchema" },
+      "description" : "details of collection, if this resource is a collection"
+    }
+    "association" : {
+      "type" : {"$ref" : "#AssociationSchema" },
+      "description" : "details of association, if this resource is an association"
+    }
+    "actions-set" : {
+      "type" : {"$ref" : "#ActionsSetSchema" },
+      "description" : "details of action set, if this resource is an action set"
+    }
+  }
+}
+</code></pre>
+
+Example:
+<pre><code>
+{
+  "name" : "greetings",
+  "path" : "/greetings",
+  "schema" : "com.linkedin.greetings.api.Greeting",
+  "doc" : "A richer \"Hello world\" example, demonstrating a full array of methods, finders and actions",
+  "collection" : { ... }
+}
+</code></pre>
+
+h2. Collection Schema
+
+JSON schema:
+<pre><code>
+{
+  "name" : "CollectionSchema",
+  "properties" : {
+    "identifier" : {
+      "type" : { "$ref" : "#IdentifierSchema" },
+      "required" : true,
+      "description" : "details of the identifier (key) for this collection"
+    },
+    "supports" : {
+      "type" : "array",
+      "items" : {
+         "type" : "string"
+      },
+      "required" : true,
+      "description" : "basic rest.li methods supported by this resource, e.g., create, get, update, delete, batch_get"
+    },
+    "finders" : {
+      "type" : "array",
+      "items" : {
+        "type" : { "$ref" : "#FinderSchema" }
+      },
+      "description" : "list of finders supported by this collection"
+    },
+    "actions" : {
+      "type" : "array",
+      "items" : {
+        "type" : { "$ref" : "#ActionSchema" }
+      },
+      "description" : "list of actions supported by this collection"
+    }
+    "entity" : {
+      "type" : { "$ref" : "#EntitySchema" }
+      "description" : "details on the entities contained in this collection"
+    }
+  }
+}
+</code></pre>
+
+Example:
+<pre><code>
+"collection" :
+
+{
+  "identifier" : { ... }
+  "supports" : [ "batch_get", "create", "delete", "get", "update" ],
+  "finders" : [ ... ]
+  "actions" : [ ... ]
+  "entity" : { ... }
+}
+</code></pre>
+
+h2. Identifier Schema
+
+JSON schema:
+<pre><code>
+{
+  "name" : "IdentifierSchema",
+  "properties" : {
+    "name" : {
+      "type" : "string",
+      "required" : true,
+      "description" : "name of the identifier"
+    },
+    "type" : {
+      "type" : "string",
+      "required" : true,
+      "description" : "avro type of the identifier"
+    }
+  }
+}
+</code></pre>
+
+Examples:
+<pre><code>
+"identifier" :
+
+{
+  "name" : "id",
+  "type" : "long"
+}
+</code></pre>
+
+h2. Finder Schema
+
+JSON Schema:
+<pre><code>
+{
+  "name" : "FinderSchema",
+  "properties" : {
+    "name" : {
+      "type" : "string",
+      "description" : "name of this finder - not required if this is the default finder"
+    },
+    "default" : {
+      "type" : "boolean",
+      "description" : "indicates whether this is the default finder for the resource"
+    },
+    "parameters" : {
+      "type" : "array",
+      "items" : { "$ref" : "#ParameterSchema" },
+      "description" : "list of query parameters for this finder"
+    },
+    "metadata" : {
+      "type" : { "$ref" : "#MetadataSchema" },
+      "description" : "describes the collection-level metadata returned by this finder"
+    },
+    "assocKey" : {
+      "type" : "string",
+      "description" : "association key for this finder - only present if this finder takes a single association key"
+    },
+    "assocKeys" : {
+      "type" : "array",
+      "items" : {
+         "type" : "string"
+      },
+      "description" : "list of association keys for this finder - only present if this finder takes multiple association keys"
+    },
+    "doc" : {
+      "type" : "string",
+      "description" : "documentation for this finder"
+    }
+  }
+}
+</code></pre>
+
+Examples:
+<pre><code>
+"finder" :
+{
+  "name" : "search",
+  "parameters" : [ ... ]
+}
+</code></pre>
+
+h2. Parameter Schema
+
+JSON schema:
+<pre><code>
+{
+  "name" : "ParameterSchema",
+  "properties" : {
+    "name" : {
+      "type" : "string",
+      "required" : true,
+      "description" : "name of this parameter"
+    },
+    "type" : {
+      "type" : "string",
+      "required" : true,
+      "description" : "avro type of this parameter"
+    },
+    "items" : {
+      "type" : "string",
+      "required" : false,
+      "description" : "avro type of this array parameter items"
+    },
+    "optional" : {
+      "type" : "boolean"
+      "description" : "indicates whether this parameter is optional. omitted for required parameters"
+    }
+    "default" : {
+      "type" : "string",
+      "description" : "indicates the default value for this parameter"
+    }
+    "doc" : {
+      "type" : "string",
+      "description" : "documentation for this parameter"
+    }
+  }
+}
+</code></pre>
+
+Examples:
+<pre><code>
+"parameter" :
+
+{
+  "name" : "tone",
+  "type" : "com.linkedin.greetings.api.Tone",
+  "optional" : true
+}
+</code></pre>
+
+h2. Metadata Schema
+
+JSON schema:
+<pre><code>
+{
+  "name" : "MetadataSchema",
+  "properties" : {
+    "type" : {
+      "type" : "string",
+      "required" : true,
+      "description" : "pegasus type of the metadata"
+    }
+}
+</code></pre>
+
+Examples:
+<pre><code>
+"metadata" :
+
+{
+  "type" : "com.linkedin.greetings.api.SearchMetadata",
+}
+</code></pre>
+
+h2. Action Schema
+
+JSON schema:
+<pre><code>
+{
+  "name" : "ActionSchema",
+  "properties" : {
+    "name" : {
+      "type" : "string",
+      "required" : true,
+      "description" : "name of this action"
+    },
+    "parameters" : {
+      "type" : "array",
+      "items" : { "$ref" : "#ParameterSchema" },
+      "description" : "parameters for this action"
+    },
+    "returns" : {
+      "type" : "string",
+      "description" : "avro type of this action's return value"
+    },
+    "throws" : {
+      "type" : "array",
+      "items" : {
+        "type" : "string"
+      },
+      "description" : "list of exception types thrown by this action"
+    }
+    "doc" : {
+      "type" : "string",
+      "description" : "documentation for this action"
+    }
+  }
+}
+</code></pre>
+
+Examples:
+<pre><code>
+"action" :
+
+{
+  "name" : "anotherAction",
+  "doc" : "Deletes all greetings",
+  "parameters" : [ ... ]
+}
+</code></pre>
+
+<pre><code>
+"action" :
+
+{
+  "name" : "exceptionTest",
+  "throws" : [ "com.linkedin.groups.api.GroupOwnerException" ]
+}
+</code></pre>
+
+h2. Entity Schema
+
+JSON schema:
+<pre><code>
+{
+  "name" : "EntitySchema",
+  "properties" : {
+    "path" : {
+      "type" : "string",
+      "required" : true,
+      "description" : "URI template for accessing this entity"
+    },
+    "actions" : {
+      "type" : "array",
+      "items" : { "$ref" : "#ActionSchema" },
+      "description" : "list of actions supported by this entity"
+    },
+    "subresources" : {
+      "type" : "array",
+      "items" : { "$ref" : "#ResourceSchema" },
+      "description" : "list of subresources accessible via this entity"
+    }
+  }
+}
+</code></pre>
+
+Examples:
+<pre><code>
+"entity" :
+
+{
+  "path" : "/greetings/{id}",
+  "actions" : [ ... ]
+}
+</code></pre>
+
+h2. Association Schema
+
+JSON schema:
+<pre><code>
+{
+  "name" : "AssociationSchema",
+  "properties" : {
+    "assocKeys" : {
+      "type" : "array",
+      "items" : { "$ref" : "#AssocKeySchema" },
+      "required" : true,
+      "description" : "list of association keys for this association"
+    },
+    "supports" : {
+      "type" : "array",
+      "items" : {
+        "type" : "string"
+      },
+      "required" : true,
+      "description" : "list of rest.li methods supported by this association, e.g., get, update, delete, batch_get"
+    },
+    "finders" : {
+      "type" : "array",
+      "items" : { "$ref" : "#FinderSchema" },
+      "description" : "list of finders supported by this association"
+    },
+    "actions" : {
+      "type" : "array",
+      "items" : { "$ref" : "#ActionSchema" },
+      "description" : "list of actions supported by this association"
+    }
+    "entity" : {
+      "type" : { "$ref" : "#EntitySchema" },
+      "required" : true,
+      "description" : "details of the entity provided by this association"
+    }
+  }
+}
+</code></pre>
+
+Examples:
+<pre><code>
+"association" :
+
+{
+  "assocKeys" : [ ... ],
+  "supports" : [ "batch_get", "get", "update" ],
+  "finders" : [ ... ],
+  "entity" : { ... }
+}
+</code></pre>
+
+h2. AssocKey Schema
+
+JSON schema:
+<pre><code>
+{
+  "name" : "AssocKeySchema",
+  "properties" : {
+    "name" : {
+      "type" : "string",
+      "required" : true,
+      "description" : "name of association key"
+    },
+    "type" : {
+      "type" : "string",
+      "required" : true,
+      "description" : "avro type of association key"
+    },
+  }
+}
+</code></pre>
+
+Examples:
+<pre><code>
+"assocKey" :
+
+{
+  "name" : "followerID",
+  "type" : "long"
+}
+</code></pre>
+
+h2. Actions Set Schema
+
+JSON schema:
+<pre><code>
+{
+  "name" : "ActionsSetSchema",
+  "properties" : {
+    "actions" : {
+      "type" : "array",
+      "items" : { "$ref" : "#ActionSchema" },
+      "required" : true,
+      "description" : "list of actions supported by this action set"
+    }
+  }
+}
+</code></pre>
+
+Examples:
+<pre><code>
+"actions-set" :
+{
+  "actions" : [ ... ]
+}
+</code></pre>
+
+h2. Complete Examples
+
+Greetings example:
+<pre><code>
+{
+  "name" : "greetings",
+  "path" : "/greetings",
+  "schema" : "com.linkedin.greetings.api.Greeting",
+  "doc" : "A richer \"Hello world\" example, demonstrating a full array of methods, finders and actions",
+  "collection" : {
+    "identifier" : {
+      "name" : "id",
+      "type" : "long"
+    },
+    "supports" : [ "batch_get", "create", "delete", "get", "update" ],
+    "finders" : [ {
+      "name" : "search",
+      "parameters" : [ {
+        "name" : "tone",
+        "type" : "com.linkedin.greetings.api.Tone",
+        "optional" : true
+      } ]
+    } ],
+    "actions" : [ {
+      "name" : "anotherAction",
+      "doc" : "Deletes all greetings",
+      "parameters" : [ {
+        "name" : "bitfield",
+        "type" : {
+          "type" : "array",
+          "items" : "boolean"
+        }
+      }, {
+        "name" : "request",
+        "type" : "com.linkedin.groups.api.TransferOwnershipRequest"
+      }, {
+        "name" : "someString",
+        "type" : "string"
+      }, {
+        "name" : "stringMap",
+        "type" : {
+          "type" : "map",
+          "values" : "string"
+        }
+      } ]
+    }, {
+      "name" : "exceptionTest",
+      "throws" : [ "com.linkedin.groups.api.GroupOwnerException" ]
+    } ],
+    "entity" : {
+      "path" : "/greetings/{id}",
+      "actions" : [ {
+        "name" : "anotherAction",
+        "doc" : "Deletes all greetings",
+        "parameters" : [ {
+          "name" : "bitfield",
+          "type" : {
+            "type" : "array",
+            "items" : "boolean"
+          }
+        }, {
+          "name" : "request",
+          "type" : "com.linkedin.groups.api.TransferOwnershipRequest"
+        }, {
+          "name" : "someString",
+          "type" : "string"
+        }, {
+          "name" : "stringMap",
+          "type" : {
+            "type" : "map",
+            "values" : "string"
+          }
+        } ]
+      }, {
+        "name" : "exceptionTest",
+        "throws" : [ "com.linkedin.groups.api.GroupOwnerException" ]
+      }, {
+        "name" : "someAction",
+        "parameters" : [ {
+          "name" : "a",
+          "type" : "int",
+          "default" : "1"
+        }, {
+          "name" : "b",
+          "type" : "string",
+          "default" : "default"
+        }, {
+          "name" : "c",
+          "type" : "com.linkedin.groups.api.TransferOwnershipRequest",
+          "optional" : true
+        }, {
+          "name" : "d",
+          "type" : "com.linkedin.groups.api.TransferOwnershipRequest"
+        }, {
+          "name" : "e",
+          "type" : "int"
+        } ],
+        "returns" : "com.linkedin.greetings.api.Greeting"
+      } ]
+    }
+  }
+}
+</code></pre>
