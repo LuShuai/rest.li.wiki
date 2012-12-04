@@ -1080,7 +1080,7 @@ The code generator generates the following methods in the generated class for ea
 |_. Method |_. Description <br /> |
 | boolean is<em>MemberName</em>() <br /> | Returns whether the value of the union is of the member type used to derive _MemberName_. <br /> |
 | _T_ get<em>MemberName</em>() <br /> | Returns the value of the union if its type matches the type used to derive _MemberName. *T*_ is Java type of the value. If the current value is not of this type, then throw *TemplateOutputCastException*. <br /> |
-| _void_ set <em>MemberName</em>(<em>T</em> value) <br /> | Sets the specified value into the union. <br /> |
+| _void_ set<em>MemberName</em>(<em>T</em> value) <br /> | Sets the specified value into the union. <br /> |
 
 
 <pre><code>
