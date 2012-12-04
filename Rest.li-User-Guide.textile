@@ -27,7 +27,7 @@ The server framework consists of libraries which provide annotations and helper 
 
 h2. Server Request Lifecycle
 
-As described above, the Rest.li framework uses an inversion-of-control model to handle requests.  This means that the framework is responsible for invoking your application code.  The steps which the framework uses to handle a request are:
+As described above, the Rest.li framework uses an inversion-of-control model to handle requests.  This means that the framework is responsible for invoking your application code.  The framework performs the following steps to handle each request:
 
 # Request (HTTP + JSON) is received from R2 layer
 # Routing logic inspects request URI path and determines target resource
