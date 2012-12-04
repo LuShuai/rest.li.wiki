@@ -170,7 +170,7 @@ The Java binding provides methods to determine if an optional field is present a
 </code></pre>
 
 {info:title=GetMode}
-See "#GetMode":#GetMode for more detailed information on how the code generated data stubs access optional/default fields.
+See "GetMode":#GetMode for more detailed information on how the code generated data stubs access optional/default fields.
 {info}
 
 h3. Avro's way to declare optional fields
@@ -237,7 +237,7 @@ A default value may be declared for a required or an optional field. The default
 </code></pre>
 
 {info:title=GetMode}
-See "#GetMode":#GetMode for more detailed information on how the code generated data stubs access optional/default fields.
+See "GetMode":#GetMode for more detailed information on how the code generated data stubs access optional/default fields.
 {info}
 
 h3. Default values for union types
