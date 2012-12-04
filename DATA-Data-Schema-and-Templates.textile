@@ -107,9 +107,9 @@ Typerefs use the type name "typeref" and support the following attributes:
 * doc: a JSON string providing documentation to the user of this schema (optional).
 * ref: the schema that the typeref refers to.
 
-Here are few examples:
+Here are a few examples:
 
-
+Differentiate URN from string
 <pre><code>
 {
   "type" : "typeref",
@@ -119,6 +119,7 @@ Here are few examples:
 }
 </code></pre>
 
+Differentiate time from long
 <pre><code>
 {
   "type" : "typeref",
@@ -127,7 +128,7 @@ Here are few examples:
   "doc"  : "Time in milliseconds since Jan 1, 1970 UTC"
 }
 </code></pre>
-Typeref's (by default) do not alter the serialization format or in-memory representation.
+Typerefs (by default) do not alter the serialization format or in-memory representation.
 
 h2. Record Field Attributes
 
