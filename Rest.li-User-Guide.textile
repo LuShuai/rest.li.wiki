@@ -1045,7 +1045,8 @@ The @RestClient@ future-based interface returns @ResponseFuture@, which implemen
 h3. Error Semantics
 
 The following diagram illustrates the request/response flow for a client/server interaction.  The call may fail at any point during this flow, as described below.
-!RequestFlow.png|border=1!
+
+!https://github.com/linkedin/pegasus/wiki/RequestFlow.png(Rest.li Request Flow)!
 
 The following list describes the failures scenarios as observed by a client calling @ResponseFuture.getResponse()@
 
