@@ -947,7 +947,7 @@ The code generator generates the following methods in the generated class for ea
 
 h3. GetMode
 
-The available *GetMode*'s are:
+The available <b>GetMode</b>s are:
 * *NULL*
 If the field is present, then return the value of the field. If the field is not present, then return null (even if there is a default value).
 * *DEFAULT*
