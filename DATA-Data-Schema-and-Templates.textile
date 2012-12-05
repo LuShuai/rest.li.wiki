@@ -596,7 +596,8 @@ This mode includes allowed input types and associated validation and coercion's 
 else if ("false".equalsIgnoreCase(value))
     return Boolean.FALSE; <br />
 else 
-     // invalid string representation of boolean </code></pre>|
+     // invalid string representation
+     // of boolean </code></pre>|
 
 
 h3. ValidationResult
