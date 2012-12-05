@@ -91,7 +91,7 @@ On the server side:
 On the client side:
 # A request comes to @http://example.com/widget/1@
 # The HTTP load balancer knows that /widget/ is redirected to widget service (this is not the D2 load balancer)
-# One of the machine in widget front-end gets the request and process it.
+# One of the machines in widget front-end gets the request and process it.
 # Since there's D2 client code in every war and the D2 client code is connected to D2 zookeeper, the client code knows how to load balance the request and choose the machine for each service needed to construct the returned data.
 # In this case we assume that widget front-end needs a resource from WidgetX, WidgetY and WidgetZ backend. So the D2 client code in widget front-end is listening to these 3 services in zookeeper.
 # In the example, the D2 client code in widget front-end chooses machine #14 for WidgetX backend, machine #5 for WidgetY and machine #33 for WidgetZ backend.
