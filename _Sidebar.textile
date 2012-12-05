@@ -1,0 +1,14 @@
+
+* "Dynamic Discovery":https://github.com/linkedin/pegasus/wiki/Dynamic-Discovery (D2)
+* "Data Schema and Templates":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates
+* "Rest.li":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide
+** "Server":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-Server
+*** "Resources":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-WritingResources
+*** "Resource Types":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ResourceTypes
+*** Base Operations: "Create":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-CREATE , "Get":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-GET , "Update":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-UPDATE , "Delete":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-DELETE
+*** "Finders":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-FINDER
+*** "Actions":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ACTION
+** "Client":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-Client
+** Tools
+*** "IDL generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-IDLGeneratorTool
+*** "Client binding generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool
