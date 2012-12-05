@@ -483,7 +483,7 @@ h3. Free-form Resources
 
 Resource Templates provide a convenient way to implement the recommended signatures for the basic CRUD operations (CREATE, GET, UPDATE, PARTIAL_UPDATE, DELETE, and respective batch operations).  When possible, we recommend using the resource templates to ensure that your interface remains simple and uniform.
 
-However, it is sometimes necessary to add custom parameters to CRUD operations.  In these cases, the fixed signatures of resource templates are too constraining.  The solution is to implement a free-form resource by implementing the @KeyValueResource@ marker interface and annotating CRUD methods with @@RestMethod.\*@ annotations.
+However, it is sometimes necessary to add custom parameters to CRUD operations.  In these cases, the fixed signatures of resource templates are too constraining.  The solution is to implement a free-form resource by implementing the @KeyValueResource@ marker interface and annotating CRUD methods with @@RestMethod.*@ annotations.
 
 <pre><code>
 public class FreeFormResource implements KeyValueResource<K, V>
@@ -536,7 +536,7 @@ Note that each resource may only provide one implementation of each CRUD method,
 * Free-form resources allow you to add query parameters to CRUD methods
 * Resource Templates should be used when possible
 * Free-form resources must implement the @KeyValueResource@ marker interface
-* Methods in free-form resources must be annotated with appropriate @@RestMethod.\*@ annotations.
+* Methods in free-form resources must be annotated with appropriate @@RestMethod.*@ annotations.
 * Methods in free-form resources must use the same return type and initial signature as the corresponding Resource Template method
 * Methods in free-form resources may add additional parameters *after* the fixed parameters
 * Free-form resources may not define multiple implementations of the same resource method.
@@ -747,7 +747,7 @@ The IDL generator is available as part of the restli-tools JAR, as the @com.link
 
 The IDL generator is integrated into the @li-pegasus2@ gradle plug-in for multiproducts, and the ant @bldshared@ infrastructure for network.
 
-In network, the convention is to have an ant target named "codegen-restli-idl" in the \*-impl/build.xml file.
+In network, the convention is to have an ant target named "codegen-restli-idl" in the *-impl/build.xml file.
 
 <a id="Client"></a>
 
@@ -999,18 +999,18 @@ The built-in RequestBuilder classes provide generic support for constructing Res
 There is one RequestBuilder subclass for each of the Rest.li resource methods.  Each RequestBuilder provides a @.build()@ method which constructs a @Request@ object which can be used to invoke the corresponding resource method.  Each RequestBuilder constructs the @Request@ subclass which corresponds to the Rest.li method, e.g., @BatchGetRequestBuilder.build()@ returns a @BatchGetRequest@.  The @Request@ subclasses allow framework code to introspect the original type and parameters for a given request.
 
 Each RequestBuilder class supports a subset of the following methods, as appropriate for the corresponding resource method:
-* @header(String key, String value)@ \- sets a request header.
-* @id(K id)@ \- sets the entity key for the resource.
-* @ids(Collection<K> ids)@ \- sets a list of entity keys
-* @name(String name)@ \- sets the name for a named resource method
-* @param(String key, Object value)@ \- sets a named parameter
-* @reqParam(String key, Object value)@ \- sets a required parameter
-* @assocKey(String key, Object value)@ \- sets an association key parameter
-* @pathKey(String key, Object value)@ \- sets a path key parameter (entity key of a parent resource)
-* @paginate(int start, int count)@ \- sets pagination parameters
-* @fields(PathSpec... fieldPaths)@ \- sets the fields projection mask
-* @input(V entity)@ \- sets the input payload for the request
-* @inputs(Map<K, V> entities)@ \- sets the input payloads for batch requests
+* @header(String key, String value)@ - sets a request header.
+* @id(K id)@ - sets the entity key for the resource.
+* @ids(Collection<K> ids)@ - sets a list of entity keys
+* @name(String name)@ - sets the name for a named resource method
+* @param(String key, Object value)@ - sets a named parameter
+* @reqParam(String key, Object value)@ - sets a required parameter
+* @assocKey(String key, Object value)@ - sets an association key parameter
+* @pathKey(String key, Object value)@ - sets a path key parameter (entity key of a parent resource)
+* @paginate(int start, int count)@ - sets pagination parameters
+* @fields(PathSpec... fieldPaths)@ - sets the fields projection mask
+* @input(V entity)@ - sets the input payload for the request
+* @inputs(Map<K, V> entities)@ - sets the input payloads for batch requests
 
 The following table summarizes the methods supported by each RequestBuilder type.
 
@@ -1054,24 +1054,24 @@ The following list describes the failures scenarios as observed by a client call
 
 Failure Scenarios
 * Client Framework (outbound)
-** @ServiceUnavailableException@ \- if D2 cannot locate a node for the requested service URI
-** @RemoteInvocationException@ \- if R2 cannot connect to the remote endpoint or send the request
+** @ServiceUnavailableException@ - if D2 cannot locate a node for the requested service URI
+** @RemoteInvocationException@ - if R2 cannot connect to the remote endpoint or send the request
 * Network Transport (outbound)
-** @TimeoutException@ \- if a network failure prevents the request from reaching the server
+** @TimeoutException@ - if a network failure prevents the request from reaching the server
 * Server Framework (inbound)
-** @RestLiResponseException@ \- if an error occurs within the framework, resulting in a non-200 response
-** @TimeoutException@ \- if an error prevents the server from sending a response
+** @RestLiResponseException@ - if an error occurs within the framework, resulting in a non-200 response
+** @TimeoutException@ - if an error prevents the server from sending a response
 * Server Application
-** @RestLiResponseException@ \- if the application throws an exception the server framework will convert it into a non-200 response
-** @TimeoutException@ \- if an application error prevents the server from sending a response in a timely manner
+** @RestLiResponseException@ - if the application throws an exception the server framework will convert it into a non-200 response
+** @TimeoutException@ - if an application error prevents the server from sending a response in a timely manner
 * Server Framework (outbound)
-** @RestLiResponseException@ \- if an error occurs within the framework, resulting in a non-200 response
-** @TimeoutException@ \- if an error prevents the server from sending a response
+** @RestLiResponseException@ - if an error occurs within the framework, resulting in a non-200 response
+** @TimeoutException@ - if an error prevents the server from sending a response
 * Network Transport (inbound)
-** @TimeoutException@ \- if a network failure prevents the response from reaching the client
+** @TimeoutException@ - if a network failure prevents the response from reaching the client
 * Client Framework (inbound)
-** @RestLiDecodingException@ \- if the client framework cannot decode the response document
-** @RemoteInvocationException@ \- if an error occurs within the client framework while processing the response.
+** @RestLiDecodingException@ - if the client framework cannot decode the response document
+** @RemoteInvocationException@ - if an error occurs within the client framework while processing the response.
 
 h3. ParSeq integrated client
 
@@ -1101,9 +1101,9 @@ As described above, the Rest.li client framework includes a code-generation tool
 The code generator is available as part of the restli-tools JAR, as @com.linkedin.restli.tools.clientgen.RestRequestBuilderGenerator@.  The generator is invoked by providing an output directory and a list of input IDL files as command-line arguments.
 
 In addition, the generator recognizes the following system properties:
-* @generator.rest.generate.datatemplates@ \- boolean property indicating whether the generator should generate Java RecordTemplate classes for the .pdsc schemas referenced by the IDL file.
-* @generator.default.package@ \- the default package name for generated classes
-* @generator.resolver.path@ \- a colon-separated list of filesystem paths to search when resolving references to named schemas.  See "Data Template Generator": for more details.
+* @generator.rest.generate.datatemplates@ - boolean property indicating whether the generator should generate Java RecordTemplate classes for the .pdsc schemas referenced by the IDL file.
+* @generator.default.package@ - the default package name for generated classes
+* @generator.resolver.path@ - a colon-separated list of filesystem paths to search when resolving references to named schemas.  See "Data Template Generator": for more details.
 
 The Rest.li client code generator is integrated as part of the @li-pegasus2@ gradle plugin.
 
