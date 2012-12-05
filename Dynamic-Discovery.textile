@@ -89,7 +89,7 @@ On the server side:
 # All the "listeners" for "widget server" *service* will be notified (these are all the clients for example widget front-end) and since the load balancer client side has the load balancing strategy. The client will determine which machine gets the new request.
 
 On the client side:
-# A request come to @http://example.com/widget/1@
+# A request comes to @http://example.com/widget/1@
 # The HTTP load balancer knows that /widget/ is redirected to widget service (this is not D2 load balancer)
 # One of the machine in widget front-end gets the request and process it.
 # Since there's D2 client code in every war and the D2 client code is connected to D2 zookeeper, the client code knows how to load balance the request and choose the machine for each service needed to construct the returned data.
