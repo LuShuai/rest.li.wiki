@@ -26,4 +26,4 @@ h1. Documentation
 ** "Client":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-Client
 ** Tools
 *** "IDL generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-IDLGeneratorTool
-*** "Builder code generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool
+*** "Client binding generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool
