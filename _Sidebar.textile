@@ -12,6 +12,9 @@
 *** "Finders":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-FINDER
 *** "Actions":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ACTION
 ** "Client":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-Client
+** "Projections":https://github.com/linkedin/pegasus/wiki/Projections
 ** Tools
 *** "IDL generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-IDLGeneratorTool
 *** "Client binding generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool
+* FAQs
+** "Data FAQ":https://github.com/linkedin/pegasus/wiki/Data-FAQ
