@@ -1,12 +1,19 @@
 h1. Home
 
-h1. What is Pegasus
+h1. What is Pegasus?
 
-TODO
+Pegasus is a REST+JSON framework for building robust, scalable service architectures using dynamic discovery and simple asynchronous type-checked APIs.
 
-h1. Why Pegasus
+Pegasus fills a niche for building RESTful service architectures at scale, offering a developer workflow for defining data and REST APIs that promotes uniform interfaces, consistent data modeling, type-safety, and compatibility checked API evolution.
 
-TODO
+h1. Design Principles
+* Promote uniform interfaces through consistent data modeling and REST conventions
+* Seamlessly integrate a JSON serializable data layer including a data schema language and generated language bindings
+* Provide published interface definitions, generated from server code
+* Make calling services dead simple with generated type-safe client bindings
+* Versioning with automated compatibility checking
+* Simple asynchronous API
+* Dynamic discovery with load balancing
 
 h1. Quickstart Guides and Examples
 
