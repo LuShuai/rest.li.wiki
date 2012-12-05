@@ -8,7 +8,7 @@ h2. Development Flow
 
 The major steps in using the Rest.li framework are illustrated below:
 
-!https://github.com/linkedin/pegasus/wiki/RestLiDeveloperWorkflow.png(Rest.li Developer Workflow)!
+!https://github.com/linkedin/pegasus/wiki/dev-workflow.png(Rest.li Developer Workflow)!
 
 
 The top of the diagram illustrates the use of "Pegasus Data Schemas":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates to define RecordTemplate classes used on both the client and server to represent entity data.
