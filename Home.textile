@@ -11,14 +11,11 @@ h1. Documentation
 * "Data Schema and Templates":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates
 * "Rest.li":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide
 ** "Server":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-Server
-*** Records
 *** "Resources":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-WritingResources
-**** "Resource Types":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ResourceTypes
-**** Basic Functions: "Create":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-CREATE , "Get":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-GET , "Update":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-UPDATE , "Delete":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-DELETE
-**** Other Functions: "Finders":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-FINDER , "Actions":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ACTION
+*** "Resource Types":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ResourceTypes
+*** Base Operations: "Create":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-CREATE , "Get":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-GET , "Update":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-UPDATE , "Delete":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-DELETE
+*** Other Functions: "Finders":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-FINDER , "Actions":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ACTION
 ** "Client":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-Client
-*** Requests
-*** Responses
 ** Tools
 *** "IDL generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-IDLGeneratorTool
 *** "Builder code generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool
