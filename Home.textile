@@ -2,7 +2,7 @@ h1. Home
 
 h1. What is Pegasus?
 
-Pegasus is a REST+JSON framework for building robust, scalable service architectures using dynamic discovery and simple asynchronous type-checked APIs.
+Pegasus is a REST+JSON framework for building robust, scalable service architectures using dynamic discovery and simple asynchronous APIs.
 
 Pegasus fills a niche for building RESTful service architectures at scale, offering a developer workflow for defining data and REST APIs that promotes uniform interfaces, consistent data modeling, type-safety, and compatibility checked API evolution.
 
