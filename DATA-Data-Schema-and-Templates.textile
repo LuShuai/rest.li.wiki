@@ -650,7 +650,7 @@ The wrapped schema types are types whose Java type-safe bindings are not the sam
 * record and error
 * union
 
-@Enum@ is an unwrapped type even though its Java type-safe binding is not the same as its storage type in the Data layer. This is because enum conversations are done through coercing to and from @java.lang.String@&nbsp;s implemented by the Data Template layer. This is similar to coercing between different numeric types also implemented by the Data Template layer.
+@Enum@ is an unwrapped type even though its Java type-safe binding is not the same as its storage type in the Data layer. This is because enum conversions are done through coercing to and from @java.lang.String@&nbsp;s implemented by the Data Template layer. This is similar to coercing between different numeric types also implemented by the Data Template layer.
 
 The following table shows the relationships among types defined in the data schema, types stored and managed by the Data layer, and the types of the Java binding in the Data Template layer.
 
@@ -674,7 +674,7 @@ The following table shows the relationships among types defined in the data sche
 (2) Depending on the method, un-boxed types will be preferred to boxed types if applicable and the input or output arguments can never be null.
 (3) When a JSON object is deserialized, the actual schema type is not known for bytes and fixed. Values of bytes and fixed types are stored as strings as serialized representation is a string. However, *ByteString* is an equally valid Java type for these schema types.
 
-Note: The Data Template layer conceptually serves the same functions as ContentModel's in Janus.
+Note: The Data Template layer conceptually serves the same function as ContentModels in Janus.
 
 h1. Java Binding
 
@@ -1145,7 +1145,7 @@ public class Foo extends RecordTemplate
 
 h2. Custom Java Class Binding for Primitive Types
 
-A typeref is can also be used to define a custom Java class binding for primitive types. The primary intended use is to provide a more developer friendly experience by having the framework perform conversions from primitive type to a more friendly Java class that can implement methods for manipulating the underlying primitive data. Custom Java class binding also provides additional type-safety by allowing typeref's of the same primitive type to be bound to to different custom Java classes. This enables compile time type-checking to disambiguate the two typeref's, e.g. a Urn typeref to a string can be bound to a different Java class than a FileName typeref to a string.
+A typeref can also be used to define a custom Java class binding for a primitive type. The primary intended use is to provide a more developer friendly experience by having the framework perform conversions from primitive type to a more friendly Java class that can implement methods for manipulating the underlying primitive data. Custom Java class binding also provides additional type-safety by allowing typerefs of the same primitive type to be bound to different custom Java classes. This enables compile time type-checking to disambiguate typeref's, e.g. a Urn typeref to a string can be bound to a different Java class than a FileName typeref to a string.
 
 When a typeref has a custom Java binding, the generated Java data templates that reference this type will accept and return parameters of the custom Java class instead of standard Java class for the primitive type. The value stored in the underlying DataMap or DataList will always be of the corresponding primitive Java type (not the custom Java type.)
 
@@ -1245,7 +1245,7 @@ public class CustomPoint
 
 h2. Fields class
 
-The code generator also generates a *Fields* class within the generated class for the certain complex types. The primary use case for the *Fields* class is to provide a type-safe way to refer or identify a field within a record or a member of a union. The *Fields* class of a record is accessed through the generated *fields()* method of the generated class for a record. Only record types have the generated *fields()* method.
+The code generator also generates a *Fields* class within the generated class for certain complex types. The primary use case for the *Fields* class is to provide a type-safe way to refer or identify a field within a record or a member of a union. The *Fields* class of a record is accessed through the generated *fields()* method of the generated class for a record. Only record types have the generated *fields()* method.
 
 
 If there are nested complex types, a path to a particular nested field may be obtained by chaining method invocations on *Fields* classes along the path to the field, e.g. *Foo.fields().barField().bazField()*. The path may be used to specify the nested fields to return from a resource request, i.e. deep projection.
@@ -1264,7 +1264,7 @@ Versions older than 0.15: The code generator generates a field enum class within
 
 h2. Clone method
 
-For the classes that wraps *DataMap* or *DataList*, their clone method will clone the underlying *DataMap* or *DataList* and then create and return a new *DataTemplate* of the same class to wrap the clone. This clone operation performs a shallow copy.
+For the classes that wrap *DataMap* or *DataList*, their clone method will clone the underlying *DataMap* or *DataList* and then create and return a new *DataTemplate* of the same class to wrap the clone. This clone operation performs a shallow copy.
 
 h2. Escaping for Reserved Words
 
