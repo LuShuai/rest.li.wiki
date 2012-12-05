@@ -162,8 +162,8 @@ h4. Degrader
 The load balancer strategy that attempts to do degradation is the DegraderLoadBalancerStrategy. Here are some facts about the degrader strategy:
 
 * Each node in a cluster (TrackerClient) has an associated CallTracker and Degrader.
-* The CallTracker tracks things like latency, number of exceptions, number of calls, etc for a given URI endpoint in the cluster. For more information about CallTracker, see the code in network's util project.
-* The Degrader uses the CallTracker to try and figure out whether to drop traffic, how much traffic to drop, the health of the node, etc. This is boiled down to a "drop rate" score between 0 and 1. For more information on the Degrader, see the code in network's container project.
+* The CallTracker tracks things like latency, number of exceptions, number of calls, etc for a given URI endpoint in the cluster. 
+* The Degrader uses the CallTracker to try and figure out whether to drop traffic, how much traffic to drop, the health of the node, etc. This is boiled down to a "drop rate" score between 0 and 1. 
 * DegraderLoadBalancerStrategy takes a maximum cluster latency when it is constructed.
 * If the cluster's average latency per node is less than the max cluster latency, all calls will go through. The probability of selecting a node in the cluster will depend on its computed drop rate (nodes with lower drop rates will be weighted higher), but no messages will be dropped.
 * If the cluster's average latency per node is greater than the max cluster latency, the balancer will begin allowing the nodes to drop traffic (using the degrader's checkDrop method).
