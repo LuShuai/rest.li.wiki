@@ -52,8 +52,8 @@ The software load balancer takes a cluster of machines for a specific service, a
 
 h3. Terminology
 
-*Cluster*: A set of machines that can perform identical task. Example: machine #1, #2, #3, #4 all are running profile services. Thus these machines are in one cluster.
-*Service*: Name for a particular resource. For example news-bps service has multiple resources like news-articles, industry-topics, etc. Each of these resources are called "service"
+*Cluster*: A set of machines that can perform identical task. Example: machine #1, #2, #3, #4 all are running services. Thus these machines are in one cluster.
+*Service*: Name for a particular resource. For example a service may have multiple resources. Each of these resources are called "service"
 *URI*: the resource identifier. Example:&nbsp;"http://hostname:port/bla/bla/bla/my-service/widget/1":http://ela4-app1302.linkedin.corp:5509/bla/bla/bla/my-service/widget/1
 
 
