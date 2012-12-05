@@ -594,7 +594,7 @@ This mode includes allowed input types and associated validation and coercion's 
 | boolean <br /> | @java.lang.Boolean@ <br /> | @java.lang.String | if value is a @String@, its value must be either @"true"@ or @"false"@ ignoring case, else it has to be a @Boolean@ (see NORMAL.) <br /> | <pre><code>if ("true".equalsIgnoreCase(value))
     return Boolean.TRUE;
 else if ("false".equalsIgnoreCase(value))
-    return Boolean.FALSE; <br />
+    return Boolean.FALSE;
 else 
      // invalid string representation
      // of boolean </code></pre>|
