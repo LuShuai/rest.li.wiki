@@ -380,7 +380,7 @@ object if value is not null, only one name/value pair in the object, with the na
 
 h1. How Data is Represented in Memory
 
-There are three architectural layers that defines how data is stored in-memory and the API's used to access this data.
+There are three architectural layers that define how data is stored in-memory and provide the API's used to access this data.
 
 * The first layer is the Data layer. This is the storage layer and is totally generic, i.e. not schema aware.
 * The second layer is the Data Schema layer. This layer provides the in-memory representation of the data schema.
@@ -388,12 +388,12 @@ There are three architectural layers that defines how data is stored in-memory a
 
 h2. The Data Layer
 
-At the conceptual level, the Data layer provides generic in-memory representation of JSON object and arrays. A @DataMap@ and a @DataList@ provide the in-memory representation of a JSON object and a JSON array respectively. These DataMaps and DataLists are the primary in-memory data structures that store and manage data belonging to instances of complex schema types. This layer allows data to be serialized and de-serialized into in-memory representations without requiring the schema to be known. In fact, the Data layer is not aware of schemas and do not require a schema to access the underlying data.
+At the conceptual level, the Data layer provides generic in-memory representations of JSON objects and arrays. A @DataMap@ and a @DataList@ provide the in-memory representation of a JSON object and a JSON array respectively. These DataMaps and DataLists are the primary in-memory data structures that store and manage data belonging to instances of complex schema types. This layer allows data to be serialized and de-serialized into in-memory representations without requiring the schema to be known. In fact, the Data layer is not aware of schemas and do not require a schema to access the underlying data.
 
 The main motivations behind the Data layer are:
 * To allow generic access to the underlying data for building generic assembly and query engines. These engines need a generic data representation to data access. Furthermore, they may need to construct new instances from dynamically executed expressions, such as joins and projections. The schema of these instances depend on the expression executed, and could not be known in advance. (Notes: This similar to what ContentMap facilitates in Janus.)
-* To facilitate schema evolution. It enables "use what you know and pass on what you don't". It allows new fields to be added and passed through intermediate nodes in the service graph without requiring these nodes to also have their schemas updated to include these new fields.
-* To permit same Java Virtual Machine service calls to be optimized by avoiding serialization.
+* To facilitate schema evolution. The Data layer enables "use what you know and pass on what you don't". It allows new fields to be added and passed through intermediate nodes in the service graph without requiring these nodes to also have their schemas updated to include these new fields.
+* To permit some Java Virtual Machine service calls to be optimized by avoiding serialization.
 
 h3. Constraints
 
@@ -407,7 +407,7 @@ The Data layer implements the following constraints.
 
 h3. Additional Features
 
-The Data layer provides the following additional features (above and beyond what Java library provides.)
+The Data layer provides the following additional features (above and beyond what the Java library provides.)
 
 * A @DataMap@ and @DataList@ may be made read-only. Once it is read-only, mutations will no longer be allowed and will throw @java.lang.UnsupportedOperationException@. There is no way to revert a read-only instance to read-write.
 * Access instrumentation. See @com.linkedin.data.Instrumentable@ for details.
@@ -519,7 +519,7 @@ The following table shows the mapping of schema types to Data Schema classes.
 
 h2. Data to Schema Validation
 
-The @ValidateDataAgainstSchema@ class provides methods for validating of Data layer instances with a Data Schema. The @ValidationOption@ class is used to specify how validation should be performed and how to fix-up the input Data layer objects to conform to the schema. There are two independently configuration options:
+The @ValidateDataAgainstSchema@ class provides methods for validating Data layer instances with a Data Schema. The @ValidationOption@ class is used to specify how validation should be performed and how to fix-up the input Data layer objects to conform to the schema. There are two independently configuration options:
 * @RequiredMode@ option indicates how required fields should be handled during validation.
 * @CoercionMode@ option indicates how to coerce Data layer objects to the Java type corresponding to their schema type.
 
@@ -551,9 +551,9 @@ Whether an how coercion is performed is specified by @CoercionMode@. The availab
 * @OFF@
 No coercion is performed.
 * @NORMAL@
-Numeric types are coerced to the schema's corresponding Java numeric type. Avro-encoded binary string are coerced to ByteString if the schema type is bytes or fixed.
+Numeric types are coerced to the schema's corresponding Java numeric type. Avro-encoded binary strings are coerced to ByteString if the schema type is bytes or fixed.
 * @STRING_TO_PRIMITIVE@
-Includes all the coercions performed by @NORMAL@. In addition, also coerces string representation of numbers to schema's corresponding numeric type, and string representation of booleans ("true" or "false" case-insenstive) to @Boolean@.
+Includes all the coercions performed by @NORMAL@. In addition, also coerces string representations of numbers to the schema's corresponding numeric type, and string representation of booleans ("true" or "false" case-insenstive) to @Boolean@.
 
 h4. @NORMAL@ Coercion Mode
 
