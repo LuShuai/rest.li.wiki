@@ -81,20 +81,20 @@ h3. Load Balancer Flow
 
 !https://github.com/linkedin/pegasus/wiki/Load%20Balancer%20Flow.png!
 
-Here is an example of the code flow when a request comes in. For the sake of this example, we'll use profile service. Let's also say that in order to get the data for profile resource, we need to contact 3 different services: Profile Backend, Member2 Backend, and signal backend.
+Here is an example of the code flow when a request comes in. For the sake of this example, we'll a fictional widget service. Let's also say that in order to get the data for a widget resource, we need to contact 3 different services: WidgetX, WidgetY, and WidgetZ backend.
 
 On the server side:
-# When a machine joins a *cluster*, let's say we add a new machine to Profile Server Cluster. Let's say that is machine number #24. Then discovery server code in machine #24 will "announce" to D2 zookeeper that there is another machine joining the profile server cluster.
+# When a machine joins a *cluster*, let's say we add a new machine to Widget Server Cluster. Let's say that is machine number #24. Then discovery server code in machine #24 will "announce" to D2 zookeeper that there is another machine joining the widget server cluster.
 # It will tell the machine #24 *URI* to the zookeeper.
-# All the "listeners" for "profile server" *service* will be notified (these are all the clients for example profile-tomcat) and since the load balancer client side has the load balancing strategy. The client will determine which machine gets the new request.
+# All the "listeners" for "widget server" *service* will be notified (these are all the clients for example widget front-end) and since the load balancer client side has the load balancing strategy. The client will determine which machine gets the new request.
 
 On the client side:
 # A request come to @http://example.com/widget/1@
 # The HTTP load balancer knows that /widget/ is redirected to widget service (this is not D2 load balancer)
-# One of the machine in profile tomcat gets the request and process it.
+# One of the machine in widget front-end gets the request and process it.
 # Since there's D2 client code in every war and the D2 client code is connected to D2 zookeeper, the client code knows how to load balance the request and choose the machine for each service needed to construct the returned data.
-# In this case we assume that profile tomcat need resource from Profile Backend, Member2 backend and Signal backend. So the D2 client code in profile tomcat is listening to these 3 services in zookeeper.
-# In the example, the D2 client code in Profile tomcat chooses machine #14 for profile backend, machine #5 for member2 and machine #33 for signal backend.
+# In this case we assume that widget front-end needs a resource from WidgetX, WidgetY and WidgetZ backend. So the D2 client code in widget front-end is listening to these 3 services in zookeeper.
+# In the example, the D2 client code in widget front-end chooses machine #14 for WidgetX backend, machine #5 for WidgetY and machine #33 for WidgetZ backend.
 # Then the requests get dispersed to each corresponding machine.
 
 h3. Properties
@@ -224,5 +224,4 @@ To add a re-enable a ZooKeeper toggling store using lb-tool.sh, issue a command 
 </code></pre>
 
 This command will scan localhost for all java processes that are running a JMX server. For each java process with a JMX server, it will connect, and scan the com.linkedi.d2 namespace for *TogglingStore beans. The command will issue setEnabled(true) method call on any toggling store bean that it finds.
-
 
