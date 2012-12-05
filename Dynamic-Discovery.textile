@@ -85,8 +85,8 @@ Here is an example of the code flow when a request comes in. For the sake of thi
 
 On the server side:
 # When a machine joins a *cluster*, let's say we add a new machine to Widget Server Cluster. Let's say that is machine number #24. Then discovery server code in machine #24 will "announce" to D2 zookeeper that there is another machine joining the widget server cluster.
-# It will tell the machine #24 *URI* to the zookeeper.
-# All the "listeners" for "widget server" *service* will be notified (these are all the clients for example widget front-end) and since the load balancer client side has the load balancing strategy. The client will determine which machine gets the new request.
+# It will tell zookeeper about the machine #24 *URI*.
+# All the "listeners" for "widget server" *service* will be notified (these are all the clients for example widget front-end) and since the load balancer client side has the load balancing strategy, the client will determine which machine gets the new request.
 
 On the client side:
 # A request comes to @http://example.com/widget/1@
