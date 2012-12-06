@@ -662,8 +662,6 @@ As there are currently no asynchronous templates, all asynchronous methods must 
 
 The Rest.li server will automatically start any @Task@ that is returned by a @Task@-based method by running it through a ParSeq engine. Also, @Promise@-based methods are guaranteed to be run through a @Task@ in the ParSeq engine, including those that do not explicitly take a ParSeq @Context@. @Callback@-based methods do not receive special treatment.
 
-The ParSeq engine is provided to Rest.li by container versions 3.0.57 and later. Consequently, @Promise@ and @Task@ based methods will not work with older container versions.
-
 h2. On-line Documentation
 
 Rest.li has built in an on-line documentation generator that dynamically generates resource IDL and pdsc schemas hosted in the server. The documentation is available in both HTML and JSON formats, and there are 3 approaches to access the documentation:
