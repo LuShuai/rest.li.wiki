@@ -621,12 +621,8 @@ The most broadly used dependency injection mechanism is based on mapping JSR-330
 Resource classes may annotate fields with @@Inject@ or @@Named@.  If only @@Inject@ is specified, the field will be bound to a bean from the Spring ApplicationContext based on the type of the field.  If @@Named@ is used, the field will be bound to a bean with the same name.  All beans must be in the root Spring context.
 
 h3. Asynchronous resources
-{note:title=Experimental feature}
-The asynchronous resource API was added in pegasus 1.20 and is subject to change. This feature requires container version 3.0.57.
-{note}
 
-
-Rest.li allows resources to return results asynchronously through a @"Promise":ENGS:ParSeq Users Guide@, @"Task":ENGS:ParSeq Users Guide@, or @Callback@. For example, a getter can be declared in any of the following ways:
+Rest.li allows resources to return results asynchronously through a "ParSeq":https://github.com/linkedin/parseq/wiki @Promise@, @Task@, or @Callback@. For example, a getter can be declared in any of the following ways:
 <pre><code>
 @RestMethod.Get
 public Promise<Greeting> get(Long key)
