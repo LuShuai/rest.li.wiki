@@ -589,7 +589,7 @@ This mode includes allowed input types and associated validation and coercion's 
 | long <br /> | @java.lang.Long@ <br /> | @java.lang.String@ | If value is a @String@, it must be acceptable to @BigDecimal(String val)@, else it has to be a @Number@ (see NORMAL.) | @(new BigDecimal(value)).longValue()@ |
 | float <br /> | @java.lang.Float@ <br /> | @java.lang.String@ | If value is a @String@, it must be acceptable to @BigDecimal(String val)@, else it has to be a @Number@ (see NORMAL.) <br /> | @(new BigDecimal(value)).floatValue()@ |
 | double <br /> | @java.lang.Double@ <br /> | @java.lang.String@ | If value is a @String@, it must be acceptable to @BigDecimal(String val)@, else it has to be a @Number@ (see NORMAL.) <br /> | @(new BigDecimal(value)).doubleValue()@ |
-| boolean <br /> | @java.lang.Boolean@ <br /> | @java.lang.String | if value is a @String@, its value must be either @"true"@ or @"false"@ ignoring case, else it has to be a @Boolean@ (see NORMAL.) <br /> | <pre><code>if ("true".equalsIgnoreCase(value))
+| boolean <br /> | @java.lang.Boolean@ <br /> | @java.lang.String@ | if value is a @String@, its value must be either @"true"@ or @"false"@ ignoring case, else it has to be a @Boolean@ (see NORMAL.) <br /> | <pre><code>if ("true".equalsIgnoreCase(value))
     return Boolean.TRUE;
 else if ("false".equalsIgnoreCase(value))
     return Boolean.FALSE;
