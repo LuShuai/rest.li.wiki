@@ -344,11 +344,9 @@ A @dataTemplate.gradle@ script is available in the @build_script/" directory of 
 apply from: "${buildScriptDirPath}/dataTemplate.gradle"
 </code></pre>
 
-and put the @.pdsc@ files in a directory structure of the form: 'src/<sourceset>/pegasus', where typically it would be src/main/pegasus. The plugin is set to trigger on this sort of directory structure and have the files laid out like a java source tree, ie if the namespace of my foo schema is "com.linkedin.foo.rest.api", the file would be located at src/main/pegasus/com/linkedin/foo/rest/api/Foo.pdsc. See janus-rest-api submodule in the frameworks multi-product for an example. There is also an example in the pegasus branch. This plugin will generate the required Java classes before the compileJava task, so that other classes can refer to it.
+and put the @.pdsc@ files in a directory structure of the form: 'src/<sourceset>/pegasus', where typically it would be src/main/pegasus. The plugin is set to trigger on this sort of directory structure and have the files laid out like a java source tree, ie if the namespace of my foo schema is "com.linkedin.foo.rest.api", the file would be located at src/main/pegasus/com/linkedin/foo/rest/api/Foo.pdsc. See @restli-example-api/build.gradle@ in the pegasus codebase for an example. This script will generate the required Java classes before the compileJava task, so that other classes can refer to it.
 
 Note: this will only generate the data templates, but that further steps will be needed to generate the rest.li IDL and the clientModel.
-
-h3. Running the Code Generator with Ant/bldshared
 
 h1. How Data is Serialized for Transport
 
