@@ -688,18 +688,10 @@ The JSON format is structured as following:
 
 When accessing the JSON format of data schema, the @resources@ key exists but the value is always empty.
 
-h4. Version requirement
-
-The on-line documentation feature is formally introduced in Pegasus 1.5.1 as @restli-docgen@. @container@ integrates @restli-docgen@ as default in version 3.2.4. @network@ is upgraded to use @container@ 3.2.9 in revision 501314. If you experience HTTP 404, routing exception or bad key format, make sure the war has been built afresh.
-
 h4. Initialize on-line documentation generator
-
-To initialize the on-line documentation generator, two properties are used. Both of them are passed through the @RestLiConfig@ class. The container multiproduct wires appropriate values of the properties in both Spring component (@pegasus-restli-server-cmpt@) and offspring factory (@pegasus-restli-server-factory@). Therefore, you could skip the rest of the section if you use container.
 
 * @documentationRequestHandler@: instance of @RestLiDocumentationRequestHandler@ class, default to null. Specify which implementation of documentation generator is used in the server. If null, the on-line documentation feature is disabled.
 * @serverNodeUri@: URI prefix of the server without trailing slash, default to empty string (""). The URI prefix is mainly used in the HTML documents by @DefaultDocumentationRequestHandler@ to properly generate links. Usually this should be an absolute path.
-
-In container, @serverNodeUri@ is assigned as @com.linkedin.rest.li.server.node.uri@, which is the same value as the @node.uri@ property of @pegasus-d2-server-cmpt@.
 
 <a id="RestspecIDL"></a>
 
