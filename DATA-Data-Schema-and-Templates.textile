@@ -337,11 +337,11 @@ h3. Running the Code Generator from Command Line
 
 h3. Running the Code Generator with Gradle
 
-The Code Generator has been integrated into Multiproduct branches through the use of a gradle plugin. To use this plugin, you need to do is add this to your @build.gradle@ file:
+A @dataTemplate.gradle@ script is available in the @build_script/" directory of pegasus. To use it, add the script to your project, then add this to your @build.gradle@ file:
 
 
 <pre><code>
-apply plugin: "li-pegasus"
+apply from: "${buildScriptDirPath}/dataTemplate.gradle"
 </code></pre>
 
 and put the @.pdsc@ files in a directory structure of the form: 'src/<sourceset>/pegasus', where typically it would be src/main/pegasus. The plugin is set to trigger on this sort of directory structure and have the files laid out like a java source tree, ie if the namespace of my foo schema is "com.linkedin.foo.rest.api", the file would be located at src/main/pegasus/com/linkedin/foo/rest/api/Foo.pdsc. See janus-rest-api submodule in the frameworks multi-product for an example. There is also an example in the pegasus branch. This plugin will generate the required Java classes before the compileJava task, so that other classes can refer to it.
