@@ -604,7 +604,11 @@ $ curl "http://localhost:1338/greetings?q=search&start=4&count=2"
     "elements": [ ... ],
     "paging": {
         "count": 2,
-        "links": [^lifw-network.tar],
+        "links": [
+          "href": "/greetings?count=10&start=10&q=search",
+          "rel": "next",
+          "type": "application/json"
+        ],
         "start": 4
     }
 }
@@ -728,10 +732,6 @@ h2. IDL Generator Tool
 The IDL generator is used to create the language-independent interface description (IDL) from Rest.li resource implementations (annotated java code).
 
 The IDL generator is available as part of the restli-tools JAR, as the @com.linkedin.restli.tools.idlgen.RestLiResourceModelExporterCmdLineApp@ class.
-
-The IDL generator is integrated into the @li-pegasus2@ gradle plug-in for multiproducts, and the ant @bldshared@ infrastructure for network.
-
-In network, the convention is to have an ant target named "codegen-restli-idl" in the *-impl/build.xml file.
 
 <a id="Client"></a>
 
