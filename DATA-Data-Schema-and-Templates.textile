@@ -602,7 +602,7 @@ else
 
 h3. ValidationResult
 
-The result of validation is returned through an instance of the *ValidationResult* class. This class has the following methods:
+The result of validation is returned through an instance of the @ValidationResult@ class. This class has the following methods:
 
 |_. Method |_. Description <br /> |
 | @boolean hasFix()@ <br /> | Whether any fix-ups (i.e., modification or replacement of input Data layer objects) have been proposed. Fixes may be proposed but not applied because fixes cannot be applied to read-only complex objects. <br /> |
@@ -767,7 +767,7 @@ package a.b.c.d;
 public class Bar extends UnionTemplate {
   ...
 }
-</code></pre>{color:#ff0000}To avoid generating duplicate classes for the duplicate declarations of unions, it is a good practice to declare unions with a typeref when the same union type is used more than once.{color}<br /> |
+</code></pre>To avoid generating duplicate classes for the duplicate declarations of unions, it is a good practice to declare unions with a typeref when the same union type is used more than once.<br /> |
 | maps and arrays of unions <br /> | Package name is the namespace of the union. <br />
 The generated class will be declared in the same outer class (for unions without typeref) or same package (form unions with typeref) as the generated class for the union. <br />
 Class name is computed by appending "Map" or "Array" to the name of the generated class for the union. <br />
@@ -1059,32 +1059,32 @@ public class Foo extends RecordTemplate
 
 h2. Error Type
 
-Error types are specialized record types. The code generator generates a class that extends *com.linkedin.data.template.ExceptionTemplate*. The generated class has the same methods as a generated class for a record with the same fields. Unlike *RecordTemplate* instances, *ExceptionTemplate* instances can be thrown and caught. *ExceptionTemplate* extends *java.lang.Exception*.
+Error types are specialized record types. The code generator generates a class that extends @com.linkedin.data.template.ExceptionTemplate@. The generated class has the same methods as a generated class for a record with the same fields. Unlike @RecordTemplate@ instances, @ExceptionTemplate@ instances can be thrown and caught. @ExceptionTemplate@ extends @java.lang.Exception@.
 
 h2. Union Type
 
-The code generator generates a class that extends *com.linkedin.data.template.UnionTemplate*. This class provides the following methods:
+The code generator generates a class that extends @com.linkedin.data.template.UnionTemplate@. This class provides the following methods:
 
 |_. Method <br /> |_. Implemented by <br /> |_. Description <br /> |
 | _Constructor_() <br /> | Generated class <br /> | Construct a union with null as it value. An instance with null as its value cannot be assigned another value. <br /> |
-| _Constructor_(DataMap map) <br /> | Generated class | If the argument is null or *Data.NULL*, then construct a union with a null value. <br />
-If the argument is not null, then construct a union whose value is provided by the *DataMap*. Method invocations on the *UnionTemplate* translates to accesses to the underlying *DataMap*. <br />
+| _Constructor_(DataMap map) <br /> | Generated class | If the argument is null or @Data.NULL@, then construct a union with a null value. <br />
+If the argument is not null, then construct a union whose value is provided by the @DataMap@. Method invocations on the @UnionTemplate@ translates to accesses to the underlying @DataMap@. <br />
 An instance with null as its value cannot be assigned another value. <br />
 An instance that has a non-null value cannot be later assigned a null value. <br />
-Note: This limitation is because the underlying data types that back the union for null verus non-null values are different. For non-null values, the underlying data type is a *DataMap*. For null values, the underlying data type is a string. <br /> |
-| UnionDataSchema schema() <br /> | Generated class | Returns the *DataSchema* of the instance. The members of the union can be obtained from this schema. <br /> |
-| DataScheme memberType() <br /> | Base class <br /> | Returns *DataSchemaConstants.NULL_TYPE* if the union has a null value, else return the schema for the value. <br />
-If the schema cannot be determined, then throw *TemplateOutputCastException*. The schema cannot be determined if the content of the underlying *DataMap* cannot be resolved to a known member type of the union schema. See serialization format for details. This exception is thrown if the *DataMap* has more than one entry and the key of the only entry does not identify one of the member types of the union. <br /> |
-| boolean memberIs(String key) <br /> | Base class <br /> | Returns whether the union member key of the current value is equal the specified key. The type of the current value is identified by the specified key if the underlying *DataMap* has a single entry and the entry's key equals the specified key. <br /> |
-| boolean isNull() <br /> | Base class <br /> | Returns whether the value of the union is null. <br /> |
-| Object data() <br /> | Base class | Returns *Data.NULL* if the union has a null value, else return the underlying *DataMap* fronted by the instance. <br /> |
-| String toString() <br /> | Base class | Equivalent to *data().toString()*. <br /> |
+Note: This limitation is because the underlying data types that back the union for null verus non-null values are different. For non-null values, the underlying data type is a @DataMap@. For null values, the underlying data type is a string. <br /> |
+| @UnionDataSchema schema()@ <br /> | Generated class | Returns the @DataSchema@ of the instance. The members of the union can be obtained from this schema. <br /> |
+| @DataScheme memberType()@ <br /> | Base class <br /> | Returns @DataSchemaConstants.NULL_TYPE@ if the union has a null value, else return the schema for the value. <br />
+If the schema cannot be determined, then throw @TemplateOutputCastException@. The schema cannot be determined if the content of the underlying @DataMap@ cannot be resolved to a known member type of the union schema. See serialization format for details. This exception is thrown if the @DataMap@ has more than one entry and the key of the only entry does not identify one of the member types of the union. <br /> |
+| @boolean memberIs(String key)@ <br /> | Base class <br /> | Returns whether the union member key of the current value is equal the specified key. The type of the current value is identified by the specified key if the underlying @DataMap@ has a single entry and the entry's key equals the specified key. <br /> |
+| @boolean isNull()@ <br /> | Base class <br /> | Returns whether the value of the union is null. <br /> |
+| @Object data()@ <br /> | Base class | Returns @Data.NULL@ if the union has a null value, else return the underlying @DataMap@ fronted by the instance. <br /> |
+| @String toString()@ <br /> | Base class | Equivalent to @data().toString()@. <br /> |
 
 The code generator generates the following methods in the generated class for each member type of the union. In the following table, _MemberName_ is the name derived from the (non-fully qualified) name of the member type with the first character capitalized.
 
 |_. Method |_. Description <br /> |
 | boolean is<em>MemberName</em>() <br /> | Returns whether the value of the union is of the member type used to derive _MemberName_. <br /> |
-| _T_ get<em>MemberName</em>() <br /> | Returns the value of the union if its type matches the type used to derive _MemberName. *T*_ is Java type of the value. If the current value is not of this type, then throw *TemplateOutputCastException*. <br /> |
+| _T_ get<em>MemberName</em>() <br /> | Returns the value of the union if its type matches the type used to derive _MemberName_. @T@ is Java type of the value. If the current value is not of this type, then throw @TemplateOutputCastException@. <br /> |
 | _void_ set<em>MemberName</em>(<em>T</em> value) <br /> | Sets the specified value into the union. <br /> |
 
 
@@ -1154,7 +1154,7 @@ A custom Java class binding is declared by:
 A custom class must meet the following requirements:
 
 # Instances of the custom class must be immutable.
-# A coercer must be defined that can coerce the primitive Java class of the type to the custom Java class of the type, in both the input and output directions. The coercer implements the *DirectCoercer* interface.
+# A coercer must be defined that can coerce the primitive Java class of the type to the custom Java class of the type, in both the input and output directions. The coercer implements the @DirectCoercer@ interface.
 # An instance of the coercer must be registered with the data template framework.
 
 <pre><code>
@@ -1241,26 +1241,26 @@ public class CustomPoint
 
 h2. Fields class
 
-The code generator also generates a *Fields* class within the generated class for certain complex types. The primary use case for the *Fields* class is to provide a type-safe way to refer or identify a field within a record or a member of a union. The *Fields* class of a record is accessed through the generated *fields()* method of the generated class for a record. Only record types have the generated *fields()* method.
+The code generator also generates a @Fields@ class within the generated class for certain complex types. The primary use case for the @Fields@ class is to provide a type-safe way to refer or identify a field within a record or a member of a union. The @Fields@ class of a record is accessed through the generated @fields()@ method of the generated class for a record. Only record types have the generated @fields()@ method.
 
 
-If there are nested complex types, a path to a particular nested field may be obtained by chaining method invocations on *Fields* classes along the path to the field, e.g. *Foo.fields().barField().bazField()*. The path may be used to specify the nested fields to return from a resource request, i.e. deep projection.
+If there are nested complex types, a path to a particular nested field may be obtained by chaining method invocations on @Fields@ classes along the path to the field, e.g. @Foo.fields().barField().bazField()@. The path may be used to specify the nested fields to return from a resource request, i.e. deep projection.
 
 
-The following table summarizes which complex types will have a generated *Fields* class and the content of the *Fields* class.
+The following table summarizes which complex types will have a generated @Fields@ class and the content of the @Fields@ class.
 
 |_. Complex type <br /> |_. Whether type will have a generated Fields class <br /> |_. Content of generated Fields class <br /> |
-| record <br /> | A *Fields* class always generated. <br /> | A method returning a *PathSpec* will be generated for each field of the record. <br /> |
-| union <br /> | A *Fields* class always generated. <br /> | A method returning a *PathSpec* will be generated for each member of the union. <br /> |
-| array <br /> | A *Fields* class will be generated if the array directly or indirectly contains a nested record or union. <br /> | An *items()* method returning a *PathSpec* will be generated for the array. <br /> |
-| map <br /> | A *Fields* class will be generated if the map directly or indirectly contains a nested record or union. <br /> | A *values()* method returning a *PathSpec* will be generated for the map. |
+| record <br /> | A @Fields@ class always generated. <br /> | A method returning a @PathSpec@ will be generated for each field of the record. <br /> |
+| union <br /> | A @Fields@ class always generated. <br /> | A method returning a @PathSpec@ will be generated for each member of the union. <br /> |
+| array <br /> | A @Fields@ class will be generated if the array directly or indirectly contains a nested record or union. <br /> | An @items()@ method returning a @PathSpec@ will be generated for the array. <br /> |
+| map <br /> | A @Fields@ class will be generated if the map directly or indirectly contains a nested record or union. <br /> | A @values()@ method returning a @PathSpec@ will be generated for the map. |
 
 
 Versions older than 0.15: The code generator generates a field enum class within the generated class for the record. This enum class contains symbol for each field declared in the record. This enum provides a type-safe way to identify fields of the record.
 
 h2. Clone method
 
-For the classes that wrap *DataMap* or *DataList*, their clone method will clone the underlying *DataMap* or *DataList* and then create and return a new *DataTemplate* of the same class to wrap the clone. This clone operation performs a shallow copy.
+For the classes that wrap @DataMap@ or @DataList@, their clone method will clone the underlying @DataMap@ or @DataList@ and then create and return a new @DataTemplate@ of the same class to wrap the clone. This clone operation performs a shallow copy.
 
 h2. Escaping for Reserved Words
 
@@ -1268,5 +1268,5 @@ When symbols such as schema names or enum symbol names are the same as one of th
 
 h2. Exceptions
 
-* *java.lang.ClassCastException* - This exception is thrown if the input argument to a method is not the expected type, cannot be cast or coerced to the expected type.
-* *com.linkedin.data.TemplateOutputCastException* - This exception if the underlying data cannot be wrapped, cast or coerced to the type to type of the output argument.
+* @java.lang.ClassCastException@ - This exception is thrown if the input argument to a method is not the expected type, cannot be cast or coerced to the expected type.
+* @com.linkedin.data.TemplateOutputCastException@ - This exception if the underlying data cannot be wrapped, cast or coerced to the type to type of the output argument.
