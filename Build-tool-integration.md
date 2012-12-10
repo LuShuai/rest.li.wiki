@@ -5,7 +5,8 @@ Gradle integration is provided as part of pegasus.  The gradle integration uses 
 ## Avro Schema Generator
 Generate Avro avsc files from Pegasus Data Model schemas (.pdsc files).
 
-    java -cp <CLASSPATH> com.linkedin.data.avro.generator.AvroSchemaGenerator <outputDir> [<inputFileOrDir> ...]
+    java -cp <CLASSPATH> com.linkedin.data.avro.generator.AvroSchemaGenerator \
+      <outputDir> [<inputFileOrDir> ...]
 
 * CLASSPATH - 'com.linkedin.pegasus:data:[CURRENT_VERSION]' AND 'com.linkedin.pegasus:data-avro:[CURRENT_VERSION]' artifacts and all their dependencies.
 * outputDir - output directory for generated avsc files
@@ -16,7 +17,8 @@ Build integration: for builds requiring avro schemas, assembly (creation of jar)
 ## Pegasus Data Template Generator
 Generates Java data templates (.java files) from Pegasus Data Model schemas (.pdsc files).
 
-    java -cp <CLASSPATH> com.linkedin.pegasus.generator.PegasusDataTemplateGenerator <outputDir> [<inputFileOrDir> ...]
+    java -cp <CLASSPATH> com.linkedin.pegasus.generator.PegasusDataTemplateGenerator \
+      <outputDir> [<inputFileOrDir> ...]
 
 * CLASSPATH - 'com.linkedin.pegasus:generator:[CURRENT_VERSION]' artifact and all it's dependencies.
 * outputDir - output directory for generated java source files
@@ -25,7 +27,8 @@ Generates Java data templates (.java files) from Pegasus Data Model schemas (.pd
 ## Generate Rest Model IDL
 Serializes a set of resource models to a RESTspec IDL file.
 
-    java -cp <CLASSPATH> com.linkedin.restli.tools.idlgen.RestLiResourceModelExporterCmdLineApp -outdir <outputDirPath> -sourcepath <sourcePath> -resourcepackages <resourcePackages>
+    java -cp <CLASSPATH> com.linkedin.restli.tools.idlgen.RestLiResourceModelExporterCmdLineApp \
+      -outdir <outputDirPath> -sourcepath <sourcePath> -resourcepackages <resourcePackages>
 
 * CLASSPATH - 'com.linkedin.pegasus:restli-tools:[CURRENT_VERSION]' artifact and all it's dependencies.  Compiled classes within the java packages referred to by 'resourcePackages'
 * outputDirPath - Directory in which to output the generated IDL files (default=current working dir)
@@ -37,7 +40,9 @@ Build integration: assembly (creation of jar) should depend on this task.  This 
 ## Publish IDL
 Copies IDL (.restspec.json) files to client module and check backwards compatibility between pairs of idl (.restspec.json) files. The check result messages are categorized.
 
-    java [-Dgenerator.resolver.path=<dataSchemaRelativePath>] -cp CLASSPATH com.linkedin.restli.tools.idlcheck.RestLiResourceModelCompatibilityChecker [--compat OFF|IGNORE|BACKWARDS|EQUIVALENT] [pairs of <prevRestspecPath currRestspecPath>]
+    java [-Dgenerator.resolver.path=<dataSchemaRelativePath>] -cp CLASSPATH \
+      com.linkedin.restli.tools.idlcheck.RestLiResourceModelCompatibilityChecker \
+      [--compat OFF|IGNORE|BACKWARDS|EQUIVALENT] [pairs of <prevRestspecPath currRestspecPath>]
 
 * CLASSPATH - 'com.linkedin.pegasus:restli-tools:[CURRENT_VERSION]' artifact and all it's dependencies.
 * prevRestspecPath - 
@@ -49,7 +54,8 @@ Build integration: assembly (creation of jar) should depend on this task.  If co
 ## Rest Client Generation
 Generates Java request builders from Rest.li idl.
 
-    java -cp <CLASSPATH> com.linkedin.restli.tools.clientgen.RestRequestBuilderGenerator <targetDirectoryPath> [<sourceFileOrDir> ...]
+    java -cp <CLASSPATH> com.linkedin.restli.tools.clientgen.RestRequestBuilderGenerator \
+      <targetDirectoryPath> [<sourceFileOrDir> ...]
 
 * CLASSPATH - 'com.linkedin.pegasus:restli-tools:[CURRENT_VERSION]' artifact and all it's dependencies.
 * targetDirectoryPath - path to target root java source directory
