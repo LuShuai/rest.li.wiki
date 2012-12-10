@@ -37,7 +37,7 @@ Serializes a set of resource models to a RESTspec IDL file.
 
 Build integration: assembly (creation of jar) should depend on this task.  This task depends on compilation of classes within the java packages referred to by 'resourcePackages'.
 
-## Publish IDL
+## Validate and Publish IDL
 Copies IDL (.restspec.json) files to client module and check backwards compatibility between pairs of idl (.restspec.json) files. The check result messages are categorized.
 
     java [-Dgenerator.resolver.path=<dataSchemaRelativePath>] -cp CLASSPATH \
@@ -49,7 +49,7 @@ Copies IDL (.restspec.json) files to client module and check backwards compatibi
 * currRestspecPath - 
 * dataSchemaRelativePath - 
 
-Build integration: assembly (creation of jar) should depend on this task.  If compatibility checker passes, all .restspec.json files should be copied from the server module to the module where client bindings are generated.  This task depends on the 'Generate Rest Model IDL' task.
+Build integration: assembly (creation of jar) should depend on this task.  If compatibility checker passes, all .restspec.json files should be copied from the server module to the module where client bindings are generated.  This task depends on the 'Generate Rest Model IDL' task.  A property named 'rest.model.compatibility' should be overridable by the developer (allowing them to set it to 'ignore' or 'backwards') and should default to 'equivalent' if they do not provide it.
 
 ## Rest Client Generation
 Generates Java request builders from Rest.li idl.
