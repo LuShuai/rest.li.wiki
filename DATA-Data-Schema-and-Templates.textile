@@ -895,7 +895,7 @@ The methods with more specific behavior are described below.
 | _Constructor_(DataList list) | Generated class | Constructs an array that wraps the provided @DataList@. <br /> |
 | @ArrayDataSchema schema()@ | Generated class | Returns the @DataSchema@ of the instance. The schema of the items in the array can be obtained from this schema. |
 | @int hashCode()@ <br /> | Base class <br /> | Returns the @hashCode()@ of the underlying @DataList@ wrapped by this instance. <br /> |
-| @boolean equals(Object object)@ <br /> | Base class <br /> | If object is an instance of @AbstractArrayTemplate@, invoke equals on the underlying @DataList@ of this instance and the object's underlying @DataList@. Otherwise, invoke @super.equals(object)@ which is @AbstractMap@'s equals method. <br /> |
+| @boolean equals(Object object)@ <br /> | Base class <br /> | If object is an instance of @AbstractArrayTemplate@, invoke equals on the underlying @DataList@ of this instance and the object's underlying @DataList@. Otherwise, invoke @super.equals(object)@ which is @AbstractMap@ 's equals method. <br /> |
 | @String toString()@ <br /> | Base class <br /> | Returns the result of calling @toString()@ on the underlying @DataList@ wrapped by this instance. <br /> |
 | _java.util.List methods_ | Base class <br /> | See @java.util.List@. <br /> |
 
@@ -919,7 +919,7 @@ The methods with somewhat specialized behavior are described below.
 | _Constructor_(DataMap map) | Generated class | Constructs an array that wraps the provided @DataMap@. <br /> |
 | @MapDataSchema schema()@ | Generated class | Returns the @DataSchema@ of the instance. The schema of the values in the map can be obtained from this schema. |
 | @int hashCode()@ <br /> | Base class <br /> | Returns the @hashCode()@ of the underlying @DataMap@ wrapped by this instance. <br /> |
-| @boolean equals(Object object)@ <br /> | Base class <br /> | If object is an instance of @AbstractMapTemplate@, invoke equals on the underlying @DataMap@ of this instance and the object's underlying @DataMap@. Otherwise, invoke super.equals(object) which is @AbstractMap@'s equals method. <br /> |
+| @boolean equals(Object object)@ <br /> | Base class <br /> | If object is an instance of @AbstractMapTemplate@, invoke equals on the underlying @DataMap@ of this instance and the object's underlying @DataMap@. Otherwise, invoke super.equals(object) which is @AbstractMap@ 's equals method. <br /> |
 | String toString() <br /> | Base class <br /> | Returns the result of calling @toString()@ on the underlying @DataMap@ wrapped by this instance. <br /> |
 | _java.util.Map methods_ | Base class <br /> | See @java.util.Map@. <br /> |
 
