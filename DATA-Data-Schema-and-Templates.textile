@@ -337,7 +337,7 @@ h3. Running the Code Generator from Command Line
 
 h3. Running the Code Generator with Gradle
 
-A @dataTemplate.gradle@ script is available in the @build_script/" directory of pegasus. To use it, add the script to your project, then add this to your @build.gradle@ file:
+A @dataTemplate.gradle@ script is available in the @build_script/@ directory of pegasus. To use it, add the script to your project, then add this to your @build.gradle@ file:
 
 
 <pre><code>
