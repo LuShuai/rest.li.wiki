@@ -588,10 +588,10 @@ This mode includes allowed input types and associated validation and coercion's 
 
 |_. Schema Type <br /> |_. Post-coercion Java Type <br /> |_. Pre-coercion Input Java Types <br /> |_. Validation Performed <br /> |_. Coercion Method <br /> |
 | int <br /> | @java.lang.Integer@ <br /> | @java.lang.String@ <br /> | If value is a @String@, it must be acceptable to @BigDecimal(String val)@, else it has to be a @Number@ (see "@NORMAL@":#NormalMode.) <br /> | @(new BigDecimal(value)).intValue()@ <br /> |
-| long <br /> | @java.lang.Long@ <br /> | @java.lang.String@ | If value is a @String@, it must be acceptable to @BigDecimal(String val)@, else it has to be a @Number@ (see NORMAL.) | @(new BigDecimal(value)).longValue()@ |
-| float <br /> | @java.lang.Float@ <br /> | @java.lang.String@ | If value is a @String@, it must be acceptable to @BigDecimal(String val)@, else it has to be a @Number@ (see NORMAL.) <br /> | @(new BigDecimal(value)).floatValue()@ |
-| double <br /> | @java.lang.Double@ <br /> | @java.lang.String@ | If value is a @String@, it must be acceptable to @BigDecimal(String val)@, else it has to be a @Number@ (see NORMAL.) <br /> | @(new BigDecimal(value)).doubleValue()@ |
-| boolean <br /> | @java.lang.Boolean@ <br /> | @java.lang.String@ | if value is a @String@, its value must be either @"true"@ or @"false"@ ignoring case, else it has to be a @Boolean@ (see NORMAL.) <br /> | <pre><code>if ("true".equalsIgnoreCase(value))
+| long <br /> | @java.lang.Long@ <br /> | @java.lang.String@ | If value is a @String@, it must be acceptable to @BigDecimal(String val)@, else it has to be a @Number@ (see "@NORMAL@":#NormalMode.) | @(new BigDecimal(value)).longValue()@ |
+| float <br /> | @java.lang.Float@ <br /> | @java.lang.String@ | If value is a @String@, it must be acceptable to @BigDecimal(String val)@, else it has to be a @Number@ (see "@NORMAL@":#NormalMode.) <br /> | @(new BigDecimal(value)).floatValue()@ |
+| double <br /> | @java.lang.Double@ <br /> | @java.lang.String@ | If value is a @String@, it must be acceptable to @BigDecimal(String val)@, else it has to be a @Number@ (see "@NORMAL@":#NormalMode.) <br /> | @(new BigDecimal(value)).doubleValue()@ |
+| boolean <br /> | @java.lang.Boolean@ <br /> | @java.lang.String@ | if value is a @String@, its value must be either @"true"@ or @"false"@ ignoring case, else it has to be a @Boolean@ (see "@NORMAL@":#NormalMode.) <br /> | <pre><code>if ("true".equalsIgnoreCase(value))
     return Boolean.TRUE;
 else if ("false".equalsIgnoreCase(value))
     return Boolean.FALSE;
@@ -658,36 +658,32 @@ The following table shows the relationships among types defined in the data sche
 | int <br /> | java.lang.Integer <br /> | Coerced to java.lang.Integer or int (2) <br /> |
 | long <br /> | java.lang.Integer or java.lang.Long (1) <br /> | Coerced to java.lang.Long or long (2) <br /> |
 | float <br /> | java.lang.Integer, java.lang.Long, java.lang.Float or java.lang.Double (1) <br /> | Coerced to java.lang.Float or float (2) <br /> |
-| double <br /> | java.lang.Integer, java.lang.Long, java.lang.Float or java.lang.Double (1) <br /> | Coerced to java.lang.Double or double (2) <br /> |
-| boolean <br /> | java.lang.Boolean <br /> | Coerced to java.lang.Boolean or boolean (2) <br /> |
-| string <br /> | java.lang.String <br /> | java.lang.String <br /> |
-| bytes <br /> | java.lang.String or com.linkedin.data.ByteString (3) <br /> | com.linkedin.data.ByteString <br /> |
-| enum <br /> | java.lang.String <br /> | Generated enum class. <br /> |
-| array <br /> | com.linkedin.data.DataList <br /> | Generated or built-in array class. <br /> |
-| map <br /> | com.linkedin.data.DataMap <br /> | Generated or built-in map class. <br /> |
-| fixed <br /> | java.lang.String or com.linkedin.data.ByteString <br /> | Generated class that derives from *FixedTemplate* <br /> |
-| record <br /> | com.linkedin.data.DataMap <br /> | Generated class that derives from *RecordTemplate* <br /> |
-| error <br /> | com.linkedin.data.DataMap <br /> | Generated class that derives from *ExceptionTemplate* <br /> |
-| union <br /> | com.linkedin.data.DataMap <br /> | Generated class that derives from *UnionTemplate* <br /> |
+| double <br /> | @java.lang.Integer@, @java.lang.Long@, @java.lang.Float@ or @java.lang.Double@ (1) <br /> | Coerced to @java.lang.Double@ or @double@ (2) <br /> |
+| boolean <br /> | @java.lang.Boolean@ <br /> | Coerced to @java.lang.Boolean@ or @boolean@ (2) <br /> |
+| string <br /> | @java.lang.String@ <br /> | @java.lang.String@ <br /> |
+| bytes <br /> | @java.lang.String@ or @com.linkedin.data.ByteString@ (3) <br /> | @com.linkedin.data.ByteString@ <br /> |
+| enum <br /> | @java.lang.String@ <br /> | Generated enum class. <br /> |
+| array <br /> | @com.linkedin.data.DataList@ <br /> | Generated or built-in array class. <br /> |
+| map <br /> | @com.linkedin.data.DataMap@ <br /> | Generated or built-in map class. <br /> |
+| fixed <br /> | @java.lang.String@ or @com.linkedin.data.ByteString@ <br /> | Generated class that derives from @FixedTemplate@ <br /> |
+| record <br /> | @com.linkedin.data.DataMap@ <br /> | Generated class that derives from @RecordTemplate@ <br /> |
+| error <br /> | @com.linkedin.data.DataMap@ <br /> | Generated class that derives from @ExceptionTemplate@ <br /> |
+| union <br /> | @com.linkedin.data.DataMap@ <br /> | Generated class that derives from @UnionTemplate@ <br /> |
 
 (1) When a JSON object is deserialized, the actual schema type is not known. Typically, the smallest sized type that can represent the deserialized value will be used to store the value in-memory.
 (2) Depending on the method, un-boxed types will be preferred to boxed types if applicable and the input or output arguments can never be null.
-(3) When a JSON object is deserialized, the actual schema type is not known for bytes and fixed. Values of bytes and fixed types are stored as strings as serialized representation is a string. However, *ByteString* is an equally valid Java type for these schema types.
-
-Note: The Data Template layer conceptually serves the same function as ContentModels in Janus.
+(3) When a JSON object is deserialized, the actual schema type is not known for bytes and fixed. Values of bytes and fixed types are stored as strings as serialized representation is a string. However, @ByteString@ is an equally valid Java type for these schema types.
 
 h1. Java Binding
 
 This section describes the details of the Java classes (aka dataModel) generated by the code generator. These bindings are built on the classes provided by the Data Template layer described above.
 
-
 h2. Package and Class Names
-
 
 The Java binding determines the package and class names of the generated and/or built-in classes using the following rules.
 
 |_. Schema Type <br /> |_. Java Package and Class Name <br /> |
-| maps and arrays of primitive types <br /> | Package name is *com.linkedin.data.template*. <br />
+| maps and arrays of primitive types <br /> | Package name is @com.linkedin.data.template@. <br />
 Class name is computed by appending "Map" or "Array" to the corresponding boxed type's class name. <br />
 For multi-dimensional maps and arrays, a "Map" or "Array" is appended for each dimension starting with the inner most dimension first. <br />
 <br />
@@ -837,22 +833,22 @@ The Java binding for primitive schema types are as follows:
 
 
 |_. Schema Type <br /> |_. Java Type <br /> |
-| int <br /> | java.lang.Integer or int (1) <br /> |
-| long <br /> | java.lang.Long or long (1) <br /> |
-| float <br /> | java.lang.Float or float (1) <br /> |
-| double <br /> | java.lang.Double or double (1) <br /> |
-| boolean <br /> | java.lang.Boolean or boolean (1) <br /> |
-| string <br /> | java.lang.String <br /> |
-| bytes <br /> | com.linkedin.data.ByteString <br /> |
+| int <br /> | @java.lang.Integer@ or @int@ (1) <br /> |
+| long <br /> | @java.lang.Long@ or @long@ (1) <br /> |
+| float <br /> | @java.lang.Float@ or @float@ (1) <br /> |
+| double <br /> | @java.lang.Double@ or @double@ (1) <br /> |
+| boolean <br /> | @java.lang.Boolean@ or @boolean@ (1) <br /> |
+| string <br /> | @java.lang.String@ <br /> |
+| bytes <br /> | @com.linkedin.data.ByteString@ <br /> |
 
 (1) Depending on the method, un-boxed types will be preferred to boxed types if applicable when input or output arguments can never be null.
 
-In addition to the standard bindings, custom Java class bindings may be defined for these types to specify a user-defined class as substitute for the standard Java class bindings. For additional details, see "Custom Java Class Binding for Primitive Types":#DATA-DataSchemaandTemplates-CustomJavaClassBindingforPrimitiveTypes.
+In addition to the standard bindings, custom Java class bindings may be defined for these types to specify a user-defined class as substitute for the standard Java class bindings. For additional details, see "Custom Java Class Binding for Primitive Types":#CustomJavaClassBindingforPrimitiveTypes.
 
 
 h2. Enum Type
 
-The code generator generates a Java enum class. There will be a corresponding symbol in the Java enum class for each symbol in the enum schema. In addition, the code generator will add a *$UNKNOWN* symbol to the generated enum class. *$UNKNOWN* will be returned if the value stored in the Data layer cannot be mapped to a symbol present in the Java enum class. For example, this may occur if an enum symbol has been added to a new version of the enum schema and is transmitted to client that has not been updated with the new enum schema.
+The code generator generates a Java enum class. There will be a corresponding symbol in the Java enum class for each symbol in the enum schema. In addition, the code generator will add a @$UNKNOWN@ symbol to the generated enum class. @$UNKNOWN@ will be returned if the value stored in the Data layer cannot be mapped to a symbol present in the Java enum class. For example, this may occur if an enum symbol has been added to a new version of the enum schema and is transmitted to client that has not been updated with the new enum schema.
 
 <pre><code>
 package com.linkedin.pegasus.generator.examples;
@@ -870,24 +866,24 @@ public enum Fruits {
 
 h2. Fixed Type
 
-The code generator generates a class that extends *com.linkedin.data.template.FixedTemplate*. This class provides the following methods:
+The code generator generates a class that extends @com.linkedin.data.template.FixedTemplate@. This class provides the following methods:
 
 |_. Method <br /> |_. Implemented by <br /> |_. Description <br /> |
 | _Constructor_(String arg) <br /> | Generated class <br /> | Construct with an instance whose value is provided by the input string representing the bytes in the fixed. <br /> |
-| _Constructor_(Object obj) <br /> | Generated class <br /> | Construct with an instance whose value is provided by the input string representing the bytes in the fixed or a *ByteString*. <br /> |
-| ByteString bytes() <br /> | Base class <br /> | Returns the bytes of the fixed type. <br /> |
-| FixedDataSchema schema() <br /> | Generated class <br /> | Returns the *DataSchema* of the instance. The size of the fixed type can be obtained from this schema. <br /> |
-| Object data() <br /> | Base class <br /> | Returns the underlying data of the instance. This is the same as bytes(). <br /> |
-| String toString() <br /> | Base class <br /> | Returns the string representation of the bytes in the instance. <br /> |
+| _Constructor_(Object obj) <br /> | Generated class <br /> | Construct with an instance whose value is provided by the input string representing the bytes in the fixed or a @ByteString@. <br /> |
+| @ByteString bytes()@ <br /> | Base class <br /> | Returns the bytes of the fixed type. <br /> |
+| @FixedDataSchema schema()@ <br /> | Generated class <br /> | Returns the @DataSchema@ of the instance. The size of the fixed type can be obtained from this schema. <br /> |
+| @Object data()@ <br /> | Base class <br /> | Returns the underlying data of the instance. This is the same as bytes(). <br /> |
+| @String toString()@ <br /> | Base class <br /> | Returns the string representation of the bytes in the instance. <br /> |
 
 A fixed instance is immutable once constructed.
 
 h2. Array Type
 
-The code generator generates a class that extends *com.linkedin.data.template.DirectArrayTemplate<E>* or *com.linkedin.data.template.WrappingArrayTemplate<E extends DataTemplate<?>>*. The latter is used for item types whose Java binding require wrapping. The former is used for items types whose Java binding that do not require wrapping. The *E* generic type variable is the Java class of the array's item type. By creating a concrete subclass per map type, this binding avoids lost of item type information due to Java generics type erasure.
+The code generator generates a class that extends @com.linkedin.data.template.DirectArrayTemplate<E>@ or @com.linkedin.data.template.WrappingArrayTemplate<E extends DataTemplate<?>>@. The latter is used for item types whose Java binding require wrapping. The former is used for items types whose Java binding that do not require wrapping. The @E@ generic type variable is the Java class of the array's item type. By creating a concrete subclass per map type, this binding avoids lost of item type information due to Java generics type erasure.
 
 The primary characteristics of both base classes are as follows:
-* They implement *java.util.List<E>*.
+* They implement @java.util.List<E>@.
 * Their methods perform runtime checks on updates and inserts to ensure that the value types of arguments are either the exact type specified by the type variable or types that can be coerced to the specified type.
 
 The methods with more specific behavior are described below.
@@ -896,21 +892,21 @@ The methods with more specific behavior are described below.
 | _Constructor_() | Generated class <br /> | Constructs an empty array. <br /> |
 | _Constructor_(int initialCapacity) | Generated class | Constructs an empty array with the specified initial capacity. <br /> |
 | _Constructor_(Collection<E> c) | Generated class | Constructs an array by inserting each element of the provided collection into the constructed array. <br /> |
-| _Constructor_(DataList list) | Generated class | Constructs an array that wraps the provided *DataList*. <br /> |
-| ArrayDataSchema schema() | Generated class | Returns the *DataSchema* of the instance. The schema of the items in the array can be obtained from this schema. |
-| int hashCode() <br /> | Base class <br /> | Returns the *hashCode()* of the underlying *DataList* wrapped by this instance. <br /> |
-| boolean equals(Object object) <br /> | Base class <br /> | If object is an instance of *AbstractArrayTemplate*, invoke equals on the underlying *DataList* of this instance and the object's underlying *DataList*. Otherwise, invoke super.equals(object) which is *AbstractMap* s equals method. <br /> |
-| String toString() <br /> | Base class <br /> | Returns the result of calling *toString()* on the underlying *DataList* wrapped by this instance. <br /> |
-| _java.util.List methods_ | Base class <br /> | See *java.util.List*. <br /> |
+| _Constructor_(DataList list) | Generated class | Constructs an array that wraps the provided @DataList@. <br /> |
+| @ArrayDataSchema schema()@ | Generated class | Returns the @DataSchema@ of the instance. The schema of the items in the array can be obtained from this schema. |
+| @int hashCode()@ <br /> | Base class <br /> | Returns the @hashCode()@ of the underlying @DataList@ wrapped by this instance. <br /> |
+| @boolean equals(Object object)@ <br /> | Base class <br /> | If object is an instance of @AbstractArrayTemplate@, invoke equals on the underlying @DataList@ of this instance and the object's underlying @DataList@. Otherwise, invoke @super.equals(object)@ which is @AbstractMap@'s equals method. <br /> |
+| @String toString()@ <br /> | Base class <br /> | Returns the result of calling @toString()@ on the underlying @DataList@ wrapped by this instance. <br /> |
+| _java.util.List methods_ | Base class <br /> | See @java.util.List@. <br /> |
 
 
 h2. Map Type
 
-The code generator generates a class that extends *com.linkedin.data.template.DirectMapTemplate<E>* or *com.linkedin.data.template.WrappingMapTemplate<E extends DataTemplate<?>>*. The latter is used for item types whose Java binding require wrapping. The former is used for items types whose Java binding that do not require wrapping. The *E* generic type variable is the Java class of the map's value type. By creating a concrete subclass per map type, this binding avoids lost of value type information due to Java generics type erasure.
+The code generator generates a class that extends @com.linkedin.data.template.DirectMapTemplate<E>@ or @com.linkedin.data.template.WrappingMapTemplate<E extends DataTemplate<?>>@. The latter is used for item types whose Java binding require wrapping. The former is used for items types whose Java binding that do not require wrapping. The @E@ generic type variable is the Java class of the map's value type. By creating a concrete subclass per map type, this binding avoids lost of value type information due to Java generics type erasure.
 
 
 The primary characteristics of both base classes are as follows:
-* They implement *java.util.Map<String, E>*.
+* They implement @java.util.Map<String, E>@.
 * Their methods perform runtime checks on updates and inserts to ensure that the value types of arguments are either the exact type specified by the type variable or are types that can be coerced to the specified type.
 
 The methods with somewhat specialized behavior are described below.
@@ -920,25 +916,25 @@ The methods with somewhat specialized behavior are described below.
 | _Constructor_(int initialCapacity) | Generated class | Constructs an empty map with the specified initial capacity. <br /> |
 | _Constructor_(int initialCapacity, float loadFactor) | Generated class | Constructs an empty map with the specified initial capacity and load factor. <br /> |
 | _Constructor_(Map<String, E> c) | Generated class | Constructs a map by inserting each entry of the provided map into new instance. <br /> |
-| _Constructor_(DataMap map) | Generated class | Constructs an array that wraps the provided *DataMap*. <br /> |
-| MapDataSchema schema() | Generated class | Returns the *DataSchema* of the instance. The schema of the values in the map can be obtained from this schema. |
-| int hashCode() <br /> | Base class <br /> | Returns the *hashCode()* of the underlying *DataMap* wrapped by this instance. <br /> |
-| boolean equals(Object object) <br /> | Base class <br /> | If object is an instance of *AbstractMapTemplate*, invoke equals on the underlying *DataMap* of this instance and the object's underlying *DataMap*. Otherwise, invoke super.equals(object) which is *AbstractMap* s equals method. <br /> |
-| String toString() <br /> | Base class <br /> | Returns the result of calling *toString()* on the underlying *DataMap* wrapped by this instance. <br /> |
-| _java.util.Map methods_ | Base class <br /> | See *java.util.Map*. <br /> |
+| _Constructor_(DataMap map) | Generated class | Constructs an array that wraps the provided @DataMap@. <br /> |
+| @MapDataSchema schema()@ | Generated class | Returns the @DataSchema@ of the instance. The schema of the values in the map can be obtained from this schema. |
+| @int hashCode()@ <br /> | Base class <br /> | Returns the @hashCode()@ of the underlying @DataMap@ wrapped by this instance. <br /> |
+| @boolean equals(Object object)@ <br /> | Base class <br /> | If object is an instance of @AbstractMapTemplate@, invoke equals on the underlying @DataMap@ of this instance and the object's underlying @DataMap@. Otherwise, invoke super.equals(object) which is @AbstractMap@'s equals method. <br /> |
+| String toString() <br /> | Base class <br /> | Returns the result of calling @toString()@ on the underlying @DataMap@ wrapped by this instance. <br /> |
+| _java.util.Map methods_ | Base class <br /> | See @java.util.Map@. <br /> |
 
 
 h2. Record Type
 
-The code generator generates a class that extends *com.linkedin.data.template.RecordTemplate*. This class provides the following methods:
+The code generator generates a class that extends @com.linkedin.data.template.RecordTemplate@. This class provides the following methods:
 
 |_. Method <br /> |_. Implemented by <br /> |_. Description <br /> |
-| _Constructor_() <br /> | Generated class <br /> | Construct instance that wraps an empty *DataMap*. Even mandatory fields are not present. <br /> |
-| _Constructor_(DataMap map) <br /> | Generated class | Construct instance that wraps the provided *DataMap*. Method invocations on the *RecordTemplate* translates to accesses to the underlying *DataMap*. <br /> |
-| RecordDataSchema schema() <br /> | Generated class | Returns the *DataSchema* of this instance. The fields of the record can be obtained from this schema. <br /> |
-| static Fields fields() <br /> | Generated class | Returns a generated *Fields* class that provides identifiers for fields of this record and certain nested types. See Fields section below. <br /> |
-| DataMap data() <br /> | Base class | Returns the underlying *DataMap* wrapped by this instance. <br /> |
-| String toString() <br /> | Base class | Equivalent to *data().toString()*. <br /> |
+| _Constructor_() <br /> | Generated class <br /> | Construct instance that wraps an empty @DataMap@. Even mandatory fields are not present. <br /> |
+| _Constructor_(DataMap map) <br /> | Generated class | Construct instance that wraps the provided @DataMap@. Method invocations on the @RecordTemplate@ translates to accesses to the underlying @DataMap@. <br /> |
+| @RecordDataSchema schema()@ <br /> | Generated class | Returns the @DataSchema@ of this instance. The fields of the record can be obtained from this schema. <br /> |
+| @static Fields fields()@ <br /> | Generated class | Returns a generated @Fields@ class that provides identifiers for fields of this record and certain nested types. See Fields section below. <br /> |
+| @DataMap data()@ <br /> | Base class | Returns the underlying @DataMap@ wrapped by this instance. <br /> |
+| @String toString()@ <br /> | Base class | Equivalent to @data().toString()@. <br /> |
 
 The code generator generates the following methods in the generated class for each field. _FieldName_ is the name of field with the first character capitalized.
 
