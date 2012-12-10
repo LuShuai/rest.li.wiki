@@ -254,7 +254,7 @@ An Avro default value for an union type does not include the member type discrim
   [
     {
       "name"     : "foo",
-      "type"     : ["int", "string"]
+      "type"     : [ "int", "string" ]
       },
       "default"  : 42
     }
@@ -271,7 +271,7 @@ A Pegasus default value for an union type must include the member types discrimi
   [
     {
       "name"     : "foo",
-      "type"     : ["int", "string"]
+      "type"     : [ "int", "string" ]
       },
       "default"  : { "int" : 42 }
     }
@@ -294,7 +294,7 @@ The value of the "include" attribute should be a list of records or typerefs of 
   "doc"  : "Bar includes fields of Foo, Bar will have fields f1 from itself and b1 from Bar",
   "type" : "record",
   "name" : "Bar",
-  "include" : " "Foo" ": "Foo" ,
+  "include" : [ "Foo" ],
   "fields" : [
     {
       "name"     : "b1",
