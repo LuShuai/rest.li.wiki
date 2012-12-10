@@ -23,6 +23,26 @@ Generates Java data templates (.java files) from Pegasus Data Model schemas (.pd
 * inputFileOrDir - file name of a Pegasus data schema file, a directory containing Pegasus data schema files, or a fully qualified schema name
 
 
+## Generate Rest Model IDL
+Serializes a set of resource models to a RESTspec IDL file.
+
+    java -cp CLASSPATH com.linkedin.restli.tools.idlgen.RestLiResourceModelExporterCmdLineApp
+
+* CLASSPATH - 'com.linkedin.pegasus:restli-tools:[CURRENT_VERSION]' artifact and all it's dependencies.
+
+Build integration: 
+
+## Publish IDL
+Copies IDL (.restspec.json) files to client module and check backwards compatibility between pairs of idl (.restspec.json) files. The check result messages are categorized.
+
+    java [-Dgenerator.resolver.path=<dataSchemaRelativePath>] -cp CLASSPATH com.linkedin.restli.tools.idlcheck.RestLiResourceModelCompatibilityChecker [--compat OFF|IGNORE|BACKWARDS|EQUIVALENT] [pairs of <prevRestspecPath currRestspecPath>]
+
+* CLASSPATH - 'com.linkedin.pegasus:restli-tools:[CURRENT_VERSION]' artifact and all it's dependencies.
+
+Build integration: assembly (creation of jar) should depend on this task.  If compatibility checker passes, all .restspec.json files should be copied from the server module to the module where client bindings are generated.  This task depends on the 'Generate Rest Model IDL' task.
+
+## 
+
 ## Config Build Script
 
 ???
