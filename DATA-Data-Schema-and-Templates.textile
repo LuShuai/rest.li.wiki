@@ -1268,5 +1268,7 @@ When symbols such as schema names or enum symbol names are the same as one of th
 
 h2. Exceptions
 
+The Data layer can throw two exceptions:
+
 * @java.lang.ClassCastException@ - This exception is thrown if the input argument to a method is not the expected type, cannot be cast or coerced to the expected type.
 * @com.linkedin.data.TemplateOutputCastException@ - This exception if the underlying data cannot be wrapped, cast or coerced to the type to type of the output argument.
