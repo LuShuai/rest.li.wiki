@@ -59,10 +59,12 @@ Build integration: assembly (creation of jar) should depend on this task.  If co
 Generates Java request builders from Rest.li idl.
 
     java [-Dgenerator.resolver.path=<dataSchemaRelativePath>] \
+         [-Dgenerator.rest.generate.datatemplates=<true|false>] \
       -cp <CLASSPATH> com.linkedin.restli.tools.clientgen.RestRequestBuilderGenerator \
       <targetDirectoryPath> [<sourceFileOrDir> ...]
 
 * dataSchemaRelativePath - Path to .pdsc files required by the interface definition.
+* generator.rest.generate.datatemplates - false unless task should also generate java data template bindings
 * CLASSPATH - 'com.linkedin.pegasus:restli-tools:[CURRENT_VERSION]' artifact and all it's dependencies.
 * targetDirectoryPath - path to target root java source directory
 * sourceFileOrDir - paths to IDL files or directories
