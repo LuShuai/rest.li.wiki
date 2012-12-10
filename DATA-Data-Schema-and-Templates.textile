@@ -254,7 +254,7 @@ An Avro default value for an union type does not include the member type discrim
   [
     {
       "name"     : "foo",
-      "type"     : " "int", "string" ": "int", "string" 
+      "type"     : ["int", "string"]
       },
       "default"  : 42
     }
@@ -271,7 +271,7 @@ A Pegasus default value for an union type must include the member types discrimi
   [
     {
       "name"     : "foo",
-      "type"     : " "int", "string" ": "int", "string" 
+      "type"     : ["int", "string"]
       },
       "default"  : { "int" : 42 }
     }
