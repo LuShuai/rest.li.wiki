@@ -191,7 +191,7 @@ Avro's approach to declaring an optional field is to use a union type whose valu
   [
     {
       "name"    : "foo",
-      "type"    : " "string", "null" ": "string", "null" 
+      "type"    : ["string", "null"]
     }
   ]
 }
