@@ -553,6 +553,8 @@ Numeric types are coerced to the schema's corresponding Java numeric type. Avro-
 * @STRING_TO_PRIMITIVE@
 Includes all the coercions performed by @NORMAL@. In addition, also coerces string representations of numbers to the schema's corresponding numeric type, and string representation of booleans ("true" or "false" case-insenstive) to @Boolean@.
 
+<a name="NormalMode"></a>
+
 h4. @NORMAL@ Coercion Mode
 
 The following table provides additional details on the @NORMAL@ validation and coercion mode.
@@ -579,13 +581,13 @@ If the value is a @DataMap@, then the @DataMap@ must have exactly one entry. The
 (2) No fix-up is performed.
 (3) the @String@ must be a valid encoding of binary data as specified by the Avro specification for encoding bytes into a JSON string.
 
-h4. STRING_TO_PRIMITIVE Coercion Mode
+h4. @STRING_TO_PRIMITIVE@ Coercion Mode
 
 This mode includes allowed input types and associated validation and coercion's of @NORMAL@. In addition, it allows the following additional input types and performs the following coercions on these additional allowed input types.
 
 
 |_. Schema Type <br /> |_. Post-coercion Java Type <br /> |_. Pre-coercion Input Java Types <br /> |_. Validation Performed <br /> |_. Coercion Method <br /> |
-| int <br /> | @java.lang.Integer@ <br /> | @java.lang.String@ <br /> | If value is a @String@, it must be acceptable to @BigDecimal(String val)@, else it has to be a @Number@ (see NORMAL.) <br /> | @(new BigDecimal(value)).intValue()@ <br /> |
+| int <br /> | @java.lang.Integer@ <br /> | @java.lang.String@ <br /> | If value is a @String@, it must be acceptable to @BigDecimal(String val)@, else it has to be a @Number@ (see "@NORMAL@":#NormalMode.) <br /> | @(new BigDecimal(value)).intValue()@ <br /> |
 | long <br /> | @java.lang.Long@ <br /> | @java.lang.String@ | If value is a @String@, it must be acceptable to @BigDecimal(String val)@, else it has to be a @Number@ (see NORMAL.) | @(new BigDecimal(value)).longValue()@ |
 | float <br /> | @java.lang.Float@ <br /> | @java.lang.String@ | If value is a @String@, it must be acceptable to @BigDecimal(String val)@, else it has to be a @Number@ (see NORMAL.) <br /> | @(new BigDecimal(value)).floatValue()@ |
 | double <br /> | @java.lang.Double@ <br /> | @java.lang.String@ | If value is a @String@, it must be acceptable to @BigDecimal(String val)@, else it has to be a @Number@ (see NORMAL.) <br /> | @(new BigDecimal(value)).doubleValue()@ |
