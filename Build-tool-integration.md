@@ -47,7 +47,7 @@ Gradle integration is provided as part of pegasus.  The gradle integration uses 
       restTools "com.linkedin.pegasus:restli-tools:<version>"
     }
 
-# Code generators
+# Underlying Java Classes for Build Integration
 
 ## Avro Schema Generator
 Generate Avro avsc files from Pegasus Data Model schemas (.pdsc files).
