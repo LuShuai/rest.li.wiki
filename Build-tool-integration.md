@@ -10,7 +10,7 @@ As an example,  let's consider a simple rest.li project with three modules:
 * An example java client that uses the client-bindings.
 
 
-## Data API
+## build.gradle for Data API Project
 
 /api/build.gradle:
 
@@ -31,7 +31,7 @@ The `dataTemplateCompile` adds pegasus schemas that Hello.pdsc depends on,  in t
 
 `restTools` is a required dependency for pegasus.
 
-## Server
+## build.gradle for Server project
 
 /server/build.gradle:
 
@@ -58,7 +58,7 @@ The compile dependency on `:api` is required if the HelloResource.java depends o
 
 Again, `restTools` is a required dependency for pegasus.
 
-## Client Bindings
+## build.gradle for Client Bindings Project
 
 /client-bindings/build.gradle: (alternatively, this can be merged into the /api/build.gradle)
 
@@ -77,7 +77,7 @@ The compile dependency on `:api` is required if the HelloBuilder.java depends on
 
 Here again, `restTools` is a required dependency for pegasus.
 
-## Client
+## build.gradle for Example Java Client
 
 /client/build.gradle:
 
