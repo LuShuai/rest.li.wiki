@@ -758,7 +758,6 @@ build.gradle:
 ﻿dependencies {
   // for a local project:
   compile project(path: ':example-rest-client', configuration: 'restClient')
-  
   // for a versioned artifact:
   compile group: 'org.somegroup', name: 'some-rest-client', version: '1.0', configuration: 'restClient'
 }
