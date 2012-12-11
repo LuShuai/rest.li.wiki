@@ -6,7 +6,7 @@ As an example,  let's consider a simple rest.li project with three modules:
 
 * An `/api` module containing pegasus schema definitions in the `src/main/pegasus` directory.
 * A `/server` module containing resources defined in java classes in the `src/main/java` directory under the `com.linkedin.restli.example.impl` namespace  (E.g. com.linkedin.restli.example.impl.RestLiExampleBasicServer.java).
-* A `/client-bindings` module where java client bindings for the service will be generated.
+* A `/client-bindings` module where java client bindings for the service will be generated (the client-bindings are sometimes not a separate project, but are put into the '/api' project along with the .pdsc's).
 * An example java client that uses the client-bindings.
 
 
