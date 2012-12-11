@@ -178,7 +178,7 @@ See "GetMode":#GetMode for more detailed information on how the code generated d
 
 h3. Avro's approach to declaring optional fields
 
-DO NOT USE UNION WITH NULL TO DECLARE AN OPTIONAL FIELD.
+DO NOT USE UNION WITH NULL TO DECLARE AN OPTIONAL FIELD IN PEGASUS.
 
 Avro's approach to declaring an optional field is to use a union type whose values may be null or the desired value type. Pegasus discourages this practice and may remove support for union with null as well as the null type in the future. The reason for this is that declaring an optional field using a union causes the optional field to be always present in the underlying in-memory data structure and serialized data. Absence of a value is represented by a null value. Presence of a value is represented by a value in the union of the value's type.
 
