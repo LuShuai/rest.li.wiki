@@ -5,6 +5,7 @@ Gradle integration is provided as part of pegasus.  The gradle integration uses 
 ## Data API
 
 /api/build.gradle:
+
     apply plugin: 'pegasus'
     apply plugin: 'java'
     
@@ -19,6 +20,7 @@ Gradle integration is provided as part of pegasus.  The gradle integration uses 
 ## Server
 
 /server/build.gradle:
+
     apply plugin: 'java'
     apply plugin: 'pegasus'
     
@@ -35,6 +37,7 @@ Gradle integration is provided as part of pegasus.  The gradle integration uses 
 ## Client Bindings
 
 /client/build.gradle: (alternatively, this can be merged into the /api/build.gradle)
+
     apply plugin: 'pegasus'
     apply plugin: 'java'
     
