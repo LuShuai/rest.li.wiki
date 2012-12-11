@@ -95,7 +95,7 @@ com/linkedin/pegasus/generator/examples/StringList.pdsc
 
 h2. Typeref
 
-Pegasus supports a new schema type known as a typeref. A typeref is like a typedef in C. It does not really declare a new type but declares an alias to an existing type.
+Pegasus supports a new schema type known as a typeref. A typeref is like a typedef in C. It does not declare a new type but declares an alias to an existing type.
 * Typerefs are useful for differentiating different uses of the same type. For example, we can use to a typeref to differentiate a string field that should hold a URN (uniform resource name) from an arbitrary string or a long field that should a time in milliseconds since Jan 1, 1970 from a generic long value.
 * A typeref allows additional meta-data to be associated with primitive and unnamed types. This meta-data can be used to provide documentation or support custom properties.
 * A typeref provides a way to refer to common unnamed types such as arrays, maps, and unions. Without typerefs, users may have wrap these unnamed types with a record in order to address them. Alternatively, users may cut-and-paste common type declarations, resulting in unnecessary duplication and potentially causing inconsistency if future changes are not propagated correctly to all copies.
@@ -132,7 +132,7 @@ Typerefs (by default) do not alter the serialization format or in-memory represe
 
 h2. Record Field Attributes
 
-You can use the following record field attributes, to annotate fields with metadata.
+You can use the following record field attributes to annotate fields with metadata.
 * @optional@ - marks the field as optional, meaning it doesn't require a value. See "Optional Fields":#OptionalFields.
 * @derived@ - marks the field as derived. A derived field is not persisted; its value is calculated by the service, and cannot be modified.
 
@@ -324,7 +324,7 @@ The arguments to the main method of this class are @targetDirectoryPath [sourceF
 * @sourceFile@ provides the name of a file. Files containing schemas should have an @.pdsc@ extension. Although a file name provided as an argument to the code generator need not end with @.pdsc@, only @.pdsc@ files will be read by the schema resolver when trying to resolve a name to schema. Java type: @String@.
 * @schemaName@ provides the fully qualified name of a schema. The schema resolver computes a relative path name from this argument and enumerate through resolver paths to locate a file with this relative name. If a file is found, the code generator will parse the file looking for a schema with the specified name. Java type: @String[]@.
 
-The resolver path is provided by the "generator.resolver.path" property. Its format is the same as the format for Java classpath. Each path is separated by a colon (":"). Only file system directory paths may be specified (i.e. the resolver does not comprehend @.jar@ files in the resolver path.). You can set this in java by System.setProperty().
+The resolver path is provided by the "generator.resolver.path" property. Its format is the same as the format for Java classpath. Each path is separated by a colon (":"). Only file system directory paths may be specified (i.e. the resolver does not comprehend @.jar@ files in the resolver path.). You can set this in java by @System.setProperty()@.
 
 The dependencies of the code generator are:
 * @com.sun.codemodel:codemodel:2.2@
@@ -344,7 +344,7 @@ A @dataTemplate.gradle@ script is available in the @build_script/@ directory of 
 apply from: "${buildScriptDirPath}/dataTemplate.gradle"
 </code></pre>
 
-and put the @.pdsc@ files in a directory structure of the form: 'src/<sourceset>/pegasus', where typically it would be src/main/pegasus. The plugin is set to trigger on this sort of directory structure and have the files laid out like a java source tree, ie if the namespace of my foo schema is "com.linkedin.foo.rest.api", the file would be located at src/main/pegasus/com/linkedin/foo/rest/api/Foo.pdsc. See @restli-example-api/build.gradle@ in the pegasus codebase for an example. This script will generate the required Java classes before the compileJava task, so that other classes can refer to it.
+and put the @.pdsc@ files in a directory structure of the form: 'src/\<sourceset\>/pegasus', where typically it would be @src/main/pegasus@. The plugin is set to trigger on this sort of directory structure and have the files laid out like a java source tree, ie if the namespace of my foo schema is "com.linkedin.foo.rest.api", the file would be located at @src/main/pegasus/com/linkedin/foo/rest/api/Foo.pdsc@. See @restli-example-api/build.gradle@ in the pegasus codebase for an example. This script will generate the required Java classes before the compileJava task, so that other classes can refer to it.
 
 Note: this will only generate the data templates, but that further steps will be needed to generate the rest.li IDL and the clientModel.
 
@@ -389,7 +389,7 @@ h2. The Data Layer
 At the conceptual level, the Data layer provides generic in-memory representations of JSON objects and arrays. A @DataMap@ and a @DataList@ provide the in-memory representation of a JSON object and a JSON array respectively. These DataMaps and DataLists are the primary in-memory data structures that store and manage data belonging to instances of complex schema types. This layer allows data to be serialized and de-serialized into in-memory representations without requiring the schema to be known. In fact, the Data layer is not aware of schemas and do not require a schema to access the underlying data.
 
 The main motivations behind the Data layer are:
-* To allow generic access to the underlying data for building generic assembly and query engines. These engines need a generic data representation to data access. Furthermore, they may need to construct new instances from dynamically executed expressions, such as joins and projections. The schema of these instances depend on the expression executed, and could not be known in advance. (Notes: This similar to what ContentMap facilitates in Janus.)
+* To allow generic access to the underlying data for building generic assembly and query engines. These engines need a generic data representation to data access. Furthermore, they may need to construct new instances from dynamically executed expressions, such as joins and projections. The schema of these instances depend on the expression executed, and could not be known in advance.
 * To facilitate schema evolution. The Data layer enables "use what you know and pass on what you don't". It allows new fields to be added and passed through intermediate nodes in the service graph without requiring these nodes to also have their schemas updated to include these new fields.
 * To permit some Java Virtual Machine service calls to be optimized by avoiding serialization.
 
@@ -655,9 +655,9 @@ The wrapped schema types are types whose Java type-safe bindings are not the sam
 The following table shows the relationships among types defined in the data schema, types stored and managed by the Data layer, and the types of the Java binding in the Data Template layer.
 
 |_. Schema Type <br /> |_. Data Layer <br /> |_. Data Template Layer <br /> |
-| int <br /> | java.lang.Integer <br /> | Coerced to java.lang.Integer or int (2) <br /> |
-| long <br /> | java.lang.Integer or java.lang.Long (1) <br /> | Coerced to java.lang.Long or long (2) <br /> |
-| float <br /> | java.lang.Integer, java.lang.Long, java.lang.Float or java.lang.Double (1) <br /> | Coerced to java.lang.Float or float (2) <br /> |
+| int <br /> | @java.lang.Integer@ <br /> | Coerced to @java.lang.Integer@ or @int@ (2) <br /> |
+| long <br /> | @java.lang.Integer@ or @java.lang.Long@ (1) <br /> | Coerced to @java.lang.Long@ or @long@ (2) <br /> |
+| float <br /> | @java.lang.Integer@, @java.lang.Long@, @java.lang.Float@ or @java.lang.Double@ (1) <br /> | Coerced to @java.lang.Float@ or @float@ (2) <br /> |
 | double <br /> | @java.lang.Integer@, @java.lang.Long@, @java.lang.Float@ or @java.lang.Double@ (1) <br /> | Coerced to @java.lang.Double@ or @double@ (2) <br /> |
 | boolean <br /> | @java.lang.Boolean@ <br /> | Coerced to @java.lang.Boolean@ or @boolean@ (2) <br /> |
 | string <br /> | @java.lang.String@ <br /> | @java.lang.String@ <br /> |
@@ -676,7 +676,7 @@ The following table shows the relationships among types defined in the data sche
 
 h1. Java Binding
 
-This section describes the details of the Java classes (aka dataModel) generated by the code generator. These bindings are built on the classes provided by the Data Template layer described above.
+This section describes the details of the Java classes (dataModels) generated by the code generator. These bindings are built on the classes provided by the Data Template layer described above.
 
 h2. Package and Class Names
 
@@ -780,8 +780,8 @@ For multi-dimensional maps and arrays, a "Map" or "Array" is appended for each d
   "type" : "record",
   "name" : "a.b.c.d.Foo",
   "fields" : [
-    { "name" : "members", "type" : { "type" : "array", "items" : " "int", "string" ": "int", "string"  } }
-    { "name" : "locations", "type" : { "type" : "map", "values" : " "int", "string" ": "int", "string"  } }
+    { "name" : "members", "type" : { "type" : "array", "items" : [ "int", "string" ] } }
+    { "name" : "locations", "type" : { "type" : "map", "values" : [ "int", "string" ]  } }
   ]
 }
 </code></pre>
@@ -942,7 +942,7 @@ The code generator generates the following methods in the generated class for ea
 |_. Method |_. Description <br /> |
 | @boolean hasFieldName()@ <br /> | Returns whether the field is present in the underlying @DataMap@. <br /> |
 | @void removeFieldName()@ <br /> | Removes the field from the underlying @DataMap@. <br /> |
-| @T get<em>FieldName</em>(GetMode mode)@ <br /> | Returns the value of the field. The mode parameter allows the client to specify the desired behavior if the field is not present. @T@ is the Java type of the field. |
+| @T getFieldName(GetMode mode)@ <br /> | Returns the value of the field. The mode parameter allows the client to specify the desired behavior if the field is not present. @T@ is the Java type of the field. |
 | @T getFieldName()@ <br /> | Returns the value of the field. This is equivalent to @getFieldName(GetMode.STRICT)@. @T@ is the Java type of the field. <br /> |
 | @R setFieldName(T value, SetMode mode)@ | Sets the specified value into the field. The mode parameter allows the client to specify the desired behavior if the provided value is null. Returns this. @R@ is the generated Java class. @T@ is the Java type of the field. <br /> |
 | @R setFieldName(T value)@ <br /> | Sets the specified value into the field. This is equivalent to @setFieldName(value, SetMode.DISALLOW_NULL)@. Returns this. @R@ is the generated Java class. @T@ is the native type rather than the corresponding boxed type where applicable, e.g. @int@ instead of @Integer@. <br /> |
@@ -950,6 +950,8 @@ The code generator generates the following methods in the generated class for ea
 <a name="GetMode"></a>
 
 h3. GetMode
+
+When getting a field from a record, the caller must specify the behavior of the function in case the requested field does not exist in the record.
 
 The available GetModes are:
 * @NULL@
@@ -963,6 +965,8 @@ If the field is not present and the field is not optional, then throw @com.linke
 If the field is not present and the field is optional, then return null.
 
 h3. SetMode
+
+When setting a field in a record, the caller must specify the behavior of the function in case the field is attempted to be set to @null@.
 
 The available SetModes are:
 * @IGNORE_NULL@
@@ -1256,8 +1260,6 @@ The following table summarizes which complex types will have a generated @Fields
 | array <br /> | A @Fields@ class will be generated if the array directly or indirectly contains a nested record or union. <br /> | An @items()@ method returning a @PathSpec@ will be generated for the array. <br /> |
 | map <br /> | A @Fields@ class will be generated if the map directly or indirectly contains a nested record or union. <br /> | A @values()@ method returning a @PathSpec@ will be generated for the map. |
 
-
-Versions older than 0.15: The code generator generates a field enum class within the generated class for the record. This enum class contains symbol for each field declared in the record. This enum provides a type-safe way to identify fields of the record.
 
 h2. Clone method
 
