@@ -754,16 +754,15 @@ Usually, developers building rest.li services publish java client bindings for r
 To add a dependency from a gradle project, first add artifact containing the rest client bindings to your dependency list,  if you are unsure of the name of the artifact, ask the service owners (they are usually the artifact with a name ending in -client, -api or -rest).  Note that the ""configuration"":http://gradle.org/docs/current/userguide/dependency_management.html#sec:dependency_configurations for the dependency must be set to "restClient":
 
 build.gradle:
-<pre><code>
+<pre><code>...
+﻿dependencies {
+  // for a local project:
+  compile project(path: ':example-rest-client', configuration: 'restClient')
+  
+  // for a versioned artifact:
+  compile group: 'org.somegroup', name: 'some-rest-client', version: '1.0', configuration: 'restClient'
+}
 ...
-﻿    dependencies {
-      // for a local project
-      compile project(path: ':example-rest-client', configuration: 'restClient')
-      
-      // or for a versioned artifact
-      compile group: 'org.somegroup', name: 'some-rest-client', version: '1.0', configuration: 'restClient'
-    }
-  ...
 </code></pre>
 
 Then add the dependency to the build.gradle of a module:
