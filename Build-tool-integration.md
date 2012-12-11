@@ -2,6 +2,14 @@ Gradle integration is provided as part of pegasus.  The gradle integration uses 
 
 # Gradle
 
+As an example,  let's consider a simple rest.li project with three modules:
+
+* An `/api` module containing pegasus schema definitions in the `src/main/pegasus` directory.
+* A `/server` module containing resources defined in java classes in the `src/main/java` directory under the `com.linkedin.restli.example.impl` namespace  (E.g. com.linkedin.restli.example.impl.RestLiExampleBasicServer.java).
+* A `/client-bindings` module where java client bindings for the service will be generated.
+* An example java client that uses the client-bindings.
+
+
 ## Data API
 
 /api/build.gradle:
@@ -34,7 +42,7 @@ Gradle integration is provided as part of pegasus.  The gradle integration uses 
 
 ## Client Bindings
 
-/client/build.gradle: (alternatively, this can be merged into the /api/build.gradle)
+/client-bindings/build.gradle: (alternatively, this can be merged into the /api/build.gradle)
 
     apply plugin: 'java'
     apply plugin: 'pegasus'
@@ -43,6 +51,17 @@ Gradle integration is provided as part of pegasus.  The gradle integration uses 
       compile project(path: ':api', configuration: 'dataTemplate')
       restClientCompile "com.linkedin.pegasus:restli-client:<version>"
       restTools "com.linkedin.pegasus:restli-tools:<version>"
+    }
+
+## Client
+
+/client/build.gradle:
+
+    apply plugin: 'java'
+    
+    dependencies {
+      compile project(path: ':client-bindings', configuration: 'restClient')
+      compile "com.linkedin.pegasus:restli-client:<version>"
     }
 
 # Underlying Java Classes for Build Integration
