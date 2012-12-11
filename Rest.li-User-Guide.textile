@@ -751,19 +751,17 @@ h2. Depending on a Service's Client Bindings
 
 Usually, developers building rest.li services publish java client bindings for rest.li resources their service provides as artifacts into a shared repository such as a maven repo. By adding a dependency to these artifacts, other developers can quickly get their hands on the request builder classes defined in these client bindings to make requests to the resources provided by that service.
 
-To add a dependency from a gradle project, first add artifact containing the rest client bindings to your dependency list,  if you are unsure of the name of the artifact, ask the service owners (they are usually the artifact with a name ending in -client, -api or -rest).  Note that the "configuration" for the dependency must be set to "restClient":
+To add a dependency from a gradle project, first add artifact containing the rest client bindings to your dependency list,  if you are unsure of the name of the artifact, ask the service owners (they are usually the artifact with a name ending in -client, -api or -rest).  Note that the ""configuration"":http://gradle.org/docs/current/userguide/dependency_management.html#sec:dependency_configurations for the dependency must be set to "restClient":
 
-product_spec.json
+build.gradle:
 <pre><code>
 ...
-﻿    "example": {
-      "restClient": {
-        "group": "com.linkedin.example",
-        "name": "rest-client",
-      	"version": "@spec.product.example.version@",
-      	"configuration": "restClient"
-      },
-      "version": "0.0.1"
+﻿    dependencies {
+      // for a local project
+      compile project(path: ':example-rest-client', configuration: 'restClient')
+      
+      // or for a versioned artifact
+      compile group: 'org.somegroup', name: 'some-rest-client', version: '1.0', configuration: 'restClient'
     }
   ...
 </code></pre>
