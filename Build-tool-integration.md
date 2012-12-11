@@ -6,8 +6,8 @@ Gradle integration is provided as part of pegasus.  The gradle integration uses 
 
 /api/build.gradle:
 
-    apply plugin: 'pegasus'
     apply plugin: 'java'
+    apply plugin: 'pegasus'
     
     dependencies {
       dataTemplateCompile "com.linkedin.pegasus:data:<version>"
@@ -36,8 +36,8 @@ Gradle integration is provided as part of pegasus.  The gradle integration uses 
 
 /client/build.gradle: (alternatively, this can be merged into the /api/build.gradle)
 
-    apply plugin: 'pegasus'
     apply plugin: 'java'
+    apply plugin: 'pegasus'
     
     dependencies {
       compile project(path: ':api', configuration: 'dataTemplate')
