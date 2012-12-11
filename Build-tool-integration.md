@@ -94,6 +94,8 @@ One must add a compile dependency the 'client-bindings' project and be sure to s
 
 # Underlying Java Classes for Build Integration
 
+This is provided for reference only.  A understanding of these classes is not required to use pegasus.  These classes would be useful primarily if one were deeply integrating pegasus with a build system not already supported by pegasus.
+
 ## Avro Schema Generator
 Generate Avro avsc files from Pegasus Data Model schemas (.pdsc files).
 
