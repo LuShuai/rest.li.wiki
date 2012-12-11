@@ -1,6 +1,50 @@
 Gradle integration is provided as part of pegasus.  The gradle integration uses the below java classes, included in pegasus to perform the various codegen and validation tasks.  These java classes could be used to integrate with other build tools.
 
-# Build tools
+# Gradle
+
+## Data API
+
+/api/build.gradle:
+    apply plugin: 'pegasus'
+    apply plugin: 'java'
+    
+    dependencies {
+      dataTemplateCompile "com.linkedin.pegasus:data:<version>"
+      dataTemplateGenerator "com.linkedin.pegasus:generator:<version>"
+      
+
+      restTools "com.linkedin.pegasus:restli-tools:<version>"
+    }
+
+## Server
+
+/server/build.gradle:
+    apply plugin: 'java'
+    apply plugin: 'pegasus'
+    
+    ext.apiProject = project(':api')
+    pegasus.main.idlOptions.addIdlItem(['com.linkedin.restli.example.impl'])
+    
+    dependencies {
+      compile project(path: ':api', configuration: 'dataTemplate')
+      compile "com.linkedin.pegasus:restli-server:1.6.12"
+      restTools "com.linkedin.pegasus:restli-tools:1.6.12"
+      // ...
+    }
+
+## Client Bindings
+
+/client/build.gradle: (alternatively, this can be merged into the /api/build.gradle)
+    apply plugin: 'pegasus'
+    apply plugin: 'java'
+    
+    dependencies {
+      compile project(path: ':api', configuration: 'dataTemplate')
+      restClientCompile "com.linkedin.pegasus:restli-client:<version>"
+      restTools "com.linkedin.pegasus:restli-tools:<version>"
+    }
+
+# Code generators
 
 ## Avro Schema Generator
 Generate Avro avsc files from Pegasus Data Model schemas (.pdsc files).
