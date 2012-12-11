@@ -744,7 +744,7 @@ Class name will be name of the field in the closest outer record that declared t
 {
   "type" : "record",
   "name" : "a.b.c.d.Foo",
-  "fields" : " { "name" : "bar", "type" : [ "int", "string" ": { "name" : "bar", "type" : [ "int", "string"  } ]
+  "fields" : [ { "name" : "bar", "type" : [ "int", "string" ] } ]
 }
 </code></pre>
 *Java package and class* <pre><code>
