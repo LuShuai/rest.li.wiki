@@ -52,11 +52,9 @@ In `/server`, pegasus "Resource" java classes should be defined and should be in
 
 Pegasus will extract an interface definition (.restspec.json) from the resource class and write it to `/src/mainGeneratedRest/idl` directory.
 
-Once the idl has been generated, it will be copied to the project identified by `ext.apiProject`.  In this example, it will be copied to `/api/src/main/idl`.  Before it is copied, `api/src/main/idl` is scanned for pre-existing idl.  If any is found,  it is compared with the replacement idl that will be copied in and a compatibility checker is run that will return errors if the replacement idl is not backward compatible with the existing idl.  The compatibility checks can be disabled by setting (but be warned, compatibility errors mean that a server running the new interface definition is now incompatible with clients running older versions, and should not be pushed to production systems).  If the compatibility checks pass, the idl is copied into the client directories and java bindings,  e.g. `HelloBuilder.java` are generated from the idl in the `/src/mainGeneratedRest/java' directory of the `/api` project.
+Once the idl has been generated, it will be copied to the project identified by `ext.apiProject`.  In this example, it will be copied to `/api/src/main/idl`.  Before it is copied, `api/src/main/idl` is scanned for pre-existing idl.  If any is found,  it is compared with the replacement idl that will be copied in and a compatibility checker is run that will return errors if the replacement idl is not backward compatible with the existing idl.  The compatibility checks can be disabled by setting (but be warned, compatibility errors mean that a server running the new interface definition is now incompatible with clients running older versions, and should not be pushed to production systems).  If the compatibility checks pass, the idl is copied into the client directories.  Once copied, new 'Client Bindings' may be generated for the client, see below.
 
 The compile dependency on `:api` is required if the HelloResource.java depends on Hello.pdsc and it's generated binding Hello.java.   Note that the dependency includes a 'configuration' identifying this as a 'dataTemplate' dependency.
-
-
 
 Again, `restTools` is a required dependency for pegasus.
 
@@ -73,6 +71,12 @@ Again, `restTools` is a required dependency for pegasus.
       restTools "com.linkedin.pegasus:restli-tools:<version>"
     }
 
+Pegasus will detect when a project contains interface definitions (called idl and locaed in .restspec.json files) in it's `/src/mainGeneratedRest/idl` directory (usually copied in from an idl extraction task from the server, see above) and will generate java bindings.   For example, `HelloBuilder.java` is generated from the idl of the hello resource (`/src/main/idl/com/linkedin/restli/example/impl/Hello.restspec.json) and it written to the `/src/mainGeneratedRest/java' directory of the `/api` project.
+
+The compile dependency on `:api` is required if the HelloBuilder.java depends on Hello.pdsc and it's generated binding Hello.java.   Note again, that the dependency includes a 'configuration' identifying this as a 'dataTemplate' dependency.
+
+Here again, `restTools` is a required dependency for pegasus.
+
 ## Client
 
 /client/build.gradle:
@@ -83,6 +87,10 @@ Again, `restTools` is a required dependency for pegasus.
       compile project(path: ':client-bindings', configuration: 'restClient')
       compile "com.linkedin.pegasus:restli-client:<version>"
     }
+
+Once client-bindings have been generated,  it is trivial for a engineer to depend on the client-bindings and make calls to the new rest.li interface from any service with a rest.li client.
+
+One must add a compile dependency the 'client-bindings' project and be sure to set it's configuration to 'restClient'.  Once this is done, it's easy to use the `HelloBuilder` class to construct a request.
 
 # Underlying Java Classes for Build Integration
 
