@@ -759,7 +759,7 @@ Class name is the name of the typeref.*Example Schema* <br />  <pre><code>
 {
   "type" : "typeref",
   "name" : "a.b.c.d.Bar",
-  "ref"  : " "int", "string" ": "int", "string" 
+  "ref"  : [ "int", "string" ] 
 }
 </code></pre>*Java package and class* <br />
 <br />  <pre><code>
@@ -796,11 +796,12 @@ public class Foo extends RecordTemplate {
   public MembersArray getMembers() ...
   public LocationsMap getLocations() ...
 }
-</code></pre>*2. Union with typeref**Example Schema* <br />  <pre><code>
+</code></pre>*2. Union with typeref* 
+*Example Schema* <br />  <pre><code>
 {
   "type" : "typeref",
   "name" : "a.b.c.d.Bar",
-  "ref"  : " "int", "string" ": "int", "string" 
+  "ref"  : [ "int", "string" ] 
 }
  
 {
