@@ -12,8 +12,6 @@ Gradle integration is provided as part of pegasus.  The gradle integration uses 
     dependencies {
       dataTemplateCompile "com.linkedin.pegasus:data:<version>"
       dataTemplateGenerator "com.linkedin.pegasus:generator:<version>"
-      
-
       restTools "com.linkedin.pegasus:restli-tools:<version>"
     }
 
