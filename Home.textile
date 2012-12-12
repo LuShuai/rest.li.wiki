@@ -42,3 +42,4 @@ h1. Documentation
 * "Request/Response":wiki/Request-Response-Framework (R2)
 * FAQs
 ** "Data FAQ":wiki/Data-FAQ
+* "How to Contribute":wiki/How-To-Contribute
