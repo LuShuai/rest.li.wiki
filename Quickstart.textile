@@ -4,11 +4,13 @@ In this quickstart, we'll learn the basics of RestLi. We'll construct a server t
 
 h2. Source
 
-Complete source code, along with build scripts, are in the source repository under example-standalone-app.
+Complete source code, along with build scripts, are in the source repository under example-standalone-app. 
 
-Step 1. Data definition
+h2. Step 1. Data definition
 
 The first step is to define the data model or schema. All Pegasus data models are defined in Pegasus Schema files, which have a .pdsc suffix. We'll define a Fortune data model in Fortune.pdsc
+
+Fortune.pdsc (Found in example-standalone-app/api/src/pegasus/com/linkedin/restli/example/Fortune.pdsc)
 
 <pre><code>
 {
@@ -16,22 +18,34 @@ The first step is to define the data model or schema. All Pegasus data models ar
   "name": "Fortune",
   "namespace": "com.linkedin.restli.example",
   "doc": "Generate a fortune cookie",
-  "fields": [
-    {
-      "name": "id",
-      "type": "long"
-    },
-    {
-      "name": "fortune",
-      "type": "string",
-      "doc": "The Fortune cookie string"
-    }
-  ]
+  "fields": [{"name": "id","type": "long"},
+             {"name": "fortune","type": "string","doc": "The Fortune cookie string"}]
 }
 </code></pre>
 
-The file above is fairly self-explanatory and should be very familiar to anyone who's worked with Avro schemas, especially within our new Tracking system.
-Generating Java record templates
+Fortune.pdsc defines a record named Fortune, with an associated namespace. The record has two fields, a numeric id and a string whose name is "fortune". Both fields and the record itself can have optional documentation strings.
+
+h2. Generating Java Record Templates
+
+RestLi uses the @.pdsc@ files to generate Java classes that are used by servers and clients. The easiest way to generate a class is to use the Gradle integration provided as part of pegasus to perform various codegen and validation tasks automatically. To allow the gradle plugins to work, we will structure our code as follows:
+
+# Gradle
+
+* An `/api` module containing the pegasus schema definitions in the `src/main/pegasus` directory.
+* A `/server` module containing resources defined in java classes in the `src/main/java` directory under the `com.linkedin.restli.example.impl` namespace  (E.g. com.linkedin.restli.example.impl.RestLiFortuneServer.java).
+* A /client module that implements a java client that uses the client-bindings.
+
+Here is an initial directory structure showing the Fortune.pdsc file.
+
+!https://github.com/linkedin/pegasus/wiki/initial_project_structure.png(Initial Project Structure)!
+
+The pegasus plugin will detect the presence of .pdsc files and use the `dataTemplateGenerator` to generate java bindings for the .pdsc's.  In this example,  a `Hello.java` class would be generated.
+
+The `dataTemplateCompile` adds pegasus schemas that Hello.pdsc depends on,  in this case,  Hello.pdsc depends only on the core data libraries of pegasus,  but projects containing other .pdsc's could be depended on.
+
+`restTools` is a required dependency for pegasus.
+
+
 
 Next, we'll need a Java representation of the schema for use in our server and client code. To do this, we run a code generator on the pdsc file to create a Java RecordTemplate, which is a type-safe data stub wrapping a generic, untyped DataMap.
 
