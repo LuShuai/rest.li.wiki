@@ -3,13 +3,14 @@ h1. Introduction
 In this quickstart, we'll learn the basics of RestLi. We'll construct a server that dispenses "Fortune Cookies" and also create a client that talks to the server.h2.
 
 h2. Source
+
 Complete source code, along with build scripts, are in the source repository under example-standalone-app.
 
 Step 1. Data definition
 
 The first step is to define the data model or schema. All Pegasus data models are defined in Pegasus Schema files, which have a .pdsc suffix. We'll define a Fortune data model in Fortune.pdsc
 
-{code:javascript|title=Greeting.pdsc (located in example-standalone-app/api/src/pegasus/com/linkedin/restly/example/Fortune.pdsc)}
+@
 {
   "type": "record",
   "name": "Fortune",
@@ -27,7 +28,7 @@ The first step is to define the data model or schema. All Pegasus data models ar
     }
   ]
 }
-{code}
+@
 
 The file above is fairly self-explanatory and should be very familiar to anyone who's worked with Avro schemas, especially within our new Tracking system.
 Generating Java record templates
