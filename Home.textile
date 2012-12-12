@@ -39,6 +39,6 @@ h1. Documentation
 *** "Client binding generation":wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool
 * "Data Schema and Templates":wiki/DATA-Data-Schema-and-Templates
 * "Dynamic Discovery":wiki/Dynamic-Discovery (D2)
-* "Request/Response":wiki/Request-Response (R2)
+* "Request/Response":wiki/Request-Response-Framework (R2)
 * FAQs
 ** "Data FAQ":wiki/Data-FAQ
