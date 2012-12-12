@@ -37,11 +37,51 @@ RestLi uses the @.pdsc@ files to generate Java classes that are used by servers 
 
 Here is an initial directory structure showing the Fortune.pdsc file.
 
-!https://github.com/linkedin/pegasus/wiki/initial_project_structure.png(Initial Project Structure)!
+!https://github.com/linkedin/pegasus/wiki/initial_project_structure.png(Initial Project Structure Screensnap)!
 
-The pegasus plugin will detect the presence of .pdsc files and use the `dataTemplateGenerator` to generate java bindings for the .pdsc's.  In this example,  a `Hello.java` class would be generated.
+If you run gradle build in the api directory, the pegasus gradle plugin will detect the presence of Fortune.pdsc and use the `dataTemplateGenerator` to generate a java binding, Fortune.java, and place it in a mainGeneratedDataTemplate directory. The @api@ directory now looks like this:
 
-The `dataTemplateCompile` adds pegasus schemas that Hello.pdsc depends on,  in this case,  Hello.pdsc depends only on the core data libraries of pegasus,  but projects containing other .pdsc's could be depended on.
+!https://github.com/linkedin/pegasus/wiki/after_api_code_gen.png(After Code Gen Screensnap)!
+
+The generated Java file contains a java representation of the data defined in the schema, and included @get@ and @set@ methods as well as other support for using the class. You can look at the generated file to see the full implementation, or the following excerpt provides the general idea.
+
+<pre><code>
+@Generated(...)
+public class Fortune
+    extends RecordTemplate
+{
+    //...
+
+    /**
+     * Getter for fortune
+     * 
+     * @see Fields#fortune
+     */
+    public String getFortune(GetMode mode) {
+        return obtainDirect(FIELD_Fortune, String.class, mode);
+    }
+
+    /**
+     * Getter for fortune
+     * 
+     * @see Fields#fortune
+     */
+    public String getFortune() {
+        return getFortune(GetMode.STRICT);
+    }
+
+    /**
+     * Setter for fortune
+     * 
+     * @see Fields#fortune
+     */
+    public Fortune setFortune(String value) {
+        putDirect(FIELD_Fortune, String.class, String.class, value, SetMode.DISALLOW_NULL);
+        return this;
+    }
+  //...
+}
+</code></pre>
 
 `restTools` is a required dependency for pegasus.
 
