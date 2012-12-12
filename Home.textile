@@ -21,8 +21,6 @@ h1. Quickstart Guides and Examples
 
 h1. Documentation
 
-* "Dynamic Discovery":https://github.com/linkedin/pegasus/wiki/Dynamic-Discovery (D2)
-* "Data Schema and Templates":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates
 * "Rest.li":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide
 ** "Server":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-Server
 *** "Resources":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-WritingResources
@@ -39,5 +37,8 @@ h1. Documentation
 ** Tools
 *** "IDL generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-IDLGeneratorTool
 *** "Client binding generation":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool
+* "Data Schema and Templates":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates
+* "Dynamic Discovery":https://github.com/linkedin/pegasus/wiki/Dynamic-Discovery (D2)
+* Request/Response (R2)
 * FAQs
 ** "Data FAQ":https://github.com/linkedin/pegasus/wiki/Data-FAQ
