@@ -41,6 +41,8 @@ It is important to understand how the application resource fits into this lifecy
 
 The sections below will explain how to implement Rest.li resources.
 
+<a id="wiki-WritingResources"></a>
+
 h2. Writing Resources
 
 In Rest.li, "resource classes" define the RESTful endpoints which your server will provide.  You create a "resource class" by adding a class level annotation and by implementing or extending a Rest.li interface or base class corresponding to the annotation.  The annotations help describe the mapping from your Java code to the REST interface protocol.  When possible, the framework uses conventions to help minimize the annotations you need to write.
@@ -57,9 +59,13 @@ Steps to define a resource class:
 
 Remember that the framework does not automatically use the names of your Java identifiers - class names, method names, and parameter names have no direct bearing on the interface your resource exposes.
 
+<a id="wiki-ResourceAnnotations"></a>
+
 h3. Resource Annotations
 
 Resource annotations are used to mark a class as providing as Rest.li resource.  One of a number of annotations may be used, depending on the "Interface Pattern":https://github.com/linkedin/pegasus/wiki/Modeling-Resources-with-Rest.li the resource is intended to implement. Briefly, the options are:
+
+<a id="wiki-ResourceTypes"></a>
 
 |_. Resource type |_. Annotation |_. Interface or Base class |
 | Collection | @RestLiCollection | For simple keys implement @CollectionResource@ or extend @CollectionResourceTemplate@,  for complex key implement @ComplexKeyResource@ or extend @ComplexKeyResourceTemplate@, or implement @KeyValueResource@ for use cases requiring extensive customization |
