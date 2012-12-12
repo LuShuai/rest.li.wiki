@@ -1,9 +1,8 @@
-Introduction
+h1. Introduction
 
-In this quickstart, we'll learn the basics of RestLi. We'll construct a server that dispenses "Fortune Cookies" and also create a client that talks to the server.
+In this quickstart, we'll learn the basics of RestLi. We'll construct a server that dispenses "Fortune Cookies" and also create a client that talks to the server.h2.
 
-{info:title=Source}
-
+h2. Source
 Complete source code, along with build scripts, are in the source repository under example-standalone-app.
 
 Step 1. Data definition
