@@ -19,16 +19,16 @@ h1. Creating a Server
 The basic steps you should follow when creating a RestLi server are:
 
 # Define your data schema - RestLi uses an Avro-like Pegasus Data Schema format.
-  ## RestLi will generate Java classes that correspond to this data schema, to be used
-    by your server.
+  RestLi will generate Java classes that correspond to this data schema, to be used
+  by your server.
 
 # Implement Resource classes that implement REST operations and act on your data
-  ## RestLi provides a set of base classes and Annotations that map the 
-    methods of your class to URIs and REST operations
+  RestLi provides a set of base classes and Annotations that map the 
+  methods of your class to URIs and REST operations
 
 # Create an HTTP server that instantiates a RestLi server
- ## The RestLi server will automatically locate your Resource classes and invoke
-    the appropriate methods when a request is recieved.
+  The RestLi server will automatically locate your Resource classes and invoke
+  the appropriate methods when a request is recieved.
 
 RestLi provides tools to make these steps simple, including code generators that create classes from the data schema, base classes, and annotations that map entry points in your code to REST operations.
 
