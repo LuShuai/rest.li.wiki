@@ -10,9 +10,7 @@ h1. Code Preview
 
 Data definition:
 <pre><code>{
-  "type" : "record",
-  "name" : "Greeting",
-  "namespace" : "com.example.greetings",
+  "name" : "Greeting", "namespace" : "com.example.greetings", "type" : "record",
   "fields" : [
     { "name" : "id", "type" : "long" },
     { "name" : "message", "type" : "string" }
@@ -23,8 +21,7 @@ Data definition:
 Server:
 <pre><code>@RestLiCollection(name = "greetings")
 class GreetingsResource extends CollectionResourceTemplate<String, Message> {
-  public Greeting get(String key)
-  {
+  public Greeting get(String key) {
     Greeting greeting = new Greeting();
     greeting.setMessage("Good morning!");
     return greeting;
