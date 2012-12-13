@@ -12,7 +12,6 @@ Data definition:
 <pre><code>{
   "name" : "Greeting", "namespace" : "com.example.greetings", "type" : "record",
   "fields" : [
-    { "name" : "id", "type" : "long" },
     { "name" : "message", "type" : "string" }
   ]
 }
@@ -20,8 +19,8 @@ Data definition:
 
 Server:
 <pre><code>@RestLiCollection(name = "greetings")
-class GreetingsResource extends CollectionResourceTemplate<String, Message> {
-  public Greeting get(String key) {
+class GreetingsResource extends CollectionResourceTemplate<Long, Message> {
+  public Greeting get(Long key) {
     Greeting greeting = new Greeting();
     greeting.setMessage("Good morning!");
     return greeting;
