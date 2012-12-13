@@ -37,7 +37,7 @@ System.out.println(response.getEntity().getMessage());
 
 h1. Quickstart Guides and Examples
 
-* "Quickstart":RestLi-Quickstart
+* "Quickstart":wiki/RestLi-Quickstart
 
 h1. Design Principles
 * Promote uniform interfaces through consistent data modeling and REST conventions
