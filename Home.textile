@@ -15,6 +15,11 @@ h1. Design Principles
 * Simple asynchronous API
 * Dynamic discovery with load balancing
 
+h1. Requirements
+
+* Java 1.6+
+* Gradle 1.2+
+
 h1. Quickstart Guides and Examples
 
 * Quickstart
