@@ -37,6 +37,10 @@ Client:
 System.out.println(response.getEntity().getMessage());
 </code></pre>
 
+h1. Quickstart Guides and Examples
+
+* Quickstart
+
 h1. Design Principles
 * Promote uniform interfaces through consistent data modeling and REST conventions
 * Seamlessly integrate a JSON serializable data layer including a data schema language and generated language bindings
@@ -50,10 +54,6 @@ h1. Requirements
 
 * Java 1.6+
 * Gradle 1.2+
-
-h1. Quickstart Guides and Examples
-
-* Quickstart
 
 h1. Documentation
 
