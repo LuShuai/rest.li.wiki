@@ -1,10 +1,18 @@
 h1. Introduction
 
-In this quickstart, we'll learn the basics of RestLi. We'll construct a server that dispenses "Fortune Cookies" and also create a client that talks to the server.h2.
+In this quickstart, we'll learn the basics of RestLi. We'll construct a server that dispenses "Fortune Cookies" and also create a client that talks to the server.h2. RestLi uses an "Inversion of Control" model, which which all you need to do is provide classes that support the various REST operations and map them to URI entry points. RestLi will automatically call your code at the appropriate time. The basic steps of creating a RestLi server are:
+
+* Define your data schema
+* Implement classes that implement REST operations and act on your data
+* Create a RestLi server to dispatch requests to your code
+
+RestLi provides tools to make these steps simple, including code generators that create classes from an abstract data schema, base classes, and annotations that map entry points in your code to REST operations.
 
 h2. Source
 
 Complete source code, along with build scripts, are in the source repository under example-standalone-app. 
+
+h1. Creating a Server
 
 h2. Step 1. Data definition
 
@@ -25,7 +33,7 @@ Fortune.pdsc (Found in example-standalone-app/api/src/pegasus/com/linkedin/restl
 
 Fortune.pdsc defines a record named Fortune, with an associated namespace. The record has two fields, a numeric id and a string whose name is "fortune". Both fields and the record itself can have optional documentation strings.
 
-h2. Generating Java Record Templates
+h2. Step 2. Generating Java Record Templates
 
 RestLi uses the @.pdsc@ files to generate Java classes that are used by servers and clients. The easiest way to generate a class is to use the Gradle integration provided as part of pegasus to perform various codegen and validation tasks automatically. To allow the gradle plugins to work, we will structure our code as follows:
 
@@ -50,8 +58,7 @@ The generated Java file contains a java representation of the data defined in th
 public class Fortune
     extends RecordTemplate
 {
-    //...
-
+    // other methods ...
     /**
      * Getter for fortune
      * 
@@ -60,7 +67,6 @@ public class Fortune
     public String getFortune(GetMode mode) {
         return obtainDirect(FIELD_Fortune, String.class, mode);
     }
-
     /**
      * Getter for fortune
      * 
@@ -69,7 +75,6 @@ public class Fortune
     public String getFortune() {
         return getFortune(GetMode.STRICT);
     }
-
     /**
      * Setter for fortune
      * 
@@ -79,108 +84,122 @@ public class Fortune
         putDirect(FIELD_Fortune, String.class, String.class, value, SetMode.DISALLOW_NULL);
         return this;
     }
-  //...
+  // other methods ...
 }
 </code></pre>
 
-`restTools` is a required dependency for pegasus.
 
+h2. Step 3. Creating a RestLi Server Resource
 
-
-Next, we'll need a Java representation of the schema for use in our server and client code. To do this, we run a code generator on the pdsc file to create a Java RecordTemplate, which is a type-safe data stub wrapping a generic, untyped DataMap.
-
-In 1132 and later branches of network, the code generator has been integrated in to the ant targets. If your directory is janus/rest-api/, create a subdirectory named "r2-models" (it must be named r2-models) and put your *.pdsc files in there. To generate the Java Record Template classes, run: "ant codegen-r2", which will generate the java files in the
-<buildhome>/_codegen/java/<namespace> directory. All generated classes will be kept here, do not move classes from here. In your IDE, simply add the _codegen/java directory as a source directory.
-
-In pegasus, the code generator is also integrated into the gradle targets.
-
-The resulting Java class has the following structure:
-
-Interface definition
-
-Next, we need to create a REST interaction layer to fetch and manipulate the data. The rest.li approach is to do this entirely in Java, via annotations and overridable template methods. rest.li models resources as collections and entities. For this trivial "Hello, world!" example, we'll define a collection of 'greetings':
-GreetingsResource.java
-
-package com.linkedin.greetings.server.rest.impl;
-
-// ... imports ...
-
+The next step is to define a class used by the server to respond to requests. We'll create FortuneResource.java in server/src/main/java/com.linkedin.restli.example.impl.
+<pre><code>
 /**
- * A trivial REST endpoint
+ * Very simple RestLi Resource that serves up a fortune cookie.
  */
-@RestLiCollection(name="greetings")
-public class GreetingsResource extends CollectionResourceTemplate<Long, Greeting>
+@RestLiCollection(name = "fortune", namespace = "com.linkedin.restli.example")
+public class FortuneResource extends CollectionResourceTemplate<Long, Fortune>
 {
+  // Create trivial db for fortunes
+  static Map<Long, String> fortunes = new HashMap<Long, String>();
+  static {
+    fortunes.put(1L, "Today is your lucky day.");
+    fortunes.put(2L, "There's no time like the present.");
+    fortunes.put(3L, "Don't worry, be happy.");
+  }
+
   @Override
-  public Greeting get(Long key)
+  public Fortune get(Long key)
   {
-    return new Greeting().setId(key)
-                         .setMessage("Hello, world!");
+    // Retrieve the requested fortune
+    String fortune = fortunes.get(key);
+    if(fortune == null)
+      fortune = "Your luck has run out. No fortune for id="+key;
+
+    // return an object that represents the fortune cookie
+    return new Fortune().setId(key).setFortune(fortune);
   }
 }
+</pre></code>
 
-In the class above, note:
+This class extends a RestLi CollectionResourceTemplate class and overrides a single method, @get@. The RestLiCollection annotation at the top of the file marks this class as a REST collection, and declares that this resource handles the @/fortune@ URI. The result is that calling  yourserver/fortune/<id> will return a Fortune data element. For this simple implementation, we will create a static HashMap that contains a number of fortune strings, mapped to ids. If a requested id is found in the hashmap, we will construct a @Fortune@ object, set the fortune message and id, and return it. RestLi will handle delivering the result to the requestor as a Json object.
 
-    The @RestLiCollection annotation marks this calls as a REST collection. The name 'greetings' is used in the URI path (/greetings). By default, resources are located at the root of the path. In more complicated examples, you'll find nested resources that define a 'parent' resource class.
-    We extend CollectionResourceTemplate, which defines a collection of canonical REST operations applicable to collection resources (learn more about this in the rest.li documentation).
-        Note that this collection resource class is parameterized with a key (Long) and value (Greeting)
-    We override just one of the available REST operations (get) to return a simple "Hello, world!" response. Other operations that can be overridden are create(), delete(), update(), and batchGet(). Special-purpose RPC-like actions are also available.
 
-Booting up the server
+h2. Step 5. Creating a Server
 
-Next, we need to boot up a server that hosts our GreetingsResource REST endpoint. rest.li currently integrates with LinkedIn's new R2 server, though we could conceivably plug in other servers/containers in the future (servlet-based, etc). Below, we define a simple main method that initializes the rest.li dispatcher and plugs into an R2 server. Note that this code goes away when running in /network within an li-spring container (see next example).
-RestLiExamplesServer
+The final step is to create a server to host the Fortune REST endpoint. The example server can be found in  example-standalone-app/server/src/main/java/com.linkedin.restli.example/RestLiFortuneServer.java
 
-package com.linkedin.rest.li.examples;
-
-// ... imports ...
-
-public class RestLiGreetingsServer
+<pre><code>
+public class RestLiFortuneServer
 {
-  public static final int PORT = 1338;
-
-  public static void main(String[] args) throws IOException
+  public static void main(String[] args) throws Exception
   {
-    BasicConfigurator.configure();
-    StandaloneLauncher launcher =
-        new StandaloneLauncher(PORT, "com.linkedin.greetings.server.rest.impl");
-    launcher.start();
+    // Create a config and set the path to our Resources. Resources will be loaded and used automatically
+    RestLiConfig config = new RestLiConfig();
+    config.addResourcePackageNames("com.linkedin.restli.example.impl");
 
-    System.out.println("HttpServer running on port " + PORT + ". Press any key to stop server");
+    // Create and run an HTTP server on port 7279 for the RestLiServer
+    HttpServer server = new HttpServerFactory()
+                             .createServer(7279,
+                                       new DelegatingTransportDispatcher(new RestLiServer(config)));
+    server.start();
+    System.out.println("Fortune server running on port 7279 Press any key to stop.");
     System.in.read();
-
-    launcher.stop();
+    server.stop();
   }
 }
+</pre></code>
 
-rest.li will scan all resource classes in the specified package and initialize REST endpoints/routes for these resources. Now that the server is running, let's see if it works...
-curl'ing the server
+This simple server creates a RestLi server object, wrapped in other objects that handle the http transport. The RestLi server automatically scan all  resource classes in the specified package and initializes REST endpoints/routes. 
 
-> curl -v http://localhost:1338/greetings/1
-* About to connect() to localhost port 1338 (#0)
-*   Trying 127.0.0.1... connected
-* Connected to localhost (127.0.0.1) port 1338 (#0)
-> GET /greetings/1 HTTP/1.1
-> User-Agent: curl/7.19.6 (i386-apple-darwin9.8.0) libcurl/7.19.6 OpenSSL/0.9.8k zlib/1.2.3
-> Host: localhost:1338
-> Accept: */*
->
-< HTTP/1.1 200 OK
-< X-LinkedIn-Type: com.linkedin.greetings.api.Greeting
-< Content-Type: application/json
-< Content-Length: 52
-< Server: Jetty(6.1.26)
-<
-* Connection #0 to host localhost left intact
-* Closing connection #0
-{"id":1,"message":"Hello, world!"}
+You can run the server using gradle:
 
-In the output above, we have
+@gradle runFortuneServer@
 
-    a GET request is made to the /greetings/1 resource. /greetings is a collection of greeting entities and the "/1" identifies a single greeting entity within the greetings collection. Again, this obviously a contrived example.
-    The server responds with an application/json response.
+This command will first compile the server if necessary and then run the server.
 
-Generate the IDL and client stubs
+You can test the server using curl:
+
+<pre><code>
+
+curl http://localhost:7279/fortune/1
+{"id":1,"fortune":"Today is your lucky day."}
+</pre></code>
+
+In this example, curl makes a GET request to /fortune/1 resource. RestLi routes the request to the FortuneResource, which  interprets the argument @1@ and returns the corresponding message.
+
+
+
+h1. Creating a Client
+
+Now that we have defined a RestLi resource, we need to generate a json file that represents our resource. If you go to the server directory in the example code and run:
+
+@gradle build -Prest.model.compatibility=ignore@
+
+the Pegasus gradle plugins will automatically run the code generators to create a corresponding json file. The file is generated in server/src/mainGeneratedRest/idl/com.linkedin.restli.example.fortune.restspec.json and also copied to /api/src/main/idl
+
+The generated json file looks like this:
+<pre><code>
+{
+  "name" : "fortune",
+  "namespace" : "com.linkedin.restli.example",
+  "path" : "/fortune",
+  "schema" : "com.linkedin.restli.example.Fortune",
+  "doc" : "Very simple RestLi Resource that serves up a fortune cookie.\n\ngenerated from: com.linkedin.restli.example.impl.FortuneResource",
+  "collection" : {
+    "identifier" : {
+      "name" : "fortuneId",
+      "type" : "long"
+    },
+    "supports" : [ "get" ],
+    "methods" : [ {
+      "method" : "get"
+    } ],
+    "entity" : {
+      "path" : "/fortune/{fortuneId}"
+    }
+  }
+}
+</pre></code>
 
 Now, we're probably not going to be using curl or Apache HttpClient to interact with RESTful services in production, so we're going to need some client stubs. rest.li, in conjunction with data schemas, generates an intermediary REST IDL off the server source code. This IDL is exported from the server as a versioned artifact and is the only artifact shared between the client and server.
 
