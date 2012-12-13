@@ -22,11 +22,11 @@ The basic steps you should follow when creating a RestLi server are:
   RestLi will generate Java classes that correspond to this data schema, to be used
   by your server.
 
-# Implement Resource classes that implement REST operations and act on your data
+#2 Implement Resource classes that implement REST operations and act on your data
   RestLi provides a set of base classes and Annotations that map the 
   methods of your class to URIs and REST operations
 
-# Create an HTTP server that instantiates a RestLi server
+#3 Create an HTTP server that instantiates a RestLi server
   The RestLi server will automatically locate your Resource classes and invoke
   the appropriate methods when a request is recieved.
 
