@@ -4,7 +4,8 @@ In this tutorial, we'll take a first look at RestLi and learn about some of its 
 
 RestLi uses an "inversion of control" model in which RestLi defines the client and server architecture and handles many details of constructing and recieving RESTful requests. On the server-side, RestLi calls your code at the appropriate time to respond to requests. On the client side, RestLi helps send type-safe requests to the server, and recieves type-safe responses.
 
-To allow RestLi to perform its tasks, you need to conform to a simple archecture, in which you define a schema for your data, and classes that support REST operations on that data. Your classes will designate handlers for REST operations using Annotations, and return objects that represent your data schema.
+To allow RestLi to perform its tasks, you need to conform to a simple archecture, i
+*n which you define a schema for your data, and classes that support REST operations on that data. Your classes will designate handlers for REST operations using Annotations, and return objects that represent your data schema.
 
 We'll see how RestLi helps you perform these actions via automatic code generation, supporting base classes and other infrastucture.
 
@@ -103,7 +104,7 @@ public class Fortune
         putDirect(FIELD_Fortune, String.class, String.class, value, SetMode.DISALLOW_NULL);
         return this;
     }
-  // other methods ...
+  // other methods ...Rest.li-User-Guide
 }
 </code></pre>
 
@@ -331,4 +332,4 @@ Notice that there are only four files in this example that you had to create:
 
 Although there are more RestLi and R2 features that can be used in the server and client, most of your focus will usually be on defining data models and implementing resource classes that provide and/or manipulate the the data.
 
-To learn more about RestLi, proceed to the more complex examples in the source code, and read the RestLi User's Guide.
+To learn more about RestLi, proceed to the more complex examples in the source code, and read the "RestLi User's Guide":Rest.li-User-Guide.
