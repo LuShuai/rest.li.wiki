@@ -4,14 +4,13 @@ In this tutorial, we'll take a first look at RestLi and learn about some of its 
 
 RestLi uses an "inversion of control" model in which RestLi defines the client and server architecture and handles many details of constructing and receiving RESTful requests. On the server-side, RestLi calls your code at the appropriate time to respond to requests. On the client side, RestLi helps send type-safe requests to the server, and receives type-safe responses.
 
-To allow RestLi to perform its tasks, you need to conform to a simple architecture, i
-*n which you define a schema for your data, and classes that support REST operations on that data. Your classes will designate handlers for REST operations using Annotations, and return objects that represent your data schema.
+To allow RestLi to perform its tasks, you need to conform to a simple architecture, in which you define a schema for your data, and classes that support REST operations on that data. Your classes will designate handlers for REST operations using Annotations, and return objects that represent your data schema.
 
 We'll see how RestLi helps you perform these actions via automatic code generation, supporting base classes and other infrastructure.
 
 h2. Example Source Code
 
-Complete source code to the Fortune Cookie server and client, along with build scripts, are in the source repository under the example-standalone-app directory.
+Complete source code to the Fortune Cookie server and client, along with build scripts, are in the source repository under the @example-standalone-app@ directory.
 
 The example can be built using gradle. Many of the steps involve code generation that is automated by gradle plugins. For more information on the build process see "Build Tool Integration":Build-tool-integration.
 
@@ -33,14 +32,13 @@ The basic steps you should follow when creating a RestLi server are:
 
 RestLi provides tools to make these steps simple, including code generators that create classes from the data schema, base classes, and annotations that map entry points in your code to REST operations.
 
-Let's walk through each step of the process. The parts of the code of the most interest are shown inline in this document. For the full
-working implementation, see the source code in example-standalone-app.
+Let's walk through each step of the process. The parts of the code of the most interest are shown inline in this document. For the full working implementation, see the source code in @example-standalone-app@.
 
 h2. Step 1. Data definition
 
-The first step is to define a data model or schema for the data that will be returned by your server. All Pegasus data models are defined in Pegasus Schema files, which have a .pdsc suffix. We'll define a Fortune data model in Fortune.pdsc
+The first step in creating a RestLi service is to define a data model or schema for the data that will be returned by your server. All Pegasus data models are defined in Pegasus Schema files, which have a .pdsc suffix. We'll define a Fortune data model in Fortune.pdsc
 
-Fortune.pdsc (Found in example-standalone-app/api/src/pegasus/com/linkedin/restli/example/Fortune.pdsc)
+Fortune.pdsc (Found in @example-standalone-app/api/src/pegasus/com/linkedin/restli/example/Fortune.pdsc@)
 
 <pre><code>
 {
@@ -57,17 +55,17 @@ Fortune.pdsc defines a record named Fortune, with an associated namespace. The r
 
 h2. Step 2. Generating Java Record Templates
 
-RestLi uses the data model in @.pdsc@ files to generate Java versions of the model that can be used by the server. The easiest way to generate these classes is to use the gradle integration provided as part of Pegasus to perform various code generation and validation tasks automatically. To allow the gradle plugins to work, our example code is structured as follows:
+RestLi uses the data model in .pdsc files to generate Java versions of the model that can be used by the server. The easiest way to generate these classes is to use the gradle integration provided as part of Pegasus to perform various code generation and validation tasks automatically. To allow the gradle plugins to work, our example code is structured as follows:
 
-* An `/api` module that contains the Pegasus schema definitions in the `src/main/pegasus` directory.
-* A `/server` module that implements resources (java classes) in a `src/main/java` directory
-* A `/client` module that implements a java client that uses client-bindings generated from the data model
+* An @/api@ module that contains the Pegasus schema definitions in the `src/main/pegasus` directory.
+* A @/server@ module that implements resources (java classes) in a `src/main/java` directory
+* A @/client@ module that implements a java client that uses client-bindings generated from the data model
 
-Here is an initial directory structure that shows the Fortune.pdsc file in the proper place in the @api@ module.
+Here is an initial directory structure that shows the Fortune.pdsc file in the proper place in the @/api@ module.
 
 !https://github.com/linkedin/pegasus/wiki/initial_project_structure.png(Initial Project Structure Screensnap)!
 
-To generate the Java binding for the data model, cd to the @api@ directory in the example-standalone-server and run the command:
+To generate the Java binding for the data model, cd to the @/api@ directory in the example-standalone-server and run the command:
 
 <pre><code>
 gradle build
@@ -75,7 +73,7 @@ gradle build
 
 The Pegasus gradle plugin will detect the presence of Fortune.pdsc and use the Pegasus's `dataTemplateGenerator` to generate Fortune.java, and place it in a mainGeneratedDataTemplate directory.
 
-The @api@ directory now looks like this:
+The @/api@ directory now looks like this:
 
 !https://github.com/linkedin/pegasus/wiki/after_api_code_gen.png(After Code Gen Screensnap)!
 
@@ -110,7 +108,7 @@ public class Fortune
 
 h2. Step 3. Creating a RestLi Server Resource
 
-Now that we have defined our data model, the next step is to define a 'resource' class that will be invoked by the RestLi server in response to requests from clients. We'll create a class FortuneResource in the file FortuneResource.java in the @server@ directory, under server/src/main/java/com.linkedin.restli.example.impl. This class is written by hand, and implements any REST operations you want to support, returning data using the Java Data Model class generated in the previous step.
+Now that we have defined our data model, the next step is to define a 'resource' class that will be invoked by the RestLi server in response to requests from clients. We'll create a class FortuneResource in the file FortuneResource.java in the @/server@ directory, under @/server/src/main/java/com.linkedin.restli.example.impl@. This class is written by hand, and implements any REST operations you want to support, returning data using the Java Data Model class generated in the previous step.
 
 <pre><code>
 /**
@@ -149,7 +147,7 @@ In a real implementation, you would, of course, perform whatever steps are requi
 
 h2. Step 5. Creating a Server
 
-We've now completed the bulk of our application-specific code. We've defined our data model, and implemented a Resource class that can respond to a GET request by returning data according to the model. The only thing remaining is to implement a server to call our application logic. RestLi provides a class RestLiServer, which handles dispatching of requests to your Resource classes. Pegasus also includes a Request Response layer (R2) that provides a transport abstraction and other services.  The RestLiFortuneServer found in example-standalone-app/server/src/main/java/com.linkedin.restli.example/ is an extremely simple example that leverages R2 and RestLiServer to define a server class that can route requests to our FortuneResource class.
+We've now completed the bulk of our application-specific code. We've defined our data model, and implemented a Resource class that can respond to a GET request by returning data according to the model. The only thing remaining is to implement a server to call our application logic. RestLi provides a class RestLiServer, which handles dispatching of requests to your Resource classes. Pegasus also includes a Request Response layer (R2) that provides a transport abstraction and other services.  The RestLiFortuneServer found in @example-standalone-app/server/src/main/java/com.linkedin.restli.example/@ is an extremely simple example that leverages R2 and RestLiServer to define a server class that can route requests to our FortuneResource class.
 
 RestLiServer automatically scans all resource classes in the specified package and initializes the REST endpoints/routes.
 
@@ -175,17 +173,17 @@ public class RestLiFortuneServer
 }
 </code></pre>
 
-You can run the server using gradle:class
+You can run the server using gradle
 
-@gradle runFortuneServer@
+<pre><code>gradle runFortuneServer</code></pre>
 
-This command will first compile the server if necessary and then run the server. 
+This command will first compile the code if necessary and then run the server. 
 
 NOTE: If you get an error message from the compilation, run 
 
-@build gradle -Prest.model.compatibility=ignore@ class
+<pre><code>build gradle -Prest.model.compatibility=ignore</code></pre>
 
-and then rerun @gradle runFortuneServer@. We'll explain this step in the Client section.
+and then rerun @gradle runFortuneServer@. We'll explain the need for this extra step in the Client section.
 
 ### TODO: CAN WE FIX THIS?
 
@@ -196,11 +194,11 @@ curl http://localhost:7279/fortune/1
 {"id":1,"fortune":"Today is your lucky day."}
 </code></pre>
 
-In this example, curl issued a GET request for /fortune/1.  RestLi routed the request to the FortuneResource, which interpreted the argument @1@, found the corresponding string, constructing a Fortune object to return. RestLi transforms the java data model to Json and returns the result to the caller.
+Here, curl issued a GET request for /fortune/1.  RestLi routed the request to the FortuneResource, which interpreted the argument @1@, found the corresponding string, and constructed a Fortune object to return. RestLi automatically transforms the java data model to Json and returns the result to the caller.
 
 h1. Creating a Client
 
-Now that we have a server running and tested with curl, let's see how RestLi can help us build a client. As part of the process of compiling the server code, the Pegasus gradle plugins generate an IDL file in Json format that defines the interface supported by the server. The interface is generated as a result of the annotations in the Resource class, in this example, FortuneResource.java
+Now that we have a server implemented and tested with curl, let's see how RestLi can help us build a client. As part of the process of compiling the server code, the Pegasus gradle plugin generates an IDL file in Json format that defines the interface supported by the server. The interface is generated as a result of the annotations in the Resource class, in this example, FortuneResource.java
 
 Here is the generated IDL. Notice that all of this information was derived from FortuneResource.java, even the documentation string.
 
@@ -229,7 +227,7 @@ Here is the generated IDL. Notice that all of this information was derived from 
 
 This file represents the contract between the server and the client. Accordingly, the build also copied the IDL to the @api@ module, where it can be accessed by the client code.
 
-NOTE: The error you probably saw when compiling the client was the build script warning that a change was being made to the published IDL. This is to ensure that you know that you are publishing a change, which may be incompatible, to the contract between a client and server. Once the initial IDL has been published to the @api@ module, the build plugins will warn you if you make future changes to the interface (by comparing the published copy in the @api@ directory, with any newer version in the @server@ directory.
+NOTE: The error you probably saw when compiling the client was the build script warning that a change was being made to the published IDL. This is to ensure that you know that you are publishing a change, which may be incompatible, to the contract between a client and server. Once the initial IDL has been published to the @api@ module, the build plugins will warn you if you make future changes to the interface (by comparing the published copy in the @api@ directory, with any newer version in the @server@ directory. Because this was our initial publication of the IDL, we want to override the warning. 
 
 h2. Generating Client Code
 
@@ -237,13 +235,13 @@ RestLi uses the published IDL to generate client classes that can be used to con
 
 ### NOTE: Why?? Shouldn't/couldn't this be done as part of the server build?
 
-To generate the code, cd to the @client@ directory and type
+To generate the code, change to the @client@ directory and type
 <pre><code>
 gradle build
 </code></pre>
-Building in the client directory generates classes that represent the resources and operations on those resources supported by the server. These are basically convenience classes that help you create requests in a client. In this example, you should see two new java files, FortuneBuilders.java and FortuneGetBuilder.java. These files are placed in the @api@ directory, where they can be shared among multiple clients. FortuneBuilders is a factory class that instantiates the actual request builder. In this example, our Fortune server only supports GET requests, so the process has just generated a FortuneGetBuilder class. If we were to expand the FortuneServer to support more operations, say a PUT operation, we would also see a generated FortunePutBuilder, and so on.
+Building in the client directory generates java classes that represent the resources and operations on those resources supported by the server. These are basically convenience classes that help you create or "build" requests in a client. In this example, you should see two new java files, FortuneBuilders.java and FortuneGetBuilder.java. These files are placed in the @api@ directory, where they can be shared among multiple clients. FortuneBuilders is a factory class that instantiates the actual request builder. In this example, our Fortune server only supports GET requests, so the process has just generated a FortuneGetBuilder class.
 
-You can look at the generated source code in the api directory, if you're interested, but for this tutorial, let's just see how a builder is used. The following lines of code instantiates a FortuneBuilders factory, and then calls its @get()@ method to create a FortuneGetBuilder object. Finally, the FortuneGetBuilder lets you supply the information required by the request, and builds a Request object.
+You can look at the generated source code in the @api@ directory, if you're interested, but for this tutorial, let's just see how a builder is used. The following lines of code instantiate a FortuneBuilders factory, and then call its @get()@ method to create a FortuneGetBuilder object. Finally, the FortuneGetBuilder lets you supply the information needed in the request, and builds a Request object.
 
 <pre><code>
 FortuneBuilders _fortuneBuilder = new FortuneBuilders();
@@ -259,14 +257,14 @@ ResponseFuture<Fortune> getFuture = restClient.sendRequest(getReq);
 Response<Fortune> resp = getFuture.getResponse();
 </code></pre>
 
-RestClient.sendRequest() returns a Future, which can be used to get the response from the server. Note that the response is type-safe, parametrized as type Fortune, so we can use the Fortune interface to retrieve results, like this:
+RestClient.sendRequest() returns a Future, which can be used to wait on and retrieve the response from the server. Note that the response is type-safe, and parametrized as type Fortune, so we can use the Fortune interface to retrieve results, like this:
 
 <pre><code>
 String message = resp.getEntity().getFortune();
 long id = resp.getEntity().getId();
 </code></pre>
 
-Here is the completed RestLiFortuneClient class, which uses the R2 library to create the transport mechanisms. For this example, the client will just generate a random ID between 0 and 4, and prints the response. So you should see a random fortune, including the default fortune message each time you run the client.
+Here is a completed RestLiFortuneClient class, which uses the R2 library to create the transport mechanisms. For this example, the client will just generate a random ID between 0 and 4, and prints the response.
 
 <pre><code>
 public class RestLiFortuneClient
@@ -330,6 +328,6 @@ Notice that there are only four files in this example that you had to create:
 * The server itself (RestLiFortuneServer.java)
 * The client (RestLiFortuneClient.java)
 
-Although there are more RestLi and R2 features that can be used in the server and client, most of your focus will usually be on defining data models and implementing resource classes that provide and/or manipulate the the data.
+Although there are more RestLi and R2 features that can be leveraged when creating the server and client, most of your focus will usually be on defining data models and implementing resource classes that provide and/or manipulate the the data.
 
 To learn more about RestLi, proceed to the more complex examples in the source code, and read the "RestLi User's Guide":Rest.li-User-Guide.
