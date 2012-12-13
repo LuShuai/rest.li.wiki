@@ -12,7 +12,7 @@ h2. Example Source Code
 
 Complete source code to the Fortune Cookie server and client, along with build scripts, are in the source repository under example-standalone-app.
 
-The example can be built using gradle. Many of the steps involve code generation that is automated by gradle plugins. For more information on the build process see BUILD LINK HERE.
+The example can be built using gradle. Many of the steps involve code generation that is automated by gradle plugins. For more information on the build process see "Build Tool Integration":Build-tool-integration.
 
 h1. Creating a Server
 
