@@ -52,7 +52,7 @@ Fortune.pdsc (Found in example-standalone-app/api/src/pegasus/com/linkedin/restl
 }
 </code></pre>
 
-Fortune.pdsc defines a record named Fortune, with an associated namespace. The record has two fields, a numeric id and a string whose name is "fortune". Both fields and the record itself can have optional documentation strings. This is, of course, a very simple schema. See DATA-Data-Schema-and-Templates for details on the Pegasus Data Schema for details on the syntax and more complex examples.
+Fortune.pdsc defines a record named Fortune, with an associated namespace. The record has two fields, a numeric id and a string whose name is "fortune". Both fields and the record itself can have optional documentation strings. This is, of course, a very simple schema. See "Data Schema and Templates":wiki/DATA-Data-Schema-and-Templates for details on the Pegasus Data Schema for details on the syntax and more complex examples.
 
 h2. Step 2. Generating Java Record Templates
 
