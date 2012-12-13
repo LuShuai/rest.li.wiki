@@ -278,7 +278,7 @@ public class RestLiFortuneClient
     // Create an HttpClient and wrap it in an abstraction layer
     final HttpClientFactory http = new HttpClientFactory();
     final Client r2Client = new TransportClientAdapter(
-                                      http.getClient(Collections.<String, String>emptyMap());
+                                      http.getClient(Collections.<String, String>emptyMap()));
 
     // Create a RestClient to talk to localhost:7279
     RestClient restClient = new RestClient(r2Client, "http://localhost:7279/");
