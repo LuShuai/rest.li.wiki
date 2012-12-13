@@ -165,7 +165,7 @@ public class RestLiFortuneServer
     // Create and run an HTTP server on port 7279 for the RestLiServer
     HttpServer server = new HttpServerFactory()
                              .createServer(7279,
-                                       new DelegatingTransportDispatcher(new RestLiServer(config)));
+                                       new DelegatinclassgTransportDispatcher(new RestLiServer(config)));
     server.start();
     System.out.println("Fortune server running on port 7279 Press any key to stop.");
     System.in.read();
@@ -174,7 +174,7 @@ public class RestLiFortuneServer
 }
 </code></pre>
 
-You can run the server using gradle:
+You can run the server using gradle:class
 
 @gradle runFortuneServer@
 
@@ -182,7 +182,7 @@ This command will first compile the server if necessary and then run the server.
 
 NOTE: If you get an error message from the compilation, run 
 
-@build gradle -Prest.model.compatibility=ignore@ 
+@build gradle -Prest.model.compatibility=ignore@ class
 
 and then rerun @gradle runFortuneServer@. We'll explain this step in the Client section.
 
@@ -310,21 +310,16 @@ h1. Recap
 
 We've now completed a quick tour of the basic features of RestLi. Let's review the steps we took to create a server and a client that talks to the server:
 
-* Define a Data Model (Fortune.pdsc)
-
-* Generate Java Record Templates (RestLi creates Fortune.java)
-
-* Create a Resource that responds to REST requests
+# Define a Data Model (Fortune.pdsc)
+# Generate Java Record Templates (RestLi creates Fortune.java)
+# Create a Resource that responds to REST requests
   (FortuneResource.java) by subclassing CollectionResourceTemplate and
   using RestLiAnnotations to define operations and entry points
-
-* Write a server that locates our Resource classes and uses
+# Write a server that locates our Resource classes and uses
   RestLiServer to dispatch requests (RestLiFortuneServer)
-
-* Generate IDL (fortune.restpec.json) and java client bindings from
+# Generate IDL (fortune.restpec.json) and java client bindings from
   the server Resource file (FortuneBuilders.java and FortuneGetBuilder.java)
-
-* Create a client that uses RestClient to send requests constructed by
+# Create a client that uses RestClient to send requests constructed by
   calling the Builder classes (RestLiFortuneClient.java)
 
 Notice that there are only four files in this example that you had to create:
