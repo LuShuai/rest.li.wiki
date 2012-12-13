@@ -6,6 +6,37 @@ Pegasus is a REST+JSON framework for building robust, scalable service architect
 
 Pegasus fills a niche for building RESTful service architectures at scale, offering a developer workflow for defining data and REST APIs that promotes uniform interfaces, consistent data modeling, type-safety, and compatibility checked API evolution.
 
+h1. Code Preview
+
+Data definition:
+<pre><code>{
+  "type" : "record",
+  "name" : "Greeting",
+  "namespace" : "com.example.greetings",
+  "fields" : [
+    { "name" : "id", "type" : "long" },
+    { "name" : "message", "type" : "string" }
+  ]
+}
+</code></pre>
+
+Server:
+<pre><code>@RestLiCollection(name = "greetings")
+class GreetingsResource extends CollectionResourceTemplate<String, Message> {
+  public Greeting get(String key)
+  {
+    Greeting greeting = new Greeting();
+    greeting.setMessage("Good morning!");
+    return greeting;
+  }
+}
+</code></pre>
+
+Client:
+<pre><code>Response<Greeting> response = restClient.sendRequest(new GreetingsBuilders.get().id(1L).build()).get();
+System.out.println(response.getEntity().getMessage());
+</code></pre>
+
 h1. Design Principles
 * Promote uniform interfaces through consistent data modeling and REST conventions
 * Seamlessly integrate a JSON serializable data layer including a data schema language and generated language bindings
