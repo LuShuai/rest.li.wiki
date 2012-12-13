@@ -309,7 +309,7 @@ public class RestLiFortuneClient
 
 h1. Recap
 
-We've now completed a quick tour of the basic features of RestLi. Let's review the steps we took to create a server and a client that talks to the server:
+We've now completed a quick tour of a few of the most basic features of RestLi. Let's review the steps we took to create a server and a corresponding client:
 
 # Define a Data Model (Fortune.pdsc)
 # Generate Java Record Templates (RestLi creates Fortune.java)
