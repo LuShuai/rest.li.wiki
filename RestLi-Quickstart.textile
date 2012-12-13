@@ -11,7 +11,7 @@ We'll see how RestLi helps you perform these actions via automatic code generati
 
 h2. Example Source Code
 
-Complete source code to the Fortune Cookie server and client, along with build scripts, are in the source repository under example-standalone-app.
+Complete source code to the Fortune Cookie server and client, along with build scripts, are in the source repository under the example-standalone-app directory.
 
 The example can be built using gradle. Many of the steps involve code generation that is automated by gradle plugins. For more information on the build process see "Build Tool Integration":Build-tool-integration.
 
