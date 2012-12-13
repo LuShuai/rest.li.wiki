@@ -6,7 +6,9 @@ Pegasus is a REST+JSON framework for building robust, scalable service architect
 
 Pegasus fills a niche for building RESTful service architectures at scale, offering a developer workflow for defining data and REST APIs that promotes uniform interfaces, consistent data modeling, type-safety, and compatibility checked API evolution.
 
-h1. Code Preview
+h1. No, Really.  What is Pegasus?
+
+Oh, you want to see some code, don't you?
 
 Data definition:
 <pre><code>{
