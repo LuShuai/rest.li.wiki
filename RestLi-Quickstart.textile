@@ -331,4 +331,13 @@ We've now completed a quick tour of the basic features of RestLi. Let's review t
 * Create a client that uses RestClient to send requests constructed by
   calling the Builder classes (RestLiFortuneClient.java)
 
+Notice that there are only four files in this example that you had to create:
+
+* The original Pegasus Data Model file (Fortune.pdsc)
+* The server resource file (FortuneResource.java)
+* The server itself (RestLiFortuneServer.java)
+* The client (RestLiFortuneClient.java)
+
+Although there are more RestLi and R2 features that can be used in the server and client, most of your focus will usually be on defining data models and implementing resource classes that provide and/or manipulate the the data.
+
 To learn more about RestLi, proceed to the more complex examples in the source code, and read the RestLi User's Guide.
