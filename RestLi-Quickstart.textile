@@ -1,6 +1,12 @@
 h1. Introduction
 
-In this quick tutorial, we'll learn the basics of RestLi. We'll construct a server that dispenses "Fortune Cookies" and also create a client that talks to the server. RestLi uses an "Inversion of Control" model, which which all you need to do is provide classes that support the various REST operations and map them to URI entry points. RestLi will automatically call your code at the appropriate time. The basic steps of creating a RestLi server are:
+In this quick tutorial, we'll learn the basics of RestLi. We'll
+construct a server that dispenses "Fortune Cookies" and also create a
+client that talks to the server. RestLi uses an "Inversion of Control"
+model, which which all you need to do is provide classes that support
+the various REST operations and map them to URI entry points. RestLi
+will automatically call your code at the appropriate time. The basic
+steps of creating a RestLi server are:
 
 * Define your data schema
 * Implement classes that implement REST operations and act on your data
