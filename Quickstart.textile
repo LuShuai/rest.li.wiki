@@ -92,6 +92,7 @@ public class Fortune
 h2. Step 3. Creating a RestLi Server Resource
 
 The next step is to define a class used by the server to respond to requests. We'll create FortuneResource.java in server/src/main/java/com.linkedin.restli.example.impl.
+
 <pre><code>
 /**
  * Very simple RestLi Resource that serves up a fortune cookie.
