@@ -17,7 +17,7 @@ As an example,  let's consider a simple rest.li project with three modules:
     apply plugin: 'eclipse'
 
     project.ext.externalDependency = [
-      'pegasusVersion' : '1.7.0'
+      'pegasusVersion' : '<version>'
     ]
     
     buildscript {
