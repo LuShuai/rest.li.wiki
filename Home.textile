@@ -10,7 +10,7 @@ h1. No, Really.  What is Pegasus?
 
 Oh, you want to see some code, don't you?
 
-Data definition:
+Pegasus is a framework where you define schema's for your data:
 <pre><code>{
   "name" : "Greeting", "namespace" : "com.example.greetings", "type" : "record",
   "fields" : [
@@ -19,7 +19,7 @@ Data definition:
 }
 </code></pre>
 
-Server:
+Write servers:
 <pre><code>@RestLiCollection(name = "greetings")
 class GreetingsResource extends CollectionResourceTemplate<Long, Message> {
   public Greeting get(Long key) {
@@ -30,7 +30,7 @@ class GreetingsResource extends CollectionResourceTemplate<Long, Message> {
 }
 </code></pre>
 
-Client:
+And then write clients:
 <pre><code>Response<Greeting> response = restClient.sendRequest(new GreetingsBuilders.get().id(1L).build()).get();
 System.out.println(response.getEntity().getMessage());
 </code></pre>
