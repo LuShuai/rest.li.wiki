@@ -34,7 +34,6 @@ As an example,  let's consider a simple rest.li project with three modules:
       apply plugin: 'eclipse'
       apply plugin: 'maven'
       apply plugin: 'idea'
-      apply plugin: 'eclipse'
     
       sourceCompatibility = JavaVersion.VERSION_1_6
     
