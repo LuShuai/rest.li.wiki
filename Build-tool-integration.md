@@ -44,6 +44,13 @@ As an example,  let's consider a simple rest.li project with three modules:
       }
     }
 
+/settings.gradle:
+
+    include 'api'
+    include 'server'
+    include 'client-bindings'
+    include 'client'
+
 ## build.gradle for Data API Project
 
 /api/build.gradle:
