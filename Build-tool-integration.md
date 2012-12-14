@@ -15,6 +15,10 @@ As an example,  let's consider a simple rest.li project with three modules:
 
     apply plugin: 'idea'
     apply plugin: 'eclipse'
+
+    project.ext.externalDependency = [
+      'pegasusVersion' : '1.7.0'
+    ]
     
     buildscript {
       repositories {
@@ -22,7 +26,7 @@ As an example,  let's consider a simple rest.li project with three modules:
         mavenCentral()
       }
       dependencies {
-        classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.6.14'
+        classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '<version>'
       }
     }
     
