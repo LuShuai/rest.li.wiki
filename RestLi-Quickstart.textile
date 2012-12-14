@@ -164,7 +164,7 @@ public class RestLiFortuneServer
     // Create and run an HTTP server on port 7279 for the RestLiServer
     HttpServer server = new HttpServerFactory()
                              .createServer(7279,
-                                       new DelegatinclassgTransportDispatcher(new RestLiServer(config)));
+                                       new DelegatingTransportDispatcher(new RestLiServer(config)));
     server.start();
     System.out.println("Fortune server running on port 7279 Press any key to stop.");
     System.in.read();
