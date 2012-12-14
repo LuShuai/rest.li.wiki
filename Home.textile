@@ -23,9 +23,7 @@ Write servers:
 <pre><code>@RestLiCollection(name = "greetings")
 class GreetingsResource extends CollectionResourceTemplate<Long, Message> {
   public Greeting get(Long key) {
-    Greeting greeting = new Greeting();
-    greeting.setMessage("Good morning!");
-    return greeting;
+    return new Greeting().setMessage("Good morning!");
   }
 }
 </code></pre>
