@@ -37,7 +37,7 @@ And get all the benefits of a robust, scalable REST+JSON framework.
 
 h1. Quickstart Guides and Examples
 
-* "Quickstart Guide - a step-by-step tutorial on the basics":wiki/RestLi-Quickstart
+* "Quickstart Guide - a step-by-step tutorial on the basics":wiki/Quickstart:-A-Tutorial-Introduction-to-RestLi
 
 h1. Design Principles
 * Promote uniform interfaces through consistent data modeling and REST conventions
