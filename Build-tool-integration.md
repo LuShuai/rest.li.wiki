@@ -9,6 +9,36 @@ As an example,  let's consider a simple rest.li project with three modules:
 * A `/client-bindings` module where java client bindings for the service will be generated (the client-bindings are sometimes not a separate project, but are put into the '/api' project along with the .pdsc's).
 * An example java client that uses the client-bindings.
 
+## Root build.gradle
+
+/build.gradle:
+
+    apply plugin: 'idea'
+    apply plugin: 'eclipse'
+    
+    buildscript {
+      repositories {
+        mavenLocal()
+        mavenCentral()
+      }
+      dependencies {
+        classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.6.14'
+      }
+    }
+    
+    subprojects {
+      apply plugin: 'eclipse'
+      apply plugin: 'maven'
+      apply plugin: 'idea'
+      apply plugin: 'eclipse'
+    
+      sourceCompatibility = JavaVersion.VERSION_1_6
+    
+      repositories {
+        mavenLocal()
+        mavenCentral()
+      }
+    }
 
 ## build.gradle for Data API Project
 
