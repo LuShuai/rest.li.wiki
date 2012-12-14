@@ -1,4 +1,4 @@
-h1. Quickstart - a Tutorial Introduction to RestLi
+h1. Quickstart - A Tutorial Introduction to RestLi
 
 In this tutorial, we'll take a first look at RestLi and learn about some of its most basic features. We'll construct a server that dispenses "Fortune Cookies" in response to GET requests and also create a client that sends requests to the server and prints the fortunes returned by the server. 
 
