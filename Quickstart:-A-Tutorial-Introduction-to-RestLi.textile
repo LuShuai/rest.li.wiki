@@ -553,6 +553,6 @@ example that you had to create:
 * The server itself (RestLiFortuneServer.java)
 * The client (RestLiFortuneClient.java)
 
-Although there are more Pegasus features that can be leveraged when creating the server and client, most of your focus will usually be on defining data models and implementing resource classes that provide and/or manipulate the the data. 
+Although there are more Pegasus features that can be leveraged when creating the server and client, most of your focus will usually be on defining data models and implementing resource classes that provide and/or manipulate the data. 
 
 To learn more about RestLi, proceed to the more complex examples in the source code, and read the "RestLi User's Guide":Rest.li-User-Guide.
