@@ -226,7 +226,7 @@ The @RestLiCollection@ annotation at the top of the file marks this class as a R
 
 In a real implementation, you would, of course, perform whatever steps are required to retrieve or construct your response to the request, but ultimately, you will return an instance of your data model class that represents the data defines in your schema.
 
-h2. Step 5. Creating a Server
+h2. Step 5. Creating a Server Class
 
 We've now completed the bulk of our application-specific server-side code. We've defined our data model, and implemented a Resource class that can respond to a GET request by returning data according to the model. The only thing remaining is to implement a server to call our application logic. RestLi provides a class RestLiServer, which handles dispatching of requests to your Resource classes. Pegasus also includes a Request Response layer (R2) that provides a transport abstraction and other services.  The RestLiFortuneServer found in @example-standalone-app/server/src/main/java/com.example.fortune/@ is an extremely simple example that leverages R2 and RestLiServer to implement a server that can route requests to our FortunesResource class.
 
@@ -262,7 +262,7 @@ public class RestLiFortuneServer
 }
 </code></pre>
 
-h3. Build and Run the Server
+h2. Build and Run the Server
 
 To compile and run the server, we need a @build.gradle@ file in the server directory, which should look like this:
 
