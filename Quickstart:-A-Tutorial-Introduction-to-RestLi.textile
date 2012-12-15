@@ -10,13 +10,11 @@ We'll see how RestLi helps you perform these actions via automatic code generati
 
 h2. Example Source Code - Top Level Structure
 
-If you like to do things yourself, you should be able to enter the code in this tutorial yourself, using whatever editor you like.
+If you like to do things yourself, you should be able to enter the code in this tutorial into whatever editor you like and construct each step of the process. You can also follow along using the ready-made source directory, in the source repository under the @example-standalone-app@ directory. Using the provided source tree frees you from worrying about the build scripts and directory structure until you want to use RestLi in your own projects.
 
-You can also follow along using the ready-made source directory, in the source repository under the @example-standalone-app@ directory. Using the provided source tree frees you from worrying about the build scripts and directory structure until you want to use RestLi in your own projects.
+The example can be built using gradle. Many of the steps involve code generation that is automated by gradle plugins provided as part of Pegasus. We'll show you the basic build scripts you need for this example as we go along. For more details about the build process see "Build Tool Integration":Build-tool-integration.
 
-The example can be built using gradle. Many of the steps involve code generation that is automated by gradle plugins. For more information on the build process see "Build Tool Integration":Build-tool-integration.
-
-At the root of the example source tree, you should have three directories:
+Before we get started, you'll need to create a basic directory structure to hold your classes. At the root of the example source tree, you should have three directories:
 
 api
 client
@@ -73,7 +71,7 @@ subprojects {
 }
 </code></pre>
 
-This gradle build file pulls all required Pegasus jars from a global Maven repository. It also loads some Pegasus plugings that facilitate the build process and various code generation steps. Notice that plugins are also provided for IntelliJ Idea and Eclipse. Executing 
+This gradle build file pulls all required Pegasus jars from a global Maven repository. It also loads some Pegasus plugins that facilitate the build process and various code generation steps. Notice that plugins are also provided for IntelliJ Idea and Eclipse. Executing 
 
 <pre><code>gradle idea</code></pre>
 
@@ -85,7 +83,7 @@ h1. Creating a Server
 
 The first thing we will do is implement a very simple server that responds to GET requests.
 
-The basic steps you should follow when creating a RestLi server are:
+The basic steps you will follow to create a RestLi server are:
 
 # Define your data schema - RestLi uses an Avro-like Pegasus Data Schema format.
   RestLi will generate Java classes that correspond to this data schema, to be used
@@ -126,7 +124,7 @@ Fortune.pdsc defines a record named Fortune, with an associated namespace. The r
 
 h2. Step 2. Generating Java Record Templates
 
-RestLi uses the data model in .pdsc files to generate Java versions of the model that can be used by the server. The easiest way to generate these classes is to use the gradle integration provided as part of Pegasus. You will need a build.gradle file in the api directory that looks like this:
+RestLi uses the data model in .pdsc files to generate Java versions of the model that can be used by the server. The easiest way to generate these classes is to use the gradle integration provided as part of Pegasus. You will need a build.gradle file in the @api@ directory that looks like this:
 
 <pre><code>
 apply plugin: 'pegasus'
@@ -141,15 +139,15 @@ dependencies {
 }
 </code></pre>
 
-With the Fortune.pdsc file and build.gradle in place, you can generate a java binding for the data model. This java version is what will actually be used by your server to return data to calling clients. Change into the @/api@ directory in the example-standalone-server and run the command:
+With the Fortune.pdsc file and build.gradle in place, you can generate a java binding for the data model. This java version is what will actually be used by your server to return data to calling clients. Change into the @api@ directory in the example-standalone-server and run the command:
 
 <pre><code>
 gradle build
 </code></pre>
 
-The Pegasus gradle plugin will detect the presence of Fortune.pdsc and use the Pegasus's `dataTemplateGenerator` to generate Fortune.java, and place it in a mainGeneratedDataTemplate directory under the @api@ directory.
+The Pegasus gradle plugin will detect the presence of Fortune.pdsc and use the Pegasus's `dataTemplateGenerator` to generate Fortune.java, and place it in a @mainGeneratedDataTemplate@ directory under the @api@ directory.
 
-The @/api@ directory should now look like this:
+The @api@ directory should now look like this:
 
 !https://github.com/linkedin/pegasus/wiki/after_api_code_gen.png(After Code Gen Screensnap)!
 
