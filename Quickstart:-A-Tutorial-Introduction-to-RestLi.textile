@@ -376,7 +376,7 @@ This file represents the contract between the server and the client. Accordingly
 
 NOTE: The error you probably saw when compiling the server was the build script warning that a change was being made to the published IDL. This is to ensure that you know that you are publishing a change, which may be incompatible, to the contract between a client and server. Once the initial IDL has been published to the @api@ module, the build plugins will warn you if you make future changes to the interface (by comparing the published copy in the @api@ directory, with any newer version in the @server@ directory. Because this was our initial publication of the IDL, we want to override the warning. 
 
-h2. Generating Client Code
+h2. Step 1. Generating Client Code
 
 RestLi uses the published IDL to generate client classes that can be used to construct requests. The Pegasus gradle plugins provide tools to generate these classes. Let's start by creating a @build.gradle@ file in the @client@ directory:
 
@@ -408,9 +408,13 @@ To generate the code, change to the @client@ directory and type
 gradle build
 </code></pre>
 
-Building in the client directory generates java classes that represent the resources and operations on those resources supported by the server. These are basically convenience classes that help you create or "build" requests in a client. In this example, you should see two new java files, FortunesBuilders.java and FortunesGetBuilder.java. These files are placed in the @api@ directory, where they can be shared among multiple clients. FortunesBuilders is a factory class that instantiates the actual request builder. In this example, our Fortune server only supports GET requests, so the process has just generated a FortunesGetBuilder class.
+Building in the client directory generates java classes that represent the resources and operations on those resources supported by the server. These are basically convenience classes that help you create or "build" requests in a client. In this example, you should see two new java files, FortunesBuilders.java and FortunesGetBuilder.java. These files are placed in the @api@ directory, where they can be shared among multiple clients. FortunesBuilders is a factory class that instantiates the actual request builder. In this example, our Fortune server only supports GET requests, so the process has just generated a FortunesGetBuilder class. You can look at the generated source code in the @api@ directory, if you're interested, but for this tutorial, let's just go on to creating a Client and see how a builder is used.
 
-You can look at the generated source code in the @api@ directory, if you're interested, but for this tutorial, let's just see how a builder is used. The following lines of code instantiate a FortuneBuilders factory, and then call its @get()@ method to create a FortuneGetBuilder object. Finally, the FortuneGetBuilder lets you supply the information needed in the request, and builds a Request object.
+h2. Step 2. Creating a Client Class
+
+Creating a client involves using a few Pegasus classes to handle connecting to a server, and using the Builder classes generated in the previous step to construct requests. Let's see how that works before we look at the actual client code.
+
+The following lines of code instantiate a FortuneBuilders factory, and then call its @get()@ method to create a FortuneGetBuilder object. Finally, the FortuneGetBuilder lets you supply the information needed in the request, and builds a Request object.
 
 <pre><code>
 FortunesBuilders _fortunesBuilder = new FortunesBuilders();
@@ -490,7 +494,7 @@ public class RestLiFortuneClient
 }
 </code></pre>
 
-.h2 Building and Testing the Client
+h2. Step 3. Building and Testing the Client
 
 With your client code in place, your client directory structure should look like this:
 
