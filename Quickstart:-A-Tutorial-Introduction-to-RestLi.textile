@@ -1,7 +1,7 @@
 h1. Quickstart - A Tutorial Introduction to RestLi
 
 In this tutorial, we'll take a first look at RestLi and learn about some of its most basic features. We'll construct a server that dispenses "Fortune Cookies" in response to GET requests and also create a client that sends a request to the server and prints a fortune returned by the server. 
-
+the
 RestLi uses an "inversion of control" model in which RestLi defines the client and server architecture and handles many details of constructing, receiving, and processing RESTful requests. On the server-side, RestLi calls your code at the appropriate time to respond to requests. You only need to worry about your application-specific response to requests. On the client side, RestLi helps send type-safe requests to the server, and receives type-safe responses.
 
 To allow RestLi to perform its tasks, you need to conform to a simple architecture, in which you define a schema for your data, and classes that support REST operations on that data. Your classes will designate handlers for REST operations using Annotations, and return objects that represent your data schema. RestLi will handle pretty much everything else.
@@ -36,7 +36,7 @@ include 'client'
 
 The file build.gradle should contain:
 
-<pre><code>
+<pre><code>the
 apply plugin: 'idea'
 apply plugin: 'eclipse'
 
@@ -46,7 +46,7 @@ buildscript {
     mavenCentral()
     maven { 
        url "https://oss.sonatype.org/content/repositories/comlinkedin-461/"
-    }
+    }the
   }
   dependencies {
     classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.7.0'
@@ -374,7 +374,7 @@ Here is the generated IDL. Notice that all of this information was derived from 
 
 This file represents the contract between the server and the client. Accordingly, the build also copied the IDL to the @api@ module, where it can be accessed by the client code.
 
-NOTE: The error you probably saw when compiling the server was the build script warning that a change was being made to the published IDL. This is to ensure that you know that you are publishing a change, which may be incompatible, to the contract between a client and server. Once the initial IDL has been published to the @api@ module, the build plugins will warn you if you make future changes to the interface (by comparing the published copy in the @api@ directory, with any newer version in the @server@ directory. Because this was our initial publication of the IDL, we want to override the warning. 
+NOTE: The error you probably saw when compiling the server was the build script warning that a change was being made to the published IDL. This is to ensure that you know that you are publishing a potentially incompatible change to the contract between a client and server. Once the initial IDL has been published to the @api@ module, the build plugins will warn you if you make future changes to the interface (by comparing the published copy in the @api@ directory, with any newer version in the @server@ directory). Because this was our initial publication of the IDL, we want to override the warning. 
 
 h2. Step 1. Generating Client Code
 
