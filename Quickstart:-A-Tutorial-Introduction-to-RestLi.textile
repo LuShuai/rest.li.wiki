@@ -262,7 +262,7 @@ public class RestLiFortuneServer
 }
 </code></pre>
 
-.h3 Build and Run the Server
+h3. Build and Run the Server
 
 To compile and run the server, we need a @build.gradle@ file in the server directory, which should look like this:
 
