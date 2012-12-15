@@ -77,7 +77,7 @@ This gradle build file pulls all required Pegasus jars from a global Maven repos
 
 will generate an Idea project ready to open in Idea, which is a handy way to explore and follow along as you read this tutorial.
 
-Note that you could just execute @gradle build@ in the supplied example-standalone-app directory to build the entire client/server example, but we suggest you follow along with the rest of this tutorial and build each sub-project, one at a time as we go, to understand the overall process. RestLi does a lot of "magic" behind the scenes, generating various classes, and it is useful to understand how this works before attempting a more complex example.
+Note that you could just execute @gradle build@ in the supplied example-standalone-app directory to build the entire client/server example, but we suggest you follow along with the rest of this tutorial and build each sub-project, one at a time as we go, to understand the overall process. RestLi does a lot of "magic" behind the scenes, generating various classes and depositing them in appropriate locations in the source tree, and it is useful to understand how this works before attempting a more complex example.
  
 h1. Creating a Server
 
