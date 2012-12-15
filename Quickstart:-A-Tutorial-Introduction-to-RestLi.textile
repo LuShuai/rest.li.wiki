@@ -4,7 +4,7 @@ In this tutorial, we'll take a first look at RestLi and learn about some of its 
 
 RestLi uses an "inversion of control" model in which RestLi defines the client and server architecture and handles many details of constructing, receiving, and processing RESTful requests. On the server-side, RestLi calls your code at the appropriate time to respond to requests. You only need to worry about your application-specific response to requests. On the client side, RestLi helps send type-safe requests to the server, and receives type-safe responses.
 
-To allow RestLi to perform its tasks, you need to conform to a simple architecture, in which you define a schema for your data, and classes that support REST operations on that data. Your classes will designate handlers for REST operations using Annotations, and return objects that represent your data schema.
+To allow RestLi to perform its tasks, you need to conform to a simple architecture, in which you define a schema for your data, and classes that support REST operations on that data. Your classes will designate handlers for REST operations using Annotations, and return objects that represent your data schema. RestLi will handle pretty much everything else.
 
 We'll see how RestLi helps you perform these actions via automatic code generation, supporting base classes and other infrastructure.
 
