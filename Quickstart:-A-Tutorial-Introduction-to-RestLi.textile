@@ -294,6 +294,14 @@ task startFortunesServer(type: JavaExec) {
 }
 </code></pre>
 
+Also create a gradle.properties file, containing the following line:
+
+<pre><code>
+rest.model.compatibility=off
+</code></pre>
+
+This prevents some checks on generated files that you will want in place in a real project, but that complicate the development process for this simple example.
+
 With these files in place, your server directory structure should look like this:
 
 !https://github.com/linkedin/pegasus/wiki/after_api_code_gen.png(Server Screensnap)!
@@ -301,14 +309,6 @@ With these files in place, your server directory structure should look like this
 Now you can build the server from the @/server@ directory with:
 
 <pre><code>gradle build</code></pre>
-
-NOTE: If you get an error message from the compilation, run 
-
-<pre><code>build gradle -Prest.model.compatibility=ignore</code></pre>
-
-We'll explain the need for this extra step in the Client section.
-
-### TODO: CAN WE FIX THIS?
 
 Once you have built the server, you can run it using gradle:
 
@@ -373,8 +373,6 @@ Here is the generated IDL. Notice that all of this information was derived from 
 </code></pre>
 
 This file represents the contract between the server and the client. Accordingly, the build also copied the IDL to the @api@ module, where it can be accessed by the client code.
-
-NOTE: The error you probably saw when compiling the server was the build script warning that a change was being made to the published IDL. This is to ensure that you know that you are publishing a potentially incompatible change to the contract between a client and server. Once the initial IDL has been published to the @api@ module, the build plugins will warn you if you make future changes to the interface (by comparing the published copy in the @api@ directory, with any newer version in the @server@ directory). Because this was our initial publication of the IDL, we want to override the warning. 
 
 h2. Step 1. Generating Client Code
 
