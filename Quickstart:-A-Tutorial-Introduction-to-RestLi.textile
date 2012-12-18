@@ -317,6 +317,8 @@ Now you can build the server from the @/server@ directory with:
 
 <pre><code>gradle build</code></pre>
 
+Note: If prompted, run the build command a 2nd time. The first build runs a bootstrapping code generation process, requiring a second build to compile the generated code.
+
 Once you have built the server, you can run it using gradle:
 
 <pre><code>gradle startFortunesServer</code></pre>
