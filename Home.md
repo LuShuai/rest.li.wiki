@@ -1,12 +1,12 @@
-# Home
-
-# What is Pegasus?
+What is Pegasus?
+----------------
 
 Pegasus is a REST+JSON framework for building robust, scalable service architectures using dynamic discovery and simple asynchronous APIs.
 
 Pegasus fills a niche for building RESTful service architectures at scale, offering a developer workflow for defining data and REST APIs that promotes uniform interfaces, consistent data modeling, type-safety, and compatibility checked API evolution.
 
-# No, Really.  What is Pegasus?
+No, Really.  What is Pegasus?
+-----------------------------
 
 Oh, you want to see some code, don't you?
 
@@ -35,11 +35,14 @@ And then write clients:
 
 And get all the benefits of a robust, scalable REST+JSON framework.
 
-# Quickstart Guides and Examples
+Quickstart Guides and Examples
+------------------------------
 
 * [Quickstart Guide - a step-by-step tutorial on the basics](wiki/Quickstart:-A-Tutorial-Introduction-to-RestLi)
 
-# Design Principles
+Design Principles
+-----------------
+
 * Promote uniform interfaces through consistent data modeling and REST conventions
 * Seamlessly integrate a JSON serializable data layer including a data schema language and generated language bindings
 * Provide published interface definitions, generated from server code
@@ -48,12 +51,14 @@ And get all the benefits of a robust, scalable REST+JSON framework.
 * Simple asynchronous API
 * Dynamic discovery with load balancing
 
-# Requirements
+Requirements
+------------
 
 * Java 1.6+
 * Gradle 1.2+
 
-# Documentation
+Documentation
+-------------
 
 * [Rest.li](wiki/Rest.li-User-Guide)
     * [Server](wiki/Rest.li-User-Guide#wiki-Server)
@@ -77,3 +82,36 @@ And get all the benefits of a robust, scalable REST+JSON framework.
 * FAQs
     * [Data FAQ](wiki/Data-FAQ)
 * [How to Contribute](wiki/How-To-Contribute)
+
+Components
+----------
+Pegasus comprises the following major components:
+
+### data/
+
+The pegasus data layer, which provides an in-memory data
+representation structurally equivalent to JSON, serialization to/from JSON
+format, and a schema-definition language for specifying data format.
+
+### generator/
+
+The pegasus data template code generation tool, which generates
+type-safe Java APIs for manipulating pegasus data objects.
+
+### r2/
+
+The pegasus request/response layer, which provides fully asynchronous
+abstractions for transport protocols, along with implementations
+for HTTP based on Netty and Jetty.
+
+### d2/
+
+The pegasus dynamic discovery layer, which uses Apache Zookeeper to
+maintain cluster information.  D2 provides client-side software load balancing.
+
+### restli-*/
+
+The pegasus Rest.li framework, which provides a simple framework
+for building and consuming RESTful resources.  Rest.li provides resource
+patterns which streamline common CRUD use cases for collections of entities and
+associations between entities.
