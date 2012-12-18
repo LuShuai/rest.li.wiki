@@ -29,6 +29,7 @@ Here's how the structure of your top-level project as we begin:
 The file settings.gradle just includes the build scripts for each sub-project:
 
 <pre><code>
+#file: example-standalone-app/settings.gradle
 include 'api'
 include 'server'
 include 'client'
@@ -36,6 +37,7 @@ include 'client'
 
 The file build.gradle should contain:
 
+#file: example-standalone-app/build.gradle
 <pre><code>the
 apply plugin: 'idea'
 apply plugin: 'eclipse'
