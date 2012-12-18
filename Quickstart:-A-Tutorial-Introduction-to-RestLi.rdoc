@@ -25,11 +25,11 @@ You also need a top level build.gradle file and a settings.gradle.
 Here's how the structure of your top-level project as we begin:
 
 !https://github.com/linkedin/pegasus/wiki/initial_project_structure.png(Initial Project Structure Screensnap)!
-
+(({test}))
 The file settings.gradle just includes the build scripts for each sub-project:
 
+h4. file: example-standalone-app/settings.gradle
 <pre><code>
-#file: example-standalone-app/settings.gradle
 include 'api'
 include 'server'
 include 'client'
@@ -38,7 +38,7 @@ include 'client'
 The file build.gradle should contain:
 
 #file: example-standalone-app/build.gradle
-<pre><code>the
+<pre><code>
 apply plugin: 'idea'
 apply plugin: 'eclipse'
 
