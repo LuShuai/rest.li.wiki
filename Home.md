@@ -37,7 +37,7 @@ And get all the benefits of a robust, scalable REST+JSON framework.
 
 # Quickstart Guides and Examples
 
-* [Quickstart Guide - a step-by-step tutorial on the basics](Quickstart:-A-Tutorial-Introduction-to-RestLi)
+* [Quickstart Guide - a step-by-step tutorial on the basics](wiki/Quickstart:-A-Tutorial-Introduction-to-RestLi)
 
 # Design Principles
 * Promote uniform interfaces through consistent data modeling and REST conventions
@@ -55,25 +55,25 @@ And get all the benefits of a robust, scalable REST+JSON framework.
 
 # Documentation
 
-* [Rest.li](Rest.li-User-Guide)
-    * [Server](Rest.li-User-Guide#wiki-Server)
-        * [Resources](Rest.li-User-Guide#wiki-WritingResources)
-        * [Resource Types](Rest.li-User-Guide#wiki-ResourceTypes)
+* [Rest.li](wiki/Rest.li-User-Guide)
+    * [Server](wiki/Rest.li-User-Guide#wiki-Server)
+        * [Resources](wiki/Rest.li-User-Guide#wiki-WritingResources)
+        * [Resource Types](wiki/Rest.li-User-Guide#wiki-ResourceTypes)
         * Base Operations
-            * [Create](Rest.li-User-Guide#wiki-CREATE)
-            * [Get](Rest.li-User-Guide#wiki-GET)
-            * [Update](Rest.li-User-Guide#wiki-UPDATE)
-            * [Delete](Rest.li-User-Guide#wiki-DELETE)
-        * [Finders](Rest.li-User-Guide#wiki-FINDER)
-        * [Actions](Rest.li-User-Guide#wiki-ACTION)
-    * [Client](Rest.li-User-Guide#wiki-Client)
-    * [Projections](Projections)
+            * [Create](wiki/Rest.li-User-Guide#wiki-CREATE)
+            * [Get](wiki/Rest.li-User-Guide#wiki-GET)
+            * [Update](wiki/Rest.li-User-Guide#wiki-UPDATE)
+            * [Delete](wiki/Rest.li-User-Guide#wiki-DELETE)
+        * [Finders](wiki/Rest.li-User-Guide#wiki-FINDER)
+        * [Actions](wiki/Rest.li-User-Guide#wiki-ACTION)
+    * [Client](wiki/Rest.li-User-Guide#wiki-Client)
+    * [Projections](wiki/Projections)
     * Tools
-        * [IDL generation](Rest.li-User-Guide#wiki-IDLGeneratorTool)
-        * [Client binding generation](Rest.li-User-Guide#wiki-ClientCodeGeneratorTool)
-* [Data Schema and Templates](DATA-Data-Schema-and-Templates)
-* [Dynamic Discovery](Dynamic-Discovery) (D2)
-* [Request/Response](Request-Response-Framework) (R2)
+        * [IDL generation](wiki/Rest.li-User-Guide#wiki-IDLGeneratorTool)
+        * [Client binding generation](wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool)
+* [Data Schema and Templates](wiki/DATA-Data-Schema-and-Templates)
+* [Dynamic Discovery](wiki/Dynamic-Discovery) (D2)
+* [Request/Response](wiki/Request-Response-Framework) (R2)
 * FAQs
-    * [Data FAQ](Data-FAQ)
-* [How to Contribute](How-To-Contribute)
+    * [Data FAQ](wiki/Data-FAQ)
+* [How to Contribute](wiki/How-To-Contribute)
