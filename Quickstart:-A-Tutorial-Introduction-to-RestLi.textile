@@ -109,6 +109,7 @@ The first step in creating a RestLi service is to define a data model or schema 
 All Pegasus data models are defined in Pegasus Schema files, which have a .pdsc suffix. We'll define a Fortune data model in Fortune.pdsc
 
 h4. file: example-standalone-app/api/src/pegasus/com/example/fortune/Fortune.pdsc
+
 <pre><code>
 {
   "type": "record",
@@ -127,11 +128,13 @@ h2. Step 2. Generating Java Record Templates
 RestLi uses the data model in .pdsc files to generate java versions of the model that can be used by the server. The easiest way to generate these classes is to use the gradle integration provided as part of Pegasus. You will need a build.gradle file in the @api@ directory that looks like this:
 
 h4. file: example-standalone-app/api/build.gradle
+
 <pre><code>
 apply plugin: 'pegasus'
 apply plugin: 'java'
 
 dependencies {
+  compile project(path: ':server')
   compile "com.linkedin.pegasus:restli-client:1.7.0"
   dataTemplateCompile "com.linkedin.pegasus:data:1.7.0"
   dataTemplateGenerator "com.linkedin.pegasus:generator:1.7.0"
@@ -152,7 +155,8 @@ The @api@ directory should now look like this:
 
 !https://github.com/linkedin/pegasus/wiki/after_api_code_gen.png(After Code Gen Screensnap)!
 
-The generated java file contains a java representation of the data model defined in the schema, and includes @get@ and @set@ methods for each element of the model, as well as other supporting methods. You can look at the generated file to see the full implementation if you are curious; the following excerpt should give you the general idea. This class is entirely derived from your data model and should not be modified.
+The generated java file contains a java representation of the data model defined in the schema, and includes @get@ and @set@ methods for each element of the model, as well as other supporting methods. You can look at the generated fil compile project(path: ':server')
+e to see the full implementation if you are curious; the following excerpt should give you the general idea. This class is entirely derived from your data model and should not be modified.
 
 h4. file: example-standalone-app/api/src/main/mainGeneratedTemplate/java/com/example/fortune/Fortune.java
 <pre><code>
