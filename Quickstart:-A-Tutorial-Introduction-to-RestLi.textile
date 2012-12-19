@@ -38,6 +38,7 @@ include 'client'
 The file build.gradle should contain:
 
 h4. file: example-standalone-app/build.gradle
+
 <pre><code>
 apply plugin: 'idea'
 apply plugin: 'eclipse'
