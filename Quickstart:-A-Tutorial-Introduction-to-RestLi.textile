@@ -191,7 +191,7 @@ h2. Step 3. Creating a RestLi Server Resource
 
 Now that we have defined our data model, the next step is to define a 'resource' class that will be invoked by the RestLi server in response to requests from clients. We'll create a class named FortunesResource. This class is written by hand, and implements any REST operations you want to support, returning data using the java data model class generated in the previous step.
 
-h4. file: example-standalone-app/server/src/main/java/com.example.fortune.impl/FortunesResource.java
+h4. file: example-standalone-app/server/src/main/java/com/example/fortune/impl/FortunesResource.java
 
 <pre><code>
 package com.example.fortune.impl;
@@ -280,7 +280,7 @@ To compile and run the server, we need a @build.gradle@ file in the server direc
 h4. file: example-standalone-app/server/build.gradle
 
 <pre><code>
-apply plugin: 'java'
+pply plugin: 'java'
 apply plugin: 'pegasus'
 
 ext.apiProject = project(':api')
@@ -288,7 +288,6 @@ pegasus.main.idlOptions.addIdlItem(['com.example.fortune.impl'])
 
 dependencies {
   compile project(path: ':api', configuration: 'dataTemplate')
-
   compile "com.linkedin.pegasus:r2:1.7.0"
   compile "com.linkedin.pegasus:r2-jetty:1.7.0"
   compile "com.linkedin.pegasus:restli-server:1.7.0"
@@ -366,7 +365,7 @@ First, notice that as part of the process of compiling the server code, the Pega
 
 Here is the generated IDL. Notice that all of this information was derived from server's FortunesResource.java, even the documentation string.
 
-h4. file: example-standalone-app/server/src/mainGeneratedRest/idl/com.example.fortune.fortunes.restspec.json
+h4. file: example-standalone-app/server/src/mainGeneratedRest/idl/com/example/fortune/fortunes/restspec/json
 
 <pre><code>
 {
@@ -404,7 +403,6 @@ apply plugin: 'java'
 
 dependencies {
   compile project(path: ':api', configuration: 'restClient')
-
   compile "com.linkedin.pegasus:pegasus-common:1.7.0"
   compile "com.linkedin.pegasus:r2:1.7.0"
   compile "com.linkedin.pegasus:restli-client:1.7.0"
@@ -413,14 +411,13 @@ dependencies {
   testCompile "commons-httpclient:commons-httpclient:3.1"
 }
 
-task startFortunesClient(type: JavaExec, dependsOn: 'build') {
-  main = 'com.linkedin.restli.example.RestLiFortunesClient'
+task startFortunesClient(type: JavaExec) {
+  main = 'com.example.fortune.RestLiFortunesClient'
   classpath = sourceSets.main.runtimeClasspath
-  args ''
 }
 </code></pre>
 
-To generate the code, change to the @client@ directory and type
+To generate the interface classes used by the client, change to the @client@ directory and type
 
 <pre><code>
 gradle build
@@ -512,7 +509,7 @@ public class RestLiFortunesClient
   }
   private static final FortunesBuilders _fortuneBuilder = new FortunesBuilders();
 }
-</code></pre>
+</code></pre>code
 
 h2. Step 3. Building and Testing the Client
 
@@ -543,7 +540,7 @@ If you want to inspect the request being sent by the client, stop the server, an
 
 <pre><code>
 netcat -l -p 7279
-GET /fortunes/0 HTTP/1.1
+GET /fortunes/1 HTTP/1.1
 Host: localhost:7279
 X-LI-R2-W-MsgType: REST
 Content-Length: 0
