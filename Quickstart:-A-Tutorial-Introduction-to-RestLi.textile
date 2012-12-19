@@ -192,6 +192,7 @@ h2. Step 3. Creating a RestLi Server Resource
 Now that we have defined our data model, the next step is to define a 'resource' class that will be invoked by the RestLi server in response to requests from clients. We'll create a class named FortunesResource. This class is written by hand, and implements any REST operations you want to support, returning data using the java data model class generated in the previous step.
 
 h4. file: example-standalone-app/server/src/main/java/com.example.fortune.impl/FortunesResource.java
+
 <pre><code>
 package com.example.fortune.impl;
 
@@ -241,6 +242,7 @@ We've now completed the bulk of our application-specific server-side code. We've
 Notice that RestLiServer automatically scans all resource classes in the specified package and initializes the REST endpoints/routes without any hard-coded connection. Adding additional resources or operations can be done simply by expanding your data schema and providing additional functionality in your Resource class(es).
 
 h4. file: example-standalone-app/server/src/main/java/com/example/fortune/RestLiFortunesServer.java
+
 <pre><code>
 package com.example.fortune;
 
@@ -276,6 +278,7 @@ h2. Step 6. Build and Run the Server
 To compile and run the server, we need a @build.gradle@ file in the server directory, which should look like this:
 
 h4. file: example-standalone-app/server/build.gradle
+
 <pre><code>
 apply plugin: 'java'
 apply plugin: 'pegasus'
@@ -307,6 +310,7 @@ task startFortunesServer(type: JavaExec) {
 Also create a gradle.properties file, containing the following line:
 
 h4. file: example-standalone-app/server/gradle.properties
+
 <pre><code>
 rest.model.compatibility=off
 </code></pre>
@@ -363,6 +367,7 @@ First, notice that as part of the process of compiling the server code, the Pega
 Here is the generated IDL. Notice that all of this information was derived from server's FortunesResource.java, even the documentation string.
 
 h4. file: example-standalone-app/server/src/mainGeneratedRest/idl/com.example.fortune.fortunes.restspec.json
+
 <pre><code>
 {
   "name" : "fortune",
@@ -393,6 +398,7 @@ h2. Step 1. Generating Client Code
 RestLi uses the published IDL to generate client classes that can be used to construct requests. The Pegasus gradle plugins provide tools to generate these classes. Let's start by creating a @build.gradle@ file in the @client@ directory:
 
 h4. file: examples-standalone-app/client/build.gradle
+
 <pre><code>
 apply plugin: 'java'
 
@@ -415,6 +421,7 @@ task startFortunesClient(type: JavaExec, dependsOn: 'build') {
 </code></pre>
 
 To generate the code, change to the @client@ directory and type
+
 <pre><code>
 gradle build
 </code></pre>
@@ -451,6 +458,7 @@ long id = resp.getEntity().getId();
 Here is a completed RestLiFortunesClient class, which uses the R2 library to create the transport mechanisms. For this example, the client will just generate a random ID between 0 and 5, and print the response.
 
 h4. file: example-standalone-app/client/src/main/java/com/example/fortune/RestLiFortunesClient.java
+
 <pre><code>
 package com.example.fortune;
 
