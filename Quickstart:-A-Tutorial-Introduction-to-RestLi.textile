@@ -159,6 +159,7 @@ The generated java file contains a java representation of the data model defined
 e to see the full implementation if you are curious; the following excerpt should give you the general idea. This class is entirely derived from your data model and should not be modified.
 
 h4. file: example-standalone-app/api/src/main/mainGeneratedTemplate/java/com/example/fortune/Fortune.java
+
 <pre><code>
 @Generated(...)
 public class Fortune
