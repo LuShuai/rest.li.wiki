@@ -74,7 +74,7 @@ subprojects {
 }
 </code></pre>
 
-This gradle build file pulls all required Pegasus jars from a global Maven repository. It also loads some Pegasus plugins that facilitate the build process and various code generation steps. Notice that plugins are also provided for IntelliJ Idea and Eclipse. If you work in the existing standalone-example-app directoy, executing 
+This gradle build file pulls all required Pegasus jars from a global Maven repository. It also loads some Pegasus plugins that facilitate the build process and various code generation steps. Notice that plugins are also provided for IntelliJ Idea and Eclipse. Executing 
 
 <pre><code>gradle idea</code></pre>
 
