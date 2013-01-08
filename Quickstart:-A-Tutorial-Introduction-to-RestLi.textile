@@ -280,7 +280,7 @@ To compile and run the server, we need a @build.gradle@ file in the server direc
 h4. file: example-standalone-app/server/build.gradle
 
 <pre><code>
-pply plugin: 'java'
+apply plugin: 'java'
 apply plugin: 'pegasus'
 
 ext.apiProject = project(':api')
