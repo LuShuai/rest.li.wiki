@@ -49,7 +49,7 @@ buildscript {
     mavenCentral()
     maven { 
        url "https://oss.sonatype.org/content/repositories/comlinkedin-461/"
-    }the
+    }
   }
   dependencies {
     classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.7.0'
