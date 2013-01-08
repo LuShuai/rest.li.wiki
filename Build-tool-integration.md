@@ -78,7 +78,7 @@ The `dataTemplateCompile` adds pegasus schemas that Hello.pdsc depends on,  in t
     apply plugin: 'java'
     apply plugin: 'pegasus'
     
-    ext.apiProject = project(':api')
+    ext.apiProject = project(':client-bindings')
     pegasus.main.idlOptions.addIdlItem(['com.linkedin.restli.example.impl'])
     
     dependencies {
@@ -92,7 +92,7 @@ In `/server`, pegasus "Resource" java classes should be defined and should be in
 
 Pegasus will extract an interface definition (.restspec.json) from the resource class and write it to `/src/mainGeneratedRest/idl` directory.
 
-Once the idl has been generated, it will be copied to the project identified by `ext.apiProject`.  In this example, it will be copied to `/api/src/main/idl`.  Before it is copied, `api/src/main/idl` is scanned for pre-existing idl.  If any is found,  it is compared with the replacement idl that will be copied in and a compatibility checker is run that will return errors if the replacement idl is not backward compatible with the existing idl.  The compatibility checks can be disabled by setting (but be warned, compatibility errors mean that a server running the new interface definition is now incompatible with clients running older versions, and should not be pushed to production systems).  If the compatibility checks pass, the idl is copied into the client directories.  Once copied, new 'Client Bindings' may be generated for the client, see below.
+Once the idl has been generated, it will be copied to the project identified by `ext.apiProject`.  In this example, it will be copied to `/client-bindings/src/main/idl`.  Before it is copied, `client-bindings/src/main/idl` is scanned for pre-existing idl.  If any is found,  it is compared with the replacement idl that will be copied in and a compatibility checker is run that will return errors if the replacement idl is not backward compatible with the existing idl.  The compatibility checks can be disabled by setting (but be warned, compatibility errors mean that a server running the new interface definition is now incompatible with clients running older versions, and should not be pushed to production systems).  If the compatibility checks pass, the idl is copied into the client directories.  Once copied, new 'Client Bindings' may be generated for the client, see below.
 
 The compile dependency on `:api` is required if the HelloResource.java depends on Hello.pdsc and it's generated binding Hello.java.   Note that the dependency includes a 'configuration' identifying this as a 'dataTemplate' dependency.
 
