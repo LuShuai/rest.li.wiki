@@ -417,6 +417,7 @@ h4. file: examples-standalone-app/client/build.gradle
 
 <pre><code>
 apply plugin: 'java'
+apply plugin: 'pegasus'
 
 dependencies {
   compile project(path: ':api', configuration: 'restClient')
