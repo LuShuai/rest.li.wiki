@@ -381,7 +381,7 @@ First, notice that as part of the process of compiling the server code, the Pega
 
 Here is the generated IDL. Notice that all of this information was derived from server's FortunesResource.java, even the documentation string.
 
-h4. file: example-standalone-app/server/src/mainGeneratedRest/idl/com/example/fortune/fortunes/restspec/json
+h4. file: example-standalone-app/server/src/mainGeneratedRest/idl/com.example.fortune.fortunes.restspec.json
 
 <pre><code>
 {
