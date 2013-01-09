@@ -121,16 +121,8 @@ Often, the client bindings need to be accessible to developers outside the proje
 One can publish their rest client bindings to any maven repo by modifying the api project's gradle to look like:
 
 /api/build.gradle:
-    apply plugin: 'java'
-    apply plugin: 'pegasus'
-    apply plugin: 'eclipse'
-    
-    dependencies {
-      dataTemplateCompile externalDependency.data
-      dataTemplateGenerator externalDependency.generator
-      restTools externalDependency.restliTools
-      restClientCompile externalDependency.restliClient
-    }
+
+    // ... /api/build.gradle code from above ...
     
     artifacts {
       archives mainRestClientJar
