@@ -4,9 +4,8 @@ Gradle integration is provided as part of pegasus.  The gradle integration uses 
 
 As an example,  let's consider a simple rest.li project with three modules:
 
-* An `/api` module containing pegasus schema definitions in the `src/main/pegasus` directory.
+* An `/api` module containing pegasus schema definitions in the `src/main/pegasus` directory.  Also this is where java client bindings for the service will be generated (the client-bindings are sometimes not a separate project, but are put into the '/api' project along with the .pdsc's).
 * A `/server` module containing resources defined in java classes in the `src/main/java` directory under the `com.linkedin.restli.example.impl` namespace  (E.g. com.linkedin.restli.example.impl.RestLiExampleBasicServer.java).
-* A `/client-bindings` module where java client bindings for the service will be generated (the client-bindings are sometimes not a separate project, but are put into the '/api' project along with the .pdsc's).
 * An example java client that uses the client-bindings.
 
 ## Root build.gradle
@@ -47,7 +46,6 @@ As an example,  let's consider a simple rest.li project with three modules:
 
     include 'api'
     include 'server'
-    include 'client-bindings'
     include 'client'
 
 ## build.gradle for Data API Project
@@ -61,6 +59,7 @@ As an example,  let's consider a simple rest.li project with three modules:
       dataTemplateCompile "com.linkedin.pegasus:data:<version>"
       dataTemplateGenerator "com.linkedin.pegasus:generator:<version>"
       restTools "com.linkedin.pegasus:restli-tools:<version>"
+      restClientCompile externalDependency.restliClient
     }
 
 In `/api`,  Pegasus Data Schemas (.pdsc's) should be added under `/src/main/pegasus`.  E.g. `/src/main/pegasus/com/linkedin/restli/example/Hello.pdsc`.
@@ -68,6 +67,8 @@ In `/api`,  Pegasus Data Schemas (.pdsc's) should be added under `/src/main/pega
 The pegasus plugin will detect the presence of .pdsc files and use the `dataTemplateGenerator` to generate java bindings for the .pdsc's.  In this example,  a `Hello.java` class would be generated.
 
 The `dataTemplateCompile` adds pegasus schemas that Hello.pdsc depends on,  in this case,  Hello.pdsc depends only on the core data libraries of pegasus,  but projects containing other .pdsc's could be depended on.
+
+Pegasus will detect when a project contains interface definitions (called idl and locaed in .restspec.json files) in it's `/src/mainGeneratedRest/idl` directory (usually copied in from an idl extraction task from the server, see below) and will generate java bindings.   For example, `HelloBuilder.java` is generated from the idl of the hello resource (`/src/main/idl/com/linkedin/restli/example/impl/Hello.restspec.json) and it written to the `/src/mainGeneratedRest/java' directory of the `/api` project.
 
 `restTools` is a required dependency for pegasus.
 
@@ -78,7 +79,7 @@ The `dataTemplateCompile` adds pegasus schemas that Hello.pdsc depends on,  in t
     apply plugin: 'java'
     apply plugin: 'pegasus'
     
-    ext.apiProject = project(':client-bindings')
+    ext.apiProject = project(':api')
     pegasus.main.idlOptions.addIdlItem(['com.linkedin.restli.example.impl'])
     
     dependencies {
@@ -92,30 +93,11 @@ In `/server`, pegasus "Resource" java classes should be defined and should be in
 
 Pegasus will extract an interface definition (.restspec.json) from the resource class and write it to `/src/mainGeneratedRest/idl` directory.
 
-Once the idl has been generated, it will be copied to the project identified by `ext.apiProject`.  In this example, it will be copied to `/client-bindings/src/main/idl`.  Before it is copied, `client-bindings/src/main/idl` is scanned for pre-existing idl.  If any is found,  it is compared with the replacement idl that will be copied in and a compatibility checker is run that will return errors if the replacement idl is not backward compatible with the existing idl.  The compatibility checks can be disabled by setting (but be warned, compatibility errors mean that a server running the new interface definition is now incompatible with clients running older versions, and should not be pushed to production systems).  If the compatibility checks pass, the idl is copied into the client directories.  Once copied, new 'Client Bindings' may be generated for the client, see below.
+Once the idl has been generated, it will be copied to the project identified by `ext.apiProject`.  In this example, it will be copied to `/api/src/main/idl`.  Before it is copied, `api/src/main/idl` is scanned for pre-existing idl.  If any is found,  it is compared with the replacement idl that will be copied in and a compatibility checker is run that will return errors if the replacement idl is not backward compatible with the existing idl.  The compatibility checks can be disabled by setting (but be warned, compatibility errors mean that a server running the new interface definition is now incompatible with clients running older versions, and should not be pushed to production systems).  If the compatibility checks pass, the idl is copied into the client directories.  Once copied, new 'Client Bindings' may be generated for the client, see below.
 
 The compile dependency on `:api` is required if the HelloResource.java depends on Hello.pdsc and it's generated binding Hello.java.   Note that the dependency includes a 'configuration' identifying this as a 'dataTemplate' dependency.
 
 Again, `restTools` is a required dependency for pegasus.
-
-## build.gradle for Client Bindings Project
-
-/client-bindings/build.gradle: (alternatively, this can be merged into the /api/build.gradle)
-
-    apply plugin: 'java'
-    apply plugin: 'pegasus'
-    
-    dependencies {
-      compile project(path: ':api', configuration: 'dataTemplate')
-      restClientCompile "com.linkedin.pegasus:restli-client:<version>"
-      restTools "com.linkedin.pegasus:restli-tools:<version>"
-    }
-
-Pegasus will detect when a project contains interface definitions (called idl and locaed in .restspec.json files) in it's `/src/mainGeneratedRest/idl` directory (usually copied in from an idl extraction task from the server, see above) and will generate java bindings.   For example, `HelloBuilder.java` is generated from the idl of the hello resource (`/src/main/idl/com/linkedin/restli/example/impl/Hello.restspec.json) and it written to the `/src/mainGeneratedRest/java' directory of the `/api` project.
-
-The compile dependency on `:api` is required if the HelloBuilder.java depends on Hello.pdsc and it's generated binding Hello.java.   Note again, that the dependency includes a 'configuration' identifying this as a 'dataTemplate' dependency.
-
-Here again, `restTools` is a required dependency for pegasus.
 
 ## build.gradle for Example Java Client
 
@@ -124,13 +106,58 @@ Here again, `restTools` is a required dependency for pegasus.
     apply plugin: 'java'
     
     dependencies {
-      compile project(path: ':client-bindings', configuration: 'restClient')
+      compile project(path: ':api', configuration: 'restClient')
       compile "com.linkedin.pegasus:restli-client:<version>"
     }
 
-Once client-bindings have been generated,  it is trivial for a engineer to depend on the client-bindings and make calls to the new rest.li interface from any service with a rest.li client.
+Once rest client bindings in the api project have been generated,  it is trivial for a engineer to depend on the api project and use the generated client bindings to make calls to the new rest.li interface from any remote service.
 
-One must add a compile dependency the 'client-bindings' project and be sure to set it's configuration to 'restClient'.  Once this is done, it's easy to use the `HelloBuilder` class to construct a request.
+One must add a compile dependency the 'api' project (or depend on it's published artifacts, more about this below) and be sure to set the dependency configuration to 'restClient'.  Once this is done, it's easy to use the `HelloBuilder` class to construct a request.
+
+# Publishing artifacts
+
+Often, the client bindings need to be accessible to developers outside the project workspace where the service is developed.  
+
+One can publish their rest client bindings to any maven repo by modifying the api project's gradle to look like:
+
+/api/build.gradle:
+    apply plugin: 'java'
+    apply plugin: 'pegasus'
+    apply plugin: 'eclipse'
+    
+    dependencies {
+      dataTemplateCompile externalDependency.data
+      dataTemplateGenerator externalDependency.generator
+      restTools externalDependency.restliTools
+      restClientCompile externalDependency.restliClient
+    }
+    
+    artifacts {
+      archives mainRestClientJar
+      archives mainDataTemplateJar
+    } 
+    
+    configure(install.repositories.mavenInstaller) {
+      addFilter('api-rest-client') {artifact, file ->
+        artifact.name == 'api-rest-client'
+      }
+      pom('api-rest-client').artifactId = 'rest-client'
+      
+      addFilter('api-data-template') {artifact, file ->
+        artifact.name == 'api-data-template'
+      }
+      pom('api-data-template').artifactId = 'data-template'
+    }
+
+The 'artifacts' section tells gradle to build jar files for the rest client bindings and the data templates.
+
+The configure part instructs gradle to publish both artifacts into maven.  Setting names for each (by default gradle names the artifact publish to maven to 'api' and since there are two artifacts, they need to be given distinct names).
+
+Once the api build.gradle is updated.  One can publish the maven artifacts.  To publish to the maven local repo, simply run:
+
+    gradle install
+
+to publish to a remove maven repository follow the [gradle documentation](http://www.gradle.org/docs/current/userguide/artifact_management.html) 
 
 # Underlying Java Classes for Build Integration
 
