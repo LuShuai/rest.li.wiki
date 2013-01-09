@@ -76,6 +76,7 @@ Documentation
     * Tools
         * [IDL generation](wiki/Rest.li-User-Guide#wiki-IDLGeneratorTool)
         * [Client binding generation](wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool)
+        * [Gradle build integration](wiki/Gradle-build-integration)
 * [Data Schema and Templates](wiki/DATA-Data-Schema-and-Templates)
 * [Dynamic Discovery](wiki/Dynamic-Discovery) (D2)
 * [Request/Response](wiki/Request-Response-Framework) (R2)
