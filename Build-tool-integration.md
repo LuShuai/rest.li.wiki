@@ -118,7 +118,7 @@ One must add a compile dependency the 'api' project (or depend on it's published
 
 Often, the client bindings need to be accessible to developers outside the project workspace where the service is developed.  
 
-One can publish their rest client bindings to any maven repo by modifying the api project's gradle to look like:
+To publish rest client bindings to any maven repo first modify the api project's gradle to look like:
 
 /api/build.gradle:
 
@@ -130,26 +130,44 @@ One can publish their rest client bindings to any maven repo by modifying the ap
     } 
     
     configure(install.repositories.mavenInstaller) {
-      addFilter('api-rest-client') {artifact, file ->
+      addFilter('rest-client') {artifact, file ->
         artifact.name == 'api-rest-client'
-      }
-      pom('api-rest-client').artifactId = 'rest-client'
+      }.artifactId = 'rest-client'
       
       addFilter('api-data-template') {artifact, file ->
         artifact.name == 'api-data-template'
-      }
-      pom('api-data-template').artifactId = 'data-template'
+      }.artifactId = 'data-template'
     }
 
 The 'artifacts' section tells gradle to build jar files for the rest client bindings and the data templates.
 
 The configure part instructs gradle to publish both artifacts into maven.  Setting names for each (by default gradle names the artifact publish to maven to 'api' and since there are two artifacts, they need to be given distinct names).
 
+Next, update the root build.gradle file to include project information withing the subprojects section:
+
+/build.gradle
+
+    // ... /build.gradle code from above ...
+    
+    subprojects {
+      // ...
+    
+      project.group = 'org.example'
+      project.version = '0.1'
+    }
+
 Once the api build.gradle is updated.  One can publish the maven artifacts.  To publish to the maven local repo, simply run:
 
     gradle install
 
 to publish to a remove maven repository follow the [gradle documentation](http://www.gradle.org/docs/current/userguide/artifact_management.html) 
+
+Once published, other projects may import the client bindings by depending on the two maven artifacts, e.g.:
+
+    dependencies {
+      compile "org.example:rest-client:0.1"
+      compile "org.example:data-template:0.1"
+    }
 
 # Underlying Java Classes for Build Integration
 
