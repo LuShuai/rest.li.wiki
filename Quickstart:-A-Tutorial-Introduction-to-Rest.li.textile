@@ -8,7 +8,7 @@ To allow Rest.li to perform its tasks, you need to conform to a simple architect
 
 We'll see how Rest.li helps you perform these actions via automatic code generation, supporting base classes and other infrastructure.
 
-*Note*: You will notice references to "Pegasus" in various places as you work through this tutorial and read other Rest.li documents. Pegasus was the project code name for the Rest.li product and is used in some package names. 
+*Note*: You will notice references to "Pegasus" in various places as you work through this tutorial and read other Rest.li documents. Pegasus is the code name for the project that includes Rest.li and some related modules and is used in some package names. 
 
 h2. Example Source Code - Top Level Structure
 
@@ -85,11 +85,11 @@ subprojects {
 }
 </code></pre>
 
-This gradle build file pulls all required jars from a global Maven repository. It also loads some plugins that facilitate the build process and various code generation steps. Notice that plugins are also provided for IntelliJ Idea and Eclipse. Executing 
+This gradle build file pulls all required jars from a global Maven repository. It also loads some plugins that facilitate the build process and various code generation steps. Notice that plugins are also provided for IntelliJ Idea and Eclipse. For example, executing 
 
 <pre><code>gradle idea</code></pre>
 
-will generate an Idea project ready to open in Idea, which is a handy way to explore and follow along as you read this tutorial.
+will generate an Idea project ready to open in Idea. Using Idea of Eclipse is a handy way to explore and follow along as you read this tutorial.
 
 Here's how the structure of your top-level project should look as we begin:
 
