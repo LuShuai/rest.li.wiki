@@ -660,12 +660,12 @@ We've now completed a quick tour of a few of the most basic features of Rest.li.
 # Create a client that uses RestClient to send requests constructed by
   calling the Builder classes (RestLiFortuneClient.java)
 
-Notice that (ignoring build files) there are only four files in this
+Notice that (ignoring gradle build files) there are only four files in this
 example that you had to create:
 
 * The original Pegasus Data Model file (Fortune.pdsc)
 * The server resource file (FortunesResource.java)
-* The server itself (RestLiFortuneServer.java)
+* The server  (RestLiFortuneServer.java)
 * The client (RestLiFortuneClient.java)
 
 Although Rest.li has many more features that can be leveraged when creating the server and client, most of your focus will usually be on defining data models and implementing resource classes that provide and/or manipulate the data. 
