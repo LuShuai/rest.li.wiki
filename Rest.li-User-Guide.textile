@@ -1,19 +1,19 @@
-This user guide is intended as a comprehensive reference to the Rest.li framework.  
+This user guide provides a comprehensive reference to the Rest.li framework.  
 
 It is not necessary to read this entire document before using Rest.li.  Most readers will refer to specific sections of this guide when they have questions.
 
 h2. Development Flow
 
-The major steps in using the Rest.li framework are illustrated below:
+The major steps in building servers and clients based on the Rest.li framework are illustrated below:
 
 !https://github.com/linkedin/rest.li/wiki/dev-workflow.png(Rest.li Developer Workflow)!
 
+The first step (illustrated in the upper portion of the above diagram) in building a Rest.li application is to define your data schema using "Pegasus Data Schemas":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates (Step 1). Your data schema files are used to generate (Steps 2 and 5) RecordTemplate classes, which provide java bindings to represent and manipulate your data. Rest.li provides tools to generate the RecordTemplate classes from your schema, and the generated classes are used by both the server and clients.
 
-The top of the diagram illustrates the use of "Pegasus Data Schemas":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates to define RecordTemplate classes used on both the client and server to represent entity data.
+The lower part of the diagram illustrates how a Rest.li server and clients produce and consume the data defined by the data schema.  On the left, the Rest.li Server framework implements Rest.li resource classes (Step 3). These resource classes 
+ An IDL generation tool is used to create (Step 4) an interface description (IDL) which provides a simple, textual, machine-readable specification of the server resource.  The IDL is considered the source of truth for the interface contract between the server and its clients.  The IDL itself is a language-agnostic JSON format - although it is generated from the server code as a convenience, it is entirely possible to write the IDL by hand.
 
-The lower part of the diagram illustrates the use of Rest.li to create and consume resources.  On the left, the Rest.li Server framework is used to implement Rest.li resource classes.  The IDL generation tool is used to create an interface description which provides a simple, textual, machine-readable specification of the server resource.  The IDL is considered the source of truth for the interface contract between the server and its clients.  The IDL itself is a language-agnostic JSON format - although it is generated from the server code as a convenience, it is entirely possible to write the IDL by hand.
-
-This IDL is used as input to the client generation tool, which creates Java source code for type-safe client classes.  These client classes provide convenient methods to build HTTP requests which conform to the interface described by the IDL.
+This IDL is used as input to the client generation tool, which creates Java source code for type-safe client classes (Step 6).  These client classes provide convenient methods that can be used by the client to build HTTP requests which conform to the interface described by the IDL.
 
 Each of these areas is described in more detail below.
 
