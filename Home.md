@@ -38,7 +38,7 @@ And get all the benefits of a robust, scalable REST+JSON framework.
 Quickstart Guides and Examples
 ------------------------------
 
-* [Quickstart Guide - a step-by-step tutorial on the basics](wiki/Quickstart:-A-Tutorial-Introduction-to-RestLi)
+* [Quickstart Guide - a step-by-step tutorial on the basics](wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li)
 
 Design Principles
 -----------------
