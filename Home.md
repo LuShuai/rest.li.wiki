@@ -86,7 +86,7 @@ Documentation
 
 Components
 ----------
-Rest.li is the top layer of a larger software stack called pegasus comprised of the following major components:
+Rest.li is the top layer of a larger software stack code named 'pegasus'.  Pegasus is comprised of the following major components:
 
 ### data/
 
