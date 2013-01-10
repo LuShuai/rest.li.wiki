@@ -14,17 +14,9 @@ If you like to do things yourself, you should be able to enter the code in this 
 
 The example can be built using gradle. Many of the steps involve code generation that is automated by gradle plugins provided as part of Pegasus. We'll show you the basic build scripts you need for this example as we go along. For more details about the build process see "Build Tool Integration":Build-tool-integration.
 
-Before we get started, you'll need to create a basic directory structure to hold your classes. At the root of the example source tree, you should have three directories:
-
-api
-client
-server
+Before we get started, you'll need to create a basic directory structure to hold your classes. At the root of the example source tree, you should have three sub-directories, @api/@, @client/@ and @server/@.
 
 You also need a top level build.gradle file and a settings.gradle. 
-
-Here's how the structure of your top-level project as we begin:
-
-!https://github.com/linkedin/pegasus/wiki/initial_project_structure.png(Initial Project Structure Screensnap)!
 
 The file settings.gradle just includes the build scripts for each sub-project:
 
@@ -96,6 +88,15 @@ This gradle build file pulls all required Pegasus jars from a global Maven repos
 <pre><code>gradle idea</code></pre>
 
 will generate an Idea project ready to open in Idea, which is a handy way to explore and follow along as you read this tutorial.
+
+Here's how the structure of your top-level project should look as we begin:
+
+* *example-standalone-app/*
+** build.gradle
+** settings.gradle
+** *api/*
+** *client/*
+** *server/*
  
 h1. Creating a Server
 
@@ -165,14 +166,30 @@ With the Fortune.pdsc file and build.gradle in place, you can generate a java bi
 gradle build
 </code></pre>
 
-The Pegasus gradle plugin will detect the presence of Fortune.pdsc and use the Pegasus's `dataTemplateGenerator` to generate Fortune.java, and place it in a @mainGeneratedDataTemplate@ directory under the @api@ directory.
+The Pegasus gradle plugin will detect the presence of Fortune.pdsc and use the Pegasus's `dataTemplateGenerator` to generate Fortune.java, and place it in a @mainGeneratedDataTemplate@ directory under the @api/src/@ directory.
 
-The @api@ directory should now look like this:
+Your file system structure should now look like this:
 
-!https://github.com/linkedin/pegasus/wiki/after_api_code_gen.png(After Code Gen Screensnap)!
+* *example-standalone-app/*
+** *api/*
+*** *src/*
+**** *main/*
+***** *pegasus/*
+****** *com/*
+******* *example/*
+******** *fortune/*
+********* Fortune.pdsc
+**** *mainGeneratedDataTemplate/*
+***** *java/*
+****** *com/*
+******* *example/*
+******** *fortune/*
+********* Fortune.java
+** *client/*
+** *server/*
 
-The generated java file contains a java representation of the data model defined in the schema, and includes @get@ and @set@ methods for each element of the model, as well as other supporting methods. You can look at the generated fil compile project(path: ':server')
-e to see the full implementation if you are curious; the following excerpt should give you the general idea. This class is entirely derived from your data model and should not be modified.
+
+The generated java file contains a java representation of the data model defined in the schema, and includes @get@ and @set@ methods for each element of the model, as well as other supporting methods. You can look at the generated file to see the full implementation if you are curious; the following excerpt should give you the general idea. This class is entirely derived from your data model and should not be modified.
 
 h4. file: example-standalone-app/api/src/main/mainGeneratedTemplate/java/com/example/fortune/Fortune.java
 
@@ -205,7 +222,7 @@ public class Fortune
 
 h2. Step 3. Creating a RestLi Server Resource
 
-Now that we have defined our data model, the next step is to define a 'resource' class that will be invoked by the RestLi server in response to requests from clients. We'll create a class named FortunesResource. This class is written by hand, and implements any REST operations you want to support, returning data using the java data model class generated in the previous step.
+Now that we have defined our data model, the next step is to define a 'resource' class that will be invoked by the RestLi server in response to requests from clients. We'll create a class named FortunesResource. This class is written by hand, and implements any REST operations you want to support, returning data using the java data model class generated in the previous step. The file should be placed according to your package path under @server/src/main/java@
 
 h4. file: example-standalone-app/server/src/main/java/com/example/fortune/impl/FortunesResource.java
 
@@ -334,7 +351,21 @@ This prevents some checks on generated files that you will want in place in a re
 
 With these files in place, your server directory structure should look like this:
 
-!https://github.com/linkedin/pegasus/wiki/after_api_code_gen.png(Server Screensnap)!
+* *example-standalone-app/*
+** *api/ ...*
+** *client/*
+** *server/*
+*** build.gradle
+*** gradle.properties
+*** *src/*
+**** *main/*
+***** *java/*
+****** *com/*
+******* *example/*
+******** *fortune/*
+********* RestLiFortunesServer.java
+********* *impl/*
+********** FortunesResource.java
 
 Now you can build the server from the @/server@ directory with:
 
@@ -342,7 +373,7 @@ Now you can build the server from the @/server@ directory with:
 
 Note: If prompted, run the build command a 2nd time. The first build runs a bootstrapping code generation process, requiring a second build to compile the generated code.
 
-Once you have built the server, you can run it using gradle:
+After building the server, you can launch it using gradle:
 
 <pre><code>gradle startFortunesServer</code></pre>
 
@@ -373,11 +404,9 @@ curl -v http://localhost:7279/fortunes/1
 
 Here, curl issued a GET request for /fortunes/1.  RestLi routed the request to the FortunesResource, which interpreted the argument @1@, found the corresponding string, and constructed a Fortune object to return. RestLi automatically transforms the java data model to Json and returns the result to the caller.
 
-h1. Creating a Client
+.h2 The Server's Public Interface 
 
-Now that we have a server implemented and tested with curl, let's see how we can use RestLi to help build a client. 
-
-First, notice that as part of the process of compiling the server code, the Pegasus gradle plugin generated an IDL file in Json format that defines the interface supported by the server. The interface is generated as a result of the annotations in the Resource class, in this example, FortunesResource.java
+Before we move on to look at the Rest.Li's client support, notice that the process of building the server generated an additional file. If you look at your directory structure, you should see an IDL file under @server/src/mainGeneratedRest/*. The file is in Json format and defines the interface supported by the server. The interface is generated as a result of the annotations in the Resource class, in this example, FortunesResource.java
 
 Here is the generated IDL. Notice that all of this information was derived from server's FortunesResource.java, even the documentation string.
 
@@ -406,11 +435,51 @@ h4. file: example-standalone-app/server/src/mainGeneratedRest/idl/com.example.fo
 }
 </code></pre>
 
-This file represents the contract between the server and the client. Accordingly, the build also copied the IDL to the @api@ module, where it can be accessed by the client code.
+This file represents the contract between the server and the client. Accordingly, the build also copied the IDL to the @api@ module, where it can be accessed by the client code. 
+
+Just to verify that everything is in place, here how your project's @api/@ and @server/@ structure  should look at this point:
+
+* *example-standalone-app/*
+** *api/*
+*** *src/*
+**** *main/*
+***** *idl/*
+****** com.example.fortune.fortunes.restspec.json
+***** *pegasus/*
+****** *com/*
+******* *example/*
+******** *fortune/*
+********* Fortune.pdsc
+**** *mainGeneratedDataTemplate/*
+***** *java/*
+****** *com/*
+******* *example/*
+******** *fortune/*
+********* Fortune.java
+** *client/*
+** *server/*
+*** build.gradle
+*** gradle.properties
+*** *src/*
+**** *main/*
+***** *java/*
+****** *com/*
+******* *example/*
+******** *fortune/*
+********* RestLiFortunesServer.java
+********* *impl/*
+********** FortunesResource.java
+**** *mainGeneratedRest/*
+***** com.example.fortune.fortunes.restspec.json
+
+
+h1. Creating a Client
+
+Now that we have a server implemented and tested with curl, let's see how we can use RestLi to help build a client. 
 
 h2. Step 1. Generating Client Code
 
-RestLi uses the published IDL to generate client classes that can be used to construct requests. The Pegasus gradle plugins provide tools to generate these classes. Let's start by creating a @build.gradle@ file in the @client@ directory:
+RestLi uses the IDL published by the server to generate client classes that can be used to construct requests. The Pegasus gradle plugins provide tools to generate these classes. Let's start by creating a @build.gradle@ file in the @client@ directory:
 
 h4. file: examples-standalone-app/client/build.gradle
 
@@ -440,7 +509,7 @@ To generate the interface classes used by the client, change to the @client@ dir
 gradle build
 </code></pre>
 
-Building in the client directory generates java classes that represent the resources and operations on those resources supported by the server. These are basically convenience classes that help you create or "build" requests in a client. In this example, you should see two new java files, FortunesBuilders.java and FortunesGetBuilder.java. These files are placed in the @api@ directory, where they can be shared among multiple clients. FortunesBuilders is a factory class that instantiates the actual request builder. In this example, our Fortune server only supports GET requests, so the process has just generated a FortunesGetBuilder class. You can look at the generated source code in the @api@ directory, if you're interested, but for this tutorial, let's just go on to creating a client and see how a builder is used.
+Building in the client directory generates java classes that represent the resources and operations on those resources supported by the server. These are basically convenience classes that help you create or "build" requests in a client. In this example, you should see two new java files, FortunesBuilders.java and FortunesGetBuilder.java. These files are placed in the @api@ directory, where they can be shared among multiple clients. FortunesBuilders is a factory class that instantiates the actual request builder. In this example, our Fortune server only supports GET requests, so the process has just generated a FortunesGetBuilder class. You can look at the generated source code under the @api/src/mainGeneratedRest@ directory, if you're interested, but for this tutorial, let's just go on to creating a client and see how a builder is used.
 
 h2. Step 2. Creating a Client Class
 
@@ -469,7 +538,7 @@ String message = resp.getEntity().getFortune();
 long id = resp.getEntity().getId();
 </code></pre>
 
-Here is a completed RestLiFortunesClient class, which uses the R2 library to create the transport mechanisms. For this example, the client will just generate a random ID between 0 and 5, and print the response.
+Here is a completed RestLiFortunesClient class, which uses the R2 library to create the transport mechanisms. For this example, the client will just generate a random ID between 0 and 5, and print the response. This file should go in the @client/@ directory, under @client/src/main/java/<package@
 
 h4. file: example-standalone-app/client/src/main/java/com/example/fortune/RestLiFortunesClient.java
 
@@ -530,9 +599,19 @@ public class RestLiFortunesClient
 
 h2. Step 3. Building and Testing the Client
 
-With your client code in place, your client directory structure should look like this:
+With your client code in place, your directory structure should look like this:
 
-!https://github.com/linkedin/pegasus/wiki/initial_project_structure.png(Completed Client Screensnap)!
+* *example-standalone-app/*
+** *api/ ...*
+** *client/*
+*** build.gradle
+*** *src/*
+**** *java/*
+***** *com/*
+****** *example/*
+******* *fortune/*
+******* RestLiFortunesClient.java
+** *server/ ...*
 
 Build the client by building in the client directory:
 
