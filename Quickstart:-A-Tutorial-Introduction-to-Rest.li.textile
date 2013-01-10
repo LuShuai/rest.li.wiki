@@ -597,7 +597,7 @@ public class RestLiFortunesClient
   }
   private static final FortunesBuilders _fortuneBuilder = new FortunesBuilders();
 }
-</code></pre>code
+</code></pre>
 
 h2. Step 3. Building and Testing the Client
 
