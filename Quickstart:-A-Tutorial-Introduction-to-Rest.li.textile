@@ -8,7 +8,7 @@ To allow Rest.li to perform its tasks, you need to conform to a simple architect
 
 We'll see how Rest.li helps you perform these actions via automatic code generation, supporting base classes and other infrastructure.
 
-*Note*: You will notice references to "Pegasus" in various places. Pegasus was the project code name for the Rest.li product and is used in some package names. 
+*Note*: You will notice references to "Pegasus" in various places as you work through this tutorial and read other Rest.li documents. Pegasus was the project code name for the Rest.li product and is used in some package names. 
 
 h2. Example Source Code - Top Level Structure
 
