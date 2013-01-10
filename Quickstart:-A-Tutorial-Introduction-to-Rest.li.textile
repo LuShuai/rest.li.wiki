@@ -373,7 +373,7 @@ Now you can build the server from the @/server@ directory with:
 
 <pre><code>gradle build</code></pre>
 
-Note: If prompted, run the build command a 2nd time. The first build runs a bootstrapping code generation process, requiring a second build to compile the generated code.
+Note: If prompted, run the build command a second time. The first build runs a bootstrapping code generation process, requiring a second build to compile the generated code.
 
 After building the server, you can launch it using gradle:
 
