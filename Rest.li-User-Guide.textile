@@ -1,4 +1,4 @@
-This user guide provides a comprehensive reference to the Rest.li framework. Rest.li consists of a set of Java classes that provide support for implementing clients and servers using a REST style of communication. We'll assume in this document that you are familiar with the principles of REST (if you are new to REST concepts, a quick web search will turn up many introductions to the underlying principles). Rest.li leverages additional related facilities that handle the HTTP transport layer for client/server communication, dynamic discovery of server resources and more. In this document, we will be focusing on the core Rest.li features that support building RESTful clients and servers.
+This user guide provides a comprehensive reference to the Rest.li framework. Rest.li consists of a set of Java classes that provide support for implementing clients and servers using a REST style of communication. We'll assume in this document that you are familiar with the principles of REST (if you are new to REST concepts, a quick web search will turn up many introductions to the underlying principles). Rest.li leverages additional related facilities that handle the HTTP transport layer for client/server communication (known as R2), dynamic discovery of server resources (known as D2) and more. In this document, we will be focusing on the core Rest.li features that support building RESTful clients and servers.
 
 It is not necessary to read this entire document before using Rest.li. Most readers will refer to specific sections of this guide when they have questions. If you just want to get started exploring a simple sample implementation, go to "Quickstart Guide - a step-by-step tutorial on the basics":/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li
 
@@ -10,7 +10,7 @@ Rest.li provides support for building and accessing RESTful resources, without n
 
 The Rest.li server framework consists of libraries which provide annotations and helper classes for describing your resources, as well as an inversion-of-control dispatcher that handles incoming requests and automatically invokes the appropriate methods in your resources.
 
-The following diagram provides a high-level view of the interaction and data flow between a Rest.li client and server:
+The following diagram provides a high-level view of the interaction and data flow between a Rest.li client and server. Blue arrows indicate the flow of requests out of the client and into the server, red arrows represent the server's response.
 
 !=https://github.com/linkedin/rest.li/wiki/RestLiClientServerFlow.png(Rest.li
  Communication Flow)!
@@ -47,7 +47,7 @@ h3. Development Flow
 
 Next, let's look at the basic development flow required to implement a client and server to support the data flow described in the previous section. Your tasks as a developer are basically to define your data model using a simple modeling language and to implement Java classes that act on that data. Rest.li supports these tasks with a combination of base classes and code generation.
 
-The following diagram illustrates the major steps in building servers and clients based on the Rest.li framework. The numbers in the diagram correspond to the sequence in which tasks are done:
+The following diagram illustrates the major steps in building servers and clients based on the Rest.li framework. The numbers in the diagram correspond to the sequence in which tasks are done. Blue boxes represent classes you will write, while green boxes represent components that are created by Rest.li's code generators. Black arrows indicate a code generation process; red dashed lines indicate classes that are used by a server and clients to exchange data.
 
 !https://github.com/linkedin/rest.li/wiki/RestLiCodeGen.png(Rest.li Developer Workflow)!
 
