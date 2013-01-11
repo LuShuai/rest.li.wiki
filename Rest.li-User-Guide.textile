@@ -192,7 +192,7 @@ Resources providing the GET resource method must override the following method s
 <pre><code>public V get(K key);
 </code></pre>
 
-As of Pegasus 1.5.8, GET supports a method signature with a wrapper return type:
+As of version 1.5.8, GET supports a method signature with a wrapper return type:
 <pre><code>@RestMethod.Get
 public GetResult<V> getWithStatus(K key);
 </code></pre>
@@ -460,7 +460,7 @@ Valid parameter types and return types for action are:
 * @AbstractArrayTemplate@ or a subclass of @AbstractArrayTemplate@, e.g., @StringArray@, @LongArray@, etc.
 * @AbstractMapTemplate@ or a subclass of @AbstractMapTemplate@, e.g., @StringMap@, @LongMap@, etc.
 
-Similar to @GetResult<V>@, since 1.5.8, Pegasus supports an @ActionResult<V>@ wrapper return type that allows you to specify an arbitrary HTTP status code for the response.
+Similar to @GetResult<V>@, since 1.5.8, Rest.li supports an @ActionResult<V>@ wrapper return type that allows you to specify an arbitrary HTTP status code for the response.
 
 Simple example:
 <pre><code>
@@ -1133,7 +1133,7 @@ In addition, the generator recognizes the following system properties:
 * @generator.default.package@ - the default package name for generated classes
 * @generator.resolver.path@ - a colon-separated list of filesystem paths to search when resolving references to named schemas.  See "Data Template Generator": for more details.
 
-The Rest.li client code generator is integrated as part of the @li-pegasus2@ gradle plugin.
+The Rest.li client code generator is integrated as part of the @pegasus@ gradle plugin.
 
 h2. Rest.li-extras
 
