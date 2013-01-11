@@ -1,43 +1,64 @@
-This user guide provides a comprehensive reference to the Rest.li framework.  
+This user guide provides a comprehensive reference to the Rest.li framework. Rest.li consists of a set of Java classes that provide support for implementing clients and servers using a REST style of communciation. We'll assume in this document that you are familiar with the principles of REST (if you are new to REST concepts, a quick web search will turn up many introductions to the underlying principles). Rest.li leverages additional related facilities that handle the Http transport layer for client/server communication, dynamic discovery of server resources and more. In this document, we will be focusing on the core Rest.li features that support building RESTful clients and servers.
 
-It is not necessary to read this entire document before using Rest.li.  Most readers will refer to specific sections of this guide when they have questions.
+It is not necessary to read this entire document before using Rest.li. Most readers will refer to specific sections of this guide when they have questions. If you just want to get started exploring a simple sample implementation, go to "Quickstart Guide - a step-by-step tutorial on the basics":/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li
 
-h2. Development Flow
+h2. Rest.li Client/Server Architecture
 
-The major steps in building servers and clients based on the Rest.li framework are illustrated below:
+Rest.li provides support for building and acessing RESTful resources, without needing to worry too much about the details of HTTP or JSON. You simply define a _data model_ (using an IDL) and _resources_ (java classes that that supply or act on the appropriate data in response to HTTP requests), and Rest.li takes care of everything else. 
 
-!https://github.com/linkedin/rest.li/wiki/dev-workflow.png(Rest.li Developer Workflow)!
+The Rest.li server framework consists of libraries which provide annotations and helper classes for describing your resources, as well as an inversion-of-control dispatcher that handles incoming requests and automatically invokes the appropriate methods in your resources.
 
-The first step (illustrated in the upper portion of the above diagram) in building a Rest.li application is to define your data schema using "Pegasus Data Schemas":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates (Step 1). Your data schema files are used to generate (Steps 2 and 5) RecordTemplate classes, which provide java bindings to represent and manipulate your data. Rest.li provides tools to generate the RecordTemplate classes from your schema, and the generated classes are used by both the server and clients.
+The following diagram provides a high-level view of the interaction and data flow between a Rest.li client and server:
 
-The lower part of the diagram illustrates how a Rest.li server and clients produce and consume the data defined by the data schema.  On the left, the Rest.li Server framework implements Rest.li resource classes (Step 3). These resource classes 
- An IDL generation tool is used to create (Step 4) an interface description (IDL) which provides a simple, textual, machine-readable specification of the server resource.  The IDL is considered the source of truth for the interface contract between the server and its clients.  The IDL itself is a language-agnostic JSON format - although it is generated from the server code as a convenience, it is entirely possible to write the IDL by hand.
+!=https://github.com/linkedin/rest.li/wiki/RestLiClientServerFlow.png(Rest.li
+ Communication Flow)!
 
-This IDL is used as input to the client generation tool, which creates Java source code for type-safe client classes (Step 6).  These client classes provide convenient methods that can be used by the client to build HTTP requests which conform to the interface described by the IDL.
+h3. Server Data Flow
 
-Each of these areas is described in more detail below.
+Starting with the server (on the left in the diagram above), the following steps occur when a request submitted to a Rest.li server:
 
-<a id="Server"></a>
+ # The R2 transport layer recieves a request (HTTP + JSON), and sends it on to Rest.li
+ # Rest.li's routing logic inspects the request URI path and determines a target _resource_ (a Java class) the server has defined to handle that request
+ # Rest.li parses the request to obtain any parameters
+ # Rest.li instantiates a new instance of resource class you have designated to handle the request
+ # Rest.li invokes the appropriate methods of the resource object, passing in any necessary Java parameters
+ # The resource object instantiates and returns a response, in the form of a RecordTemplate object
+ # Rest.li serializes the response object and passes it back to the requesting client via the R2 transport layer
 
-h1. Rest.li Server Framework
+We'll look at what you, as a developer, need to do to support this data flow shortly, but the primary task of the developer is to define the data model to be supported by your server, and implement the _resource_ classes that can produce that data. Rest.li handles the details of invoking your classes at the right time.
 
-The Rest.li server framework provides support for building RESTful resources, without needing to worry too much about the details of HTTP or JSON.
+It is also important to understand that Rest.li constructs a new instance of the appropriate resource class to handle each request. This means that resource objects cannot store state across multiple requests. Any long-lived resources should be managed separately (see “Dependency Injection” below).
 
-The server framework consists of libraries which provide annotations and helper classes for describing your resources, as well as an inversion-of-control dispatcher which will handle incoming requests and invoke the appropriate methods in your resources.
+h3. Client Data Flow
 
-h2. Server Request Lifecycle
+Rest.li also provides support for writing clients. Clients issue requests by instantiating a RequestBuilder object, which supports methods that allow details of the request to be specified. The RequestBuilder object generates a Request object and passes it to to Rest.li, which sends it to the server via the R2 transport layer. When the server responds (as detailed above), the client recieves the request via the R2 transport, and Rest.li produces a RecordTemplate object (matching the object instantiated by the server) and provides the object to the client.
 
-As described above, the Rest.li framework uses an inversion-of-control model to handle requests.  This means that the framework is responsible for invoking your application code. Here are the steps performed with each request:
+Both client and server work with the same java representions of the server's data model.
 
-# Request (HTTP + JSON) is received from R2 layer
-# Routing logic inspects request URI path and determines target resource
-# Request is parsed to obtain parameters
-# New instance of application resource object is instantiated
-# Application resource's method is invoked, passing the necessary Java parameters and returning a result object
-# Response (HTTP + JSON) is built using information from the application result
-# Response is sent to the R2 layer
+h3. Development Flow
 
-It is important to understand how the application resource fits into this lifecycle.  In particular, note that in step #4, the framework constructs a new instance of the application resource to handle each request.  This means that resource objects cannot store state across multiple requests.  Any long-lived resources should be managed separately (see "Dependency Injection" below).
+Next, let's look at the basic development flow required to implement a client and server to support the data flow described in the previous section. Your task as a developer are basically to define your data model using a simple modeling format and to implement Java classes that act on that data. Rest.li supports these tasks with a combination of base classes and code generation.
+
+The following diagram illustrates the major steps in building servers and clients based on the Rest.li framework. The numbers in the diagram correspond to the sequence in which tasks are done:
+
+!https://github.com/linkedin/rest.li/wiki/RestLiCodeGen.png(Rest.li Developer Workflow)!
+
+Let's look at each step.
+
+* Step 1. The first step in building a Rest.li application is to define your data schema using "Pegasus Data Schemas":/rest.li/wiki/DATA-Data-Schema-and-Templates. The Pegasus Data Schema format uses an simple Avro-like syntax.
+
+* In step 2, a Rest.li code generator creates Java classes that represent the data model defined in Step 1. These RecordTemplate classes serve as the Java representation of the data in both the server and client.
+
+* Step 3 is to implement the server Resource classes and define the operations they support. Rest.li provides a set of annotations that are used to map methods of your Resource classes to REST operations, like GET, PUT, DELETE. Your Resource classes are expected to return data using instances of the RecordTemplate classes generated in Step 2.
+
+* In Step 4 Rest.li generates an interface description (IDL) file that provides a simple, textual, machine-readable specification of the server resources implemented in Step 3. The IDL is considered the source of truth for the interface contract between the server and its clients. The IDL itself is a language-agnostic JSON format. Rest.li uses this IDL along with the original data schema files to suport automatically generating human-readable documentation, which can be requested from a server.
+
+* Step 5 is to create the server itself, leveraging a few Rest.li classes, and supply the location (class path) of your Resource classes.
+
+* In Step 6, Rest.li generates classes known as RequestBuilders that correspond to the server resource classes. These RequestBuilders are used by clients to create requests to the server. Together with the Resource classes, RequestBuilders provide convenient and type-safe mechanisms for working with the data models supported by the server.
+
+* Finally, Step 7 is to implement one or more clients. Clients issue requests by instantiating the RequestBuilder classes generated in Step 6.
+
 
 The sections below will explain how to implement Rest.li resources.
 
