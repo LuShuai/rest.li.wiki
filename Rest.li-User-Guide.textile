@@ -274,7 +274,11 @@ Valid types for query parameters are:
 public List<V> simpleFind(@Context PagingContext context);
 
 @Finder("complexFinder")
-public CollectionResult<V, MyMetaData> complexFinder(@Context(defaultStart = 10, defaultCount = 100) PagingContext context, @AssocKey("key1") Long key, @QueryParam("param1") String requiredParam, @QueryParam("param2") @Optional String optionalParam);
+public CollectionResult<V, MyMetaData> complexFinder(@Context(defaultStart = 10, defaultCount = 100)
+                                                      PagingContext context, 
+                                                      @AssocKey("key1") Long key,
+                                                      @QueryParam("param1") String requiredParam,
+                                                      @QueryParam("param2") @Optional String optionalParam);
 </code></pre>
 
 h5. Custom Types
