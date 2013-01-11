@@ -10,7 +10,7 @@ No, Really.  What is Rest.li?
 
 Oh, you want to see some code, don't you?
 
-Basically, rest.li is a framework where you define schema's for your data:
+Basically, Rest.li is a framework where you define schema's for your data:
 
     {
       "name" : "Greeting", "namespace" : "com.example.greetings", "type" : "record",
@@ -61,6 +61,10 @@ Documentation
 -------------
 
 * [Rest.li](wiki/Rest.li-User-Guide)
+    * [Architecture Intro](wiki/Rest.li-User-Guide#wiki-ArchitectureOverview)
+        * [Server-side Data Flow](wiki/Rest.li-User-Guide#wiki-ServerDataFlow)
+        * [Client-side Data Flow](wiki/Rest.li-User-Guide#wiki-ClientDataFlow)
+        * [Development Flow](wiki/Rest.li-User-Guide#wiki-DevelopmentFlow)
     * [Server](wiki/Rest.li-User-Guide#wiki-Server)
         * [Resources](wiki/Rest.li-User-Guide#wiki-WritingResources)
         * [Resource Types](wiki/Rest.li-User-Guide#wiki-ResourceTypes)
