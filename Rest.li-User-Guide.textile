@@ -299,7 +299,9 @@ The purpose of the typeref schemas is to keep track of the underlying type of th
    "ref" : "string",  // underlying type that the coercer converts to/from
    "java" : {
       "class" : "com.linkedin.example.CustomObject", // location of the custom type class
-      "coercerClass" : "com.linkedin.example.CustomObjectCoercer" // only needed if the custom type itself cannot contain the coercer as an internal class.
+      "coercerClass" : "com.linkedin.example.CustomObjectCoercer" // only needed if the custom 
+                                                                  // type itself cannot contain
+                                                                  // the coercer as an internal class.
    }
 }
 </code></pre>
