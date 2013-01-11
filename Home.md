@@ -61,6 +61,7 @@ Documentation
 -------------
 
 * [Rest.li](wiki/Rest.li-User-Guide)
+    * [Architecture Overview](wiki/Rest.li-User-Guide#Architecture-Overview)
     * [Server](wiki/Rest.li-User-Guide#wiki-Server)
         * [Resources](wiki/Rest.li-User-Guide#wiki-WritingResources)
         * [Resource Types](wiki/Rest.li-User-Guide#wiki-ResourceTypes)
