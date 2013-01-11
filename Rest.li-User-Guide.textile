@@ -16,6 +16,7 @@ The following diagram provides a high-level view of the interaction and data flo
  Communication Flow)!
 
 <a id="ServerDataFlow"></a>
+
 h3. Server Data Flow
 
 Starting with the server (on the left in the diagram above), the following steps occur when a request submitted to a Rest.li server:
