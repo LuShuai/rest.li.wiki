@@ -2,7 +2,7 @@ This user guide provides a comprehensive reference to the Rest.li framework. Res
 
 It is not necessary to read this entire document before using Rest.li. Most readers will refer to specific sections of this guide when they have questions. If you just want to get started exploring a simple sample implementation, go to "Quickstart Guide - a step-by-step tutorial on the basics":/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li
 
-<a id="Architecture Overview"></a>
+<a id="ArchitectureOverview"></a>
 
 h2. Rest.li Client/Server Architecture
 
@@ -15,6 +15,7 @@ The following diagram provides a high-level view of the interaction and data flo
 !=https://github.com/linkedin/rest.li/wiki/RestLiClientServerFlow.png(Rest.li
  Communication Flow)!
 
+<a id="ServerDataFlow"></a>
 h3. Server Data Flow
 
 Starting with the server (on the left in the diagram above), the following steps occur when a request submitted to a Rest.li server:
@@ -31,11 +32,15 @@ We'll look at what you, as a developer, need to do to support this data flow sho
 
 It is also important to understand that Rest.li constructs a new instance of the a resource class to handle each request. This means that resource objects cannot store state across multiple requests. Any long-lived resources should be managed separately (see “Dependency Injection” below).
 
+<a id="ClientDataFlow"></a>
+
 h3. Client Data Flow
 
 Rest.li also provides support for writing clients. Clients issue requests by instantiating a RequestBuilder object, which supports methods that allow details of the request to be specified. The RequestBuilder object generates a Request object and passes it to to Rest.li, which sends it to the server via the R2 transport layer. When the server responds (as detailed above), the client receives the request via the R2 transport, and Rest.li produces a RecordTemplate object (matching the object instantiated by the server) and provides the object to the client.
 
 Both client and server work with the same java representations of the server's data model.
+
+<a id="DevelopmentFlow"></a>
 
 h3. Development Flow
 
