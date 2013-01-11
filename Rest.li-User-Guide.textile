@@ -6,7 +6,7 @@ This document focuses on the core Rest.li features that support building RESTful
 
 h2. Rest.li Client/Server Architecture
 
-Rest.li provides support for building and accessing RESTful resources, without needing to worry too much about the details of HTTP or JSON. You simply define a _data model_ (using an IDL) and _resources_ (Java classes that that supply or act on the appropriate data in response to HTTP requests), and Rest.li takes care of everything else. 
+Rest.li provides support for building and accessing RESTful resources, without needing to worry too much about the details of HTTP or JSON. You simply define a _data model_ (using an IDL) and _resources_ (Java classes that that supply or act on the appropriate data in response to HTTP requests), and Rest.li takes care of everything else. In this section, we'll describe the flow of control and data between a Rest.li server and client, and also look briefly at the development process, so you understand what tasks you need to do to develop Rest.li clients and servers, and what Rest.li does for you automatically.
 
 The Rest.li server framework consists of libraries which provide annotations and helper classes for describing your resources, as well as an inversion-of-control dispatcher that handles incoming requests and automatically invokes the appropriate methods in your resources.
 
