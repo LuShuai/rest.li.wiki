@@ -1,6 +1,6 @@
-Rest.li is a Java framework that supports clients and servers using a REST style of communication.  Rest.li leverages additional related facilities including a layer that handles the HTTP transport layer (known as R2), a dynamic discovery mechanism (known as D2) and more. Rest.li is based on an inversion-of-control model, in which the framework handle most of the data flow and client/server interaction transparently, and calls code you supply at the appropriate time.
+Rest.li is a Java framework that supports clients and servers using a REST style of communication.  Rest.li leverages additional related facilities including a layer that handles the HTTP transport layer (known as R2), a dynamic discovery mechanism (known as D2) and more. Rest.li is based on an inversion-of-control model, in which the framework handles most of the data flow and client/server interaction transparently, and calls code you supply at the appropriate time.
 
-This document focuses on the core Rest.li features that support building RESTful clients and servers. The first section introduces the key architectural elements, while the remainder of the document provides a detailed reference to Rest.li features. It is not necessary to read this entire document before using Rest.li. Once you understand the basic principles, you can refer to specific sections of this guide when you have questions. If you just want to get started exploring a simple sample implementation, go to "Quickstart Guide - a step-by-step tutorial on the basics":/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li
+This document focuses on the core Rest.li features that support building RESTful clients and servers. The first section introduces some key architectural elements, and provides an overview of the development process, while the remainder of the document serves as a detailed reference to Rest.li features. It is not necessary to read this entire document before using Rest.li. Once you understand the basic principles, you can refer to specific sections of this guide when you have questions. If you just want to get started exploring a simple sample implementation, go to "Quickstart Guide - a step-by-step tutorial on the basics":/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li
 
 <a id="ArchitectureOverview"></a>
 
@@ -8,7 +8,7 @@ h2. Rest.li Client/Server Architecture
 
 Rest.li provides support for building and accessing RESTful resources, without needing to worry too much about the details of HTTP or JSON. You simply define a _data model_ (using an IDL) and _resources_ (Java classes that that supply or act on the appropriate data in response to HTTP requests), and Rest.li takes care of everything else. In this section, we'll describe the flow of control and data between a Rest.li server and client, and also look briefly at the development process, so you understand what tasks you need to do to develop Rest.li clients and servers, and what Rest.li does for you automatically.
 
-The Rest.li server framework consists of libraries which provide annotations and helper classes for describing your resources, as well as an inversion-of-control dispatcher that handles incoming requests and automatically invokes the appropriate methods in your resources. 
+The Rest.li server framework consists of libraries that provide annotations and helper classes for describing your resources, as well as an inversion-of-control dispatcher that handles incoming requests and automatically invokes the appropriate methods in your resources. 
 
 The following diagram provides a high-level view of the interaction and data flow between a Rest.li client and server. Blue arrows indicate the flow of requests out of the client and into the server, red arrows represent the server's response. Blue boxes represent classes/objects that you implement as a developer, while green boxes are classes/objects that Rest.li generates for you.
 
@@ -37,7 +37,7 @@ When writing resource classes, it is important to understand that Rest.li constr
 
 h3. Client Data Flow
 
-Rest.li also provides support for writing clients. Clients issue requests by instantiating a RequestBuilder object, which supports methods that allow details of the request to be specified. The RequestBuilder object generates a Request object and passes it to to Rest.li, which sends it to the server via the R2 transport layer. When the server responds (as detailed above), the client receives the request via the R2 transport, and Rest.li produces a RecordTemplate object (matching the object instantiated by the server) and provides the object to the client.
+Rest.li also provides support for writing clients. Clients issue requests by instantiating a RequestBuilder object that supports methods that allow details of the request to be specified. The RequestBuilder object generates a Request object and passes it to to Rest.li, which sends it to the server via the R2 transport layer. When the server responds (as detailed above), the client receives the request via the R2 transport, and Rest.li produces a RecordTemplate object (matching the object instantiated by the server) and provides the object to the client.
 
 Both client and server work with the same java representations of the server's data model. Note that you do not need to use a Rest.li based client to communicate with a Rest.li server. However, Rest.li supports type-safe data exchange via Java interfaces when using Rest.li for both client and server. 
 
@@ -59,13 +59,13 @@ Let's look at each step.
 * In Step 4 Rest.li generates an interface description (IDL) file that provides a simple, textual, machine-readable specification of the server resources implemented in Step 3. The IDL is considered the source of truth for the interface contract between the server and its clients. The IDL itself is a language-agnostic JSON format. Rest.li uses this IDL along with the original data schema files to suport automatically generating human-readable documentation, which can be requested from a server.
 * Step 5 is to create your server application, which involves leveraging a few Rest.li classes to instantiate the Rest.li server, set up the transport layer, and and supply Rest.li with the location (class path) of your Resource classes.
 * In Step 6, Rest.li generates classes known as RequestBuilders that correspond to the server resource classes. These RequestBuilders are used by clients to create requests to the server. Together with the RecordTemplate and Resource classes, RequestBuilders provide convenient and type-safe mechanisms for working with the data models supported by the server.
-* Finally, Step 7 is to implement one or more clients. Clients issue requests by instantiating the RequestBuilder classes generated in Step 6. These RequestBuilders produce Requests which are passed to Rest.li to issue requests to a server.
+* Finally, Step 7 is to implement one or more clients. Clients issue requests by instantiating the RequestBuilder classes generated in Step 6. These RequestBuilders produce Requests that are passed to Rest.li to issue requests to a server.
 
 <a id="wiki-WritingResources"></a>
 
 h2. Writing Resources
 
-In Rest.li, "resource classes" define the RESTful endpoints which your server will provide.  You create a "resource class" by adding a class level annotation and by implementing or extending a Rest.li interface or base class corresponding to the annotation.  The annotations help describe the mapping from your Java code to the REST interface protocol.  When possible, the framework uses conventions to help minimize the annotations you need to write.
+In Rest.li, "resource classes" define the RESTful endpoints your server will provide.  You create a "resource class" by adding a class level annotation and by implementing or extending a Rest.li interface or base class corresponding to the annotation.  The annotations help describe the mapping from your Java code to the REST interface protocol.  When possible, the framework uses conventions to help minimize the annotations you need to write.
 
 Steps to define a resource class:
 * The class must be annotated with one of the Resource Annotations
@@ -121,7 +121,7 @@ For convenience, Collection resources may extend @CollectionResourceTemplate@ ra
 
 h4. @RestLiCollection with Complex Key (aka. RecordTemplate-derived key)
 
-A variation of a Collection resource implementation can make use of arbitrarily complex key type, which consists of Key and Parameters parts, each  extending RecordTemplate and, similarly to Rest.li resources, generated from pdsc schema. The implementation of such a Collection is identical to the regular RestLiCollection with the exception that it extends @ComplexKeyResourceTemplate@ (or directly implements @ComplexKeyResource@), and takes three ﻿type parameters instead of two - key type, key parameter type and value type, each extending @RecordTemplate.@ It follows that  to implement such a collection one needs to define pdsc schemas for Key and Key Parameter, and generate corresponding RecordTemplate-derived classes.
+A variation of a Collection resource implementation can make use of an arbitrarily complex key type, consisting of Key and Parameters parts, each extending RecordTemplate and, like Rest.li resources, ar generated from the pdsc schema. The implementation of such a Collection is identical to the regular RestLiCollection with the exception that it extends @ComplexKeyResourceTemplate@ (or directly implements @ComplexKeyResource@), and takes three ﻿type parameters instead of two - key type, key parameter type and value type, each extending @RecordTemplate.@ It follows that to implement such a collection one needs to define pdsc schemas for Key and Key Parameter, and generate corresponding RecordTemplate-derived classes.
 
 
 h4. @RestLiAssociation
@@ -155,7 +155,7 @@ Action set resources do not have a key or value type, and do not need to @implem
 
 h3. Resource Methods
 
-Resource methods are operations which a resource can perform.  Rest.li defines a standard set of resource methods, each with its own interface pattern and intended semantics.
+Resource methods are operations a resource can perform.  Rest.li defines a standard set of resource methods, each with its own interface pattern and intended semantics.
 
 The set of possible resource methods is constrained by the resource type, as described in the table below:
 
@@ -192,7 +192,7 @@ Resources providing the BATCH_GET resource method must override the following me
 <pre><code>public Map<K, V> batchGet(Set<K> ids);
 </code></pre>
 
-Resources may also return @BatchResult@, which allows errors to be returned along with entities which were successfully retrieved.
+Resources may also return @BatchResult@, which allows errors to be returned along with entities that were successfully retrieved.
 
 <a id="FINDER"></a>
 
@@ -239,7 +239,7 @@ Every parameter of a finder method must be annotated with one of:
 * @@QueryParam@ - indicates that the value of the parameter is obtained from a request query parameter.  The value of the annotation indicates the name of the query parameter.  Duplicate names are not allowed for the same finder method.
 * @@AssocKey@ - indicates that the value of the parameter is a partial association key, obtained from the request.  The value of the annotation indicates the name of the association key, which must match the name of an @@Key@ provided in the @assocKeys@ field of the @@RestLiAssociation@ annotation.
 
-Parameters marked with @@QueryParam@ and @@AssocKey@ may also be annotated with @@Optional@, which indicates that the parameter is not required.  The @@Optional@ annotation may specify a String value, which specifies the default value to be used if the parameter is not provided in the request.  If the method parameter is of primitive type, a default value must be specified in the @@Optional@ annotation.
+Parameters marked with @@QueryParam@ and @@AssocKey@ may also be annotated with @@Optional@, which indicates that the parameter is not required.  The @@Optional@ annotation may specify a String value, indicating the default value to be used if the parameter is not provided in the request.  If the method parameter is of primitive type, a default value must be specified in the @@Optional@ annotation.
 
 Valid types for query parameters are:
 * @String@
@@ -343,7 +343,7 @@ h4. BATCH_UPDATE
 
 BATCH_UPDATE methods are intended to model updating a set of entities with specified keys by setting their values (overwriting each entity entirely).  BATCH_UPDATE has side effects, but is idempotent, i.e., repeating the same batch update operation has the same effect as calling it once.
 
-Resources may choose whether to allow BATCH_UPDATE for entities which do not already exist, in which case each entity should be created.  This is different from BATCH_CREATE because the client specifies the keys for the entities to be created.
+Resources may choose whether to allow BATCH_UPDATE for entities that do not already exist, in which case each entity should be created.  This is different from BATCH_CREATE because the client specifies the keys for the entities to be created.
 
 Resources providing the BATCH_UPDATE resource method must override the following method signature:
 <pre><code>public BatchUpdateResult<K, V> batchUpdate(BatchUpdateRequest<K, V> entities);
@@ -416,7 +416,7 @@ Resources may provide zero or more ACTION resource methods.  Each action must be
 The @@Action@ annotation supports the following parameters:
 * @name@ Required, the name of the action resource method.
 * @resourceLevel@ Optional, defaults to @ResourceLevel.COLLECTION@, which indicates that the action does not support an entity key as a URI parameter. @ResourceLevel.ENTITY@ indicates that the action requires an entity key as a URI parameter.
-* @returnTyperef@ Optional, defaults to no typeref.  Indicates a Typeref to be used in the IDL for the action's return parameter.  Useful for actions which return primitive types.
+* @returnTyperef@ Optional, defaults to no typeref.  Indicates a Typeref to be used in the IDL for the action's return parameter.  Useful for actions that return primitive types.
 
 Each parameter to an action method must be annotated with @@ActionParam@, which takes the following annotation parameters:
 * @value@ Required, string name for the action parameter.  If this is the only annotation, parameter, it may be specified without being explicitly named, e.g., @@ActionParam("paramName")@
@@ -438,7 +438,7 @@ Valid parameter types and return types for action are:
 * @AbstractArrayTemplate@ or a subclass of @AbstractArrayTemplate@, e.g., @StringArray@, @LongArray@, etc.
 * @AbstractMapTemplate@ or a subclass of @AbstractMapTemplate@, e.g., @StringMap@, @LongMap@, etc.
 
-Similar to @GetResult<V>@, since 1.5.8, Pegasus supports an @ActionResult<V>@ wrapper return type, which allows you to specify an arbitrary HTTP status code for the response.
+Similar to @GetResult<V>@, since 1.5.8, Pegasus supports an @ActionResult<V>@ wrapper return type that allows you to specify an arbitrary HTTP status code for the response.
 
 Simple example:
 <pre><code>
@@ -457,7 +457,7 @@ public void sendTestAnnouncement(@ActionParam("subject") String subject,
 
 h3. ResourceContext
 
-@ResourceContext@ provides access to the context of the current request. @ResourceContext@ is injected into resources which implement the @BaseResource@ interface, by calling @setContext()@.
+@ResourceContext@ provides access to the context of the current request. @ResourceContext@ is injected into resources that implement the @BaseResource@ interface, by calling @setContext()@.
 
 For resources extending @CollectionResourceTemplate@, @AssociationResourceTemplate@, or @ResourceContextHolder@, the current context is available by calling @getContext()@.
 
@@ -568,7 +568,7 @@ Note that each resource may only provide one implementation of each CRUD method,
 
 h3. Returning Errors
 
-There are several mechanisms available for resources to report errors to be returned to the caller.  Regardless of which mechanism is used, resources should be aware of the resulting HTTP status code, and ensure that meaningful status codes are used.  Remember that @4xx@ codes should be used to report client errors (errors which the client may be able to resolve), and @5xx@ codes should be used to report server errors.
+There are several mechanisms available for resources to report errors to be returned to the caller.  Regardless of which mechanism is used, resources should be aware of the resulting HTTP status code, and ensure that meaningful status codes are used.  Remember that @4xx@ codes should be used to report client errors (errors that the client may be able to resolve), and @5xx@ codes should be used to report server errors.
 
 h4. Return @null@
 
@@ -580,7 +580,7 @@ h4. Return 4xx/5xx in CreateResponse/UpdateResponse
 
 h4. Throw RestLiServiceException
 
-The framework defines a special exception class, @RestLiServiceException@, which contains an HTTP status field, as well as other fields which are returned to the client in the body of the HTTP response.  Resources may throw @RestLiServiceException@ or a subclass to prompt the framework to return an HTTP error response.
+The framework defines a special exception class, @RestLiServiceException@, which contains an HTTP status field, as well as other fields that are returned to the client in the body of the HTTP response.  Resources may throw @RestLiServiceException@ or a subclass to prompt the framework to return an HTTP error response.
 
 h4. Throw another exception
 
@@ -603,7 +603,7 @@ public BatchResult<K, V> batchGet((Set<K> ids)
 
 h3. Field Projection
 
-Rest.li provides built-in support for "field projection":https://github.com/linkedin/rest.li/wiki/Projections, i.e., structural filtering of responses.  The Rest.li server framework recognizes the @"fields"@ query parameter in the request, and parses its value as a @MaskTree@.  The resulting @MaskTree@ is available through the @ResourceContext@ (see above).  The projection @MaskTree@ is also automatically applied to the response object before it is transmitted.  The projection is applied separately to each entity object in the response, i.e., to the value-type of the @CollectionResource@ or @AssociationResource@.  If the invoked method is a FINDER which returns a List<V>, the projection is applied to each element of the list individually.  Likewise, if the invoked method is a BATCH_GET which returns a Map<K, V>, the projection is applied to each value in the map individually.
+Rest.li provides built-in support for "field projection":https://github.com/linkedin/rest.li/wiki/Projections, i.e., structural filtering of responses.  The Rest.li server framework recognizes the @"fields"@ query parameter in the request, and parses its value as a @MaskTree@.  The resulting @MaskTree@ is available through the @ResourceContext@ (see above).  The projection @MaskTree@ is also automatically applied to the response object before it is transmitted.  The projection is applied separately to each entity object in the response, i.e., to the value-type of the @CollectionResource@ or @AssociationResource@.  If the invoked method is a FINDER that returns a List<V>, the projection is applied to each element of the list individually.  Likewise, if the invoked method is a BATCH_GET that returns a Map<K, V>, the projection is applied to each value in the map individually.
 
 h3. Collection Pagination
 
@@ -619,7 +619,7 @@ The Rest.li server framework also includes support for returning CollectionMetad
 * The @total@ number of results (before pagination)
 * Links to the previous and next pages of results
 
-FINDER methods which can provide the @total@ number of matching results should do so by returning an appropriate @CollectionResult@ or @BasicCollectionResult@ object.
+FINDER methods that can provide the @total@ number of matching results should do so by returning an appropriate @CollectionResult@ or @BasicCollectionResult@ object.
 
 The Rest.li server framework will automatically construct @Link@ objects to the previous page (if start > 0) and the next page (if the response includes count results).
 
@@ -642,7 +642,7 @@ $ curl "http://localhost:1338/greetings?q=search&start=4&count=2"
 
 h3. Dependency Injection
 
-The Rest.li server framework controls the lifecycle of instances of Resource classes, instantiating a new Resource object for each request.  It is therefore frequently necessary/desirable for resources to use a dependency-injection mechanism to obtain the objects which they depend upon, e.g., database connections or other resources.
+The Rest.li server framework controls the lifecycle of instances of Resource classes, instantiating a new Resource object for each request.  It is therefore frequently necessary/desirable for resources to use a dependency-injection mechanism to obtain the objects they depend upon, e.g., database connections or other resources.
 
 Rest.li provides an extensible dependency-injection mechanism, through the @ResourceFactory@ interface.
 
@@ -727,7 +727,7 @@ h4. Initialize on-line documentation generator
 
 h1. Restspec IDL
 
-Rest.li uses a custom format called Restspec (short for REST Specification) as its interface description language (IDL).  The Restspec provides a succinct description of the URI paths, HTTP methods, query parameters, and JSON format which form the interface contract between the server and the client.
+Rest.li uses a custom format called Restspec (short for REST Specification) as its interface description language (IDL).  The Restspec provides a succinct description of the URI paths, HTTP methods, query parameters, and JSON format which, together, form the interface contract between the server and the client.
 
 Restspec files are a JSON format, and use the file suffix *.restspec.json.
 
@@ -838,7 +838,7 @@ build.gradle
 
 h2. Type-safe Builders
 
-The client-framework includes a code-generation tool which reads the IDL and generates type-safe Java binding for each resource and its supported methods.  The bindings are represented as RequestBuilder classes.
+The client-framework includes a code-generation tool that reads the IDL and generates type-safe Java binding for each resource and its supported methods.  The bindings are represented as RequestBuilder classes.
 
 h4. Resource builder factory
 
@@ -1002,7 +1002,7 @@ h2. Built-in Request and RequestBuilder classes
 
 The built-in RequestBuilder classes provide generic support for constructing Rest.li requests.  This layer is independent of the IDL for specific resources, and therefore the interface does not enforce that only "valid" requests are constructed.
 
-There is one RequestBuilder subclass for each of the Rest.li resource methods.  Each RequestBuilder provides a @.build()@ method which constructs a @Request@ object which can be used to invoke the corresponding resource method.  Each RequestBuilder constructs the @Request@ subclass which corresponds to the Rest.li method, e.g., @BatchGetRequestBuilder.build()@ returns a @BatchGetRequest@.  The @Request@ subclasses allow framework code to introspect the original type and parameters for a given request.
+There is one RequestBuilder subclass for each of the Rest.li resource methods.  Each RequestBuilder provides a @.build()@ method that constructs a @Request@ object that can be used to invoke the corresponding resource method.  Each RequestBuilder constructs the @Request@ subclass that corresponds to the Rest.li method, e.g., @BatchGetRequestBuilder.build()@ returns a @BatchGetRequest@.  The @Request@ subclasses allow framework code to introspect the original type and parameters for a given request.
 
 Each RequestBuilder class supports a subset of the following methods, as appropriate for the corresponding resource method:
 * @header(String key, String value)@ - sets a request header.
@@ -1042,9 +1042,9 @@ h2. RestClient
 
 @RestClient@ encapsulates the communication with the remote resource. @RestClient@ accepts a @Request@ object as input, and provides a @Response@ object and output.  Since the @RestClient@ interface is fundamentally asynchronous, the @Response@ must be obtained through either a future or a callback (both options are supported).
 
-@RestClient@ is a simple wrapper around an R2 transport client.  For standalone / test use cases, the transport client can be obtained directly from R2, e.g., via the @HttpClientFactory@.  However, in most LinkedIn use cases, application code should use a client adapter which is D2 aware.  The most common mechanism to obtain a D2-aware client is to create a bean which implements the @ClientAware@ interface, which triggers automatic injection of the appropriate @Client@ instance.
+@RestClient@ is a simple wrapper around an R2 transport client.  For standalone / test use cases, the transport client can be obtained directly from R2, e.g., via the @HttpClientFactory@.  However, in most LinkedIn use cases, application code should use a client adapter that is D2 aware.  The most common mechanism to obtain a D2-aware client is to create a bean that implements the @ClientAware@ interface, which triggers automatic injection of the appropriate @Client@ instance.
 
-The @RestClient@ constructor also requires a URI prefix which is prepended to the URIs generated by the Request Builders.  When using D2, a prefix of @"d2://"@ should be provided, which results in URIs using the D2 scheme.
+The @RestClient@ constructor also requires a URI prefix that is prepended to the URIs generated by the Request Builders.  When using D2, a prefix of @"d2://"@ should be provided, which results in URIs using the D2 scheme.
 
 h3. ResponseFuture
 
@@ -1102,7 +1102,7 @@ Users of @createTask@ are required to instantiate their own ParSeq engine and st
 
 h2. Client Code Generator Tool
 
-As described above, the Rest.li client framework includes a code-generation tool which creates type-safe Request Builder classes based on resource IDL files.
+As described above, the Rest.li client framework includes a code-generation tool that creates type-safe Request Builder classes based on resource IDL files.
 
 The code generator is available as part of the restli-tools JAR, as @com.linkedin.restli.tools.clientgen.RestRequestBuilderGenerator@.  The generator is invoked by providing an output directory and a list of input IDL files as command-line arguments.
 
