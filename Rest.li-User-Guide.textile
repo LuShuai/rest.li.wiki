@@ -1119,7 +1119,7 @@ In addition, the generator recognizes the following system properties:
 
 The Rest.li client code generator is integrated as part of the @li-pegasus2@ gradle plugin.
 
-h2. restli-extras
+h2. Rest.li-extras
 
 As part of "Pegasus":Pegasus, Rest.li can be used with the D2 layer for dynamic discovery and client-side load balancing.  The use of D2 is normally transparent at the Rest.li layer.  However, for applications wishing to make more sophisticated use of Rest.li and D2, the @restli-extras@ module is provided.
 
