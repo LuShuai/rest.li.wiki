@@ -1,6 +1,6 @@
-Rest.li is a Java framework that allows you to easily create clients and servers that use a REST style of communication.  Rest.li leverages additional related facilities including a layer that handles the HTTP transport layer (known as R2), a dynamic discovery mechanism (known as D2) and more. Rest.li is based on an inversion-of-control model, in which the framework handles most of the data flow and client/server interaction transparently, and calls code you supply at the appropriate time.
+Rest.li is a Java framework that allows you to easily create clients and servers that use a REST style of communication. Rest.li is based on an inversion-of-control model, in which the framework handles most of the data flow and client/server interaction transparently, and calls code you supply at the appropriate time. 
 
-This document focuses on the core Rest.li features that support building RESTful clients and servers. The first section introduces some key architectural elements, and provides an overview of the development process, while the remainder of the document serves as a detailed reference to Rest.li features. It is not necessary to read this entire document before using Rest.li. Once you understand the basic principles, you can refer to specific sections of this guide when you have questions. If you just want to get started exploring a simple sample implementation, go to "Quickstart Guide - a step-by-step tutorial on the basics":/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li
+This document describes how to use Rest.li to build RESTful clients and servers. The first section introduces some key architectural elements, and provides an overview of the development process, while the remainder of the document serves as a detailed reference to Rest.li features. It is not necessary to read this entire document before using Rest.li. Once you understand the basic principles, you can refer to specific sections of this guide when you have questions. If you just want to get started exploring a simple sample implementation, go to "Quickstart Guide - a step-by-step tutorial on the basics":/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li
 
 <a id="ArchitectureOverview"></a>
 
@@ -10,7 +10,7 @@ Rest.li provides support for building and accessing RESTful resources, without n
 
 The Rest.li server framework consists of libraries that provide annotations and helper classes for describing your resources, as well as an inversion-of-control dispatcher that handles incoming requests and automatically invokes the appropriate methods in your resources. 
 
-The following diagram provides a high-level view of the interaction and data flow between a Rest.li client and server. Blue arrows indicate the flow of requests out of the client and into the server, red arrows represent the server's response. Blue boxes represent classes/objects that you implement as a developer, while green boxes are classes/objects that Rest.li generates for you.
+The following diagram provides a high-level view of the interaction and data flow between a Rest.li client and server. Blue arrows indicate the flow of requests out of the client and into the server, red arrows represent the server's response. Blue boxes represent classes/objects that you implement as a developer, while green boxes are classes/objects that Rest.li generates or otherwise provides for you.
 
 !=https://github.com/linkedin/rest.li/wiki/RestLiClientServerFlow.png(Rest.li
  Communication Flow)!
@@ -21,23 +21,23 @@ h3. Server Data Flow
 
 Starting with the server (on the left in the diagram above), the following steps occur when a request submitted to a Rest.li server:
 
- # The R2 transport layer receives a request (HTTP + JSON), and sends it on to Rest.li
+ # The R2 transport layer receives a request (HTTP + JSON), and sends it on to Rest.li (R2 is a separate library that provides HTTP transport services - it is independent of Rest.li, but is included with the Rest.li code base, and is designed to work well with Rest.li)
  # Rest.li's routing logic inspects the request's URI path and determines which target _resource_ (a Java class) the server has defined to handle that request
- # Rest.li parses the request to obtain any parameters
- # Rest.li instantiates a new instance of resource class designated to handle the request
+ # Rest.li parses the request to extract any parameters
+ # Rest.li creates a new instance of the resource class designated to handle the request
  # Rest.li invokes the appropriate methods of the resource object, passing in any necessary Java parameters
  # The resource object instantiates and returns a response, in the form of a RecordTemplate object
  # Rest.li serializes the response object and passes it back to the requesting client via the R2 transport layer
 
 We'll look at what you, as a developer, need to do to support this data flow shortly, but you probably noticed that Rest.li does most of the work. The primary task of the developer is to define the data model to be supported by your server, and implement the _resource_ classes that can produce that data. Rest.li handles the details of routing requests, instantiating resource classes and invoking methods on objects at the right time. 
 
-When writing resource classes, it is important to understand that Rest.li constructs a new instance of the resource class to handle each request. This means that resource objects cannot store state across multiple requests. Any long-lived resources should be managed separately (see “Dependency Injection” below).
+When writing resource classes, it is important to understand that Rest.li constructs a new instance of the appropriate resource class to handle each request. This means that resource objects cannot store state across multiple requests. Any long-lived resources should be managed separately (see “Dependency Injection” below).
 
 <a id="ClientDataFlow"></a>
 
 h3. Client Data Flow
 
-Rest.li also provides support for writing clients. Clients issue requests by instantiating a RequestBuilder object that supports methods that allow details of the request to be specified. The RequestBuilder object generates a Request object and passes it to to Rest.li, which sends it to the server via the R2 transport layer. When the server responds (as detailed above), the client receives the request via the R2 transport, and Rest.li produces a RecordTemplate object (matching the object instantiated by the server) and provides the object to the client.
+Rest.li also provides support for writing clients. Clients issue requests by instantiating a RequestBuilder object that supports methods that allow details of the request to be specified. The RequestBuilder object generates a Request object that can be passed to Rest.li and sent to the server via the R2 transport layer. When the server responds (as detailed above), the client receives the request via the R2 transport, and Rest.li produces a RecordTemplate object (matching the object instantiated by the server) and provides the object to the client.
 
 Both client and server work with the same java representations of the server's data model. Note that you do not need to use a Rest.li based client to communicate with a Rest.li server. However, Rest.li supports type-safe data exchange via Java interfaces when using Rest.li for both client and server. 
 
@@ -53,19 +53,25 @@ The following diagram illustrates the major steps in building servers and client
 
 Let's look at each step.
 
-* Step 1. The first step in building a Rest.li application is to define your data schema using "Pegasus Data Schemas":/rest.li/wiki/DATA-Data-Schema-and-Templates. The Pegasus Data Schema format uses an simple Avro-like syntax.
-* In Step 2, a Rest.li code generator creates Java classes that represent the data model defined in Step 1. These RecordTemplate classes serve as the Java representation of the data in both the server and client.
-* Step 3 is to implement the server Resource classes and define the operations they support. Rest.li provides a set of annotations that allow you to map methods of your Resource classes to REST operations, like GET, PUT, DELETE and to define the server entry points associated with an operation on the resource. Your Resource classes are expected to return data using instances of the RecordTemplate classes generated in Step 2.
-* In Step 4 Rest.li generates an interface description (IDL) file that provides a simple, textual, machine-readable specification of the server resources implemented in Step 3. The IDL is considered the source of truth for the interface contract between the server and its clients. The IDL itself is a language-agnostic JSON format. Rest.li uses this IDL along with the original data schema files to suport automatically generating human-readable documentation, which can be requested from a server.
-* Step 5 is to create your server application, which involves leveraging a few Rest.li classes to instantiate the Rest.li server, set up the transport layer, and and supply Rest.li with the location (class path) of your Resource classes.
-* In Step 6, Rest.li generates classes known as RequestBuilders that correspond to the server resource classes. These RequestBuilders are used by clients to create requests to the server. Together with the RecordTemplate and Resource classes, RequestBuilders provide convenient and type-safe mechanisms for working with the data models supported by the server.
+* *Step 1*. The first step in building a Rest.li application is to define your data schema using "Pegasus Data Schemas":/rest.li/wiki/DATA-Data-Schema-and-Templates. The Pegasus Data Schema format uses an simple Avro-like syntax.
+* In *Step 2*, a Rest.li code generator creates Java classes that represent the data model defined in Step 1. These RecordTemplate classes serve as the Java representation of the data in both the server and client.
+* *Step 3* is to implement the server Resource classes and define the operations they support. Rest.li provides a set of annotations and base classes that allow you to map Resource classes to REST endpoints and to specify methods of your Resource classes to respond REST operations, such as GET or PUT. Your Resource classes are expected to return data using instances of the RecordTemplate classes generated in Step 2.
+* In *Step 4*, Rest.li generates an interface description (IDL) file that provides a simple, textual, machine-readable specification of the server resources implemented in Step 3. The IDL is considered the source of truth for the interface contract between the server and its clients. The IDL itself is a language-agnostic JSON format. Rest.li uses this IDL along with the original data schema files to suport automatically generating human-readable documentation, which can be requested from a server.
+* *Step 5* is to create your server application, which involves leveraging a few Rest.li classes to instantiate the Rest.li server, set up the transport layer, and and supply Rest.li with the location (class path) of your Resource classes.
+* In *Step 6*, Rest.li generates classes known as RequestBuilders that correspond to the server resource classes. These RequestBuilders are used by clients to create requests to the server. Together with the RecordTemplate and Resource classes, RequestBuilders provide convenient and type-safe mechanisms for working with the data models supported by the server.
 * Finally, Step 7 is to implement one or more clients. Clients issue requests by instantiating the RequestBuilder classes generated in Step 6. These RequestBuilders produce Requests that are passed to Rest.li to issue requests to a server.
+
+The "Quickstart Guide - a step-by-step tutorial on the basics":/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li provides a step-by-step walk through this development process, and demonstrates the nuts and bolts, including build scripts and other infrastructure required to execute these steps.
 
 <a id="wiki-WritingResources"></a>
 
+h2. Defining Data Models
+
+The first step in building a Rest.li application is to define your data schema using "Pegasus Data Schemas":/rest.li/wiki/DATA-Data-Schema-and-Templates. The Pegasus Data Schema format uses an simple Avro-like syntax.
+
 h2. Writing Resources
 
-In Rest.li, "resource classes" define the RESTful endpoints your server will provide.  You create a "resource class" by adding a class level annotation and by implementing or extending a Rest.li interface or base class corresponding to the annotation.  The annotations help describe the mapping from your Java code to the REST interface protocol.  When possible, the framework uses conventions to help minimize the annotations you need to write.
+Once you have defined your data models, the principle programming task when implementing a Rest.li server is to create resource classes. In Rest.li, resource classes define the RESTful endpoints your server  provides.  You create a resource class by adding a class level annotation and by implementing or extending a Rest.li interface or base class corresponding to the annotation.  The annotations help describe the mapping from your Java code to the REST interface protocol.  When possible, the framework uses conventions to help minimize the annotations you need to write.
 
 Steps to define a resource class:
 * The class must be annotated with one of the Resource Annotations
@@ -97,7 +103,7 @@ Note that Rest.li does not automatically use the names of your Java identifiers 
 
 h3. Resource Annotations
 
-Resource annotations are used to mark a class as providing as Rest.li resource.  One of a number of annotations may be used, depending on the "Interface Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li the resource is intended to implement. Briefly, the options are:
+Resource annotations are used to mark and register a class as providing as Rest.li resource.  One of a number of annotations may be used, depending on the "Interface Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li the resource is intended to implement. Briefly, the options are:
 
 <a id="wiki-ResourceTypes"></a>
 
@@ -745,43 +751,6 @@ h4. Initialize on-line documentation generator
 * @documentationRequestHandler@: instance of @RestLiDocumentationRequestHandler@ class, default to null. Specify which implementation of documentation generator is used in the server. If null, the on-line documentation feature is disabled.
 * @serverNodeUri@: URI prefix of the server without trailing slash, default to empty string (""). The URI prefix is mainly used in the HTML documents by @DefaultDocumentationRequestHandler@ to properly generate links. Usually this should be an absolute path.
 
-<a id="RestspecIDL"></a>
-
-h1. Restspec IDL
-
-Rest.li uses a custom format called Restspec (short for REST Specification) as its interface description language (IDL).  The Restspec provides a succinct description of the URI paths, HTTP methods, query parameters, and JSON format which, together, form the interface contract between the server and the client.
-
-Restspec files are a JSON format, and use the file suffix *.restspec.json.
-
-At a high level, the restspec contains the following information:
-* name of the resource
-* path to the resource
-* schema type (value type) of the resource
-* resource pattern (collection / association / actionSet)
-* name and type of the resource key(s)
-* list of supported CRUD methods (CREATE, GET, UPDATE, PARTIAL_UPDATE, DELETE, and corresponding batch methods)
-* description of each FINDER, including
-** name
-** parameter names, types, and optionality
-** response metadata type (if applicable)
-* description of each ACTION, including
-** name
-** parameter names, types, and optionality
-** response type
-** exception types
-* a description of each subresource, containing the information described above
-
-Additional details on the Restspec format may be found in the "design documents ":https://github.com/linkedin/rest.li/wiki/Rest.li-.restspec.json-Format.  The Restspec format is formally described by the .pdsc schema files in "com.linkedin.restli.restspec.* " distributed in the restli-common module.
-
-<a id="IDLGeneratorTool"></a>
-
-h2. IDL Generator Tool
-
-The IDL generator is used to create the language-independent interface description (IDL) from Rest.li resource implementations (annotated java code).
-
-The IDL generator is available as part of the restli-tools JAR, as the @com.linkedin.restli.tools.idlgen.RestLiResourceModelExporterCmdLineApp@ class.
-
-<a id="Client"></a>
 
 h1. Rest.li Client Framework
 
@@ -1058,6 +1027,43 @@ The following table summarizes the methods supported by each RequestBuilder type
 
 Please refer to the JavaDocs for specific details of RequestBuilder and Request interfaces.
 
+<a id="RestspecIDL"></a>
+
+h1. Restspec IDL
+
+Rest.li uses a custom format called Restspec (short for REST Specification) as its interface description language (IDL).  The Restspec provides a succinct description of the URI paths, HTTP methods, query parameters, and JSON format which, together, form the interface contract between the server and the client.
+
+Restspec files are a JSON format, and use the file suffix *.restspec.json.
+
+At a high level, the restspec contains the following information:
+* name of the resource
+* path to the resource
+* schema type (value type) of the resource
+* resource pattern (collection / association / actionSet)
+* name and type of the resource key(s)
+* list of supported CRUD methods (CREATE, GET, UPDATE, PARTIAL_UPDATE, DELETE, and corresponding batch methods)
+* description of each FINDER, including
+** name
+** parameter names, types, and optionality
+** response metadata type (if applicable)
+* description of each ACTION, including
+** name
+** parameter names, types, and optionality
+** response type
+** exception types
+* a description of each subresource, containing the information described above
+
+Additional details on the Restspec format may be found in the "design documents ":https://github.com/linkedin/rest.li/wiki/Rest.li-.restspec.json-Format.  The Restspec format is formally described by the .pdsc schema files in "com.linkedin.restli.restspec.* " distributed in the restli-common module.
+
+<a id="IDLGeneratorTool"></a>
+
+h2. IDL Generator Tool
+
+The IDL generator is used to create the language-independent interface description (IDL) from Rest.li resource implementations (annotated java code).
+
+The IDL generator is available as part of the restli-tools JAR, as the @com.linkedin.restli.tools.idlgen.RestLiResourceModelExporterCmdLineApp@ class.
+
+<a id="Client"></a>
 <a id="RestClient"></a>
 
 h2. RestClient
