@@ -22,16 +22,16 @@ h3. Server Data Flow
 Starting with the server (on the left in the diagram above), the following steps occur when a request submitted to a Rest.li server:
 
  # The R2 transport layer receives a request (HTTP + JSON), and sends it on to Rest.li
- # Rest.li's routing logic inspects the request URI path and determines a target _resource_ (a Java class) the server has defined to handle that request
+ # Rest.li's routing logic inspects the request's URI path and determines a target _resource_ (a Java class) the server has defined to handle that request
  # Rest.li parses the request to obtain any parameters
  # Rest.li instantiates a new instance of resource class designated to handle the request
  # Rest.li invokes the appropriate methods of the resource object, passing in any necessary Java parameters
  # The resource object instantiates and returns a response, in the form of a RecordTemplate object
  # Rest.li serializes the response object and passes it back to the requesting client via the R2 transport layer
 
-We'll look at what you, as a developer, need to do to support this data flow shortly, but the primary task of the developer is to define the data model to be supported by your server, and implement the _resource_ classes that can produce that data. Rest.li handles the details of routing requests, instantiating resource classes and invoking methods on objects at the right time.
+We'll look at what you, as a developer, need to do to support this data flow shortly, but you probably noticed that Rest.li does most of the work. The primary task of the developer is to define the data model to be supported by your server, and implement the _resource_ classes that can produce that data. Rest.li handles the details of routing requests, instantiating resource classes and invoking methods on objects at the right time. 
 
-It is also important to understand that Rest.li constructs a new instance of the a resource class to handle each request. This means that resource objects cannot store state across multiple requests. Any long-lived resources should be managed separately (see “Dependency Injection” below).
+When writing resource classes, it is important to understand that Rest.li constructs a new instance of the resource class to handle each request. This means that resource objects cannot store state across multiple requests. Any long-lived resources should be managed separately (see “Dependency Injection” below).
 
 <a id="ClientDataFlow"></a>
 
@@ -45,7 +45,7 @@ Both client and server work with the same java representations of the server's d
 
 h3. Development Flow
 
-Next, let's look at the basic development flow required to implement a client and server to support the data flow described in the previous section. Your tasks as a developer are basically to define your data model using a simple modeling language and to implement Java classes that act on that data. Rest.li supports these tasks with a combination of base classes and code generation.
+Next, let's briefly look at the basic development flow required to implement a client and server to support the data flow described in the previous section. Your tasks as a developer are basically to define your data model using a simple modeling language and to implement Java classes that act on or produce that data. Rest.li supports these tasks with a combination of base classes and code generation.
 
 The following diagram illustrates the major steps in building servers and clients based on the Rest.li framework. The numbers in the diagram correspond to the sequence in which tasks are done. Blue boxes represent classes you will write, while green boxes represent components that are created by Rest.li's code generators. Black arrows indicate a code generation process; red dashed lines indicate classes that are used by a server and clients to exchange data.
 
@@ -83,13 +83,13 @@ Steps to define a resource class:
 ** Be part of the standard signature, for overridden methods
 ** Be annotated with one of the parameter-level annotations described for the Resource Method.
 
-Remember that the framework does not automatically use the names of your Java identifiers - class names, method names, and parameter names have no direct bearing on the interface your resource exposes.
+Remember that Rest.li does not automatically use the names of your Java identifiers - class names, method names, and parameter names have no direct bearing on the interface your resource exposes.
 
 <a id="wiki-ResourceAnnotations"></a>
 
 h3. Resource Annotations
 
-Resource annotations are used to mark a class as providing as Rest.li resource.  One of a number of annotations may be used, depending on the "Interface Pattern":https://github.com/linkedin/pegasus/wiki/Modeling-Resources-with-Rest.li the resource is intended to implement. Briefly, the options are:
+Resource annotations are used to mark a class as providing as Rest.li resource.  One of a number of annotations may be used, depending on the "Interface Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li the resource is intended to implement. Briefly, the options are:
 
 <a id="wiki-ResourceTypes"></a>
 
@@ -100,7 +100,7 @@ Resource annotations are used to mark a class as providing as Rest.li resource. 
 
 h4. @RestLiCollection
 
-The @@RestLiCollection@ annotation is applied to classes to mark them as providing a Rest.li collection resource.  Collection resources model a collection of entities, where each entity is referenced by a key. See the description of the "Collection Resource Pattern":https://github.com/linkedin/pegasus/wiki/Modeling-Resources-with-Rest.li#wiki-Collection for more details.
+The @@RestLiCollection@ annotation is applied to classes to mark them as providing a Rest.li collection resource.  Collection resources model a collection of entities, where each entity is referenced by a key. See the description of the "Collection Resource Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li#wiki-Collection for more details.
 
 The supported annotation parameters are:
 * @name@ - required, defines the name of the resource.
@@ -132,7 +132,7 @@ A variation of a Collection resource implementation can make use of arbitrarily 
 
 h4. @RestLiAssociation
 
-The @@RestLiAssociation@ annotation is applied to classes to mark them as providing a Rest.li association resource.  Association resources model a collection of relationships between entities.  Each relationship is referenced by the keys of the entities it relates, and may define attributes on the relation itself.  See the description of the "Association Resource Pattern":https://github.com/linkedin/pegasus/wiki/Modeling-Resources-with-Rest.li#wiki-Association for more details.
+The @@RestLiAssociation@ annotation is applied to classes to mark them as providing a Rest.li association resource.  Association resources model a collection of relationships between entities.  Each relationship is referenced by the keys of the entities it relates, and may define attributes on the relation itself.  See the description of the "Association Resource Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li#wiki-Association for more details.
 
 The supported annotation parameters are:
 * @name@ - required, defines the name of the resource.
@@ -269,7 +269,7 @@ public CollectionResult<V, MyMetaData> complexFinder(@Context(defaultStart = 10,
 
 h5. Custom Types
 
-Custom types can be any java type so long as it has a coercer and a typeref schema.  To create a query parameter that uses a custom type, you will need to write a coercer and a typeref schema for the type you want to use.  See the "typeref documentation":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates for details.
+Custom types can be any java type so long as it has a coercer and a typeref schema.  To create a query parameter that uses a custom type, you will need to write a coercer and a typeref schema for the type you want to use.  See the "typeref documentation":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates for details.
 
 First, for the coercer you will need to write an implementation of DirectCoercer that converts between your custom type and some simpler underlying type, like String or Double.  By convention, the coercer should be an internal class of the custom type it coerces.  Additionally, the custom type should register its own coercer in a static code block.
 
@@ -473,7 +473,7 @@ h3. Resource Templates
 
 h4. CollectionResourceTemplate
 
-@CollectionResourceTemplate@ provides a convenient base class for collection resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method, and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see "Restspec IDL":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-RestspecIDL for details).
+@CollectionResourceTemplate@ provides a convenient base class for collection resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method, and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see "Restspec IDL":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-RestspecIDL for details).
 
 @CollectionResourceTemplate@ defines methods for all of the CRUD operations.  Subclasses may also implement FINDER and ACTION methods, by annotating as described above.
 
@@ -492,7 +492,7 @@ public CreateResponse create(V entity);
 
 h4. AssociationResourceTemplate
 
-@AssociationResourceTemplate@ provides a convenient base class for association resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method, and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see description of "Restspec IDL":https://github.com/linkedin/pegasus/wiki/Rest.li-User-Guide#wiki-RestspecIDL for details).
+@AssociationResourceTemplate@ provides a convenient base class for association resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method, and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see description of "Restspec IDL":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-RestspecIDL for details).
 
 @AssociationResourceTemplate@ defines methods for all of the CRUD operations except CREATE.  Association resources should implement CREATE by providing up-sert semantics on UPDATE.  Subclasses may also implement FINDER and ACTION methods, by annotating as described above.
 
@@ -609,7 +609,7 @@ public BatchResult<K, V> batchGet((Set<K> ids)
 
 h3. Field Projection
 
-Rest.li provides built-in support for "field projection":https://github.com/linkedin/pegasus/wiki/Projections, i.e., structural filtering of responses.  The Rest.li server framework recognizes the @"fields"@ query parameter in the request, and parses its value as a @MaskTree@.  The resulting @MaskTree@ is available through the @ResourceContext@ (see above).  The projection @MaskTree@ is also automatically applied to the response object before it is transmitted.  The projection is applied separately to each entity object in the response, i.e., to the value-type of the @CollectionResource@ or @AssociationResource@.  If the invoked method is a FINDER which returns a List<V>, the projection is applied to each element of the list individually.  Likewise, if the invoked method is a BATCH_GET which returns a Map<K, V>, the projection is applied to each value in the map individually.
+Rest.li provides built-in support for "field projection":https://github.com/linkedin/rest.li/wiki/Projections, i.e., structural filtering of responses.  The Rest.li server framework recognizes the @"fields"@ query parameter in the request, and parses its value as a @MaskTree@.  The resulting @MaskTree@ is available through the @ResourceContext@ (see above).  The projection @MaskTree@ is also automatically applied to the response object before it is transmitted.  The projection is applied separately to each entity object in the response, i.e., to the value-type of the @CollectionResource@ or @AssociationResource@.  If the invoked method is a FINDER which returns a List<V>, the projection is applied to each element of the list individually.  Likewise, if the invoked method is a BATCH_GET which returns a Map<K, V>, the projection is applied to each value in the map individually.
 
 h3. Collection Pagination
 
@@ -755,7 +755,7 @@ At a high level, the restspec contains the following information:
 ** exception types
 * a description of each subresource, containing the information described above
 
-Additional details on the Restspec format may be found in the "design documents ":https://github.com/linkedin/pegasus/wiki/Rest.li-.restspec.json-Format.  The Restspec format is formally described by the .pdsc schema files in "com.linkedin.restli.restspec.* " distributed in the restli-common module.
+Additional details on the Restspec format may be found in the "design documents ":https://github.com/linkedin/rest.li/wiki/Rest.li-.restspec.json-Format.  The Restspec format is formally described by the .pdsc schema files in "com.linkedin.restli.restspec.* " distributed in the restli-common module.
 
 <a id="IDLGeneratorTool"></a>
 
@@ -1060,7 +1060,7 @@ h3. Error Semantics
 
 The following diagram illustrates the request/response flow for a client/server interaction.  The call may fail at any point during this flow, as described below.
 
-!https://github.com/linkedin/pegasus/wiki/RequestFlow.png(Rest.li Request Flow)!
+!https://github.com/linkedin/rest.li/wiki/RequestFlow.png(Rest.li Request Flow)!
 
 The following list describes the failures scenarios as observed by a client calling @ResponseFuture.getResponse()@
 
@@ -1121,7 +1121,7 @@ The Rest.li client code generator is integrated as part of the @li-pegasus2@ gra
 
 h2. Rest.li-extras
 
-As part of "Pegasus":Pegasus, Rest.li can be used with the D2 layer for dynamic discovery and client-side load balancing.  The use of D2 is normally transparent at the Rest.li layer.  However, for applications wishing to make more sophisticated use of Rest.li and D2, the @restli-extras@ module is provided.
+Rest.li can be used with the D2 layer for dynamic discovery and client-side load balancing.  The use of D2 is normally transparent at the Rest.li layer.  However, for applications wishing to make more sophisticated use of Rest.li and D2, the @restli-extras@ module is provided.
 
 h3. Scatter / Gather
 
