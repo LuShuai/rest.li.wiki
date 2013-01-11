@@ -61,10 +61,10 @@ Documentation
 -------------
 
 * [Rest.li](wiki/Rest.li-User-Guide)
-    * [Architecture Overview](wiki/Rest.li-User-Guide#Architecture-Overview)
-        * [Server-side Data Flow](wiki/Rest.li-User-Guide#ServerDataFlow)
-        * [Client-side Data Flow](wiki/Rest.li-User-Guide#ClientDataFlow)
-        * [Development Flow](wiki/Rest.li-User-Guide#DevelopmentFlow)
+    * [Architecture Intro](wiki/Rest.li-User-Guide#wiki-ArchitectureOverview)
+        * [Server-side Data Flow](wiki/Rest.li-User-Guide#wiki-ServerDataFlow)
+        * [Client-side Data Flow](wiki/Rest.li-User-Guide#wiki-ClientDataFlow)
+        * [Development Flow](wiki/Rest.li-User-Guide#wiki-DevelopmentFlow)
     * [Server](wiki/Rest.li-User-Guide#wiki-Server)
         * [Resources](wiki/Rest.li-User-Guide#wiki-WritingResources)
         * [Resource Types](wiki/Rest.li-User-Guide#wiki-ResourceTypes)
