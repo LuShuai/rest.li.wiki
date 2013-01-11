@@ -77,7 +77,7 @@ Steps to define a resource class:
 ** Be part of the standard signature, for overridden methods
 ** Be annotated with one of the parameter-level annotations described for the Resource Method.
 
-Here is a simple example of a Resource class that defines a REST end-point ("fortunes"), and overrides  the @get()@ method of its base class.
+Here is a simple example of a Resource class extends a convenience base class, uses an annotation to defines a REST end-point ("fortunes"), and provides a GET endpoint by overriding the standard signature of the @get()@ method of the base class.
 
 <pre><code>
 @RestLiCollection(name = "fortunes", namespace = "com.example.fortune")
@@ -91,7 +91,7 @@ public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
 }
 </code></pre>
 
-Remember that Rest.li does not automatically use the names of your Java identifiers - class names, method names, and parameter names have no direct bearing on the interface your resource exposes.
+Note that Rest.li does not automatically use the names of your Java identifiers - class names, method names, and parameter names have no direct bearing on the interface your resource exposes through annotations.
 
 <a id="wiki-ResourceAnnotations"></a>
 
