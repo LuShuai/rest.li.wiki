@@ -2,6 +2,8 @@ This user guide provides a comprehensive reference to the Rest.li framework.
 
 It is not necessary to read this entire document before using Rest.li.  Most readers will refer to specific sections of this guide when they have questions.
 
+!https://github.com/linkedin/rest.li/wiki/RestLiClientServerFlow.png(Rest.li Communication Flow)!
+
 h2. Development Flow
 
 The major steps in building servers and clients based on the Rest.li framework are illustrated below:
