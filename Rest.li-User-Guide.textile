@@ -3,6 +3,7 @@ This user guide provides a comprehensive reference to the Rest.li framework. Res
 It is not necessary to read this entire document before using Rest.li. Most readers will refer to specific sections of this guide when they have questions. If you just want to get started exploring a simple sample implementation, go to "Quickstart Guide - a step-by-step tutorial on the basics":/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li
 
 <a id="Architecture Overview"></a>
+
 H2. Rest.li Client/Server Architecture
 
 Rest.li provides support for building and accessing RESTful resources, without needing to worry too much about the details of HTTP or JSON. You simply define a _data model_ (using an IDL) and _resources_ (java classes that that supply or act on the appropriate data in response to HTTP requests), and Rest.li takes care of everything else. 
