@@ -6,7 +6,7 @@ h2. Development Flow
 
 The major steps in building servers and clients based on the Rest.li framework are illustrated below:
 
-!https://github.com/linkedin/rest.li/wiki/dev-workflow.png(Rest.li Developer Workflow)!
+!https://github.com/linkedin/rest.li/wiki/RestLiCodeGen.png(Rest.li Developer Workflow)!
 
 The first step (illustrated in the upper portion of the above diagram) in building a Rest.li application is to define your data schema using "Pegasus Data Schemas":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates (Step 1). Your data schema files are used to generate (Steps 2 and 5) RecordTemplate classes, which provide java bindings to represent and manipulate your data. Rest.li provides tools to generate the RecordTemplate classes from your schema, and the generated classes are used by both the server and clients.
 
