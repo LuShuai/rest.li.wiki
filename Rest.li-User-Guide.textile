@@ -1,6 +1,6 @@
 This user guide provides a comprehensive reference to the Rest.li framework. Rest.li consists of a set of Java classes that provide support for implementing clients and servers using a REST style of communciation. We'll assume in this document that you are familiar with the principles of REST (if you are new to REST concepts, a quick web search will turn up many introductions to the underlying principles). Rest.li leverages additional related facilities that handle the Http transport layer for client/server communication, dynamic discovery of server resources and more. In this document, we will be focusing on the core Rest.li features that support building RESTful clients and servers.
 
-It is not necessary to read this entire document before using Rest.li. Most readers will refer to specific sections of this guide when they have questions. If you just want to get started exploring a simple sample implementation, go to [Quickstart Guide - a step-by-step tutorial on the basics](wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li)
+It is not necessary to read this entire document before using Rest.li. Most readers will refer to specific sections of this guide when they have questions. If you just want to get started exploring a simple sample implementation, go to "Quickstart Guide - a step-by-step tutorial on the basics":wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li
 
 h2. Rest.li Client/Server Architecture
 
@@ -8,7 +8,7 @@ Rest.li provides support for building and acessing RESTful resources, without ne
 
 The Rest.li server framework consists of libraries which provide annotations and helper classes for describing your resources, as well as an inversion-of-control dispatcher that handles incoming requests and automatically invokes the appropriate methods in your resources.
 
-The following diagram shows a high level abstraction of interaction and data flow between a Rest.li client and server:
+The following diagram provides a high-level view of the interaction and data flow between a Rest.li client and server:
 
 !=https://github.com/linkedin/rest.li/wiki/RestLiClientServerFlow.png(Rest.li
  Communication Flow)!
@@ -45,7 +45,7 @@ The following diagram illustrates the major steps in building servers and client
 
 Let's look at each step.
 
-* Step 1. The first step in building a Rest.li application is to define your data schema using "Pegasus Data Schemas":https://github.com/linkedin/pegasus/wiki/DATA-Data-Schema-and-Templates. The Pegasus Data Schema format uses an simple Avro-like syntax.
+* Step 1. The first step in building a Rest.li application is to define your data schema using "Pegasus Data Schemas":wiki/DATA-Data-Schema-and-Templates. The Pegasus Data Schema format uses an simple Avro-like syntax.
 
 * In step 2, a Rest.li code generator creates Java classes that represent the data model defined in Step 1. These RecordTemplate classes serve as the Java representation of the data in both the server and client.
 
