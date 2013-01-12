@@ -13,7 +13,7 @@ The Rest.li server framework consists of libraries that provide annotations and 
 The following diagram provides a high-level view of the interaction and data flow between a Rest.li client and server. Blue arrows indicate the flow of requests out of the client and into the server, red arrows represent the server's response. Blue boxes represent classes/objects that you implement as a developer, while green boxes are classes/objects that Rest.li generates or otherwise provides for you.
 
 
-<center><img src=https://github.com/linkedin/rest.li/wiki/RestLiClientServerFlow.png></center>
+<center><b>Data and Control Flow between a Rest.li server and client</b><p><img src=https://github.com/linkedin/rest.li/wiki/RestLiClientServerFlow.png></center>
 
 
 <a id="ServerDataFlow"></a>
