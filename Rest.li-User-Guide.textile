@@ -765,9 +765,9 @@ Most developers should work with the type-safe request builders, unless there is
 
 h2. Depending on a Service's Client Bindings
 
-Usually, developers building rest.li services publish java client bindings for rest.li resources their service provides as artifacts into a shared repository such as a maven repo. By adding a dependency to these artifacts, other developers can quickly get their hands on the request builder classes defined in these client bindings to make requests to the resources provided by that service.
+Usually, developers building Rest.li services publish java client bindings for the Rest.li resources their service provides as artifacts into a shared repository such as a maven repo. By adding a dependency to these artifacts, other developers can quickly get their hands on the request builder classes defined in these client bindings to make requests to the resources provided by that service.
 
-To add a dependency from a gradle project, first add artifact containing the rest client bindings to your dependency list,  if you are unsure of the name of the artifact, ask the service owners (they are usually the artifact with a name ending in -client, -api or -rest).  Note that the ""configuration"":http://gradle.org/docs/current/userguide/dependency_management.html#sec:dependency_configurations for the dependency must be set to "restClient":
+To add a dependency from a gradle project, first add the artifact containing the rest client bindings to your dependency list. If you are unsure of the name of the artifact, ask the service owners (they are usually the artifact with a name ending in -client, -api or -rest).  Note that the ""configuration"":http://gradle.org/docs/current/userguide/dependency_management.html#sec:dependency_configurations for the dependency must be set to "restClient":
 
 build.gradle:
 <pre><code>...
