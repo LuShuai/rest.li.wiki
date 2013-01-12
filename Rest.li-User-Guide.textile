@@ -21,7 +21,7 @@ The following diagram provides a high-level view of the interaction and data flo
 h3. Server Data Flow
 
 Starting with the server (on the left in the diagram above), the following steps occur when a request submitted to a Rest.li server:
-p
+
  # The R2 transport layer receives a request (HTTP + JSON), and sends it on to Rest.li (R2 is a separate library that provides HTTP transport services - it is independent of Rest.li, but is included with the Rest.li code base, and is designed to work well with Rest.li)
  # Rest.li's routing logic inspects the request's URI path and determines which target _resource_ (a Java class) the server has defined to handle that request
  # Rest.li parses the request to extract any parameters
