@@ -50,7 +50,7 @@ Next, let's briefly look at the basic development flow required to implement a c
 
 The following diagram illustrates the major steps in building servers and clients based on the Rest.li framework. The numbers in the diagram correspond to the sequence in which tasks are done. Blue boxes represent classes you will write, while green boxes represent components that are created by Rest.li's code generators. Black arrows indicate a code generation process; red dashed lines indicate classes that are used by a server and clients to exchange data.
 
-!https://github.com/linkedin/rest.li/wiki/RestLiCodeGen.png(Rest.li Developer Workflow)!
+<center><img src=https://github.com/linkedin/rest.li/wiki/RestLiCodeGen.png></center>
 
 Let's look at each step.
 
