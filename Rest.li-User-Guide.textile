@@ -13,7 +13,7 @@ The Rest.li server framework consists of libraries that provide annotations and 
 The following diagram provides a high-level view of the interaction and data flow between a Rest.li client and server. Blue arrows indicate the flow of requests out of the client and into the server, red arrows represent the server's response. Blue boxes represent classes/objects that you implement as a developer, while green boxes are classes/objects that Rest.li generates or otherwise provides for you.
 
 
-<center><b>Data and Control Flow between a Rest.li server and client</b><br><img src=https://github.com/linkedin/rest.li/wiki/RestLiClientServerFlow.png></center>
+<center><b>Data and Control Flow Between a Rest.li Server and Client</b><br><img src=https://github.com/linkedin/rest.li/wiki/RestLiClientServerFlow.png></center>
 
 
 <a id="ServerDataFlow"></a>
@@ -21,7 +21,7 @@ The following diagram provides a high-level view of the interaction and data flo
 h3. Server Data Flow
 
 Starting with the server (on the left in the diagram above), the following steps occur when a request submitted to a Rest.li server:
-
+p
  # The R2 transport layer receives a request (HTTP + JSON), and sends it on to Rest.li (R2 is a separate library that provides HTTP transport services - it is independent of Rest.li, but is included with the Rest.li code base, and is designed to work well with Rest.li)
  # Rest.li's routing logic inspects the request's URI path and determines which target _resource_ (a Java class) the server has defined to handle that request
  # Rest.li parses the request to extract any parameters
@@ -50,7 +50,7 @@ Next, let's briefly look at the basic development flow required to implement a c
 
 The following diagram illustrates the major steps in building servers and clients based on the Rest.li framework. The numbers in the diagram correspond to the sequence in which tasks are done. Blue boxes represent classes you will write, while green boxes represent components that are created by Rest.li's code generators. Black arrows indicate a code generation process; red dashed lines indicate classes that are used by a server and clients to exchange data.
 
-<center><img src=https://github.com/linkedin/rest.li/wiki/RestLiCodeGen.png></center>
+<center><b>Development Flow</b><br><img src=https://github.com/linkedin/rest.li/wiki/RestLiCodeGen.png></center>
 
 Let's look at each step.
 
