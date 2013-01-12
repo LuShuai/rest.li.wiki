@@ -108,10 +108,9 @@ Resource annotations are used to mark and register a class as providing as Rest.
 <a id="wiki-ResourceTypes"></a>
 
 |_. Resource type |_. Annotation |_. Interface or Base class |
-| Collection | @RestLiCollection | For simple keys implement @CollectionResource@ or extend @CollectionResourceTemplate@,  for complex key implement @ComplexKeyResource@ or extend @ComplexKeyResourceTemplate@, or implement @KeyValueResource@ for use cases requiring extensive customization |
-| Association | @RestLiAssociation | Implement @AssociationResource@ or extend @AssociationResourceTemplate@, or implement @KeyValueResource@ for use cases requiring extensive customization |
+| Collection | @RestLiCollection | For simple keys, implement @CollectionResource@ or extend @CollectionResourceTemplate@.  For complex key implement @ComplexKeyResource@, extend @ComplexKeyResourceTemplate@, or implement @KeyValueResource@ for use cases requiring extensive customization |
+| Association | @RestLiAssociation | Implement @AssociationResource@, extend @AssociationResourceTemplate@, or implement @KeyValueResource@ for use cases requiring extensive customization |
 | Actions | @RestLiActions | N/A |
-
 
 
 h4. @RestLiCollection
@@ -143,7 +142,7 @@ For convenience, Collection resources may extend @CollectionResourceTemplate@ ra
 
 h4. @RestLiCollection with Complex Key (aka. RecordTemplate-derived key)
 
-A variation of a Collection resource implementation can make use of an arbitrarily complex key type, consisting of Key and Parameters parts, each extending RecordTemplate and, like Rest.li resources, ar generated from the pdsc schema. The implementation of such a Collection is identical to the regular RestLiCollection with the exception that it extends @ComplexKeyResourceTemplate@ (or directly implements @ComplexKeyResource@), and takes three ﻿type parameters instead of two - key type, key parameter type and value type, each extending @RecordTemplate.@ It follows that to implement such a collection one needs to define pdsc schemas for Key and Key Parameter, and generate corresponding RecordTemplate-derived classes.
+A variation of a Collection resource implementation can make use of an arbitrarily complex key type, consisting of Key and Parameters parts, each extending RecordTemplate and, like Rest.li resources, ar generated from the pdsc schema. The implementation of such a Collection is identical to the regular RestLiCollection with the exception that it extends @ComplexKeyResourceTemplate@ (or directly implements @ComplexKeyResource@), and takes three ﻿type parameters instead of two - key type, key parameter type and value type, each extending @RecordTemplate.@ It follows that to implement such a collection, one needs to define pdsc schemas for Key and Key Parameter, and generate corresponding RecordTemplate-derived classes.
 
 
 h4. @RestLiAssociation
@@ -202,7 +201,7 @@ As of version 1.5.8, GET supports a method signature with a wrapper return type:
 <pre><code>@RestMethod.Get
 public GetResult<V> getWithStatus(K key);
 </code></pre>
-The return type @GetResult<V>@ allows users to set arbitrary HTTP status code for response. For more information about the @RestMethod.Get@ annotation, see "Free-form Resources":#FreeformResources.
+The return type @GetResult<V>@ allows users to set an arbitrary HTTP status code for the response. For more information about the @RestMethod.Get@ annotation, see "Free-form Resources":#FreeformResources.
 
 <a id="BATCH_GET"></a>
 
@@ -437,7 +436,7 @@ The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each 
 
 h4. ACTION
 
-ACTION methods are very flexible, but do not specify any standard behavior.
+ACTION methods are very flexible, and do not specify any standard behavior.
 
 Resources may provide zero or more ACTION resource methods.  Each action must be annotated with the @@Action@ annotation.
 
