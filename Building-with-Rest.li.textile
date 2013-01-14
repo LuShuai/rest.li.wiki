@@ -1,4 +1,4 @@
-.h2 Using Rest.li jars
+h2. Using Rest.li jars
 
 The latest released versions of Rest.li jars are loaded into Maven, so you can readily use it with your applications by simply....
 
