@@ -6,7 +6,7 @@ h2. Building Your Own Copy of Rest.li
 
 You can also checkout, modify, or build your own copy of Rest.li.
 
-.h3 Checking out Source
+h3. Checking out Source
 
 You can get your own copy of the Rest.li respository with:
 
@@ -16,7 +16,7 @@ Or if you already have a copy of the repository, you can update with
 
 <pre><code>git pull</code></pre>
 
-.h3 Building Rest.li
+h3. Building Rest.li
 
 To do a clean build type:
 
