@@ -64,7 +64,9 @@ Let's look at each step.
 
 The "Quickstart Guide - a step-by-step tutorial on the basics":/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li provides a step-by-step walk through this development process, and demonstrates the nuts and bolts, including build scripts and other infrastructure required to execute these steps.
 
-h2. Section 2. Rest.li Server
+h2. Chapter 2. Rest.li Server
+
+In this chapter, we will look at Rest.li support for implementing servers.
 
 <a id="wiki-WritingResources"></a>
 
