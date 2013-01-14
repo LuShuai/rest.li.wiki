@@ -2,7 +2,7 @@ Rest.li is a Java framework that allows you to easily create clients and servers
 
 This document describes how to use Rest.li to build RESTful clients and servers. The first section introduces some key architectural elements, and provides an overview of the development process, while the remainder of the document serves as a detailed reference to Rest.li features. It is not necessary to read this entire document before using Rest.li. Once you understand the basic principles, you can refer to specific sections of this guide when you have questions. If you just want to get started exploring a simple sample implementation, go to "Quickstart Guide - a step-by-step tutorial on the basics":/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li
 
-<a id="ArchitectureOverview"></a>
+<a id="wiki-ArchitectureOverview"></a>
 
 h2. Chapter 1. Introduction to Rest.li Client/Server Architecture
 
@@ -16,7 +16,7 @@ The following diagram provides a high-level view of the interaction and data flo
 <center><b>Data and Control Flow Between a Rest.li Server and Client</b><br><img src=https://github.com/linkedin/rest.li/wiki/RestLiClientServerFlow.png></center>
 
 
-<a id="ServerDataFlow"></a>
+<a id="wiki-ServerDataFlow"></a>
 
 h3. Server Data Flow
 
@@ -34,7 +34,7 @@ We'll look at what you, as a developer, need to do to support this data flow sho
 
 When writing resource classes, it is important to understand that Rest.li constructs a new instance of the appropriate resource class to handle each request. This means that resource objects cannot store state across multiple requests. Any long-lived resources should be managed separately (see “Dependency Injection” below).
 
-<a id="ClientDataFlow"></a>
+<a id="wiki-ClientDataFlow"></a>
 
 h3. Client Data Flow
 
@@ -42,7 +42,7 @@ Rest.li also provides support for writing clients. Clients issue requests by ins
 
 Both client and server work with the same java representations of the server's data model. Note that you do not need to use a Rest.li based client to communicate with a Rest.li server. However, Rest.li supports type-safe data exchange via Java interfaces when using Rest.li for both client and server. 
 
-<a id="DevelopmentFlow"></a>
+<a id="wiki-DevelopmentFlow"></a>
 
 h3. Development Flow
 
@@ -64,15 +64,19 @@ Let's look at each step.
 
 The "Quickstart Guide - a step-by-step tutorial on the basics":/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li provides a step-by-step walk through this development process, and demonstrates the nuts and bolts, including build scripts and other infrastructure required to execute these steps.
 
+<a id="wiki-RestliServer"></a>
+
 h2. Chapter 2. Rest.li Server
 
 In this chapter, we will look at Rest.li support for implementing servers.
 
-<a id="wiki-WritingResources"></a>
+<a id="wiki-DefiningDataModels"></a>
 
 h3. Defining Data Models
 
 The first step in building a Rest.li application is to define your data schema using "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. The Pegasus Data Schema format uses an simple Avro-like syntax to define your data model in a language-independent way. Rest.li provides code generators to create Java classes that implement your data model. See "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates for full details.
+
+<a id="wiki-WritingResources"></a>
 
 h3. Writing Resources
 
@@ -180,6 +184,8 @@ The supported annotation parameters are:
 * @namespace@ - optional, defines the namespace for the resource.  Default is empty (root namespace).
 
 Action set resources do not have a key or value type, and do not need to @implement@ any framework interfaces.
+
+<a id="wiki-ResourceMethods"></a>
 
 h4. Resource Methods
 
@@ -489,6 +495,8 @@ public void sendTestAnnouncement(@ActionParam("subject") String subject,
                                   @ActionParam("emailAddress") String emailAddress)
 </code></pre>
 
+<a id="wiki-ResourceContext"></a>
+
 h4. ResourceContext
 
 @ResourceContext@ provides access to the context of the current request. @ResourceContext@ is injected into resources that implement the @BaseResource@ interface, by calling @setContext()@.
@@ -496,6 +504,8 @@ h4. ResourceContext
 For resources extending @CollectionResourceTemplate@, @AssociationResourceTemplate@, or @ResourceContextHolder@, the current context is available by calling @getContext()@.
 
 @ResourceContext@ provides methods to access the raw request, as well as parsed values from the request. @ResourceContext@ also provides some control over the generated response, such as the ability to set response headers.
+
+<a id="wiki-ResourceTemplates"></a>
 
 h4. Resource Templates
 
@@ -536,6 +546,8 @@ public CreateResponse create(V entity);
   public UpdateResponse delete(CompoundKey key);
   public BatchUpdateResult<CompoundKey, V> batchDelete(BatchDeleteRequest<CompoundKey, V> ids);
 </code></pre>
+
+<a id="wiki-FreeFormResources"></a>
 
 h4. Free-form Resources
 
@@ -600,6 +612,8 @@ Note that each resource may only provide one implementation of each CRUD method,
 * Free-form resources may not define multiple implementations of the same resource method.
 {info}
 
+<a id="wiki-ReturningErrors"></a> 
+
 h4. Returning Errors
 
 There are several mechanisms available for resources to report errors to be returned to the caller.  Regardless of which mechanism is used, resources should be aware of the resulting HTTP status code, and ensure that meaningful status codes are used.  Remember that @4xx@ codes should be used to report client errors (errors that the client may be able to resolve), and @5xx@ codes should be used to report server errors.
@@ -634,10 +648,13 @@ public BatchResult<K, V> batchGet((Set<K> ids)
 }
 </code></pre>
 
+<a id="wiki-Projections"></a>
 
 h4. Field Projection
 
 Rest.li provides built-in support for "field projection":https://github.com/linkedin/rest.li/wiki/Projections, i.e., structural filtering of responses.  The Rest.li server framework recognizes the @"fields"@ query parameter in the request, and parses its value as a @MaskTree@.  The resulting @MaskTree@ is available through the @ResourceContext@ (see above).  The projection @MaskTree@ is also automatically applied to the response object before it is transmitted.  The projection is applied separately to each entity object in the response, i.e., to the value-type of the @CollectionResource@ or @AssociationResource@.  If the invoked method is a FINDER that returns a List<V>, the projection is applied to each element of the list individually.  Likewise, if the invoked method is a BATCH_GET that returns a Map<K, V>, the projection is applied to each value in the map individually.
+
+<a id="wiki-Pagination"></a>
 
 h3. Collection Pagination
 
@@ -674,6 +691,8 @@ $ curl "http://localhost:1338/greetings?q=search&start=4&count=2"
 }
 </code></pre>
 
+<a id="wiki-DependencyInjection"></a>
+
 h4. Dependency Injection
 
 The Rest.li server framework controls the lifecycle of instances of Resource classes, instantiating a new Resource object for each request.  It is therefore frequently necessary/desirable for resources to use a dependency-injection mechanism to obtain the objects they depend upon, e.g., database connections or other resources.
@@ -683,6 +702,8 @@ Rest.li provides an extensible dependency-injection mechanism, through the @Reso
 The most broadly used dependency injection mechanism is based on mapping JSR-330 annotations to the Spring ApplicationContext, and is provided by the @InjectResourceFactory@ from @restli-contrib-spring@.  This is the recommended approach, described below.
 
 Resource classes may annotate fields with @@Inject@ or @@Named@.  If only @@Inject@ is specified, the field will be bound to a bean from the Spring ApplicationContext based on the type of the field.  If @@Named@ is used, the field will be bound to a bean with the same name.  All beans must be in the root Spring context.
+
+<a id="wiki-AsynchResources"></a>
 
 h4. Asynchronous Resources
 
@@ -726,6 +747,8 @@ As there are currently no asynchronous templates, all asynchronous methods must 
 
 The Rest.li server will automatically start any @Task@ that is returned by a @Task@-based method by running it through a ParSeq engine. Also, @Promise@-based methods are guaranteed to be run through a @Task@ in the ParSeq engine, including those that do not explicitly take a ParSeq @Context@. @Callback@-based methods do not receive special treatment.
 
+<a id="wiki-OnlineDocumentation"></a>
+
 h3. On-line Documentation
 
 Rest.li has built in an on-line documentation generator that dynamically generates resource IDL and pdsc schemas hosted in the server. The documentation is available in both HTML and JSON formats, and there are 3 approaches to access the documentation:
@@ -757,6 +780,8 @@ h4. Initialize on-line documentation generator
 * @documentationRequestHandler@: instance of @RestLiDocumentationRequestHandler@ class, default to null. Specify which implementation of documentation generator is used in the server. If null, the on-line documentation feature is disabled.
 * @serverNodeUri@: URI prefix of the server without trailing slash, default to empty string (""). The URI prefix is mainly used in the HTML documents by @DefaultDocumentationRequestHandler@ to properly generate links. Usually this should be an absolute path.
 
+<a id="wiki-ClientFramework"></a>
+
 h2. Chapter 3. Rest.li Client Framework
 
 The Rest.li client framework provides support for accessing resources defined using Rest.li.  The client framework consists of two parts:
@@ -768,6 +793,8 @@ The request builder portion of the framework can be further divided into two lay
 * Type-safe request builder classes, which are generated from the server resource's IDL.  The type-safe request builders are tailored to the specific resource methods supported by each resource.  The type-safe builders provide an API that guides the developer towards constructing valid requests.
 
 Most developers should work with the type-safe request builders, unless there is a specific need to work with arbitrary resources whose interfaces are unknown at the time the code is written.
+
+<a id="wiki-CLientBindings"></a>
 
 h3. Depending on a Service's Client Bindings
 
@@ -795,7 +822,9 @@ build.gradle
   ...
 </code></pre>
 
-h3. Depending on data templates
+<a id="wiki-DataTemplates"></a>
+
+h3. Depending on Data Templates
 
 To add a dependency to java bindings for data models add a "dataTemplate" configured dependency in your product-spec.json and then add a compile dependency in your build.gradle, e.g.:
 
@@ -832,11 +861,15 @@ build.gradle
   ...
 </code></pre>
 
+<a id="wiki-Builders"></a>
+
 h3. Type-safe Builders
 
 The client-framework includes a code-generation tool that reads the IDL and generates type-safe Java binding for each resource and its supported methods.  The bindings are represented as RequestBuilder classes.
 
-h4. Resource builder factory
+<a id="wiki-BuilderFactories"></a>
+
+h4. Resource Builder Factory
 
 For each resource described in an IDL file, a corresponding builder factory will be generated, named @<Resource>Builders@.  The factory contains a factory method for each resource method supported by the resource.  The factory method returns a request builder object with type-safe bindings for the given method.
 
@@ -863,7 +896,7 @@ public class GreetingsBuilders {
 }
 </code></pre>
 
-h4. GET request builder
+h4. GET Request Builder
 
 The generated GET request builder for a resource is named @<Resource>GetBuilder@.  The generated builder supports the full interface of the built-in @GetRequestBuilder@.
 
@@ -876,7 +909,7 @@ e.g., for a parent pathKey named "groupId" of type @Integer@ in the "Contacts" r
 public ContactsGetBuilder groupIdKey(Integer key)
 </code></pre>
 
-h4. BATCH_GET request builder
+h4. BATCH_GET Request Builder
 
 The generated BATCH_GET request builder for a resource is named @<Resource>BatchGetBuilder@.  The generated builder supports the full interface of the built-in @BatchGetRequestBuilder@.
 
@@ -889,7 +922,7 @@ e.g., for a parent pathKey named "groupId" of type @Integer@ in the "Contacts" r
 public ContactsBatchGetBuilder groupIdKey(Integer key)
 </code></pre>
 
-h4. FINDER request builder
+h4. FINDER Request Builder
 
 The generated FINDER request builder for a resource is named @<Resource>FindBy<FinderName>Builder@.  The generated builder supports the full interface of the built-in @FindRequestBuilder@.
 
@@ -908,7 +941,7 @@ If the finder specifies @AssocKey@ parameters, the builder will contain a method
 public <BuilderType> <assocKeyName>Key(<AssocKeyType> value);
 </code></pre>
 
-h4. CREATE request builder
+h4. CREATE Request Builder
 
 The generated CREATE request builder for a resource is named @<Resource>CreateBuilder@.  The generated builder supports the full interface of the built-in @CreateRequestBuilder@.
 
@@ -917,7 +950,7 @@ If the resource class is a child resource, the generated builder will include a 
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
 </code></pre>
 
-h4. BATCH_CREATE request builder
+h4. BATCH_CREATE Request Builder
 
 The generated BATCH_CREATE request builder for a resource is named @<Resource>BatchCreateBuilder@.  The generated builder supports the full interface of the built-in @BatchCreateRequestBuilder@.
 
@@ -926,7 +959,7 @@ If the resource class is a child resource, the generated builder will include a 
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
 </code></pre>
 
-h4. PARTIAL_UPDATE request builder
+h4. PARTIAL_UPDATE Request Builder
 
 The generated PARTIAL_UPDATE request builder for a resource is named @<Resource>PartialUpdateBuilder@.  The generated builder supports the full interface of the built-in @PartialUpdateRequestBuilder@.
 
@@ -935,7 +968,7 @@ If the resource class is a child resource, the generated builder will include a 
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
 </code></pre>
 
-h4. BATCH_PARTIAL_UPDATE request builder
+h4. BATCH_PARTIAL_UPDATE Request Builder
 
 The generated BATCH_PARTIAL_UPDATE request builder for a resource is named @<Resource>BatchPartialUpdateBuilder@.  The generated builder supports the full interface of the built-in @BatchPartialUpdateRequestBuilder@.
 
@@ -944,7 +977,7 @@ If the resource class is a child resource, the generated builder will include a 
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
 </code></pre>
 
-h4. UPDATE request builder
+h4. UPDATE Request Builder
 
 The generated UPDATE request builder for a resource is named @<Resource>UpdateBuilder@.  The generated builder supports the full interface of the built-in @UpdateRequestBuilder@.
 
@@ -953,7 +986,7 @@ If the resource class is a child resource, the generated builder will include a 
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
 </code></pre>
 
-h4. BATCH_UPDATE request builder
+h4. BATCH_UPDATE Request Builder
 
 The generated BATCH_UPDATE request builder for a resource is named @<Resource>BatchUpdateBuilder@.  The generated builder supports the full interface of the built-in @BatchUpdateRequestBuilder@.
 
@@ -962,7 +995,7 @@ If the resource class is a child resource, the generated builder will include a 
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
 </code></pre>
 
-h4. DELETE request builder
+h4. DELETE Request Builder
 
 The generated DELETE request builder for a resource is named @<Resource>DeleteBuilder@.  The generated builder supports the full interface of the built-in @DeleteRequestBuilder@.
 
@@ -971,7 +1004,7 @@ If the resource class is a child resource, the generated builder will include a 
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
 </code></pre>
 
-h4. BATCH_DELETE request builder
+h4. BATCH_DELETE Request Builder
 
 The generated BATCH_DELETE request builder for a resource is named @<Resource>BatchDeleteBuilder@.  The generated builder supports the full interface of the built-in @BatchDeleteRequestBuilder@.
 
@@ -980,7 +1013,7 @@ If the resource class is a child resource, the generated builder will include a 
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
 </code></pre>
 
-h4. ACTION request builder
+h4. ACTION Request Builder
 
 The generated ACTION request builder for a resource is named @<Resource>Do<ActionName>Builder@.  The generated builder supports the full interface of the built-in @ActionRequestBuilder@.
 
@@ -993,6 +1026,8 @@ The generated builder will contain a method to set each of the finder's query pa
 <pre><code>
 public <BuilderType> param<ParamName>(<ParamType> value);
 </code></pre>
+
+<a id="wiki-BuiltinRequestBuilders"></a>
 
 h3. Built-in Request and RequestBuilder classes
 
@@ -1034,6 +1069,8 @@ Please refer to the JavaDocs for specific details of RequestBuilder and Request 
 
 <a id="RestspecIDL"></a>
 
+<a id="wiki-IDL"></a>
+
 h3. Restspec IDL
 
 Rest.li uses a custom format called Restspec (short for REST Specification) as its interface description language (IDL).  The Restspec provides a succinct description of the URI paths, HTTP methods, query parameters, and JSON format which, together, form the interface contract between the server and the client.
@@ -1070,6 +1107,8 @@ The IDL generator is available as part of the restli-tools JAR, as the @com.link
 
 <a id="Client"></a>
 <a id="RestClient"></a>
+
+<a id="wiki-RestClient"></a>
 
 h3. RestClient
 
@@ -1112,6 +1151,8 @@ Failure Scenarios
 ** @RestLiDecodingException@ - if the client framework cannot decode the response document
 ** @RemoteInvocationException@ - if an error occurs within the client framework while processing the response.
 
+<a id="wiki-ParSeq"></a>
+
 h3. ParSeq integrated client
 
 {note:title=Experimental feature}
@@ -1133,6 +1174,8 @@ Users of @createTask@ are required to instantiate their own ParSeq engine and st
 
 <a id="ClientCodeGeneratorTool"></a>
 
+<a id="wiki-CodeGenTool"></a>
+
 h3. Client Code Generator Tool
 
 As described above, the Rest.li client framework includes a code-generation tool that creates type-safe Request Builder classes based on resource IDL files.
@@ -1145,6 +1188,8 @@ In addition, the generator recognizes the following system properties:
 * @generator.resolver.path@ - a colon-separated list of filesystem paths to search when resolving references to named schemas.  See "Data Template Generator": for more details.
 
 The Rest.li client code generator is integrated as part of the @pegasus@ gradle plugin.
+
+<a id="wiki-Extras"></a>
 
 h3. Rest.li-extras
 
