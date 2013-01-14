@@ -102,7 +102,9 @@ public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
 }
 </code></pre>
 
-Note that Rest.li does not automatically use the names of your Java identifiers - class names, method names, and parameter names have no direct bearing on the interface your resource exposes through annotations.
+Note that Rest.li does not automatically use the names of your Java identifiers - class names, method names, and parameter names have no direct bearing on the interface your resource exposes through annotations. 
+
+The above example supports the GET operation by overriding the CollectionResourceTemplate, and you can also choose to support other operations by overriding other methods. However, you can also define any method of your class as handling operations by using Resource Annotations, described in detail in the next section.
 
 <a id="wiki-ResourceAnnotations"></a>
 
