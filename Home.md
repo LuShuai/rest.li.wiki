@@ -86,6 +86,7 @@ Documentation
 * [Request/Response](wiki/Request-Response-Framework) (R2)
 * FAQs
     * [Data FAQ](wiki/Data-FAQ)
+* [Checking Out/Building] (wiki/Building-with-Rest.li)
 * [How to Contribute](wiki/How-To-Contribute)
 
 Components
