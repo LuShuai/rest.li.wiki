@@ -1,3 +1,5 @@
+You can use the latest released version of Rest.li or build your own local version.
+
 h2. Using Rest.li jars
 
 The latest released versions of Rest.li jars are loaded into Maven, so you can readily use it with your applications by simply....
