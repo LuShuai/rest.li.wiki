@@ -48,7 +48,7 @@ h3. Development Flow
 
 Next, let's briefly look at the basic development flow required to implement a client and server to support the data flow described in the previous section. Your tasks as a developer are basically to define your data model using a simple modeling language and to implement Java classes that act on or produce that data. Rest.li supports these tasks with a combination of base classes and code generation.
 
-The following diagram illustrates the major steps in building servers and clients based on the Rest.li framework. The numbers in the diagram correspond to the sequence in which tasks are done. Blue boxes represent classes you will write, while green boxes represent components that are created by Rest.li's code generators. Black arrows indicate a code generation process; red dashed lines indicate classes that are used by a server and clients to exchange data.
+The following diagram illustrates the major steps in building servers and clients based on the Rest.li framework. The numbers in the diagram correspond to the sequence in which tasks are done. Blue boxes represent classes you will write, while green boxes represent components that are created by Rest.li's code generators. Black arrows indicate a code generation process; red dashed lines indicate the use of classes that allow server and clients to exchange data.
 
 <center><b>Rest.li Development Flow</b><br><img src=https://github.com/linkedin/rest.li/wiki/RestLiCodeGen.png></center>
 
