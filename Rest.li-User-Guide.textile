@@ -32,7 +32,7 @@ Starting with the server (on the left in the diagram above), the following steps
 
 We'll look at what you, as a developer, need to do to support this data flow shortly, but you probably noticed that Rest.li does most of the work. The primary task of the developer is to define the data model to be supported by your server, and implement the _resource_ classes that can produce that data. Rest.li handles the details of routing requests, instantiating resource classes and invoking methods on objects at the right time. 
 
-When writing resource classes, it is important to understand that Rest.li constructs a new instance of the appropriate resource class to handle each request. This means that resource objects cannot store state across multiple requests. Any long-lived resources should be managed separately (see "Dependency Injection":/rest.li/wiki/Rest.li-User-Guide/#wiki-DependencyInjection below).
+When writing resource classes, it is important to understand that Rest.li constructs a new instance of the appropriate resource class to handle each request. This means that resource objects cannot store state across multiple requests. Any long-lived resources should be managed separately (see "Dependency Injection":/linkedin/rest.li/wiki/Rest.li-User-Guide/#wiki-DependencyInjection below).
 
 <a id="wiki-ClientDataFlow"></a>
 
