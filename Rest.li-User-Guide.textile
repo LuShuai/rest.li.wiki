@@ -214,7 +214,7 @@ As of version 1.5.8, GET supports a method signature with a wrapper return type:
 <pre><code>@RestMethod.Get
 public GetResult<V> getWithStatus(K key);
 </code></pre>
-The return type @GetResult<V>@ allows users to set an arbitrary HTTP status code for the response. For more information about the @RestMethod.Get@ annotation, see "Free-form Resources":FreeformResources.
+The return type @GetResult<V>@ allows users to set an arbitrary HTTP status code for the response. For more information about the @RestMethod.Get@ annotation, see "Free-form Resources":#FreeFormResources.
 
 <a id="BATCH_GET"></a>
 
