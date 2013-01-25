@@ -658,6 +658,7 @@ apply plugin: 'jetty'
 Next, create a servlet.   We recommend wrapping rest.li's RAPServlet inside another servlet so it can be configured as needed.
 
 h4. file: server/src/main/java/com/example/fortune/RestliFortunesServlet.java 
+
 <pre><code>
 package com.example.fortune;
 
@@ -703,6 +704,7 @@ public class RestliFortunesServlet extends HttpServlet
 And, lastly, add a web.xml file to configure the war.
 
 h4. file: server/src/main/webapp/WEB-INF/web.xml
+
 <pre><code>
 <!DOCTYPE web-app PUBLIC '-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN' 'http://java.sun.com/dtd/web-app_2_3.dtd'>
 <web-app>
@@ -721,6 +723,12 @@ h4. file: server/src/main/webapp/WEB-INF/web.xml
     <url-pattern>/*</url-pattern>
   </servlet-mapping>
 </web-app>
+</code></pre>
+
+To start the war, run:
+
+<pre><code>
+gradle JettyRunWar
 </code></pre>
 
 h1. Recap
