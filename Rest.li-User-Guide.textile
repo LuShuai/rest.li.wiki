@@ -405,6 +405,35 @@ Resources providing the PARTIAL_UPDATE resource method must override the followi
 
 The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
 
+Rest.li provides tools to make it easy to handle partial updates to your resources. A typical update function might look like this:
+<pre><code>
+ @Override
+  public UpdateResponse update(String key, PatchRequest<YourResource> patch )
+  {
+    YourResource res = _db.get(key);
+
+    if (res == null)
+    {
+      return new UpdateResponse(HttpStatus.S_404_NOT_FOUND);
+    }
+    try
+    {
+      PatchApplier.applyPatch(res, patch);
+    }
+    catch (DataProcessingException e)
+    {
+      return new UpdateResponse(HttpStatus.S_400_BAD_REQUEST);
+    }
+    return new UpdateResponse(HttpStatus.S_204_NO_CONTENT);
+  }
+</code></pre>
+
+The PatchApplier automatically updates resources defined using the Pegasus Data format. The Rest.li client classes provide support for constructing patch requests, but using curl, an example update request would be:
+
+<pre><code>
+curl -X POST localhost:/fortunes/1 -d '{"patch": {"$set": {"fortune": "you will strike it rich!"}}}'
+</code></pre>
+
 <a id="BATCH_PARTIAL_UPDATE"></a>
 
 h5. BATCH_PARTIAL_UPDATE
