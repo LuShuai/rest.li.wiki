@@ -37,7 +37,7 @@ h4. file: example-standalone-app/build.gradle
 apply plugin: 'idea'
 apply plugin: 'eclipse'
 
-pegasusVersion = "1.7.0"
+pegasusVersion = "1.7.11"
 spec = [
   "product" : [
     "pegasus" : [
@@ -59,11 +59,11 @@ buildscript {
     mavenLocal()
     mavenCentral()
     maven { 
-       url "https://oss.sonatype.org/content/repositories/comlinkedin-461/"
+       url "https://oss.sonatype.org/content/repositories/comlinkedin-252/"
     }
   }
   dependencies {
-    classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.7.0'
+    classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.7.11'
   }
 }
 
@@ -79,7 +79,7 @@ subprojects {
     mavenLocal()
     mavenCentral()
     maven { 
-       url "https://oss.sonatype.org/content/repositories/comlinkedin-461/"
+       url "https://oss.sonatype.org/content/repositories/comlinkedin-252/"
     }
   }
 }
@@ -271,40 +271,38 @@ In a real implementation, you would, of course, perform whatever steps are requi
 
 h2. Step 5. Creating a Server Class
 
-We've now completed the bulk of our application-specific server-side code. We've defined our data model, and implemented a Resource class that can respond to a GET request by returning data according to the model. The only thing remaining is to implement a server to call our application logic. Rest.li provides a class RestLiServer, which handles dispatching of requests to your Resource classes. Rest.li also includes a Request Response layer (R2) that provides a transport abstraction and other services.  The RestLiFortunesServer found in @example-standalone-app/server/src/main/java/com.example.fortune/@ is an extremely simple example that leverages R2 and the RestLiServer class to implement a server that can route requests to our FortunesResource class.
+We've now completed the bulk of our application-specific server-side code. We've defined our data model, and implemented a Resource class that can respond to a GET request by returning data according to the model. The only thing remaining is to configure a web application to call our application logic. Rest.li provides a class RestliServlet, which handles dispatching of requests to your Resource classes. Rest.li also includes a Request Response layer (R2) that provides a transport abstraction and other services.  To use RestliServlet you will add a web.xml file.  @example-standalone-app/server/src/main/webapp/WEB-INF/web.xml@ is an extremely simple web.xml example that creates a RestliServlet and configures it to load all rest.li resources in the @com.example.fortune.impl@ package.
 
-Notice that RestLiServer automatically scans all resource classes in the specified package and initializes the REST endpoints/routes without any hard-coded connection. Adding additional resources or operations can be done simply by expanding your data schema and providing additional functionality in your Resource class(es).
+Notice that RestliServlet automatically scans all resource classes in the specified package and initializes the REST endpoints/routes without any hard-coded connection. Adding additional resources or operations can be done simply by expanding your data schema and providing additional functionality in your Resource class(es).
 
-h4. file: example-standalone-app/server/src/main/java/com/example/fortune/RestLiFortunesServer.java
+h4. file: example-standalone-app/server/src/main/webapp/WEB-INF/web.xml
 
 <pre><code>
-package com.example.fortune;
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE web-app PUBLIC '-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN' 'http://java.sun.com/dtd/web-app_2_3.dtd'>
 
-import com.linkedin.r2.transport.http.server.HttpServer;
-import com.linkedin.r2.transport.http.server.HttpServerFactory;
-import com.linkedin.restli.server.DelegatingTransportDispatcher;
-import com.linkedin.restli.server.RestLiConfig;
-import com.linkedin.restli.server.RestLiServer;
+<web-app>
+  <display-name>Fortunes App</display-name>
+  <description>Tells fortunes</description>
 
-public class RestLiFortunesServer
-{
-  public static void main(String[] args) throws Exception
-  {
-    // Create a config that supplies the path to our Resources. 
-    // Resources will be loaded and used automatically
-    RestLiConfig config = new RestLiConfig();
-    config.addResourcePackageNames("com.example.fortune.impl");
+  <!-- servlet definitions -->
+  <servlet>
+    <servlet-name>FortunesServlet</servlet-name>
+    <servlet-class>com.linkedin.restli.server.RestliServlet</servlet-class>
+      <init-param>
+        <param-name>resourcePackages</param-name>
+        <param-value>com.example.fortune.impl</param-value>
+      </init-param>
+      <load-on-startup>1</load-on-startup>
+  </servlet>
 
-    // Create and run an HTTP server on port 7279 for the RestLiServer
-    HttpServer server = new HttpServerFactory()
-                             .createServer(7279,
-                                       new DelegatingTransportDispatcher(new RestLiServer(config)));
-    server.start();
-    System.out.println("Fortune server running on port 7279 Press any key to stop.");
-    System.in.read();
-    server.stop();
-  }
-}
+  <!-- servlet mappings -->
+  <servlet-mapping>
+    <servlet-name>FortunesServlet</servlet-name>
+    <url-pattern>/*</url-pattern>
+  </servlet-mapping>
+
+</web-app>
 </code></pre>
 
 h2. Step 6. Build and Run the Server
@@ -314,7 +312,7 @@ To compile and run the server, we need a @build.gradle@ file in the server direc
 h4. file: example-standalone-app/server/build.gradle
 
 <pre><code>
-apply plugin: 'java'
+apply plugin: 'jetty'
 apply plugin: 'pegasus'
 
 ext.apiProject = project(':api')
@@ -332,13 +330,9 @@ dependencies {
   // need to figure out why this is not already in the classpath..
  compile files("${System.properties['java.home']}/../lib/tools.jar")
 }
-
-task startFortunesServer(type: JavaExec) {
-  main = 'com.example.fortune.RestLiFortunesServer'
-  classpath = sourceSets.main.runtimeClasspath
-  standardInput = System.in
-}
 </code></pre>
+
+Note that you don't need to use 'jetty' when building actual apps, you could use 'war' instead.  We use 'jetty' here because it will allow us to quickly start a jetty container from gradle.
 
 Also create a gradle.properties file, containing the following line:
 
@@ -376,20 +370,20 @@ Note: If prompted, run the build command a second time. The first build runs a b
 
 After building the server, you can launch it using gradle:
 
-<pre><code>gradle startFortunesServer</code></pre>
+<pre><code>gradle JettyRunWar</code></pre>
 
 Once the server is running, you can test using curl:
 
 <pre><code>
-curl -v http://localhost:7279/fortunes/1
+curl -v http://localhost:8080/server/fortunes/1
 
-curl -v http://localhost:7279/fortunes/1
-* About to connect() to localhost port 7279 (#0)
+curl -v http://localhost:8080/server/fortunes/1
+* About to connect() to localhost port 8080 (#0)
 *   Trying ::1... connected
-* Connected to localhost (::1) port 7279 (#0)
-> GET /fortunes/1 HTTP/1.1
+* Connected to localhost (::1) port 8080 (#0)
+> GET /server/fortunes/1 HTTP/1.1
 > User-Agent: curl/7.19.7 (x86_64-redhat-linux-gnu) libcurl/7.19.7 NSS/3.12.9.0 zlib/1.2.3 libidn/1.18 libssh2/1.2.2
-> Host: localhost:7279
+> Host: localhost:8080
 > Accept: */*
 > 
 < HTTP/1.1 200 OK
@@ -403,7 +397,7 @@ curl -v http://localhost:7279/fortunes/1
 {"id":1,"fortune":"Today is your lucky day."}[
 </code></pre>
 
-Here, curl issued a GET request for /fortunes/1.  Rest.li routed the request to the FortunesResource, which interpreted the argument @1@, found the corresponding string, and constructed a Fortune object to return. Rest.li automatically transforms the java data model to Json and returns the result to the caller.
+Here, curl issued a GET request for /server/fortunes/1.  Rest.li routed the request to the FortunesResource, which interpreted the argument @1@, found the corresponding string, and constructed a Fortune object to return. Rest.li automatically transforms the java data model to Json and returns the result to the caller.
 
 .h2 The Server's Public Interface 
 
@@ -527,7 +521,7 @@ Request<Fortune> getReq = getBuilder.id(fortuneId).build();
 The process of sending a request from a client basically consists of creating a RestClient object, and invoking its sendRequest() method to send a Request object to the server:
 
 <pre><code>
-RestClient restClient = new RestClient(r2Client, "http://localhost:7279/");
+RestClient restClient = new RestClient(r2Client, "http://localhost:8080/server/");
 ResponseFuture<Fortune> getFuture = restClient.sendRequest(getReq);
 Response<Fortune> resp = getFuture.getResponse();
 </code></pre>
@@ -573,8 +567,8 @@ public class RestLiFortunesClient
     final Client r2Client = new TransportClientAdapter(
                                       http.getClient(Collections.<String, String>emptyMap()));
 
-    // Create a RestClient to talk to localhost:7279
-    RestClient restClient = new RestClient(r2Client, "http://localhost:7279/");
+    // Create a RestClient to talk to localhost:8080
+    RestClient restClient = new RestClient(r2Client, "http://localhost:8080/server/");
 
     // Generate a random ID for a fortune cookie, in the range 0-5
     long fortuneId = (long) (Math.random() * 5);
@@ -623,7 +617,7 @@ gradle build
 To test our final client/server pair, start the server in one terminal window:
 
 <pre><code>
-gradle startFortunesServer
+gradle JettyRunWar
 </code></pre>
 
 Then in another window, run:
@@ -633,97 +627,15 @@ gradle startFortunesClient
 
 You should see a "fortune cookie" printed out from the client before it exits.
 
-If you want to inspect the request being sent by the client, stop the server, and run @netcat@ or another protocol sniffer to listen on post 7279, and run the client again:
+If you want to inspect the request being sent by the client, stop the server, and run @netcat@ or another protocol sniffer to listen on post 8080, and run the client again:
 
 <pre><code>
-netcat -l -p 7279
-GET /fortunes/1 HTTP/1.1
-Host: localhost:7279
+netcat -l -p 8080
+GET /server/fortunes/1 HTTP/1.1
+Host: localhost:8080
 X-LI-R2-W-MsgType: REST
 Content-Length: 0
 </code></pre>
-
-h1. Running in a Servlet Container
-
-It's relatively straightforward to run rest.li in any servlet container.
-
-First,  update the server to use the 'jetty' (or 'war' if you don't want jetty) plugin instead of the 'java' plugin.
-
-h4. file: example-standalone-app/settings.gradle
-<pre><code>
-//apply plugin: 'java'
-apply plugin: 'jetty'
-</code></pre>
-
-Next, create a servlet.   We recommend wrapping rest.li's RAPServlet inside another servlet so it can be configured as needed.
-
-h4. file: server/src/main/java/com/example/fortune/RestliFortunesServlet.java 
-
-<pre><code>package com.example.fortune;
-
-import java.io.*;
-import javax.servlet.*;
-import javax.servlet.http.*;
-import com.linkedin.r2.transport.http.server.*;
-import com.linkedin.restli.server.*;
-
-public class RestliFortunesServlet extends HttpServlet
-{
-  private HttpServlet mServlet;
-  public void init(ServletConfig servletConfig) throws ServletException
-  {
-    super.init(servletConfig);
-
-    RestLiConfig config = new RestLiConfig();
-    config.addResourcePackageNames("com.example.fortune.impl");
-
-    // Create and run an HTTP server on port 7279 for the RestLiServer
-    mServlet = new RAPServlet(new DelegatingTransportDispatcher(new RestLiServer(config)));
-
-    mServlet.init(servletConfig);
-  }
-  public void destroy()
-  {
-    mServlet.destroy();
-  }
-  public void service(ServletRequest req, ServletResponse res) throws ServletException, IOException
-  {
-    mServlet.service(req, res);
-  }
-}
-</code></pre>
-
-And, lastly, add a web.xml file to configure the war.
-
-h4. file: server/src/main/webapp/WEB-INF/web.xml
-
-<pre><code><!DOCTYPE web-app PUBLIC '-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN' 'http://java.sun.com/dtd/web-app_2_3.dtd'>
-<web-app>
-  <display-name>Fortune Service</display-name>
-  <servlet>
-    <servlet-name>R2Servlet</servlet-name>
-    <servlet-class>com.example.fortune.RestliServlet</servlet-class>
-      <init-param>
-        <param-name>servlet</param-name>
-        <param-value>lin:restLiServlet</param-value>
-      </init-param>
-      <load-on-startup>1</load-on-startup>
-  </servlet>
-  <servlet-mapping>
-    <servlet-name>R2Servlet</servlet-name>
-    <url-pattern>/*</url-pattern>
-  </servlet-mapping>
-</web-app>
-</code></pre>
-
-To start the war, run:
-
-<pre><code>gradle JettyRunWar
-</code></pre>
-
-This will build the war and deploy it to an embedded jetty running at http://localhost:8080/server/fortunes/1.
-
-'gradle war' can also be run to just create the war.  Once created it can be deployed into any java servlet container.
 
 h1. Recap
 
