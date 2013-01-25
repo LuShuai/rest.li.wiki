@@ -700,14 +700,9 @@ public class RestliFortunesServlet extends HttpServlet
 
 And, lastly, add a 'server/src/main/webapp/WEB-INF/web.xml' file: 
 
-<code><pre>
-<!DOCTYPE web-app PUBLIC '-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN' 'http://java.sun.com/dtd/web-app_2_3.dtd'>
-
+<pre><code>
 <web-app>
   <display-name>Fortune Service</display-name>
-  <description>Tells fortunes</description>
-
-  <!-- servlet definitions -->
   <servlet>
     <servlet-name>R2Servlet</servlet-name>
     <servlet-class>com.example.fortune.RestliServlet</servlet-class>
@@ -717,13 +712,10 @@ And, lastly, add a 'server/src/main/webapp/WEB-INF/web.xml' file:
       </init-param>
       <load-on-startup>1</load-on-startup>
   </servlet>
-
-  <!-- servlet mappings -->
   <servlet-mapping>
     <servlet-name>R2Servlet</servlet-name>
     <url-pattern>/*</url-pattern>
   </servlet-mapping>
-
 </web-app>
 </code></pre>
 
