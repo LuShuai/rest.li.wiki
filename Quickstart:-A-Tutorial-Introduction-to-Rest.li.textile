@@ -659,23 +659,17 @@ Next, create a servlet.   We recommend wrapping rest.li's RAPServlet inside anot
 
 h4. file: server/src/main/java/com/example/fortune/RestliFortunesServlet.java 
 
-<pre><code>
-package com.example.fortune;
+<pre><code>package com.example.fortune;
 
 import java.io.*;
 import javax.servlet.*;
 import javax.servlet.http.*;
-import com.linkedin.r2.transport.http.server.HttpServer;
-import com.linkedin.r2.transport.http.server.HttpServerFactory;
-import com.linkedin.restli.server.DelegatingTransportDispatcher;
-import com.linkedin.restli.server.RestLiConfig;
-import com.linkedin.restli.server.RestLiServer;
-import com.linkedin.r2.transport.http.server.RAPServlet;
+import com.linkedin.r2.transport.http.server.*;
+import com.linkedin.restli.server.*;
 
 public class RestliFortunesServlet extends HttpServlet
 {
   private HttpServlet mServlet;
-
   public void init(ServletConfig servletConfig) throws ServletException
   {
     super.init(servletConfig);
@@ -688,12 +682,10 @@ public class RestliFortunesServlet extends HttpServlet
 
     mServlet.init(servletConfig);
   }
-
   public void destroy()
   {
     mServlet.destroy();
   }
-
   public void service(ServletRequest req, ServletResponse res) throws ServletException, IOException
   {
     mServlet.service(req, res);
@@ -705,8 +697,7 @@ And, lastly, add a web.xml file to configure the war.
 
 h4. file: server/src/main/webapp/WEB-INF/web.xml
 
-<pre><code>
-<!DOCTYPE web-app PUBLIC '-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN' 'http://java.sun.com/dtd/web-app_2_3.dtd'>
+<pre><code><!DOCTYPE web-app PUBLIC '-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN' 'http://java.sun.com/dtd/web-app_2_3.dtd'>
 <web-app>
   <display-name>Fortune Service</display-name>
   <servlet>
@@ -727,9 +718,12 @@ h4. file: server/src/main/webapp/WEB-INF/web.xml
 
 To start the war, run:
 
-<pre><code>
-gradle JettyRunWar
+<pre><code>gradle JettyRunWar
 </code></pre>
+
+This will build the war and deploy it to an embedded jetty running at http://localhost:8080/server/fortunes/1.
+
+'gradle war' can also be run to just create the war.  Once created it can be deployed into any java servlet container.
 
 h1. Recap
 
