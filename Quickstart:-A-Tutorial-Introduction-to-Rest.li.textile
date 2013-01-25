@@ -647,15 +647,17 @@ h1. Running in a Servlet Container
 
 It's relatively straightforward to run rest.li in any servlet container.
 
-First,  update /server/build.gradle, replacing the 'java' plugin with a 'jetty' (or 'war' if you don't want jetty) plugin
+First,  update the server to use the 'jetty' (or 'war' if you don't want jetty) plugin instead of the 'java' plugin.
 
+h4. file: example-standalone-app/settings.gradle
 <pre><code>
 //apply plugin: 'java'
 apply plugin: 'jetty'
 </code></pre>
 
-Next, add a server/src/main/java/com/example/fortune/RestliFortunesServlet.java file:
+Next, create a servlet.   We recommend wrapping rest.li's RAPServlet inside another servlet so it can be configured as needed.
 
+h4. file: server/src/main/java/com/example/fortune/RestliFortunesServlet.java 
 <pre><code>
 package com.example.fortune;
 
@@ -698,9 +700,11 @@ public class RestliFortunesServlet extends HttpServlet
 }
 </code></pre>
 
-And, lastly, add a 'server/src/main/webapp/WEB-INF/web.xml' file: 
+And, lastly, add a web.xml file to configure the war.
 
+h4. file: server/src/main/webapp/WEB-INF/web.xml
 <pre><code>
+<!DOCTYPE web-app PUBLIC '-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN' 'http://java.sun.com/dtd/web-app_2_3.dtd'>
 <web-app>
   <display-name>Fortune Service</display-name>
   <servlet>
