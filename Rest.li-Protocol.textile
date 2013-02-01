@@ -26,6 +26,7 @@ h4. Collection URIs
 | Collection | /{collection}/{entity_id} | /statuses/1 | POST | PARTIAL UPDATE - partially updates the referenced entity |
 | Collection | /{collection}/{entity_id} | /statuses/1 | DELETE | DELETE - deletes the referenced entity |
 | Collection | /{collection}?{ids} | /statuses?ids=1&ids=2&ids=3 | GET | BATCH_GET - returns a map containing the referenced entities |
+| Collection | /{collection} | /statuses | GET | GET_ALL - returns all entities in the collection |
 | Collection | /{collection}?q={finder} | /statuses?q=search | GET | FINDER - returns a list containing entities satisfying the query |
 | Collection | /{collection}?q={finder}{&params*} | /statuses?q=search&keywords=linkedin | GET | FINDER - returns a list containing entities satisfying the query |
 
@@ -68,6 +69,7 @@ h4. Association URIs
 | Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | DELETE | DELETE - deletes the referenced association entity |
 | Association | /{association}/{+assockeys*} | /follows/?ids=followerID%3D1%26followeeID%3D1&ids=followerID%3D1%26followeeID%3D3&ids=followerID%3D1%26followeeID%3D2 \\
 Note: followerID%3D1%26followeeID%3D1 unescapes to followerID=1&followeeID=1 | GET | BATCH_GET - returns a map containing the referenced association entities |
+| Association | /{association} | /follows | GET | GET_ALL - returns all the association entities |
 | Association | /{association}?q={finder} | /follows?q=search | GET | FINDER - returns a list containing entities satisfying the query |
 | Association | /{association}?q={finder}{&params*} | /follows?q=followers&userID=1 | GET | FINDER - returns a list containing entities satisfying the query |
 | Association | /{association}/{+assockey} | /follows/followerID=1?q=other | GET | FINDER - returns a list containing the entities satisfying the query |
@@ -295,12 +297,36 @@ E.g.
 
 h3. Map of Entities
 
-Maps of entities are returned in a com.linkedin.rest.BatchResponse wrapper
+Maps of entities are returned in a com.linkedin.rest.BatchResponse wrapper.  BatchResponse is used as the response for BATCH_GET requests.
 
 BatchResponse fields:
 * "results" : JSON object containing name/value pairs
 ** name is the string value of each map key
 ** value is the JSON serialized entity for each map value
+* "errors": Errors for 
+
+
+<pre><code>
+GET /fortunes?ids=1&ids=2&ids=unacceptableKey&ids=faultyKey
+{
+  "errors": {
+     "unacceptableKey": {
+       "status": 416,
+       "message": "Not Acceptable"
+     },
+     "faultyKey": {
+       "status": 500,
+       "exceptionClass": "org.example.SomeServerException",
+       "stacktrace": "SomeServerException at org.example.SomeClass.someMethod(SomeClass.java:1)\n..."
+     }
+   },
+  "results": {
+    "1": {...},
+    "2": {...}
+    }
+  }
+}
+</code></pre>
 
 h3. Collection Metadata
 
