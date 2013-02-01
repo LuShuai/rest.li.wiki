@@ -230,6 +230,8 @@ Resources may also return @BatchResult@, which allows errors to be returned alon
 
 <a id="GET_ALL"></a>
 
+h5. GET_ALL
+
 When a GET is requested on a collection or association resource with no key provided (e.g. /myResource), the GET_ALL resource method is invoked, if present.   The GET_ALL resource method retrieves all entities for the collection and supports the same pagination facilities as a finder.
 
 <pre><code>public List<V> getAll(@Context PagingContext pagingContext);
