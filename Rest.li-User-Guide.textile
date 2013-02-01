@@ -193,7 +193,7 @@ Resource methods are operations a resource can perform.  Rest.li defines a stand
 
 The set of possible resource methods is constrained by the resource type, as described in the table below:
 
-|_. Resource Type |_. GET / BATCH_GET |_. FINDER |_. CREATE / BATCH_CREATE |_. UPDATE / BATCH_UPDATE |_. PARTIAL_UPDATE / BATCH_PARTIAL_UPDATE |_. DELETE / BATCH_DELETE |_. ACTION |
+|_. Resource Type |_. GET / BATCH_GET / GET_ALL |_. FINDER |_. CREATE / BATCH_CREATE |_. UPDATE / BATCH_UPDATE |_. PARTIAL_UPDATE / BATCH_PARTIAL_UPDATE |_. DELETE / BATCH_DELETE |_. ACTION |
 | Collection | x  | x  | x  | x  | x  | x  | x  |
 | Association | x  | x  | | x  | x  | x  | x  |
 | Action Set | | | | | | | x |
@@ -227,6 +227,13 @@ Resources providing the BATCH_GET resource method must override the following me
 </code></pre>
 
 Resources may also return @BatchResult@, which allows errors to be returned along with entities that were successfully retrieved.
+
+<a id="GET_ALL"></a>
+
+When a GET is requested on a collection or association resource with no key provided (e.g. /myResource), the GET_ALL resource method is invoked, if present.   The GET_ALL resource method retrieves all entities for the collection and supports the same pagination facilities as a finder.
+
+<pre><code>public List<V> getAll(@Context PagingContext pagingContext);
+</code></pre>
 
 <a id="FINDER"></a>
 
