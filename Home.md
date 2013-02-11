@@ -24,7 +24,7 @@ Basically, Rest.li is a framework where you define schema's for your data:
 Write servers:
 
     @RestLiCollection(name = "greetings")
-    class GreetingsResource extends CollectionResourceTemplate<Long, Message> {
+    class GreetingsResource extends CollectionResourceTemplate<Long, Greeting> {
       public Greeting get(Long key) {
         return new Greeting().setMessage("Good morning!");
       }
