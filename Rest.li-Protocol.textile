@@ -263,6 +263,8 @@ X-RestLi-Method: BATCH_PARTIAL_UPDATE
 }
 </code></pre>
 
+<a id="ActionRequest"></a>
+
 h3. Action
 
 Action params are provided in the request body which must contain a data map keyed by param names.  E.g.
@@ -429,6 +431,7 @@ h3. Error Response
 }
 </code></pre>
 
+<a id="ActionResponse"></a>
 h3. Action Response
 
 Actions may optionally return a response body.  If they do,  it must contain a data map with a single "value" key, where the value of the key is either a primitive type, e.g.:
