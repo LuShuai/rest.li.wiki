@@ -67,7 +67,7 @@ h4. Association URIs
 | Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | GET | READ - returns the referenced association entity |
 | Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | PUT | UPDATE - updates the referenced association entity |
 | Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | DELETE | DELETE - deletes the referenced association entity |
-| Association | /{association}/{+assockeys*} | /follows/?ids=followerID%3D1%26followeeID%3D1&ids=followerID%3D1%26followeeID%3D3&ids=followerID%3D1%26followeeID%3D2 \\
+| Association | /{association}/{+assockeys*} | /follows/?ids=followerID%3D1%26followeeID%3D1& ids=followerID%3D1%26followeeID%3D3& ids=followerID%3D1%26followeeID%3D2 \\
 Note: followerID%3D1%26followeeID%3D1 unescapes to followerID=1&followeeID=1 | GET | BATCH_GET - returns a map containing the referenced association entities |
 | Association | /{association} | /follows | GET | GET_ALL - returns all the association entities |
 | Association | /{association}?q={finder} | /follows?q=search | GET | FINDER - returns a list containing entities satisfying the query |
