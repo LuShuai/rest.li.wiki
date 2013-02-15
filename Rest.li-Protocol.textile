@@ -265,28 +265,7 @@ X-RestLi-Method: BATCH_PARTIAL_UPDATE
 
 h3. Action
 
-Action params are provided in the request body.  If a single unnamed param is included, the request body is the value of that param, e.g.:
-
-<pre><code>
-POST /widgets?action=dosomething HTTP/1.0
-Content-Type: application/json
-{
-  "field1": "value1",
-  "field2": "value2"
-}
-</code></pre>
-
-If the single unnamed param is a primitive, it is "boxed" in a map with a single key named "value", .e.g:
-
-<pre><code>
-POST /widgets?action=dosomethignelse HTTP/1.0
-Content-Type: application/json
-{
-  "value": 1
-}
-</code></pre>
-
-If multiple params are included, they must be named and the body of the request contains a data map keyed by param names.  E.g.
+Action params are provided in the request body which must contain a data map keyed by param names.  E.g.
 
 <pre><code>
 POST /widgets?action=purge HTTP/1.0
@@ -447,6 +426,27 @@ h3. Error Response
     "type":"string",
     "doc":"The full (??) stack trace (included the case of a server fault)"
   }]
+}
+</code></pre>
+
+h3. Action Response
+
+Actions may optionally return a response body.  If they do,  it must contain a data map with a single "value" key, where the value of the key is either a primitive type, e.g.:
+
+<pre><code>
+{
+  "value": 1
+}
+</code></pre>
+
+or complex data type, e.g.:
+
+<pre><code>
+{
+  "value": {
+    "firstName": "John",
+    "lastName": "Smith"
+  }
 }
 </code></pre>
 
