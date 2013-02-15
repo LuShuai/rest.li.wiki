@@ -29,6 +29,7 @@ h4. Collection URIs
 | Collection | /{collection} | /statuses | GET | GET_ALL - returns all entities in the collection |
 | Collection | /{collection}?q={finder} | /statuses?q=search | GET | FINDER - returns a list containing entities satisfying the query |
 | Collection | /{collection}?q={finder}{&params*} | /statuses?q=search&keywords=linkedin | GET | FINDER - returns a list containing entities satisfying the query |
+| Collection | /{collection}?action={action}{&params*} | /statuses?action=purge&reason=spam | POST | ACTION - some operation, rest.li does not specify any standard behavior |
 
 h3. Association Resources
 
