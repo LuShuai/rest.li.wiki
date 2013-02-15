@@ -75,6 +75,7 @@ Note: followerID%3D1%26followeeID%3D1 unescapes to followerID=1&followeeID=1 | G
 | Association | /{association}?q={finder}{&params*} | /follows?q=followers&userID=1 | GET | FINDER - returns a list containing entities satisfying the query |
 | Association | /{association}/{+assockey} | /follows/followerID=1?q=other | GET | FINDER - returns a list containing the entities satisfying the query |
 | Association | /{association}/{+assockey}?q={finder}{&params*} | /follows/followerID=1?q=other&someParam=value | GET | FINDER - returns a list containing the entities satisfying the query |
+| Association | /{association}?action={action}{&params*} | /follows?action=purge&reason=spam | POST | ACTION - some operation, rest.li does not specify any standard behavior |
 
 h3. Finders
 
