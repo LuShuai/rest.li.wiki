@@ -393,7 +393,7 @@ curl -v http://localhost:8080/server/fortunes/1
 
 Here, curl issued a GET request for /server/fortunes/1.  Rest.li routed the request to the FortunesResource, which interpreted the argument @1@, found the corresponding string, and constructed a Fortune object to return. Rest.li automatically transforms the java data model to Json and returns the result to the caller.
 
-.h2 The Server's Public Interface 
+h2. The Server's Public Interface 
 
 Before we move on to look at the Rest.Li's client support, notice that the process of building the server generated an additional file. If you look at your directory structure, you should see an IDL file under @server/src/mainGeneratedRest/*. The file is in Json format and defines the interface supported by the server. The interface is generated as a result of the annotations in the Resource class, in this example, FortunesResource.java
 
