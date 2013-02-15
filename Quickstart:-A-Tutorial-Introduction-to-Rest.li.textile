@@ -37,7 +37,7 @@ h4. file: example-standalone-app/build.gradle
 apply plugin: 'idea'
 apply plugin: 'eclipse'
 
-pegasusVersion = "1.7.11"
+pegasusVersion = "1.8.3"
 spec = [
   "product" : [
     "pegasus" : [
@@ -58,12 +58,9 @@ buildscript {
   repositories {
     mavenLocal()
     mavenCentral()
-    maven { 
-       url "https://oss.sonatype.org/content/repositories/comlinkedin-252/"
-    }
   }
   dependencies {
-    classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.7.11'
+    classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.8.3'
   }
 }
 
@@ -78,9 +75,6 @@ subprojects {
   repositories {
     mavenLocal()
     mavenCentral()
-    maven { 
-       url "https://oss.sonatype.org/content/repositories/comlinkedin-252/"
-    }
   }
 }
 </code></pre>
