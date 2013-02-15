@@ -432,6 +432,7 @@ h3. Error Response
 </code></pre>
 
 <a id="ActionResponse"></a>
+
 h3. Action Response
 
 Actions may optionally return a response body.  If they do,  it must contain a data map with a single "value" key, where the value of the key is either a primitive type, e.g.:
