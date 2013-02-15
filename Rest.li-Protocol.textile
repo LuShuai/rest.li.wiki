@@ -4,7 +4,7 @@ URIs are described using URI templates as defined in the "IETF Draft Spec":http:
 
 h2. Content Types
 
-The content type of pegasus data is @application/json@.
+The content types of pegasus data are @application/json@ and @application/pson@.  @pson@ is a compressed version of json.
 
 h3. Collection Resources
 
@@ -262,6 +262,43 @@ X-RestLi-Method: BATCH_PARTIAL_UPDATE
    }
 }
 </code></pre>
+
+h3. Action
+
+Action params are provided in the request body.  If a single unnamed param is included, the request body is the value of that param, e.g.:
+
+<pre><code>
+POST /widgets?action=dosomething HTTP/1.0
+Content-Type: application/json
+{
+  "field1": "value1",
+  "field2": "value2"
+}
+</code></pre>
+
+If the single unnamed param is a primitive, it is "boxed" in a map with a single key named "value", .e.g:
+
+<pre><code>
+POST /widgets?action=dosomethignelse HTTP/1.0
+Content-Type: application/json
+{
+  "value": 1
+}
+</code></pre>
+
+If multiple params are included, they must be named and the body of the request contains a data map keyed by param names.  E.g.
+
+<pre><code>
+POST /widgets?action=purge HTTP/1.0
+Content-Type: application/json
+{
+  "reason": "spam",
+  "purgedByAdminId": 1
+}
+</code></pre>
+
+The @X-RestLi-Method: ACTION@ may optionally be included, but is not required because rest.li is able to determine the request is an action based on the "action" query param key.
+
 
 h2. Response Message Body
 
