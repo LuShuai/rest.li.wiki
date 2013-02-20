@@ -18,6 +18,20 @@ The following diagram provides a high-level view of the interaction and data flo
 
 <a id="wiki-ServerDataFlow"></a>
 
+h3. Asynchronous APIs
+
+Rest.li is built on simple asynchronous APIs.   These APIs allow both servers to run in non-blocking event based frameworks and allow client code to be written to make non-blocking calls.   This has a couple major benefits,  on the server it means that our servers can be leaner and scale to high request throughput because we don't need large, per request, thread pools.   On the client, it makes it easy to stitch together multiple requests to servers in sophisticated flows where independent calls can be made in parallel.
+
+Rest.li's client implementation is Netty-based.
+
+There are several server implementations:
+
+* Servlet, Battle tested and ready for production use. Typically the servlet is deployed in a Jetty container.
+* Netty, Experimental
+* Embedded Jetty, primarily for integration testing as it's trivial to spin up as part of a test suite
+
+The remainder of this guide will assume use of the servlet server implementation.
+
 h3. Server Data Flow
 
 Starting with the server (on the left in the diagram above), the following steps occur when a request is submitted to a Rest.li server:
