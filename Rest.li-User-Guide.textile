@@ -333,6 +333,8 @@ If this is not possible (for example, if you want to use a java built-in class l
 <pre><code>private static final Object REGISTER_COERCER = Custom.registerCoercer(new ObjectCoercer(), CustomObject.class);
 </code></pre>
 
+<a id="TyperefSchema"></a>
+
 Typeref Schema
 
 The purpose of the typeref schemas is to keep track of the underlying type of the custom Type, and the location of the custom type's class, and, if necessary, the location of its coercer.  The basic appearance of the typeref schema is shown below:
