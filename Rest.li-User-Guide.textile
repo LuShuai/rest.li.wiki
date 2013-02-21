@@ -353,7 +353,14 @@ The purpose of the typeref schemas is to keep track of the underlying type of th
 }
 </code></pre>
 
-At this point writing the actual query parameter is very simple:
+Once java data templates are generated, the typeref may be used in Keys, query parameters or action parameters:
+
+Keys:
+
+<pre><code>@Key(name = "o", type = CustomObject.class, typeref= CustomObjectRef.class),
+</code></pre>
+
+Query parameters:
 
 <pre><code>@QueryParam(value="o", typeref=CustomObjectRef.class) CustomObject o
 
