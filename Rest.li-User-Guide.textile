@@ -353,7 +353,27 @@ The purpose of the typeref schemas is to keep track of the underlying type of th
 }
 </code></pre>
 
-Once java data templates are generated, the typeref may be used in Keys, query parameters or action parameters:
+This typeref can then be referenced in other schemas:
+
+
+<pre><code>{
+  "type": "record",
+  "name": "ExampleRecord",
+   ...
+  "fields": [
+              {"name": "member", "type": "com.linkedin.example.CustomObjectRef"}
+              ...
+  ]
+}
+</code></pre>
+
+And the generated java data templates will automatically coerce from CustomObjectRef to CustomObject when accessing the member field:
+
+<pre><code>
+  CustomObject o = exampleRecord.getMember();
+</code></pre>
+
+Once java data templates are generated, the typeref may also be used in Keys, query parameters or action parameters:
 
 Keys:
 
