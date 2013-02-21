@@ -357,7 +357,17 @@ Once java data templates are generated, the typeref may be used in Keys, query p
 
 Keys:
 
-<pre><code>@Key(name = "o", type = CustomObject.class, typeref= CustomObjectRef.class),
+<pre><code>
+@RestLiCollection(name="entities",
+                  namespace = "com.example",
+                  keyTyperefClass = CustomObjectRef.class)
+public class EntitiesResource extends CollectionResourceTemplate<Urn, CustomObject>
+</code></pre>
+
+Compound keys:
+
+<pre><code>@RestLiAssociation(name="entities", namespace="com.example",
+                                        assocKeys={@Key(name="o", type=CustomObject.class, typeref=CustomObjectRef.class)})
 </code></pre>
 
 Query parameters:
