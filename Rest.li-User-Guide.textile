@@ -322,9 +322,11 @@ public CollectionResult<V, MyMetaData> complexFinder(@Context(defaultStart = 10,
                                                       @QueryParam("param2") @Optional String optionalParam);
 </code></pre>
 
-h6. Custom Types
+<a id="TyperefSchema"></a>
 
-Custom types can be any java type so long as it has a coercer and a typeref schema.  To create a query parameter that uses a custom type, you will need to write a coercer and a typeref schema for the type you want to use.  See the "typeref documentation":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates for details.
+h6. Typerefs (Custom Types)
+
+Custom types can be any java type so long as it has a coercer and a typeref schema, even java classes from libraries such as Date.  To create a query parameter that uses a custom type, you will need to write a coercer and a typeref schema for the type you want to use.  See the "typeref documentation":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates for details.
 
 First, for the coercer you will need to write an implementation of DirectCoercer that converts between your custom type and some simpler underlying type, like String or Double.  By convention, the coercer should be an internal class of the custom type it coerces.  Additionally, the custom type should register its own coercer in a static code block.
 
@@ -332,8 +334,6 @@ If this is not possible (for example, if you want to use a java built-in class l
 
 <pre><code>private static final Object REGISTER_COERCER = Custom.registerCoercer(new ObjectCoercer(), CustomObject.class);
 </code></pre>
-
-<a id="TyperefSchema"></a>
 
 Typeref Schema
 
