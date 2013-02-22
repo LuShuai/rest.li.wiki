@@ -56,8 +56,8 @@ spec = [
 
 buildscript {
   repositories {
-    mavenLocal()
     mavenCentral()
+    mavenLocal()
   }
   dependencies {
     classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.8.3'
@@ -73,8 +73,8 @@ subprojects {
   sourceCompatibility = JavaVersion.VERSION_1_6
 
   repositories {
-    mavenLocal()
     mavenCentral()
+    mavenLocal()
   }
 }
 </code></pre>
@@ -130,11 +130,14 @@ h4. file: example-standalone-app/api/src/main/pegasus/com/example/fortune/Fortun
   "name": "Fortune",
   "namespace": "com.example.fortune",
   "doc": "Generate a fortune cookie",
-  "fields": [{"name": "fortune","type": "string","doc": "The Fortune cookie string"}]
+  "fields": [
+    {"name": "fortune","type": "string","doc": "The Fortune cookie string"},
+    {"name": "id","type": "long","doc": "The Fortune cookie id"}
+  ]
 }
 </code></pre>
 
-Fortune.pdsc defines a record named Fortune, with an associated namespace. The record has a single field, d a string whose name is "fortune". Fields as well as the record itself can have optional documentation strings. This is, of course, a very simple schema. See "Data Schema and Templates":wiki/DATA-Data-Schema-and-Templates for details on the Pegasus Data Schema for details on the syntax and more complex examples.
+Fortune.pdsc defines a record named Fortune, with an associated namespace. The record has two fields, a string whose name is "fortune" and long that functions as the fortune's id. Fields as well as the record itself can have optional documentation strings. This is, of course, a very simple schema. See "Data Schema and Templates":wiki/DATA-Data-Schema-and-Templates for details on the Pegasus Data Schema for details on the syntax and more complex examples.
 
 h2. Step 2. Generating Java Record Templates
 
@@ -395,7 +398,9 @@ Here, curl issued a GET request for /server/fortunes/1.  Rest.li routed the requ
 
 h2. The Server's Public Interface 
 
-Before we move on to look at the Rest.Li's client support, notice that the process of building the server generated an additional file. If you look at your directory structure, you should see an IDL file under @server/src/mainGeneratedRest/*. The file is in Json format and defines the interface supported by the server. The interface is generated as a result of the annotations in the Resource class, in this example, FortunesResource.java
+Before we move on to look at the Rest.Li's client support, notice that the process of building the server generated an additional file. If you look at your directory structure, you should see an IDL file under @server/src/mainGeneratedRest/*. The file is in Json format and defines the interface supported by the server. The interface is generated as a result of the annotations in the Resource class, in this example, FortunesResource.java. However if for some reason the file is not available in your filesystem you can generate it by issuing the following command
+
+<pre><code>gradle generateRestModel</code></pre>
 
 Here is the generated IDL. Notice that all of this information was derived from server's FortunesResource.java, even the documentation string.
 
