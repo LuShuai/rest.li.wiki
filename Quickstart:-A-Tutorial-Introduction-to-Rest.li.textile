@@ -400,7 +400,8 @@ h2. The Server's Public Interface
 
 Before we move on to look at the Rest.Li's client support, notice that the process of building the server generated an additional file. If you look at your directory structure, you should see an IDL file under @server/src/mainGeneratedRest/*. The file is in Json format and defines the interface supported by the server. The interface is generated as a result of the annotations in the Resource class, in this example, FortunesResource.java. However if for some reason the file is not available in your filesystem you can generate it by issuing the following command
 
-<pre><code>gradle generateRestModel</code></pre>
+<pre><code>cd server
+gradle generateRestModel</code></pre>
 
 Here is the generated IDL. Notice that all of this information was derived from server's FortunesResource.java, even the documentation string.
 
