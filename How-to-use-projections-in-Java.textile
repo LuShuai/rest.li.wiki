@@ -18,6 +18,10 @@ Projections are set by the request builder.  To set a request projection, create
 
 the @fields()@ method can take as arguments any number of PathSpecs, or an array of them.
 
+<pre><code>builder.fields(pathSpec1, pathSpec2, pathSpec3);
+
+builder.fields(pathSpecArray);</code></pre>
+
 This will create a positive projection for your given fields.  The request will only return fields that you have specified with @.fields(...)@.
 
 h2. Is it possible to create a negative projection if I want all but a few fields?
