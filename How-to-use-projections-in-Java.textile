@@ -26,7 +26,7 @@ This will create a positive projection for your given fields.  The request will 
 
 h2. Is it possible to create a negative projection if I want all but a few fields?
 
-No.  If you want a large number of fields you will need to include them in the @.fields(...)@ method call.
+No.  If you want a large number of fields you will need to include them all in the @.fields(...)@ method call.
 
 h2.If a field's type is itself a RecordTemplate, can I create a projection on it?
 
