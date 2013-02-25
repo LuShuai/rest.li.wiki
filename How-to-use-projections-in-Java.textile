@@ -1,6 +1,6 @@
 h2. What are projections?
 
-Projections are a way for a client to request only specific fields from an object instead of the entire object.  Using projections when you only need a few fields from an object is a good way to self-document your code and reduce payload of responses.  You can read more about projections here: "Projections":https://github.com/linkedin/rest.li/wiki/Projections
+Projections are a way for a client to request only specific fields from an object instead of the entire object.  Using projections when you only need a few fields from an object is a good way to self-document your code and reduce payload of responses.  You can read more about projections here: "Projections":Projections
 
 h2. Getting the PathSpec of a field
 
