@@ -131,13 +131,12 @@ h4. file: example-standalone-app/api/src/main/pegasus/com/example/fortune/Fortun
   "namespace": "com.example.fortune",
   "doc": "Generate a fortune cookie",
   "fields": [
-    {"name": "fortune","type": "string","doc": "The Fortune cookie string"},
-    {"name": "id","type": "long","doc": "The Fortune cookie id"}
+    {"name": "fortune","type": "string","doc": "The Fortune cookie string"}
   ]
 }
 </code></pre>
 
-Fortune.pdsc defines a record named Fortune, with an associated namespace. The record has two fields, a string whose name is "fortune" and long that functions as the fortune's id. Fields as well as the record itself can have optional documentation strings. This is, of course, a very simple schema. See "Data Schema and Templates":wiki/DATA-Data-Schema-and-Templates for details on the Pegasus Data Schema for details on the syntax and more complex examples.
+Fortune.pdsc defines a record named Fortune, with an associated namespace. The record has one field, a string whose name is "fortune". Fields as well as the record itself can have optional documentation strings. This is, of course, a very simple schema. See "Data Schema and Templates":wiki/DATA-Data-Schema-and-Templates for details on the Pegasus Data Schema for details on the syntax and more complex examples.
 
 h2. Step 2. Generating Java Record Templates
 
@@ -255,7 +254,7 @@ public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
       fortune = "Your luck has run out. No fortune for id="+key;
 
     // return an object that represents the fortune cookie
-    return new Fortune().setId(key).setFortune(fortune);
+    return new Fortune().setFortune(fortune);
   }
 }
 </code></pre>
