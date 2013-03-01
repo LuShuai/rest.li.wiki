@@ -114,6 +114,18 @@ Once rest client bindings in the api project have been generated,  it is trivial
 
 One must add a compile dependency the 'api' project (or depend on it's published artifacts, more about this below) and be sure to set the dependency configuration to 'restClient'.  Once this is done, it's easy to use the `HelloBuilder` class to construct a request.
 
+# Compatibility
+
+To manage compatibility checking use the rest.model.compatibility flag.
+
+For example, to run a build ignoring backward incompatable interface changes (WARNING: remember that backward incompatible changes could break your clients):
+
+    gradle build -Prest.model.compatibility=ignore
+
+To acknowledge a backwards compatible interface change use:
+
+    gradle build -Prest.model.compatibility=backwards
+
 # Publishing artifacts
 
 Often, the client bindings need to be accessible to developers outside the project workspace where the service is developed.  
