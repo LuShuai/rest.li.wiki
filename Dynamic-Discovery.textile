@@ -4,7 +4,7 @@ Dynamic Discovery (D2) allows clients to register to receive property updates in
 * In-Memory
 * Toggling
 
-!https://github.com/linkedin/pegasus/wiki/Dynamic%20Discovery.png!
+<center><img src=https://github.com/linkedin/rest.li/wiki/Dynamic%20Discovery.png></center>
 
 h3. Properties
 
@@ -48,7 +48,8 @@ h2. II. Software Load Balancing
 
 The software load balancer takes a cluster of machines for a specific service, and figures out which machine to send a message to. This is useful for RPC calls and also HTTP calls. Broadly speaking there are Client and Server in Load Balancer. The diagram below tells the architecture of D2 load balancer.
 
-!https://github.com/linkedin/pegasus/wiki/LoadBalancer.png!
+<center><img src=https://github.com/linkedin/rest.li/wiki/LoadBalancer.png></center>
+
 
 h3. Terminology
 
@@ -79,7 +80,7 @@ When getClient is called on the simple load balancer, it:
 
 h3. Load Balancer Flow
 
-!https://github.com/linkedin/pegasus/wiki/Load%20Balancer%20Flow.png!
+<center><img src=https://github.com/linkedin/rest.li/wiki/Load%20Balancer%20Flow.png></center>
 
 Here is an example of the code flow when a request comes in. For the sake of this example, we'll a fictional widget service. Let's also say that in order to get the data for a widget resource, we need to contact 3 different services: WidgetX, WidgetY, and WidgetZ backend.
 
@@ -147,7 +148,7 @@ The LazyClient is just a wrapper that does not actually create an r2 client unti
 
 h4. Client Wrapper Diagram
 
-!https://github.com/linkedin/pegasus/wiki/TransportClient.png!
+<center><img src=https://github.com/linkedin/rest.li/wiki/TransportClient.png></center>
 
 h3. Strategies
 
@@ -224,4 +225,3 @@ To add a re-enable a ZooKeeper toggling store using lb-tool.sh, issue a command 
 </code></pre>
 
 This command will scan localhost for all java processes that are running a JMX server. For each java process with a JMX server, it will connect, and scan the com.linkedi.d2 namespace for *TogglingStore beans. The command will issue setEnabled(true) method call on any toggling store bean that it finds.
-
