@@ -648,19 +648,18 @@ We've now completed a quick tour of a few of the most basic features of Rest.li.
 # Create a Resource that responds to REST requests
   (FortuneResource.java) by subclassing CollectionResourceTemplate and
   using RestLiAnnotations to define operations and entry points
-# Write a server that locates our Resource classes and uses
-  RestLiServer to dispatch requests (RestLiFortuneServer)
+# Create a server that locates our Resource classes and uses
+  RestLiServer to dispatch requests
 # Generate IDL (fortune.restpec.json) and java client bindings from
   the server Resource file (FortunesBuilders.java and FortunesGetBuilder.java)
 # Create a client that uses RestClient to send requests constructed by
   calling the Builder classes (RestLiFortuneClient.java)
 
-Notice that (ignoring gradle build files) there are only four files in this
+Notice that (ignoring gradle build files) there are only three files in this
 example that you had to create:
 
 * The original Pegasus Data Model file (Fortune.pdsc)
 * The server resource file (FortunesResource.java)
-* The server  (RestLiFortuneServer.java)
 * The client (RestLiFortuneClient.java)
 
 Although Rest.li has many more features that can be leveraged when creating the server and client, most of your focus will usually be on defining data models and implementing resource classes that provide and/or manipulate the data. 
