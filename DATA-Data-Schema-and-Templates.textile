@@ -350,6 +350,8 @@ and put the @.pdsc@ files in a directory structure of the form: 'src/\<sourceset
 
 Note: this will only generate the data templates, but that further steps will be needed to generate the rest.li IDL and the clientModel.
 
+<a name="HowDataisSerializedforTransport"></a>
+
 h1. How Data is Serialized for Transport
 
 The schema data is serialized for transport using JSON encoding in following the Avro 1.4.1 specification. The primary different being absent fields are not included in the serialized data. This JSON encoding is also the same as the JSON expression used to describe default values.
