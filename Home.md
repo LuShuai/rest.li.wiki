@@ -79,6 +79,7 @@ Documentation
         * [Actions](wiki/Rest.li-User-Guide#wiki-ACTION)
     * [Client](wiki/Rest.li-User-Guide#wiki-Client)
     * [Projections](wiki/Projections)
+    * [Projections in Java](wiki/How-to-use-projections-in-Java)
     * Tools
         * [IDL generation](wiki/Rest.li-User-Guide#wiki-IDLGeneratorTool)
         * [Client binding generation](wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool)
