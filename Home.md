@@ -32,8 +32,8 @@ Write servers:
 
 And then write clients:
 
-    Response<Greeting> response = restClient.sendRequest(new GreetingsBuilders.get().id(1L).build()).get();
-    System.out.println(response.getEntity().getMessage());
+    Greeting response = restClient.sendRequest(new GreetingsBuilders.get().id(1L)).getResponseEntity();
+    System.out.println(response.getMessage());
 
 And get all the benefits of a robust, scalable REST+JSON framework.
 
