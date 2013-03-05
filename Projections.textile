@@ -46,7 +46,7 @@ h4. Positive mask syntax
 Positive mask is a JSON object, with number 1 assigned to selected fields e.g.:
 
 <pre><code>{
-  "profile": {
+  "person": {
     "phone": 1,
     "firstname": 1,
     "lastname": 1,
