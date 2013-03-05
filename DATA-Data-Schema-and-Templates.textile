@@ -315,6 +315,8 @@ The value of the "include" attribute should be a list of records or typerefs of 
 }
 </code></pre>
 
+<a name="RunningtheCodeGenerator"></a>
+
 h2. Running the Code Generator
 
 The code generator that generates the Java bindings is the @com.linkedin.pegasus.generator.PegasusDataTemplateGenerator@ class.
