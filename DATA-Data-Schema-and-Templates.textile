@@ -764,10 +764,17 @@ Class name is the name of the typeref.*Example Schema* <br />  <pre><code>
 </code></pre>*Java package and class* <br />
 <br />  <pre><code>
 package a.b.c.d;
-public class Bar extends UnionTemplate {
+public class Bar extends UnionTemplate implements HasTyperefInfo {
   ...
+  public TyperefInfo typerefInfo() 
+  {
+    ... 
+  }
 }
-</code></pre>To avoid generating duplicate classes for the duplicate declarations of unions, it is a good practice to declare unions with a typeref when the same union type is used more than once.<br /> |
+</code></pre>
+When the typeref provides the name of the generated union class.   The generated class will also implement the @HasTyperefInfo@ interface.  This interface declares the @typerefInfo()@ method that will be implemented by the generated class.
+ 
+To avoid generating duplicate classes for the duplicate declarations of unions, it is a good practice to declare unions with a typeref when the same union type is used more than once.<br /> |
 | maps and arrays of unions <br /> | Package name is the namespace of the union. <br />
 The generated class will be declared in the same outer class (for unions without typeref) or same package (form unions with typeref) as the generated class for the union. <br />
 Class name is computed by appending "Map" or "Array" to the name of the generated class for the union. <br />
