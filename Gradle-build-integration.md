@@ -201,15 +201,25 @@ The gradle tasks for pegasus are provided by `PegasusGeneratorV2Plugin.groovy` i
 
 All the following tasks are automatically added by the 'pegasus' gradle plugin into the gradle task dependency hierarchy.  They run automatically and in the correct order run as part of 'gradle build', 'gradle jar' and 'gradle compileJava' when the plugin detects that they are needed.
 
-`generateRestModel` - Generates .restspec.json files and writes them into the `src/{sourceSet}GeneratedRest/idl` directory, depended on by publishRestModel task and jar task.
+### `generateRestModel`
 
-`publishRestModel` - copies idl (restspec.json) from server to api project (or whatever the ext.apiProject property is set to).  Depended on by the jar task.  While not strictly a 'generate' task, it is a essential part of the generator flow.
+Generates .restspec.json files and writes them into the `src/{sourceSet}GeneratedRest/idl` directory, depended on by publishRestModel task and jar task.
 
-`generate{sourceSet}GeneratedRestRestClient` - Generates java client bindings depends on idl in `src/*/idl` (and on the server project to publish the idl?  Looks like it does...) and .pdsc files (both in src/*/pegasus and imported dependencies "dataModel" dependencies).   Depended on by compileJava.
+### `publishRestModel`
 
-`generateDataTemplate` - Requires existing .pdsc files in `src/{sourceSet}/pegasus` and imported dependencies "dataModel" dependencies, depended on by compileJava  - generates java template bindings (aka RecordTemplate classes).  
+Copies idl (restspec.json) from server to api project (or whatever the ext.apiProject property is set to).  Depended on by the jar task.  While not strictly a 'generate' task, it is a essential part of the generator flow.
 
-`generateAvroSchema` - Requires existing .pdsc files in `src/{sourceSet}/pegasus` and imported dependencies "dataModel" dependencies.  depended on by generateDataTemplate task.
+### `generate{sourceSet}GeneratedRestRestClient`
+
+Generates java client bindings depends on idl in `src/*/idl` (and on the server project to publish the idl?  Looks like it does...) and .pdsc files (both in src/*/pegasus and imported dependencies "dataModel" dependencies).   Depended on by compileJava.
+
+### `generateDataTemplate`
+
+Requires existing .pdsc files in `src/{sourceSet}/pegasus` and imported dependencies "dataModel" dependencies, depended on by compileJava  - generates java template bindings (aka RecordTemplate classes).  
+
+### `generateAvroSchema`
+
+Requires existing .pdsc files in `src/{sourceSet}/pegasus` and imported dependencies "dataModel" dependencies.  depended on by generateDataTemplate task.
 
 ## Published artifacts and their classifications
 
