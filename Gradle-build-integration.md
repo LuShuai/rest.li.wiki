@@ -183,7 +183,7 @@ Once published, other projects may import the client bindings by depending on th
       compile "org.example:data-template:0.1"
     }
 
-# Underlying gradle tasks
+# Pegasus plugin: source types, tasks, published artifacts and dependency types
 
 The gradle tasks for pegasus are provided by `PegasusGeneratorV2Plugin.groovy` in the rest.li source code.   This plugin defines custom of gradle `SourceDirectorySet`s for the 'idl', 'pegasus' source types and `tasks` for the rest.li code generators.  It also defines custom published artifact "configurations" and dependencies on between these custom published artifact "configurations".
 
@@ -291,13 +291,17 @@ This artifact will also define dependencies in it's .pom or .ivy file to java da
 
 ## Dependency types
 
-`restTools` - ??
+There are two types of pegasus plugin dependency types.  The first type is one required by the plugin for running code generators and compiling code.  The second type is those developers can use to define different sorts dependencies between the various source languages, such as pegasus schemas (.pdsc files).
 
-`dataTemplateCompile` - ??
+### Pegasus plugin required dependency types
 
-`dataTemplateGenerator` - ??
+`restTools` - required by plugin to access ??
 
-`restClientCompile` - ??
+`dataTemplateCompile` - Required by modules that do data template compilation, must refer to a compatible version of the pegasus-data artifact
+
+`dataTemplateGenerator` - Required by modules that do data template generation, must refer to a compatible version of the pegasus-generator artifact
+
+`restClientCompile` - Required by modules 
 
 `dataModel` - ??
 
