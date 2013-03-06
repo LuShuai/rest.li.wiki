@@ -1,6 +1,6 @@
 Gradle integration is provided as part of pegasus.  The gradle integration uses the below java classes, included in pegasus to perform the various codegen and validation tasks.  These java classes could be used to integrate with other build tools.
 
-# Gradle
+# Build Conventions
 
 As an example,  let's consider a simple rest.li project with three modules:
 
