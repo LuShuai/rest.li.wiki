@@ -195,11 +195,11 @@ The below refers to gradle `sourceSets`.  Common sourceSets are `main` and `test
 
 By convention this directory should only be in 'api' projects.
 
-Contains data schemas (.pdsc) files.  If .pdsc files are present in this directory, the `generate{sourceSet}DataTemplate` tasks (e.g. `generateMainDataTemplate`) will generate java data templates (aka RecordTemplate classes) in the `src/{sourceSet}GeneratedDataTemplate` directory.  
+Contains data schemas (.pdsc) files.  If .pdsc files are present in this directory, the `generate{sourceSet}DataTemplate` tasks (e.g. `generateMainDataTemplate`) will generate java data templates (RecordTemplate java classes) in the `src/{sourceSet}GeneratedDataTemplate` directory.  
 
 The .pdsc files are published into a `*-data-template.jar` artifact.  If ivy is used this artifact is published with the module name and under the 'data-template' classification.
 
-The generated java data templates (RecordTemplate classes) are are published as a `-data-model.jar` artifact.   If ivy is used this artifact is published with the module name and under the 'data-model' classification.
+The generated java data templates (RecordTemplate java classes) are are published as a `-data-model.jar` artifact.   If ivy is used this artifact is published with the module name and under the 'data-model' classification.
 
 ### `src/{sourceSet}GeneratedRest/idl`
 
@@ -233,19 +233,19 @@ Generates .restspec.json files and writes them into the `src/{sourceSet}Generate
 
 ### `publishRestModel`
 
-Copies idl (restspec.json) from server to api project (or whatever the ext.apiProject property is set to).  Depended on by the jar task.  While not strictly a 'generate' task, it is a essential part of the generator flow.
+Copies idl (restspec.json) from server to api project (or whatever the ext.apiProject property is set to).  This tasks runs compatibility validation (see above).  While not strictly a 'generate' task, it is a essential part of the generator flow.  It is depended on by the jar task.  
 
 ### `generate{sourceSet}GeneratedRestRestClient`
 
-Generates java client bindings depends on idl in `src/*/idl` (and on the server project to publish the idl?  Looks like it does...) and .pdsc files (both in src/*/pegasus and imported dependencies "dataModel" dependencies).   Depended on by compileJava.
+Generates java client bindings (`*Builders.java` classes) into the `src/{sourceSet}GeneratedRest/java`.  It depends on the .restspec.json  files in `src/{sourceSet}/idl` directory and the pegasus schemas (.pdsc files) in `src/{sourceSet}/pegasus` as well as from 'dataModel' dependencies (in ivy, these are dependencies from the "data-model" classification).   Depended on by compileJava.
 
 ### `generateDataTemplate`
 
-Requires existing .pdsc files in `src/{sourceSet}/pegasus` and imported dependencies "dataModel" dependencies, depended on by compileJava  - generates java template bindings (aka RecordTemplate classes).  
+Generates java data template bindings (RecordTemplate java classes).  It depends on the pegasus schemas (.pdsc files) in `src/{sourceSet}/pegasus` as well as from 'dataModel' dependencies (in ivy, these are dependencies from the "data-model" classification).  Depended on by compileJava.
 
 ### `generateAvroSchema`
 
-Requires existing .pdsc files in `src/{sourceSet}/pegasus` and imported dependencies "dataModel" dependencies.  depended on by generateDataTemplate task.
+Generates avro schemas (.avsc files) from the pegasus schemas (.pdsc files) in `src/{sourceSet}/pegasus`.  Requires the same 'dataModel' dependencies as required by the pegasus schemas (in ivy, these are dependencies from the "data-model" classification).  Depended on by generateDataTemplate task.
 
 ## Published artifacts and their classifications
 
