@@ -184,13 +184,15 @@ Once published, other projects may import the client bindings by depending on th
       compile "org.example:data-template:0.1"
     }
 
-# Pegasus plugin: source types, tasks, published artifacts and dependency types
+# Pegasus plugin in detail
 
-The gradle tasks for pegasus are provided by `PegasusGeneratorV2Plugin.groovy` in the rest.li source code.   This plugin defines custom of gradle `SourceDirectorySet`s for the 'idl', 'pegasus' source types and `tasks` for the rest.li code generators.  It also defines custom published artifact "configurations" and dependencies on between these custom published artifact "configurations".
+The gradle tasks for pegasus are provided by the 'pegasus' plugin.  The source for this plugin is in `PegasusGeneratorV2Plugin.groovy`.  This plugin defines custom of gradle `SourceDirectorySet`s for the 'idl', 'pegasus' source types and `tasks` for the rest.li code generators.  It also defines custom published artifact "configurations" and dependencies on between these custom published artifact "configurations".
 
-## Source types
+## Source Directory Sets
 
-The below refers to gradle `sourceSets`.  Common sourceSets are `main` and `test`.
+The plugin recognizes a number of source directories in rest.li projects.  When any of these directories are detected (and they contain at least one source file), the plugin dynamically adds tasks the gradle build dependency tree for these directories. 
+
+In this section we below refers to gradle `sourceSets`.  The most common sourceSets are `main` and `test`.
 
 ### `src/{sourceSet}/pegasus`
 
