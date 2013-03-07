@@ -299,7 +299,7 @@ This artifact will also define dependencies in it's .pom or .ivy file to java da
 
 ## Dependency types
 
-There are two types of pegasus plugin dependency types.  The first type is one required by the plugin for running code generators and compiling code.  The second type is those developers can use to define different sorts dependencies between the various source languages, such as pegasus schemas (.pdsc files).
+There are two types of pegasus plugin dependency types.  The first type is one required by the plugin for running code generators and compiling code.  The second type is those developers can use to define different sorts dependencies between the various source languages, primarily pegasus schemas (.pdsc files).
 
 ### Dependencies used by build tooling
 
@@ -311,7 +311,7 @@ There are two types of pegasus plugin dependency types.  The first type is one r
 
 `restClientCompile` - Required by modules 
 
-### Source dependencies
+### Pegasus Schema Dependencies
 
 `dataTemplate` - Adds a dependency on the pegasus schemas from another module or artifact.  This is required when the current module's pdsc files refer to schema types that reside in another module or artifact.
 
@@ -319,7 +319,9 @@ Example build.gradle:
 
     ...
     dependencies {
+      // for ivy:
       dataTemplate group: 'org.example', name: 'common-pegasus-schemas', version: '1.0', classifier: 'dataTemplate'
+      // for maven, remove the classifier and change the name to match the artifact name of the published dataTemplate, by convention it should be '{modulename}-data-template}'
       ...
     }
 
