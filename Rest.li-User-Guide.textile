@@ -168,7 +168,7 @@ For convenience, Collection resources may extend @CollectionResourceTemplate@ ra
 Examples:
 
 <pre><code>
-@RestLiCollection(name = "fortunes", namespace = "com.example.fortune", keyName="fortuneId")
+@RestLiCollection(name = "fortunes", namespace = "com.example.fortune", keyName = "fortuneId")
 public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
 {
   ...
@@ -176,7 +176,7 @@ public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
 </code></pre>
 
 <pre><code>
-@RestLiCollection(name = "subresource", namespace = "com.example.fortune" parent=FortunesResource.class)
+@RestLiCollection(name = "subresource", namespace = "com.example.fortune", parent = FortunesResource.class)
 public class SubResource extends CollectionResourceTemplate<Long, SubResourceEntity>
 {
   public SubResourceEntity get(Long subresourceKey)
