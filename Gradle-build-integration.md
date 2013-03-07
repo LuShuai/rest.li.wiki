@@ -4,7 +4,7 @@ The underlying java classes that enable code generation and validation are part 
 
 Adding the plugin is simple, first add a buildscript dependency on the `com.linkedin.pegasus:pegasus-plugin` artifact and then use `apply plugin 'pegasus'` in your build.gradle files.  This is explained in detail below
 
-# Build Conventions
+# An Example
 
 As an example,  let's consider a simple rest.li project with three modules:
 
