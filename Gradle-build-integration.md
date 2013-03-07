@@ -237,7 +237,7 @@ All the following tasks are automatically added by the 'pegasus' gradle plugin i
 
 ### `generateRestModel` 
 
-Generates .restspec.json files and writes them into the `src/{sourceSet}GeneratedRest/idl` directory, depended on by publishRestModel task and jar task.
+Generates .restspec.json files from java files annotated as rest.li resources in the namespaces that have been added to the idl list using `pegasus.{sourceSet}.idlOptions.addIdlItem()`.  Writes these .restspec.json files into the `src/{sourceSet}GeneratedRest/idl` directory.  This tasks is depended on by the publishRestModel task.
 
 ### `publishRestModel`
 
@@ -245,11 +245,11 @@ Copies idl (restspec.json) from server to api project (or whatever the ext.apiPr
 
 ### `generate{sourceSet}GeneratedRestRestClient`
 
-Generates java client bindings (`*Builders.java` classes) into the `src/{sourceSet}GeneratedRest/java`.  It depends on the .restspec.json  files in `src/{sourceSet}/idl` directory and the pegasus schemas (.pdsc files) in `src/{sourceSet}/pegasus` as well as from 'dataModel' dependencies (in ivy, these are dependencies from the "data-model" classification).   Depended on by compileJava.
+Generates java client bindings (`*Builders.java` classes) into the `src/{sourceSet}GeneratedRest/java`.  It depends on the .restspec.json  files in `src/{sourceSet}/idl` directory and the pegasus schemas (.pdsc files) in `src/{sourceSet}/pegasus` as well as from 'dataModel' dependencies (in ivy, these are dependencies from the "data-model" classification).   Depended on by the compileJava task.
 
 ### `generateDataTemplate`
 
-Generates java data template bindings (RecordTemplate java classes).  It depends on the pegasus schemas (.pdsc files) in `src/{sourceSet}/pegasus` as well as from 'dataModel' dependencies (in ivy, these are dependencies from the "data-model" classification).  Depended on by compileJava.
+Generates java data template bindings (RecordTemplate java classes).  It depends on the pegasus schemas (.pdsc files) in `src/{sourceSet}/pegasus` as well as from 'dataModel' dependencies (in ivy, these are dependencies from the "data-model" classification).  Depended on by the compileJava task.
 
 ### `generateAvroSchema`
 
