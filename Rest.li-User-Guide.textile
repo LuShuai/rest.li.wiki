@@ -255,9 +255,11 @@ When a GET is requested on a collection or association resource with no key prov
 
 h5. FINDER
 
-FINDER methods are intended to model query operations, i.e., they retrieve a list of 0 or more entities based on criteria specified in the query parameters.  Like GET methods, FINDER methods should not have side effects.
+FINDER methods are intended to model query operations, i.e., they retrieve an ordered list of 0 or more entities based on criteria specified in the query parameters.  Finder results will automatically be paginated by the rest.li framework.  Like GET methods, FINDER methods should not have side effects.
 
-Resources may provide zero or more FINDER resource methods.  Each finder method must be annotated with the @@Finder@ annotation
+Resources may provide zero or more FINDER resource methods.  Each finder method must be annotated with the @@Finder@ annotation.
+
+Pagination default to start=0 and count=10.  Clients may set both of these parameters to any desired value.
 
 The @@Finder@ annotation takes a single required parameter, which indicates the name of the finder method.
 
