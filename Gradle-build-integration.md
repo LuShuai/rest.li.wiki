@@ -56,10 +56,11 @@ As an example,  let's consider a simple rest.li project with three modules:
     apply plugin: 'pegasus'
     
     dependencies {
+      compile "com.linkedin.pegasus:restli-client:<version>"
       dataTemplateCompile "com.linkedin.pegasus:data:<version>"
       dataTemplateGenerator "com.linkedin.pegasus:generator:<version>"
       restTools "com.linkedin.pegasus:restli-tools:<version>"
-      restClientCompile externalDependency.restliClient
+      restClientCompile "com.linkedin.pegasus:restli-client:<version>"
     }
 
 In `/api`,  Pegasus Data Schemas (.pdsc's) should be added under `/src/main/pegasus`.  E.g. `/src/main/pegasus/com/linkedin/restli/example/Hello.pdsc`.
@@ -303,13 +304,25 @@ There are two types of pegasus plugin dependency types.  The first type is one r
 
 ### Dependencies used by build tooling
 
-`restTools` - required by plugin to access ??
+`restTools` - required by 'api' and 'server' modules to generate rest client bindings (*Builders.java files), run compatibility checks, and use rest.li document generation (docgen).   The dependency must refer to a compatible version of the pegasus:rest-tools artifact.
 
-`dataTemplateCompile` - Required by modules that do data template compilation, must refer to a compatible version of the pegasus-data artifact
+`dataTemplateCompile` - Required by 'api' modules to do data template compilation.  The dependency must refer to a compatible version of the pegasus:data artifact.
 
-`dataTemplateGenerator` - Required by modules that do data template generation, must refer to a compatible version of the pegasus-generator artifact
+`dataTemplateGenerator` - Required by 'api' modules to do data template generation. The dependency must refer to a compatible version of the pegasus:generator artifact.
 
-`restClientCompile` - Required by modules 
+`restClientCompile` - Required by 'api' modules to compile client java bindings (*Builders.java files) to .class files. The dependency must refer to a compatible version of the pegasus:restli-client artifact.
+
+Example build.gradle for an 'api' module:
+
+    ...
+    dependencies {
+      compile "com.linkedin.pegasus:restli-client:<version>"
+
+      dataTemplateCompile "com.linkedin.pegasus:data:<version>"
+      dataTemplateGenerator "com.linkedin.pegasus:generator:<version>"
+      restTools "com.linkedin.pegasus:restli-tools:<version>"
+      restClientCompile "com.linkedin.pegasus:restli-client:<version>"
+    }
 
 ### Pegasus Schema Dependencies
 
