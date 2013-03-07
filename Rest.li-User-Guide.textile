@@ -229,10 +229,14 @@ Resource methods are operations a resource can perform.  Rest.li defines a stand
 
 The set of possible resource methods is constrained by the resource type, as described in the table below:
 
-|_. Resource Type |_. GET / BATCH_GET / GET_ALL |_. FINDER |_. CREATE / BATCH_CREATE |_. UPDATE / BATCH_UPDATE |_. PARTIAL_UPDATE / BATCH_PARTIAL_UPDATE |_. DELETE / BATCH_DELETE |_. ACTION |
-| Collection | x  | x  | x  | x  | x  | x  | x  |
-| Association | x  | x  | | x  | x  | x  | x  |
-| Action Set | | | | | | | x |
+|_. Resource Type |_. Collection |_. Association |_. Action Set |
+| GET / BATCH_GET / GET_ALL | x | x | |
+| FINDER | x | x | |
+| CREATE / BATCH_CREATE | x | | |
+| UPDATE / BATCH_UPDATE | x | x | |
+| PARTIAL_UPDATE / BATCH_PARTIAL_UPDATE | x | x | |
+| DELETE / BATCH_DELETE | x | x | |
+| ACTION | x | x | x |
 
 In the section below, @K@ is used to denote the resource's key type, and @V@ is used to denote the resource's value type.  Remember that for association resources, @K@ is always @CompoundKey@.
 
