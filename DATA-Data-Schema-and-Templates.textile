@@ -380,6 +380,10 @@ object if value is not null, only one name/value pair in the object, with the na
 { "map" : { "key1" : 10, "key2" : 20, "key3" : 30 } } <br />
 { "com.linkedin.generator.examples.Fruits" : "APPLE" } |
 
+h4. How to serialize data to JSON
+
+@DataMapUtils@ provides convenience methods to serialize and deserialize between data and JSON using @JacksonDataCodec@.
+
 h1. How Data is Represented in Memory
 
 There are three architectural layers that define how data is stored in-memory and provide the API's used to access this data.
