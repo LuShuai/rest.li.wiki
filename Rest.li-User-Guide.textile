@@ -157,13 +157,35 @@ The key type for a collection resource must be one of:
 * @Boolean@
 * @Integer@
 * @Long@
-* @Enum@
+* A Pegasus Enum (any enum defined in a @.pdsc@ schema)
 * Custom Type (see below for details)
 * Complex Key (A pegasus record, any subclass of @RecordTemplate@ generated from a @.pdsc@ schema)
 
 The value type for a collection resource must be a pegasus record, any subclass of @RecordTemplate@ generated from a @.pdsc@ schema.
 
 For convenience, Collection resources may extend @CollectionResourceTemplate@ rather than directly implementing the @CollectionResource@ interface.
+
+Examples:
+
+<pre><code>
+@RestLiCollection(name = "fortunes", namespace = "com.example.fortune", keyName="fortuneId")
+public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
+{
+  ...
+}
+</code></pre>
+
+<pre><code>
+@RestLiCollection(name = "subresource", namespace = "com.example.fortune" parent=FortunesResource.class)
+public class SubResource extends CollectionResourceTemplate<Long, SubResourceEntity>
+{
+  public SubResourceEntity get(Long subresourceKey)
+  {
+    Long parentId = getContext().getPathKeys().getAsLong("fortuneId");
+  }
+  ...
+}
+</code></pre>
 
 h5. @RestLiCollection with Complex Key (aka. RecordTemplate-derived key)
 
