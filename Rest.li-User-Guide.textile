@@ -205,8 +205,9 @@ Example:
 <pre><code>
 public class WidgetResource implements extends ComplexKeyResourceTemplate<WidgetKey, EmptyRecord, Widget>
 {
-   public Widget get(WidgetKey key)
+   public Widget get(ComplexResourceKey<WidgetKey, EmptyRecord> ck)
   {
+    WidgetKey key = ck.getKey();
     int number = key.getNumber();
     String make = key.getThing().getMake();
     String model = key.getThing().getModel();
