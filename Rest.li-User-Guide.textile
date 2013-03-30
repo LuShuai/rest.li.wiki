@@ -216,6 +216,16 @@ public class WidgetResource implements extends ComplexKeyResourceTemplate<Widget
 }
 </code></pre>
 
+To use EmptyRecord, restli-common must be in the dataModel dependencies for the api project where client bindings are generated, e.g.:
+
+api/build.gradle:
+<pre><code>
+dependencies {
+  ...
+  dataModel spec.product.pegasus.restliCommon
+}
+</code></pre>
+
 Where WidgetKey.pdsc is defined by the schema:
 
 <pre><code>
