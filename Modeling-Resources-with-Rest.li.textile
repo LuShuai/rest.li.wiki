@@ -52,10 +52,25 @@ For example,
 public class ItemsResource extends CollectionResourceTemplate<Long, Item>
 </code></pre>
 
-Defines a child resource with a URI of the form:
+Defines a resource with a URI of the form:
 
 <pre><code>
 /items/{longKey}
+</code></pre>
+
+For keys with complex hierarchical data structures, use ComplexKeyResourceTemplate.
+
+For Example,
+
+<pre><code>
+@RestLiCollection(name="widgets", ...)
+public class WidgetResource implements extends ComplexKeyResourceTemplate<WidgetKey, EmptyRecord, Widget>
+</code></pre>
+
+Defines a resource with a URI of the form:
+
+<pre><code>
+/widgets/number={number}&thing.make={thing.make}&thing.model={thing.model}
 </code></pre>
 
 <a name="Association"></a>
