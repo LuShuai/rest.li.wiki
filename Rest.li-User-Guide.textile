@@ -191,6 +191,7 @@ h5. @RestLiCollection with Complex Key (aka. RecordTemplate-derived key)
 
 A variation of a Collection resource implementation can make use of an arbitrarily complex key type, consisting of Key and Parameters parts, each extending RecordTemplate and, like Rest.li resources, ar generated from the pdsc schema. The implementation of such a Collection is identical to the regular RestLiCollection with the exception that it extends @ComplexKeyResourceTemplate@ (or directly implements @ComplexKeyResource@), and takes three ﻿type parameters instead of two - key type, key parameter type and value type, each extending @RecordTemplate.@ It follows that to implement such a collection, one needs to define pdsc schemas for Key and Key Parameter, and generate corresponding RecordTemplate-derived classes.
 
+For details on how a complex key is represented in a request URL see "Rest.li Protocol: Complex Types":/linkedin/rest.li/wiki/Rest.li-Protocol#complex-types
 
 h5. @RestLiAssociation
 
