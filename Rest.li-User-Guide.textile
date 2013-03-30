@@ -187,9 +187,19 @@ public class SubResource extends CollectionResourceTemplate<Long, SubResourceEnt
 }
 </code></pre>
 
-h5. @RestLiCollection with Complex Key (aka. RecordTemplate-derived key)
+h5. @RestLiCollection with Complex Key
 
-A variation of a Collection resource implementation can make use of an arbitrarily complex key type, consisting of Key and Parameters parts, each extending RecordTemplate and, like Rest.li resources, ar generated from the pdsc schema. The implementation of such a Collection is identical to the regular RestLiCollection with the exception that it extends @ComplexKeyResourceTemplate@ (or directly implements @ComplexKeyResource@), and takes three ﻿type parameters instead of two - key type, key parameter type and value type, each extending @RecordTemplate.@ It follows that to implement such a collection, one needs to define pdsc schemas for Key and Key Parameter, and generate corresponding RecordTemplate-derived classes.
+Classes implmementing @ComplexKeyResource@ can use a record type as key.  This allows for arbitrary complex hierarchical structures to be used to key a collection resource,  unlike CollectionResources, which only support primitive type keys (or typerefs to primitive types).  @ComplexKeyResourceTemplate@ is a convenient base class to extend when implementing a @ComplexKeyResource@.
+
+A complex key consists of a @Key@ and @Parameter@ part.   The @Key@ should uniquely identify the entities of the collection while the parameters may optionally be added to allow additional information that is not used to lookup an entity such as a versionTag for concurrency control.
+
+Since the parameters are often not needed and @EmptyRecord@ may be used in the generic signature of a ComplexKeyResource to indicate that no "Parameters" are used to key the collection.  E.g.
+
+<pre><code>
+public class XzyResource implements extends ComplexKeyResourceTemplate<XyzKey, EmptyRecord, XyzEntity>
+</code></pre>
+
+The implementation of complex key collection is identical to the regular @RestLiCollection@ with the exception that it extends @ComplexKeyResourceTemplate@ (or directly implements @ComplexKeyResource@), and takes three ﻿type parameters instead of two - key type, key parameter type and value type, each extending @RecordTemplate.
 
 For details on how a complex key is represented in a request URL see "Rest.li Protocol: Complex Types":/linkedin/rest.li/wiki/Rest.li-Protocol#complex-types
 
