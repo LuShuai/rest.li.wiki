@@ -216,22 +216,25 @@ public class WidgetResource implements extends ComplexKeyResourceTemplate<Widget
 }
 </code></pre>
 
-Where WidgetKey.pdsc would be:
+Where WidgetKey.pdsc is defined by the schema:
 
 <pre><code>
 {
   "type": "record",
   "name": "WidgetKey",
+  "namespace": "com.example.widget",
   "fields": [
-              {"name": "number", "type": "string"}
-              {"name": "thing", "type": {
-                "type": "record",
-                "name": "subKey",
-                "fields": [
-                  {"name": "make", "type": "string"},
-                  {"name": "model", "type": "string"}
-                ]
-              }
+    {"name": "number", "type": "string"},
+    {
+      "name": "thing", "type": {
+        "type": "record",
+        "name": "Thing",
+        "fields": [
+           {"name": "make", "type": "string"},
+           {"name": "model", "type": "string"}
+        ]
+      }
+    }
   ]
 }
 </code></pre>
