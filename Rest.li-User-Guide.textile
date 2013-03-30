@@ -191,12 +191,54 @@ h5. @RestLiCollection with Complex Key
 
 Classes implmementing @ComplexKeyResource@ can use a record type as key.  This allows for arbitrary complex hierarchical structures to be used to key a collection resource,  unlike CollectionResources, which only support primitive type keys (or typerefs to primitive types).  @ComplexKeyResourceTemplate@ is a convenient base class to extend when implementing a @ComplexKeyResource@.
 
+The full interface is:
+<pre><code>
+public interface ComplexKeyResource<K extends RecordTemplate, P extends RecordTemplate, V extends RecordTemplate> ...
+</code></pre>
+
 A complex key consists of a @Key@ and @Parameter@ part.   The @Key@ should uniquely identify the entities of the collection while the parameters may optionally be added to allow additional information that is not used to lookup an entity such as a versionTag for concurrency control.
 
-Since the parameters are often not needed and @EmptyRecord@ may be used in the generic signature of a ComplexKeyResource to indicate that no "Parameters" are used to key the collection.  E.g.
+Since the parameters are often not needed and @EmptyRecord@ may be used in the generic signature of a ComplexKeyResource to indicate that no "Parameters" are used to key the collection.
+
+Example:
 
 <pre><code>
-public class XzyResource implements extends ComplexKeyResourceTemplate<XyzKey, EmptyRecord, XyzEntity>
+public class WidgetResource implements extends ComplexKeyResourceTemplate<WidgetKey, EmptyRecord, Widget>
+{
+   public Widget get(WidgetKey key)
+  {
+    int number = key.getNumber();
+    String make = key.getThing().getMake();
+    String model = key.getThing().getModel();
+    return lookupWidget(number, make, model);
+  }
+}
+</code></pre>
+
+Where WidgetKey.pdsc would be:
+
+<pre><code>
+{
+  "type": "record",
+  "name": "WidgetKey",
+  "fields": [
+              {"name": "number", "type": "string"}
+              {"name": "thing", "type": {
+                "type": "record",
+                "name": "subKey",
+                "fields": [
+                  {"name": "make", "type": "string"},
+                  {"name": "model", "type": "string"}
+                ]
+              }
+  ]
+}
+</code></pre>
+
+Example request:
+
+<pre><code>
+curl "http://<hostname:port>/widgets/number=1&thing.make=adruino&thing.model=uno
 </code></pre>
 
 The implementation of complex key collection is identical to the regular @RestLiCollection@ with the exception that it extends @ComplexKeyResourceTemplate@ (or directly implements @ComplexKeyResource@), and takes three ﻿type parameters instead of two - key type, key parameter type and value type, each extending @RecordTemplate.
