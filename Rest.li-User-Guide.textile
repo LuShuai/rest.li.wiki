@@ -211,6 +211,7 @@ Since the parameters are often not needed and @EmptyRecord@ may be used in the g
 Example:
 
 <pre><code>
+@RestLiCollection(name = "widgets", namespace = "com.example.widgets")
 public class WidgetResource implements extends ComplexKeyResourceTemplate<WidgetKey, EmptyRecord, Widget>
 {
    public Widget get(ComplexResourceKey<WidgetKey, EmptyRecord> ck)
