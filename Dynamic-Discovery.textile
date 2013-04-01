@@ -111,10 +111,11 @@ ServiceProperties defines a service's name, cluster, path, and load balancer str
 
 h4. ClusterProperties
 
-ClusterProperties define's a cluster's name, schemes, banned nodes, and connection properties.
+ClusterProperties define's a cluster's name, partioning, preferred schemes, banned nodes, and connection properties.
 * The schemes are defined in their priority. That is, if a cluster supports both HTTP and Spring RPC, for instance, the order of the schemes defines in which order the load balancer will try to find a client.
 * The banned nodes are a list of nodes (URIs) that belong to the cluster, but should not be called.
 * The connection properties map is a map of string key/value pairs that will be passed to the connection factory when instantiating new connections to a given node in the cluster.
+(Note that we are migrating preferred schemes, banned nodes and connection properties to ServiceProperties. This allows users to have a more fine-grained configuration. We estimate the code change will be released in version 1.8.11 and above)
 
 h4. UriProperties
 
