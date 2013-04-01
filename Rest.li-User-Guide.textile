@@ -364,10 +364,17 @@ Resources providing the GET resource method must override the following method s
 <pre><code>public V get(K key);
 </code></pre>
 
-As of version 1.5.8, GET supports a method signature with a wrapper return type:
+Get methods can also be annotated if not overriding a base class method.  GET supports a method signature with a wrapper return type:
 <pre><code>@RestMethod.Get
 public GetResult<V> getWithStatus(K key);
 </code></pre>
+
+An annotated get method may also have arbitrary query params added:
+
+<pre><code>@RestMethod.Get
+public GetResult<V> get(K key, QueryParam("viewerId") String viewerId);
+</code></pre>
+
 The return type @GetResult<V>@ allows users to set an arbitrary HTTP status code for the response. For more information about the @RestMethod.Get@ annotation, see "Free-form Resources":#FreeFormResources.
 
 <a id="BATCH_GET"></a>
@@ -380,6 +387,8 @@ Resources providing the BATCH_GET resource method must override the following me
 <pre><code>public Map<K, V> batchGet(Set<K> ids);
 </code></pre>
 
+@RestMethod.BatchGet@ may be used to indicate a batch get method instead of overriding the batchGet method of a base class.
+
 Resources may also return @BatchResult@, which allows errors to be returned along with entities that were successfully retrieved.
 
 <a id="GET_ALL"></a>
@@ -390,6 +399,8 @@ When a GET is requested on a collection or association resource with no key prov
 
 <pre><code>public List<V> getAll(@Context PagingContext pagingContext);
 </code></pre>
+
+@RestMethod.GetAll@ may be used to indicate a batch get method instead of overriding the getAll method of a base class.
 
 <a id="FINDER"></a>
 
@@ -551,6 +562,8 @@ Resources providing the CREATE resource method must override the following metho
 
 The returned @CreateResponse@ object indicates the HTTP status code to be returned (defaults to 201 CREATED), as well as an optional id for the newly created entity.  If provided, the id will be written into the "X-LinkedIn-Id" header by calling @toString()@ on the id object.
 
+@RestMethod.Create@ may be used to indicate a batch get method instead of overriding the create method of a base class.
+
 <a id="BATCH_CREATE"></a>
 
 h5. BATCH_CREATE
@@ -567,6 +580,8 @@ The returned @BatchCreateResult@ object wraps a list of @CreateResponse@ objects
 
 @BatchCreateRequest@ and @BatchCreateResult@ support the generic type parameter @K@ to allow for future extension.
 
+@RestMethod.BatchCreate@ may be used to indicate a batch get method instead of overriding the batchCreate method of a base class.
+
 <a id="UPDATE"></a>
 
 h5. UPDATE
@@ -580,6 +595,8 @@ Resources providing the UPDATE resource method must override the following metho
 </code></pre>
 
 The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
+
+@RestMethod.Update@ may be used to indicate a batch get method instead of overriding the update method of a base class.
 
 <a id="BATCH_UPDATE"></a>
 
@@ -596,6 +613,8 @@ Resources providing the BATCH_UPDATE resource method must override the following
 @BatchUpdateRequest@ contains a map of entity key to entity value.
 
 The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each key in the @BatchUpdateRequest@.  In the case of failures, @RestLiServiceException@ objects may be added to the @BatchUpdateResult@ for the failed keys.
+
+@RestMethod.BatchUpdate@ may be used to indicate a batch get method instead of overriding the batchUpdate method of a base class.
 
 <a id="PARTIAL_UPDATE"></a>
 
@@ -639,6 +658,8 @@ The PatchApplier automatically updates resources defined using the Pegasus Data 
 curl -X POST localhost:/fortunes/1 -d '{"patch": {"$set": {"fortune": "you will strike it rich!"}}}'
 </code></pre>
 
+@RestMethod.PartialUpdate@ may be used to indicate a batch get method instead of overriding the partialUpdate method of a base class.
+
 <a id="BATCH_PARTIAL_UPDATE"></a>
 
 h5. BATCH_PARTIAL_UPDATE
@@ -653,6 +674,8 @@ The @BatchPatchRequest@ input contains a map of entity key to @PatchRequest@.
 
 The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each key in the @BatchPatchRequest@.  In the case of failures, @RestLiServiceException@ objects may be added to the @BatchUpdateResult@ for the failed keys.
 
+@RestMethod.BatchPartialUpdate@ may be used to indicate a batch get method instead of overriding the batchPartialUpdate method of a base class.
+
 <a id="DELETE"></a>
 
 h5. DELETE
@@ -664,6 +687,8 @@ Resources providing the DELETE resource method must override the following metho
 </code></pre>
 
 The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
+
+@RestMethod.Delete@ may be used to indicate a batch get method instead of overriding the delete method of a base class.
 
 <a id="BATCH_DELETE"></a>
 
@@ -678,6 +703,8 @@ Resources providing the BATCH_DELETE resource method must override the following
 The @BatchDeleteRequest@ input contains the list of keys to be deleted. @BatchDeleteRequest@ accepts a generic type parameter @V@ for future extension.
 
 The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each key in the @BatchDeleteRequest@.  In the case of failures, @RestLiServiceException@ objects may be added to the @BatchUpdateResult@ for the failed keys.
+
+@RestMethod.BatchDelete@ may be used to indicate a batch get method instead of overriding the batchDelete method of a base class.
 
 <a id="ACTION"></a>
 
