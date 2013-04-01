@@ -314,6 +314,21 @@ h5. @RestLiActions
 
 The @@RestLiActions@ annotation is applied to classes to mark them as providing a Rest.li action set resource.  Action set resources do not model any resource pattern - they simply group together a set of custom actions.
 
+For example:
+
+<pre><code>
+@RestLiActions(name = "simpleActions",
+               namespace = "com.example")
+public class SimpleActionsResource {
+
+  @Action(name="echo")
+  public String echo(@ActionParam("input") String input)
+  {
+    return input;
+  }
+}
+</code></pre>
+
 The supported annotation parameters are:
 * @name@ - required, defines the name of the resource.
 * @namespace@ - optional, defines the namespace for the resource.  Default is empty (root namespace).
