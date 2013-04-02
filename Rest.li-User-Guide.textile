@@ -872,7 +872,6 @@ h4. Things to Remember about Free-form Resources
 * Methods in free-form resources must use the same return type and initial signature as the corresponding Resource Template method
 * Methods in free-form resources may add additional parameters *after* the fixed parameters
 * Free-form resources may not define multiple implementations of the same resource method.
-{info}
 
 <a id="wiki-ReturningErrors"></a> 
 
