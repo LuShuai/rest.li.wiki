@@ -863,7 +863,8 @@ public GetResult<V> getWithStatus(K key);
 
 Note that each resource may only provide one implementation of each CRUD method, e.g., it is invalid to annotate two different methods with @@RestMethod.Get@.
 
-{info:title=Things to Remember about Free-form Resources}
+h4. Things to Remember about Free-form Resources
+
 * Free-form resources allow you to add query parameters to CRUD methods
 * Resource Templates should be used when possible
 * Free-form resources must implement the @KeyValueResource@ marker interface
