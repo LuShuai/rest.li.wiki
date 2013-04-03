@@ -264,6 +264,12 @@ Example request:
 curl "http://<hostname:port>/widgets/number=1&thing.make=adruino&thing.model=uno
 </code></pre>
 
+If params are added, they are represented in the url under the "$params" prefix, like so:
+
+<pre><code>
+curl "http://<hostname:port>/widgets/number=1&thing.make=adruino&thing.model=uno&$params.version=1
+</code></pre>
+
 The implementation of complex key collection is identical to the regular @RestLiCollection@ with the exception that it extends @ComplexKeyResourceTemplate@ (or directly implements @ComplexKeyResource@), and takes three ﻿type parameters instead of two - key type, key parameter type and value type, each extending @RecordTemplate.
 
 For details on how a complex key is represented in a request URL see "Rest.li Protocol: Complex Types":/linkedin/rest.li/wiki/Rest.li-Protocol#complex-types
