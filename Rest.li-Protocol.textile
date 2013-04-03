@@ -490,6 +490,12 @@ Where the chars '.[]' are "~ encoded" to their ascii values.  This encoding is t
 ] -> ~5D
 ~ -> ~7E
 
+The @Params@ of a @ComplexResourceKey@ are always prefixed with "$params." when represented in a URI, e.g.:
+
+<pre><code>
+$params.x=a1
+</code></pre>
+
 h3. Complex types as query parameter values
 
 ??
