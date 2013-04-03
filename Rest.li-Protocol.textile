@@ -289,7 +289,7 @@ Single entities are returned as the JSON serialized DataMap representing that en
 
 h3. List of Entities
 
-Lists of entities are returned in a com.linkedin.rest.CollectionResponse wrapper
+Lists of entities are returned in a com.linkedin.rest.CollectionResponse wrapper.  They are returned by finders and getAll.
 
 CollectionResponse fields:
 * "elements" : JSON serialized list of entity types
@@ -303,6 +303,9 @@ E.g.
     { "id": 1, "message": "Good morning!", "tone": "FRIENDLY" }
     // ...
   ],
+  "metadata" { // only returned by finders that define a metadata schema as part of the interface
+    // ...
+  },
   "paging": {
     "count": 10,
     "links": [
