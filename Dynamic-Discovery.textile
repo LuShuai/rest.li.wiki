@@ -45,7 +45,7 @@ Dynamic Discovery also contains a messenger chain implementation. The chain allo
 
 h2. Software Load Balancing
 
-Using the system described above D2 can keep a mapping of servers for a particular resources. So rest.li uses D2 to discover servers for its client. This makes D2 the ideal place to put load balancing logic. In reality when a rest.li client sends a request to a particular resource, it uses d2Client to figure out which machine to send the request to. 
+Using the system described above, D2 can keep a mapping of servers for a particular resources. So rest.li uses D2 to discover servers for its client. This makes D2 the ideal place to put load balancing logic. In reality when a rest.li client sends a request to a particular resource, it uses d2Client to figure out which machine to send the request to. 
 
 The software load balancer takes a cluster of machines for a specific service, and figures out which machine to send a message to. This is useful for RPC calls and also HTTP calls. Broadly speaking we can split D2 into 2 pars: The d2 client side and the d2 server side. Server announces itself to zookeeper so all the listeners to a particular service knows who can serve a request. Client listens to zookeeper and load balance requests to server. So *ALL* load balancing logic happens on the client side. The diagram below tells the architecture of D2.
 
@@ -58,9 +58,17 @@ h3. Terminology
 *Service*: Name for a particular resource. For example a service may have multiple resources. Each of these resources are called "service"
 *URI*: the resource identifier. Example:&nbsp;"http://hostname:port/bla/bla/bla/my-service/widget/1":http://ela4-app1302.linkedin.corp:5509/bla/bla/bla/my-service/widget/1
 
-h3. How does load balancer work?
+h3. How does load balancer work in a nutshell?
 
-//TODO
+As we said above, all the load balancing happened in the client side. So D2 client keep tracks of the health state of the cluster. There are 2 types of load balancing mode that we will use. 
+# Shifting traffic away from one server to the other a.k.a LOAD_BALANCING
+# Dropping request on the floor a.k.a CALL_DROPPING.
+We aim to alternate between these 2 modes but it's not always guaranteed. 
+
+So how do we choose between CALL_DROPPING and LOAD_BALANCING? There are multiple factors involved.
+We have 2 different values that we use to determine the state is healthy or not. There's LoadBalancerStrategies properties (LB properties) and Degrader properties.
+
+LoadBalanc
 
 h3. Implementation of the client load balancer
 
@@ -98,7 +106,7 @@ UriProperties define a cluster name and asset of URIs associated with the cluste
 
 h3. D2 Client: what are D2 Client anyway?
 
-D2 Client is a wrapper over other more simpler clients. The real implementation of D2 Client is DynamicClient.java. But underneath we use R2 client to shovel bits from client to server. So The Load Balancer wraps r2 clients with three classes: TrackerClient, RewriteClient, and LazyClient. The underlying R2 clients are: HttpNettyClient, FilterChainClient and FactoryClient.
+D2 Client is a wrapper over other more simpler clients. The real implementation of D2 Client is DynamicClient.java. But underneath we use R2 client to shove bits from client to server. So DynamicClient wraps r2 clients with three classes: TrackerClient, RewriteClient, and LazyClient. The underlying R2 clients are: HttpNettyClient, FilterChainClient and FactoryClient.
 
 
 h4. TrackerClient
@@ -119,7 +127,7 @@ h4. Client Wrapper Diagram
 <center><img src=https://github.com/linkedin/rest.li/wiki/TransportClient.png></center>
 
 h3. LoadBalancer
-There is currently one *real* implementation of a LoadBalancer in com.linkedin.d2.balancer. This implementation is called *SimpleLoadBalancer*. There are other implementations of LoadBalancer that *will wrap* this SimpleLoadBalancer for example: ZKFSLoadBalancer. In any case, the simple load balancer contains one important method: getClient. The getClient method is called with a URN such as "urn:MyService:/getWidget". The responsibility of the load balancer is to return a client that can handle the request, if one is available, or to throw a ServiceUnavailableException, if no client is available. 
+There is currently one "true" implementation of a LoadBalancer in com.linkedin.d2.balancer. This implementation is called *SimpleLoadBalancer*. There are other implementations of LoadBalancer that *will wrap* this SimpleLoadBalancer for example: ZKFSLoadBalancer. In any case, the simple load balancer contains one important method: getClient. The getClient method is called with a URN such as "urn:MyService:/getWidget". The responsibility of the load balancer is to return a client that can handle the request, if one is available, or to throw a ServiceUnavailableException, if no client is available. 
 
 When getClient is called on the simple load balancer, it:
 # First tries to extract the service name from the URI that was provided.
@@ -146,7 +154,6 @@ The load balancer strategy that attempts to do degradation is the DegraderLoadBa
 * Each node in a cluster (TrackerClient) has an associated CallTracker and Degrader.
 * The CallTracker tracks things like latency, number of exceptions, number of calls, etc for a given URI endpoint in the cluster. 
 * The Degrader uses the CallTracker to try and figure out whether to drop traffic, how much traffic to drop, the health of the node, etc. This is boiled down to a "drop rate" score between 0 and 1. 
-* DegraderLoadBalancerStrategy takes a maximum cluster latency when it is constructed.
 * If the cluster's average latency per node is less than the max cluster latency, all calls will go through. The probability of selecting a node in the cluster will depend on its computed drop rate (nodes with lower drop rates will be weighted higher), but no messages will be dropped.
 * If the cluster's average latency per node is greater than the max cluster latency, the balancer will begin allowing the nodes to drop traffic (using the degrader's checkDrop method).
 
