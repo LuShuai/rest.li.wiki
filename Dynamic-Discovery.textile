@@ -60,15 +60,25 @@ h3. Terminology
 
 h3. How does load balancer work in a nutshell?
 
-As we said above, all the load balancing happened in the client side. So D2 client keep tracks of the health state of the cluster. There are 2 types of load balancing mode that we will use. 
+As we said above, all the load balancing happened in the client side. D2 client keep tracks of the health of the cluster. 
+
+There are 2 types of mode that we can use to load balance traffic. 
 # Shifting traffic away from one server to the other a.k.a LOAD_BALANCING
 # Dropping request on the floor a.k.a CALL_DROPPING.
+
 We aim to alternate between these 2 modes but it's not always guaranteed. 
 
-So how do we choose between CALL_DROPPING and LOAD_BALANCING? There are multiple factors involved.
-We have 2 different values that we use to determine the state is healthy or not. There's LoadBalancerStrategies properties (LB properties) and Degrader properties.
+So how do we choose between CALL_DROPPING and LOAD_BALANCING? 
 
-LoadBalanc
+We measure 2 different things for health. One is the *cluster* health and the other one is the *client* health. 
+
+For cluster health, we only measure the average cluster latency. If the average cluster latency is higher than LoadBalancer's high water mark, we'll increment the drop rate by 20%. Drop rate means all traffic to this cluster will be dropped 20% of the time. So obviously cluster health is relevant only to CALL_DROPPING mode. If the cluster latency exceeds high water mark consecutively we can reach 100% drop rate in which case we'll drop all traffic to this cluster. We have some measure of "recovery mode" to prevent getting the cluster stuck in perpetual drop everything mode. Once in a while we'll still allow traffic to pass by to calibrate our cluster latency.
+
+On the other hand, client health is tracked per client. We tracked many things per client e.g. error rate, number of calls, latency of calls, etc. We use this measurement to compute the "computed drop rate" of the client. Healthy client is a client whose latency is lower than client's high water mark (NOTE that there's client's high water mark and there's also load balancer's high water mark). For healthy client the computed drop rate should be 0. The computed drop is inversely proportional to the number of virtual points the client gets in a hash ring. 
+
+The points are used to distribute traffic amongst many clients. For example there are 4 clients for service "widget". In perfect condition, each client would have 100 points (this is configurable in service properties). So total points in the hash ring would be 400. If one client's latency becomes higher than water mark, the computed drop rate will change then the number of points of that client maybe reduced to 80. So that client will receive less traffic and the other servers will get the remaining traffic.
+
+We try to alternate between CALL_DROPPING and LOAD_BALANCING mode. The logic for doing this alternation happens in Load Balancer Strategy. 
 
 h3. Implementation of the client load balancer
 
