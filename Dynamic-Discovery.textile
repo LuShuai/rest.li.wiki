@@ -64,20 +64,21 @@ h3. How does load balancer work?
 
 h3. Implementation of the client load balancer
 
-There are components that the client load balancer uses to load balancer:
-# Properties (ServiceProperties, ClusterProperties and URIProperties). For load balancing purpose we only care about ServiceProperties
-# Clients:
-# LoadBalancer: There is currently one *real* implementation of a LoadBalancer in com.linkedin.d2.balancer. This implementation is called *SimpleLoadBalancer*. There are other implementations of LoadBalancer that *will wrap* this SimpleLoadBalancer for example: ZKFSLoadBalancer. In any case, the simple load balancer contains one important method: getClient. The getClient method is called with a URN such as "urn:MyService:/getWidget". The responsibility of the load balancer is to return a client that can handle the request, if one is available, or to throw a ServiceUnavailableException, if no client is available.
+Here are the moving components that you should know about load balancer:
+# Properties (ServiceProperties, ClusterProperties and URIProperties). For load balancing purposes we only care about ServiceProperties. Because that's where all the important parameters, like percent error rate, minimum call count, average latency that we can configure to tell whether a service is in "bad state", are located.
+# Clients: rest.li client wraps a client (which we know is a d2 client). The implementation of that client is called DynamicClient. DynamicClient has a LoadBalancer and a wrapper over many simpler R2 clients to send requests.
+# LoadBalancer: LoadBalancer figures out the following question: "given a resource name, tell me who can serve the resource, then get all the clients that can send bytes to the servers, then choose one according to the load balancer strategy logic". There is currently one *real* implementation of a LoadBalancer in com.linkedin.d2.balancer. This implementation is called *SimpleLoadBalancer*. There are other implementations of LoadBalancer that *will wrap* this SimpleLoadBalancer for example: ZKFSLoadBalancer. In any case, the simple load balancer contains one important method: getClient. The getClient method is called with a URN such as "urn:MyService:/getWidget". The responsibility of the load balancer is to return a client that can handle the request, if one is available, or to throw a ServiceUnavailableException, if no client is available. When getClient is called on the simple load balancer, it:
+## First tries to extract the service name from the URI that was provided.
+## It then makes sure that it's listening to that service in the LoadBalancerState.
+## It then makes sure that it's listening to the service's cluster in the LoadBalancerState
+## If either the service or cluster is unknown, it will throw a ServiceUnavailableException.
+## It will then iterate through the prioritized schemes (prpc, http, etc) for the cluster.
+## For each scheme, it will get all URIs in the service's cluster for that scheme, and ask the service's load balancer strategy to load balance them.
+## If the load balancer strategy returns a client, it will be returned, otherwise the next scheme will be tried.
+## If all schemes are exhausted, and no client was found, a ServiceUnavailableException will be thrown.
+# LoadBalancerStrategies: //TODO
 
-When getClient is called on the simple load balancer, it:
-# First tries to extract the service name from the URI that was provided.
-# It then makes sure that it's listening to that service in the LoadBalancerState.
-# It then makes sure that it's listening to the service's cluster in the LoadBalancerState
-# If either the service or cluster is unknown, it will throw a ServiceUnavailableException.
-# It will then iterate through the prioritized schemes (prpc, http, etc) for the cluster.
-# For each scheme, it will get all URIs in the service's cluster for that scheme, and ask the service's load balancer strategy to load balance them.
-# If the load balancer strategy returns a client, it will be returned, otherwise the next scheme will be tried.
-# If all schemes are exhausted, and no client was found, a ServiceUnavailableException will be thrown.
+Now we should elaborate more of each component:
 
 h3. Properties
 
@@ -124,6 +125,9 @@ The LazyClient is just a wrapper that does not actually create an r2 client unti
 h4. Client Wrapper Diagram
 
 <center><img src=https://github.com/linkedin/rest.li/wiki/TransportClient.png></center>
+
+h3. LoadBalancer
+//TODO
 
 h3. Strategies
 
