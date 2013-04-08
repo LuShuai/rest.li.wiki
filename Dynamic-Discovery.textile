@@ -1,9 +1,6 @@
-Dynamic Discovery (D2) allows clients to register to receive property updates in a generic manner. The client registers a key (string), and will receive property updates associated with that key. These property updates can come from a file, ZooKeeper, Glu, etc. Currently, d2 contains the following implementations of Dynamic Discovery:
-* ZooKeeper
-* File System
-* In-Memory
-* Toggling
+Dynamic Discovery (D2) is a publish-subscribe mechanism that rest.li use to make rest.li clients "knows" what servers can serve a particular resource. 
 
+D2 uses Zookeeper for this purpose, but D2 also have backup store (FileSystem and In-Memory) in case zookeeper is unavailable. 
 <center><img src=https://github.com/linkedin/rest.li/wiki/Dynamic%20Discovery.png></center>
 
 h3. Properties
@@ -13,6 +10,8 @@ Dynamic Discovery is fairly flexible in how it allows data to be discovered. Ess
 h3. Stores
 
 In D2, a store is a way to get/put/delete properties.
+
+h3. Store type:
 
 h4. ZooKeeper
 
@@ -44,9 +43,11 @@ h4. Messenger Chain
 
 Dynamic Discovery also contains a messenger chain implementation. The chain allows multiple stores to be connected to a single registry. Whenever the registry sends an update for a property, the stores will receive the update (onAdd, onRemove, etc) in the order that they were registered. This is useful for chaining a ZooKeeper registry to a File Store, and then chaining the File Store to the Load Balancer State (see below).
 
-h2. II. Software Load Balancing
+h2. Software Load Balancing
 
-The software load balancer takes a cluster of machines for a specific service, and figures out which machine to send a message to. This is useful for RPC calls and also HTTP calls. Broadly speaking there are Client and Server in Load Balancer. The diagram below tells the architecture of D2 load balancer.
+Using the system described above D2 can keep a mapping of servers for a particular resources. So rest.li uses D2 to discover servers for its client. This makes D2 the ideal place to put load balancing logic. In reality when a rest.li client sends a request to a particular resource, it uses d2Client to figure out which machine to send the request to. 
+
+The software load balancer takes a cluster of machines for a specific service, and figures out which machine to send a message to. This is useful for RPC calls and also HTTP calls. Broadly speaking we can split D2 into 2 pars: The d2 client side and the d2 server side. Server announces itself to zookeeper so all the listeners to a particular service knows who can serve a request. Client listens to zookeeper and load balance requests to server. So *ALL* load balancing logic happens on the client side. The diagram below tells the architecture of D2.
 
 <center><img src=https://github.com/linkedin/rest.li/wiki/LoadBalancer.png></center>
 
@@ -57,16 +58,16 @@ h3. Terminology
 *Service*: Name for a particular resource. For example a service may have multiple resources. Each of these resources are called "service"
 *URI*: the resource identifier. Example:&nbsp;"http://hostname:port/bla/bla/bla/my-service/widget/1":http://ela4-app1302.linkedin.corp:5509/bla/bla/bla/my-service/widget/1
 
+h3. How does load balancer work?
 
+//TODO
 
+h3. Implementation of the client load balancer
 
-
-
-
-
-h3. Balancer Client Side
-
-There is currently one *real* implementation of a LoadBalancer in com.linkedin.d2.balancer. This implementation is called *SimpleLoadBalancer*. There are other implementations of LoadBalancer that *will wrap* this SimpleLoadBalancer for example: ZKFSLoadBalancer. In any case, the simple load balancer contains one important method: getClient. The getClient method is called with a URN such as "urn:MyService:/getWidget". The responsibility of the load balancer is to return a client that can handle the request, if one is available, or to throw a ServiceUnavailableException, if no client is available.
+There are components that the client load balancer uses to load balancer:
+# Properties (ServiceProperties, ClusterProperties and URIProperties). For load balancing purpose we only care about ServiceProperties
+# Clients:
+# LoadBalancer: There is currently one *real* implementation of a LoadBalancer in com.linkedin.d2.balancer. This implementation is called *SimpleLoadBalancer*. There are other implementations of LoadBalancer that *will wrap* this SimpleLoadBalancer for example: ZKFSLoadBalancer. In any case, the simple load balancer contains one important method: getClient. The getClient method is called with a URN such as "urn:MyService:/getWidget". The responsibility of the load balancer is to return a client that can handle the request, if one is available, or to throw a ServiceUnavailableException, if no client is available.
 
 When getClient is called on the simple load balancer, it:
 # First tries to extract the service name from the URI that was provided.
@@ -78,65 +79,38 @@ When getClient is called on the simple load balancer, it:
 # If the load balancer strategy returns a client, it will be returned, otherwise the next scheme will be tried.
 # If all schemes are exhausted, and no client was found, a ServiceUnavailableException will be thrown.
 
-h3. Load Balancer Flow
-
-<center><img src=https://github.com/linkedin/rest.li/wiki/Load%20Balancer%20Flow.png></center>
-
-Here is an example of the code flow when a request comes in. For the sake of this example, we'll a fictional widget service. Let's also say that in order to get the data for a widget resource, we need to contact 3 different services: WidgetX, WidgetY, and WidgetZ backend.
-
-On the server side:
-# When a machine joins a *cluster*, let's say we add a new machine to Widget Server Cluster. Let's say that is machine number #24. Then discovery server code in machine #24 will "announce" to D2 zookeeper that there is another machine joining the widget server cluster.
-# It will tell zookeeper about the machine #24 *URI*.
-# All the "listeners" for "widget server" *service* will be notified (these are all the clients for example widget front-end) and since the load balancer client side has the load balancing strategy, the client will determine which machine gets the new request.
-
-On the client side:
-# A request comes to @http://example.com/widget/1@
-# The HTTP load balancer knows that /widget/ is redirected to widget service (this is not the D2 load balancer)
-# One of the machines in widget front-end gets the request and processes it.
-# Since there's D2 client code in every war and the D2 client code is connected to D2 zookeeper, the client code knows how to load balance the request and choose the machine for each service needed to construct the returned data.
-# In this case we assume that widget front-end needs a resource from WidgetX, WidgetY and WidgetZ backend. So the D2 client code in widget front-end is listening to these 3 services in zookeeper.
-# In the example, the D2 client code in widget front-end chooses machine #14 for WidgetX backend, machine #5 for WidgetY and machine #33 for WidgetZ backend.
-# Then the requests get dispersed to each corresponding machine.
-
 h3. Properties
 
-The load balancer knows about three properties:
+D2 uses a hierarchy of properties to model the system:
 # ServiceProperties
 # ClusterProperties
 # UriProperties
 
 h4. ServiceProperties
 
-ServiceProperties defines a service's name, cluster, path, and load balancer strategy. The load balancer strategy will use the cluster name to get potential nodes for a service. It will then use the load balancer strategy to get a client for a node in the service's cluster. Finally, it will append the service's path to the end of the cluster node's URI.
+Like its name, ServiceProperties defines anything related to a service. The most important one is the load balancer strategy properties. For example: we can set the highWaterMark and lowWaterMark for this service. If the average latency of all the servers that serves this resource is higher than highWaterMark we'll start dropping calls because we know the servers are in a "degraded" state. 
+(After 1.8.13 we are moving more properties like connection properties from ClusterProperties to ServiceProperties).
 
 h4. ClusterProperties
 
 ClusterProperties define's a cluster's name, partioning, preferred schemes, banned nodes, and connection properties.
 * The schemes are defined in their priority. That is, if a cluster supports both HTTP and Spring RPC, for instance, the order of the schemes defines in which order the load balancer will try to find a client.
 * The banned nodes are a list of nodes (URIs) that belong to the cluster, but should not be called.
-* The connection properties map is a map of string key/value pairs that will be passed to the connection factory when instantiating new connections to a given node in the cluster.
-(Note that we are migrating preferred schemes, banned nodes and connection properties to ServiceProperties. This allows users to have a more fine-grained configuration. We estimate the code change will be released in version 1.8.11 and above)
+* The connection properties describe things like what is the maximum size of a response. What is the time out value of an http connection. etc. 
+(Note that we are migrating connection properties to ServiceProperties. This allows users to have a more fine-grained configuration. We estimate the code change will be released in version 1.8.13 and above)
 
 h4. UriProperties
 
 UriProperties define a cluster name and asset of URIs associated with the cluster. Each URI is also given a weight, which will be passed to the load balancer strategy.
 
-h3. State
+h3. D2 Client: what are D2 Client anyway?
 
-The Load Balancer maintains its state through a LoadBalancerState class. Currently there is only one implementation of this interface: SimpleLoadBalancerState.
-
-h4. SimpleLoadBalancerState
-
-The SimpleLoadBalancerState listens to a registry for updates for ClusterProperties, UriProperties, and ServiceProperties. It maintains an in-memory map that associates each property to its cluster or service. It also exposes @get()@ methods so that the load balancer can retrieve the properties from the state.
-
-h3. Clients
-
-The Load Balancer wraps r2 clients with three classes: TrackerClient, RewriteClient, and LazyClient. The underlying R2 clients are: HttpNettyClient, FilterChainClient and FactoryClient.
+D2 Client is a wrapper over other more simpler clients. The real implementation of D2 Client is DynamicClient.java. But underneath we use R2 client to shovel bits from client to server. So The Load Balancer wraps r2 clients with three classes: TrackerClient, RewriteClient, and LazyClient. The underlying R2 clients are: HttpNettyClient, FilterChainClient and FactoryClient.
 
 
 h4. TrackerClient
 
-The TrackerClient attaches a CallTracker and Degrader to a URI. When a call is made to this client, it will use call tracker to track it, and then forward all calls to the r2 client.
+The TrackerClient attaches a CallTracker and Degrader to a URI. When a call is made to this client, it will use call tracker to track it, and then forward all calls to the r2 client. CallTracker keeps track of call statistics like call count, error count, latency, etc.
 
 
 h4. RewriteClient
@@ -175,6 +149,26 @@ h4. Partitioning
 D2 currently support range-based and hash-based partitioning.
 
 TODO: add "Partitioning Support for Dynamic Discovery"
+
+h3. Load Balancer Flow
+
+<center><img src=https://github.com/linkedin/rest.li/wiki/Load%20Balancer%20Flow.png></center>
+
+Here is an example of the code flow when a request comes in. For the sake of this example, we'll a fictional widget service. Let's also say that in order to get the data for a widget resource, we need to contact 3 different services: WidgetX, WidgetY, and WidgetZ backend.
+
+On the server side:
+# When a machine joins a *cluster*, let's say we add a new machine to Widget Server Cluster. Let's say that is machine number #24. Then discovery server code in machine #24 will "announce" to D2 zookeeper that there is another machine joining the widget server cluster.
+# It will tell zookeeper about the machine #24 *URI*.
+# All the "listeners" for "widget server" *service* will be notified (these are all the clients for example widget front-end) and since the load balancer client side has the load balancing strategy, the client will determine which machine gets the new request.
+
+On the client side:
+# A request comes to @http://example.com/widget/1@
+# The HTTP load balancer knows that /widget/ is redirected to widget service (this is not the D2 load balancer)
+# One of the machines in widget front-end gets the request and processes it.
+# Since there's D2 client code in every war and the D2 client code is connected to D2 zookeeper, the client code knows how to load balance the request and choose the machine for each service needed to construct the returned data.
+# In this case we assume that widget front-end needs a resource from WidgetX, WidgetY and WidgetZ backend. So the D2 client code in widget front-end is listening to these 3 services in zookeeper.
+# In the example, the D2 client code in widget front-end chooses machine #14 for WidgetX backend, machine #5 for WidgetY and machine #33 for WidgetZ backend.
+# Then the requests get dispersed to each corresponding machine.
 
 h2. Operations
 
