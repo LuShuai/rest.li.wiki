@@ -666,6 +666,70 @@ curl -X POST localhost:/fortunes/1 -d '{"patch": {"$set": {"fortune": "you will 
 
 @RestMethod.PartialUpdate@ may be used to indicate a batch get method instead of overriding the partialUpdate method of a base class.
 
+It is possible to inspect the partial update and selectively write only the changed fields to a store.
+
+For example, to update only the street field of this address entity:
+
+<pre><code>
+{
+  "address": {
+        "street": "10th",
+        "city": "Sunnyvale"
+    }
+}
+</code></pre>
+
+The partial update to change just the street field is:
+
+<pre><code>
+{
+  "patch": {
+    "address": {
+      "$set": {
+        "street": "9th"
+      }
+    }
+  }
+}
+</code></pre>
+
+For the service code to selectively update just the street field (e.g. UPDATE addresses SET street=:street WHERE key=:key).  The partial update can be inspected and the selective update if only the street field is changed:
+
+<pre><code>
+@Override
+public UpdateResponse update(String key, PatchRequest<YourResource> patchRequest)
+{
+  try
+  {
+    DataMap patch = patchRequest.getPatchDocument();
+    boolean selectivePartialUpdateApplied = false;
+    if(patch.containsKey("address") && patch.size() == 1)
+    {
+      DataMap address = patch.getDataMap("address");
+      if(address.containsKey("$set") && address.size() == 1)
+      {
+        DataMap set = address.getDataMap("$set");
+        if(address.containsKey("street") && address.size() == 1)
+        {
+          String street = address.getString("street");
+          selectivePartialUpdateApplied = true;
+          // update only the street, since its the only thing this patch requests to change
+        }
+      }
+    }
+    if(selectivePartialUpdateApplied == false)
+    {
+      // no selective update available, update the whole record with PatchApplier and return the result
+    }
+  }
+  catch (DataProcessingException e)
+  {
+    return new UpdateResponse(HttpStatus.S_400_BAD_REQUEST);
+  }
+  return new UpdateResponse(HttpStatus.S_204_NO_CONTENT);
+}
+</code></pre>
+
 <a id="BATCH_PARTIAL_UPDATE"></a>
 
 h5. BATCH_PARTIAL_UPDATE
