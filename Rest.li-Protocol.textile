@@ -241,6 +241,7 @@ Content-Type: application/json
         "city": "Sunnyvale"
       }
     }
+  }
 }
 </code></pre>
 
