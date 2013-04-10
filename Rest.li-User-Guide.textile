@@ -666,6 +666,8 @@ curl -X POST localhost:/fortunes/1 -d '{"patch": {"$set": {"fortune": "you will 
 
 @RestMethod.PartialUpdate@ may be used to indicate a batch get method instead of overriding the partialUpdate method of a base class.
 
+h5. Inspecting partial updates to selectively update fields in a backing store
+
 It is possible to inspect the partial update and selectively write only the changed fields to a store.
 
 For example, to update only the street field of this address entity:
