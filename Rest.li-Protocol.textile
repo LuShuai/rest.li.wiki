@@ -216,12 +216,31 @@ Content-Type: application/json
 X-RestLi-Method: BATCH_UPDATE
 
 {
-  "entities": {
-    "1": {"widgetName":"Trebuchet"},
-    "2": {"widgetName":"Gear"}
-   }
+  "elements": [
+    {"widgetName":"Trebuchet"},
+    {"widgetName":"Gear"}
+   ]
 }
 </code></pre>
+
+Response:
+
+<pre><code>
+{
+  "elements": [
+    {
+      "status": 201,
+      "id": "100"
+    },
+    {
+      "status": 201,
+      "id": "101"
+    }
+  ]
+}
+</code></pre>
+
+Responses are associated to the request by array index.  E.g. "Trebuchet" was assigned id 100 and Gear was assigned id 101.
 
 h3. Partial Update
 
