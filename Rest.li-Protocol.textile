@@ -84,6 +84,7 @@ PUT /resourceName?ids=urlencoded(key1=urlencoded(value)&key2=urlencoded(value)&.
     ...
   }
 }
+</code></pre>
 
 Note that in the URL the ids are url encoded AND any strings values for the assocKey parts are double url encoded.
 
