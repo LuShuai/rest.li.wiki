@@ -46,20 +46,62 @@ finder : simple string
 params : associative array
 </code></pre>
 
-h4. assockey syntax
+h4. Association Keys
 
-h5. URI template
+Association keys are composed of one or more named keys.  The key is expressed in both the URL and in batch request and response bodies with the form:
+
 <pre><code>
 {firstkey}{&keys*}
 </code></pre>
 
-h5. URI examples
+For example, a two part key identifying an edge in a following graph might be:
 <pre><code>
 Complete key:
 followerID=1&followeeID=3
+</code></pre>
 
-Partial key:
+in finders, only some keys from the full association key might be required, e.g.:
+
+<pre><code>
 followerID=1
+</code></pre>
+
+All string values for association keys are url encoded.  E.g.  for code="1=2b" and widget="xyz widget", the association key woud be:
+
+<pre><code>
+code=1%32b&widget=xyz%20widget
+</code></pre>
+
+When association keys are used in a batch operation, the form is:
+
+<pre><code>
+ids=urlencoded(associationKey1)&ids=urlencoded(associationKey2)...
+</code></pre>
+
+For example,  for a batch update for the association keys: (code="1=2b", name="xyz widget") and (code="567", name="rachet")
+
+The request would be of the form:
+
+<pre><code>
+PUT /resourceName?ids=urlencoded(key1=urlencoded(value)&key2...)&ids=...
+
+{
+  "entities": {
+    "key=urlencoded(value)&key2...": { ... },
+    ...
+  }
+}
+
+<pre><code>
+PUT /widgets?ids=code%3D1%2532b%26widget%3Dxyz%2520widget&ids=code%3D567%26widget%3Drachet
+
+{
+  "entities": {
+     "code=1%32b&widget=xyz%20widget": {...},
+     "code=567&widget=rachet": {...}
+  }
+}
+
 </code></pre>
 
 h4. Association URIs
