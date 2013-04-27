@@ -12,7 +12,7 @@ No, Really.  What is Rest.li?
 
 Oh, you want to see some code, don't you?
 
-Basically, Rest.li is a framework where you define schema's for your data:
+Basically, Rest.li is a framework where you define schemas for your data:
 
     {
       "name" : "Greeting", "namespace" : "com.example.greetings", "type" : "record",
