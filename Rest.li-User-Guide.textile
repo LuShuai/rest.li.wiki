@@ -406,7 +406,18 @@ When a GET is requested on a collection or association resource with no key prov
 <pre><code>public List<V> getAll(@Context PagingContext pagingContext);
 </code></pre>
 
-@RestMethod.GetAll@ may be used to indicate a get all method instead of overriding the getAll method of a base class.
+@@RestMethod.GetAll@ may be used to indicate a get all method instead of overriding the getAll method of a base class.
+
+To directly control the total and metadata returned by a get all method, do not override getAll, instead create a new method with the @@RestMethod.GetAll@ annotation and return a @CollectionResult@ rather than a list, e.g.:
+
+<pre><code>@RestMethod.GetAll
+public CollectionResult<Widgets, WidgetsMetadata> getAllWidgets(@Context PagingContext pagingContext)
+{
+  // ...
+  return new CollectionResult<Widgets, WidgetsMetadata>(pageOfWidgets, total, metadata);
+}
+</code></pre>
+
 
 <a id="FINDER"></a>
 
