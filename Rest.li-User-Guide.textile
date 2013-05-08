@@ -418,6 +418,7 @@ public CollectionResult<Widgets, WidgetsMetadata> getAllWidgets(@Context PagingC
 }
 </code></pre>
 
+When returning a CollectionResult from GetAll the behavior is identical to a finder,  see below finder documentation for additional details on use of CollectionResult.
 
 <a id="FINDER"></a>
 
