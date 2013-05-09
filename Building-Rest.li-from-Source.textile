@@ -26,4 +26,4 @@ To do a clean build type:
 
 To install the gradle jars in your own local repository, do:
 
-<pre><code>gradle install???</code></pre>
+<pre><code>gradle install</code></pre>
