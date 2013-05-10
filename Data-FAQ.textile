@@ -31,3 +31,15 @@ java -Dgenerator.resolver.path=src/main/pegasus com.linkedin.data.avro.generator
 </code></pre>
 
 Classpath must be setup to include data-avro.jar and its dependencies.
+
+h3. How do I use a data type embedded inside a pdsc file?
+
+You may experience errors like the following
+
+<pre><code>Type cannot be resolved: 1,1: "a.b.D" cannot be resolved.</code></pre>
+
+when <code>a.b.D</code>'s definition is embedded in another type, for example, <code>a.b.C</code>.
+
+Embedded data types do not have their own pdsc file. As a result, such data type can only be referenced within the containing pdsc file. It can not be referenced externally. To change this behavior, pull out the definition of the internal type to a separate pdsc file.
+
+Internally, this behavior is due to reason that the schema parser references the data types by filenames. pdsc file for <code>a.b.C</code> should be expected at <code>pegasus/a/b/C.pdsc</code>. Since Rest.li does not prefix the containing data type's name to the embedded type's name, when code>a.b.D</code> is embedded in <code>C.pdsc</code>, the schema parser will not be able to find <code>pegasus/a/b/D.pdsc</code>.
