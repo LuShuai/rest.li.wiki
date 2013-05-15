@@ -479,7 +479,7 @@ Valid types for query parameters are:
 * @Enum@
 * Custom types (see the bottom of this section)
 * Record template types (any subclass of @RecordTemplate@ generated from a @.pdsc@ schema)
-* Arrays of one of the types above
+* Arrays of one of the types above, e.g. @String[]@, @long[]@, ...
 
 <pre><code>
 @Finder("simpleFinder")
