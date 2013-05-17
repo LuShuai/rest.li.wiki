@@ -137,6 +137,7 @@ h4. Client Wrapper Diagram
 <center><img src=https://github.com/linkedin/rest.li/wiki/TransportClient.png></center>
 
 h3. LoadBalancer
+
 There is currently one "true" implementation of a LoadBalancer in com.linkedin.d2.balancer. This implementation is called *SimpleLoadBalancer*. There are other implementations of LoadBalancer that *will wrap* this SimpleLoadBalancer for example: ZKFSLoadBalancer. In any case, the simple load balancer contains one important method: getClient. The getClient method is called with a URN such as "urn:MyService:/getWidget". The responsibility of the load balancer is to return a client that can handle the request, if one is available, or to throw a ServiceUnavailableException, if no client is available. 
 
 When getClient is called on the simple load balancer, it:
