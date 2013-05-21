@@ -354,7 +354,6 @@ With these files in place, your server directory structure should look like this
 ****** *com/*
 ******* *example/*
 ******** *fortune/*
-********* RestLiFortunesServer.java
 ********* *impl/*
 ********** FortunesResource.java
 
@@ -462,7 +461,6 @@ Just to verify that everything is in place, here how your project's @api/@ and @
 ****** *com/*
 ******* *example/*
 ******** *fortune/*
-********* RestLiFortunesServer.java
 ********* *impl/*
 ********** FortunesResource.java
 **** *mainGeneratedRest/*
@@ -560,7 +558,7 @@ public class RestLiFortunesClient
 {
   /**
    * This stand-alone app demos the client-side Rest.li API.
-   * To see the demo, run RestLiFortunesServer, then start the client
+   * To see the demo, run the server, then start the client
    */
   public static void main(String[] args) throws Exception
   {
