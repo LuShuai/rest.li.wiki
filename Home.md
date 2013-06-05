@@ -81,7 +81,7 @@ Documentation
             * [Delete](wiki/Rest.li-User-Guide#wiki-DELETE)
         * [Finders](wiki/Rest.li-User-Guide#wiki-FINDER)
         * [Actions](wiki/Rest.li-User-Guide#wiki-ACTION)
-    * [Client](wiki/Rest.li-User-Guide#wiki-Client)
+    * [Client](wiki/Rest.li-User-Guide#chapter-3-restli-client-framework)
     * [Projections](wiki/Projections)
     * [Projections in Java](wiki/How-to-use-projections-in-Java)
     * [Validation](blob/master/data/src/main/java/com/linkedin/data/schema/validator/DataSchemaAnnotationValidator.java)
