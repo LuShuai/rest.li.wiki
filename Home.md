@@ -63,10 +63,14 @@ Documentation
 -------------
 
 * [Rest.li](wiki/Rest.li-User-Guide)
+    * Getting Started
+        * [Quickstart: A Tutorial Introduction to Rest.li](wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li)
     * [Architecture Intro](wiki/Rest.li-User-Guide#wiki-ArchitectureOverview)
         * [Server-side Data Flow](wiki/Rest.li-User-Guide#wiki-ServerDataFlow)
         * [Client-side Data Flow](wiki/Rest.li-User-Guide#wiki-ClientDataFlow)
         * [Development Flow](wiki/Rest.li-User-Guide#wiki-DevelopmentFlow)
+        * [interface definition format (.restspec.json)](wiki/Rest.li-.restspec.json-Format)
+        * [Wire protocol](wiki/Rest.li-Protocol)
     * [Server](wiki/Rest.li-User-Guide#wiki-Server)
         * [Resources](wiki/Rest.li-User-Guide#wiki-WritingResources)
         * [Resource Types](wiki/Rest.li-User-Guide#wiki-ResourceTypes)
@@ -88,6 +92,8 @@ Documentation
 * [Data Schema and Templates](wiki/DATA-Data-Schema-and-Templates)
 * [Dynamic Discovery](wiki/Dynamic-Discovery) (D2)
 * [Request/Response](wiki/Request-Response-Framework) (R2)
+* Best Practices
+    * [Modeling resources](wiki/Modeling-Resources-with-Rest.li)
 * FAQs
     * [Data FAQ](wiki/Data-FAQ)
 * [Checking Out/Building] (wiki/Building-with-Rest.li)
