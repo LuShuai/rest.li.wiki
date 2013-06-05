@@ -1482,7 +1482,7 @@ The IDL generator is available as part of the restli-tools JAR, as the @com.link
 
 h3. RestClient
 
-@RestClient@ encapsulates the communication with the remote resource. @RestClient@ accepts a @Request@ object as input, and provides a @Response@ object and output.  Since the @RestClient@ interface is fundamentally asynchronous, the @Response@ must be obtained through either a future or a callback (both options are supported).
+@RestClient@ encapsulates the communication with the remote resource. @RestClient@ accepts a @Request@ object as input, and provides a @Response@ object and output.  The @Request@ objects should usually be build using the "generated type-safe client builders"./Rest.li-User-Guide#type-safe-builders".  Since the @RestClient@ interface is fundamentally asynchronous, the @Response@ must be obtained through either a future or a callback (both options are supported).
 
 @RestClient@ is a simple wrapper around an R2 transport client.  For standalone / test use cases, the transport client can be obtained directly from R2, e.g., via the @HttpClientFactory@.  However, in most LinkedIn use cases, application code should use a client adapter that is D2 aware.  The most common mechanism to obtain a D2-aware client is to create a bean that implements the @ClientAware@ interface, which triggers automatic injection of the appropriate @Client@ instance.
 
