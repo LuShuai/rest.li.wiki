@@ -71,7 +71,7 @@ Documentation
         * [Development Flow](wiki/Rest.li-User-Guide#wiki-DevelopmentFlow)
         * [interface definition format (.restspec.json)](wiki/Rest.li-.restspec.json-Format)
         * [Wire protocol](wiki/Rest.li-Protocol)
-    * [Server](wiki/Rest.li-User-Guide#wiki-Server)
+    * [Server Framework](wiki/Rest.li-User-Guide#wiki-Server)
         * [Resources](wiki/Rest.li-User-Guide#wiki-WritingResources)
         * [Resource Types](wiki/Rest.li-User-Guide#wiki-ResourceTypes)
         * Base Operations
@@ -81,7 +81,7 @@ Documentation
             * [Delete](wiki/Rest.li-User-Guide#wiki-DELETE)
         * [Finders](wiki/Rest.li-User-Guide#wiki-FINDER)
         * [Actions](wiki/Rest.li-User-Guide#wiki-ACTION)
-    * [Client](wiki/Rest.li-User-Guide#chapter-3-restli-client-framework)
+    * [Client Framework](wiki/Rest.li-User-Guide#chapter-3-restli-client-framework)
     * [Projections](wiki/Projections)
     * [Projections in Java](wiki/How-to-use-projections-in-Java)
     * [Validation](blob/master/data/src/main/java/com/linkedin/data/schema/validator/DataSchemaAnnotationValidator.java)
