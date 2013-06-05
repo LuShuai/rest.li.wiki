@@ -69,8 +69,6 @@ Documentation
         * [Server-side Data Flow](wiki/Rest.li-User-Guide#wiki-ServerDataFlow)
         * [Client-side Data Flow](wiki/Rest.li-User-Guide#wiki-ClientDataFlow)
         * [Development Flow](wiki/Rest.li-User-Guide#wiki-DevelopmentFlow)
-        * [interface definition format (.restspec.json)](wiki/Rest.li-.restspec.json-Format)
-        * [Wire protocol](wiki/Rest.li-Protocol)
     * [Server Framework](wiki/Rest.li-User-Guide#wiki-Server)
         * [Resources](wiki/Rest.li-User-Guide#wiki-WritingResources)
         * [Resource Types](wiki/Rest.li-User-Guide#wiki-ResourceTypes)
@@ -88,6 +86,9 @@ Documentation
     * [Projections](wiki/Projections)
     * [Projections in Java](wiki/How-to-use-projections-in-Java)
     * [Validation](blob/master/data/src/main/java/com/linkedin/data/schema/validator/DataSchemaAnnotationValidator.java)
+    * Specifications
+        * [Wire protocol](wiki/Rest.li-Protocol)
+        * [.restspec.json format (aka "idl")](wiki/Rest.li-.restspec.json-Format)
     * Tools
         * [IDL generation](wiki/Rest.li-User-Guide#wiki-IDLGeneratorTool)
         * [Client binding generation](wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool)
