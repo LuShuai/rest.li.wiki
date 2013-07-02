@@ -10,7 +10,7 @@ Rest.li allows you to build and access RESTful servers and clients, without worr
 
 The Rest.li server framework consists of libraries that provide annotations and helper classes for describing your resources, as well as an inversion-of-control dispatcher that handles incoming requests and automatically invokes the appropriate methods in your resources. 
 
-The following diagram provides a high-level view of the interaction and data flow between a Rest.li client and server. Blue arrows indicate the flow of requests out of the client and into the server, red arrows represent the server's response. Blue boxes represent classes/objects that you implement as a developer, while green boxes are classes/objects that Rest.li generates or otherwise provides for you.
+The following diagram provides a high-level view of the interaction and data flow between a Rest.li client and server. The yellow arrows indicate the flow of requests out of the client and into the server, while dark blue arrows represent the server's response. You as a developer implement the Resource classes in the server. Rest.li provides the the platform code and infrastructure for dispatching and handling requests, and also generates the Record Templates and RequestBuilder classes
 
 
 <center><b>Data and Control Flow Between a Rest.li Server and Client</b><br><img src=https://github.com/linkedin/rest.li/wiki/RestLiClientServerFlow.png></center>
