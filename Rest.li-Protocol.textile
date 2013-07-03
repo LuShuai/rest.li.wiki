@@ -579,4 +579,17 @@ $params.x=a1
 
 h3. Complex types as query parameter values
 
-??
+Complex types work the same for query params as they do for keys.  See the above section for details.  E.g. for a complex type:
+
+<pre><code>
+{
+  "a": 1,
+  "b": 2
+}
+</code></pre>
+
+A query param named "param1" of this type would be:
+
+<pre><code>
+...?param1.a=1&param2.b=2
+</code></pre>
