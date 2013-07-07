@@ -650,7 +650,7 @@ Resources may choose whether to allow an UPDATE of an entity that does not alrea
 
 Resources providing the UPDATE resource method must override one of the following method signatures:
 
-for collection and associations:
+for collection and association resources:
 <pre><code>public UpdateResponse update(K key, V entity);
 </code></pre>
 
@@ -814,7 +814,7 @@ DELETE methods are intended to model deleting (removing) an entity with a given 
 
 Resources providing the DELETE resource method must override one of the following method signatures:
 
-for collection and associations: 
+for collection and association resources: 
 <pre><code>public UpdateResponse delete(K key);
 </code></pre>
 
