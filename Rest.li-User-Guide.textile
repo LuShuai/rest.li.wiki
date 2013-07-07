@@ -965,7 +965,7 @@ Resource Templates provide a convenient way to implement the recommended signatu
 However, it is sometimes necessary to add custom parameters to CRUD operations.  In these cases, the fixed signatures of resource templates are too constraining.  The solution is to create a free-form resource by implementing the corresponding marker interface for your resource and annotating CRUD methods with @@RestMethod.*@ annotations.The @KeyValueResource@ interface is the marker interface for collection and association resources where the @SingleObjectResource@ interface is the marker interface for simple resources.
 
 <pre><code>
-public class FreeFormResource implements KeyValueResource<K, V>
+public class FreeFormCollectionResource implements KeyValueResource<K, V>
 {
   @RestMethod.Create
   public CreateResponse myCreate(V entity);
@@ -1002,6 +1002,20 @@ public class FreeFormResource implements KeyValueResource<K, V>
 }
 </code></pre>
 
+<pre><code>
+public class FreeFormSimpleResource implements SingleObjectResource<K, V>
+{
+  @RestMethod.Get
+  public V myGet();
+
+  @RestMethod.Update
+  public UpdateResponse myUpdate(V entity);
+
+  @RestMethod.Delete
+  public UpdateResponse myDelete();
+}
+</code></pre>
+
 The advantage of explicitly annotating each resource method is that you can add custom query parameters (see description of @@QueryParam@ for FINDER resource method) and take advantage of wrapper return types. Custom query parameters must be defined *after* the fixed parameters shown above.
 
 <pre><code>
@@ -1018,7 +1032,7 @@ h4. Things to Remember about Free-form Resources
 
 * Free-form resources allow you to add query parameters to CRUD methods
 * Resource Templates should be used when possible
-* Free-form resources must implement the @KeyValueResource@ marker interface
+* Free-form resources must implement one of the @KeyValueResource@ and @SingleObjectResource@ marker interfaces
 * Methods in free-form resources must be annotated with appropriate @@RestMethod.*@ annotations.
 * Methods in free-form resources must use the same return type and initial signature as the corresponding Resource Template method
 * Methods in free-form resources may add additional parameters *after* the fixed parameters
