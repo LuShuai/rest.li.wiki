@@ -1502,17 +1502,18 @@ The following table summarizes the methods supported by each RequestBuilder type
 |_. Request Builder |_. header |_. id |_. ids |_. name |_. param |_. reqParam |_. assocKey |_. pathKey |_. paginate |_. fields |_. input |_. inputs |
 | Action | -  | -  | | -  | -  | | | -  | | | | |
 | Find | -  | | | -  | -  | -  | -  | -  | -  | -  | | |
-| Get | -  | -  | | | -  | -  | | -  | | -  | | |
+| Get | -  | -^1^  | | | -  | -  | | -  | | -  | | |
 | Create | -  | | | | -  | -  | | -  | | | -  | |
-| Delete | -  | -  | | | -  | -  | | -  | | | | |
+| Delete | -  | -^1^  | | | -  | -  | | -  | | | | |
 | PartialUpdate | -  | -  | | | -  | -  | | -  | | | -  | |
-| Update | -  | -  | | | -  | -  | | -  | | | -  | |
+| Update | -  | -^1^  | | | -  | -  | | -  | | | -  | |
 | BatchGet | -  | | -  | | -  | -  | | -  | | -  | | |
 | BatchCreate | -  | | | | -  | -  | | -  | | | | -  |
 | BatchDelete | -  | | -  | | -  | -  | | -  | | | | |
 | BatchPartialUpdate | -  | | | | -  | -  | | -  | | | | -  |
 | BatchUpdate | -  | | | | -  | -  | | -  | | | | -  |
-
+^1^:It is not supported, if the method is defined on a simple resource.
+ 
 Please refer to the JavaDocs for specific details of RequestBuilder and Request interfaces.
 
 <a id="RestspecIDL"></a>
