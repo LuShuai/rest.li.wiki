@@ -275,6 +275,15 @@ The implementation of complex key collection is identical to the regular @RestLi
 
 For details on how a complex key is represented in a request URL see "Rest.li Protocol: Complex Types":/linkedin/rest.li/wiki/Rest.li-Protocol#complex-types
 
+h5. @RestLiSimple
+
+The @@RestLiSimple@ annotation is applied to classes to mark them as providing a Rest.li simple resource.  Simple resources model an entity which is a singleton in a particular scope. See the description of the "Simple Resource Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li#wiki-Collection for more details.
+
+The supported annotation parameters are:
+* @name@ - required, defines the name of the resource.
+* @namespace@ - optional, defines the namespace for the resource.  Default is empty (root namespace).  The namespace of the resource appears in the IDL, and is used as the package name for the generated client builders.
+* @parent@ - optional, defines the parent resource for this resource.  Default is root.
+
 h5. @RestLiAssociation
 
 The @@RestLiAssociation@ annotation is applied to classes to mark them as providing a Rest.li association resource.  Association resources model a collection of relationships between entities.  Each relationship is referenced by the keys of the entities it relates, and may define attributes on the relation itself.  See the description of the "Association Resource Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li#wiki-Association for more details.
