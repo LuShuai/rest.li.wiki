@@ -157,7 +157,7 @@ action : simple string
 h4. Action URIs
 
 |_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
-| Collection, Association, ActionSet | {resource}?action={action} | /accounts?action=register | POST | invokes the specified action |
+| Collection, Simple, Association, ActionSet | {resource}?action={action} | /accounts?action=register | POST | invokes the specified action |
 
 h3. URI modifiers
 
