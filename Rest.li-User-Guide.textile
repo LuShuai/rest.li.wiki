@@ -277,7 +277,7 @@ For details on how a complex key is represented in a request URL see "Rest.li Pr
 
 h5. @RestLiSimple
 
-The @@RestLiSimple@ annotation is applied to classes to mark them as providing a Rest.li simple resource.  Simple resources model an entity which is a singleton in a particular scope. See the description of the "Simple Resource Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li#wiki-Collection for more details.
+The @@RestLiSimple@ annotation is applied to classes to mark them as providing a Rest.li simple resource.  Simple resources model an entity which is a singleton in a particular scope. See the description of the "Simple Resource Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li#wiki-Simple for more details.
 
 The supported annotation parameters are:
 * @name@ - required, defines the name of the resource.
