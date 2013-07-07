@@ -852,7 +852,7 @@ Resources may provide zero or more ACTION resource methods.  Each action must be
 
 The @@Action@ annotation supports the following parameters:
 * @name@ Required, the name of the action resource method.
-* @resourceLevel@ Optional, defaults to @ResourceLevel.COLLECTION@, which indicates that the action does not support an entity key as a URI parameter. @ResourceLevel.ENTITY@ indicates that the action requires an entity key as a URI parameter.
+* @resourceLevel@ Optional, defaults to @ResourceLevel.ANY@, which indicates that the action is defined directly on the containing resource and does not support an entity key as a URI parameter. @ResourceLevel.COLLECTION@ indicates that the action is defined on the containing association or collection resource and does not support an entity key as a URI parameter. @ResourceLevel.ENTITY@ indicates that the action is defined on the entity and it requires an entity key as a URI parameter when the containing resource is an association or collection resource. If the containing resource is a simple resource @ResourceLevel.ENTITY@ indicates that the action is defined directly on the resource and does not support an entity key as a URI parameter.
 * @returnTyperef@ Optional, defaults to no typeref.  Indicates a Typeref to be used in the IDL for the action's return parameter.  Useful for actions that return primitive types.
 
 Each parameter to an action method must be annotated with @@ActionParam@, which takes the following annotation parameters:
@@ -923,6 +923,18 @@ public CreateResponse create(V entity);
   public BatchUpdateResult<K, V> batchUpdate(BatchPatchRequest<K, V> patches);
   public UpdateResponse delete(K key);
   public BatchUpdateResult<K, V> batchDelete(BatchDeleteRequest<K, V> ids);
+</code></pre>
+
+h5. SimpleResourceTemplate
+
+@SimpleResourceTemplate@ provides a convenient base class for simple resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method, and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see "Restspec IDL":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-RestspecIDL for details).
+
+@SimpleResourceTemplate@ defines methods for GET, UPDATE and DELETE methods. Subclasses may also implement ACTION methods, by annotating as described above.
+
+<pre><code>
+  public V get();
+  public UpdateResponse update(V entity);
+  public UpdateResponse delete();
 </code></pre>
 
 h5. AssociationResourceTemplate
