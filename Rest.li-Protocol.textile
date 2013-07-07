@@ -45,6 +45,7 @@ h4. Simple URIs
 | Simple | /{simple} | /selectedItem | GET | READ - returns the entity |
 | Simple | /{simple} | /selectedItem | PUT | UPDATE - updates the entity |
 | Simple | /{simple} | /selectedItem | DELETE | DELETE - deletes the entity |
+| Simple | /{simple}?action={action}{&params*} | /selectedItem?action=investigate&level=2 | POST | ACTION - some operation, rest.li does not specify any standard behavior |
 
 h3. Association Resources
 
