@@ -391,15 +391,28 @@ In the section below, @K@ is used to denote the resource's key type, and @V@ is 
 
 h5. GET
 
-The GET resource method is intended to retrieve a single entity representation based upon its key.  GET should not have any visible side effects, i.e., it should be safe to call whenever the client wishes.
+The GET resource method is intended to retrieve a single entity representation based upon its key or without a key from a simple resource.  GET should not have any visible side effects, i.e., it should be safe to call whenever the client wishes.
 
-Resources providing the GET resource method must override the following method signature:
+Resources providing the GET resource method must override one of the following method signatures:
+
+for collection and association resources:
 <pre><code>public V get(K key);
 </code></pre>
 
+for simple resources:
+<pre><code>public V get();
+</code></pre>
+
 Get methods can also be annotated if not overriding a base class method.  GET supports a method signature with a wrapper return type:
+
+for collection and association resources:
 <pre><code>@RestMethod.Get
 public GetResult<V> getWithStatus(K key);
+</code></pre>
+
+for simple resources:
+<pre><code>@RestMethod.Get
+public GetResult<V> getWithStatus();
 </code></pre>
 
 An annotated get method may also have arbitrary query params added:
@@ -633,10 +646,16 @@ h5. UPDATE
 
 UPDATE methods are intended to model updating an entity with a given key by setting its value (overwriting the entire entity).  UPDATE has side effects, but is idempotent, i.e., repeating the same update operation has the same effect as calling it once.
 
-Resources may choose whether to allow an UPDATE of an entity that does not already exist, in which case it should be created.  This is different from CREATE because the client specifies the key for the entity to be created.
+Resources may choose whether to allow an UPDATE of an entity that does not already exist, in which case it should be created.  This is different from CREATE because the client specifies the key for the entity to be created. Simple resources use UPDATE as a way to create the singleton entity.
 
-Resources providing the UPDATE resource method must override the following method signature:
+Resources providing the UPDATE resource method must override one of the following method signatures:
+
+for collection and associations:
 <pre><code>public UpdateResponse update(K key, V entity);
+</code></pre>
+
+for simple resources:
+<pre><code>public UpdateResponse update(V entity);
 </code></pre>
 
 The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
@@ -791,10 +810,16 @@ The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each 
 
 h5. DELETE
 
-DELETE methods are intended to model deleting (removing) an entity with a given key.  DELETE has side effects, but is idempotent.
+DELETE methods are intended to model deleting (removing) an entity with a given key on collection and association resources or without a key on simple resources. DELETE has side effects, but is idempotent.
 
-Resources providing the DELETE resource method must override the following method signature:
+Resources providing the DELETE resource method must override one of the following method signatures:
+
+for collection and associations: 
 <pre><code>public UpdateResponse delete(K key);
+</code></pre>
+
+for simple resources: 
+<pre><code>public UpdateResponse delete();
 </code></pre>
 
 The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
