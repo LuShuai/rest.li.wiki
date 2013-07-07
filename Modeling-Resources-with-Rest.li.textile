@@ -12,7 +12,7 @@ Rest.li’s approach to uniform interface is based on REST principles, and compr
 
 h4. Resource Identifiers
 
-Every resource has an identifier, a name by which it can be accessed.  Rest.li resource identifiers are URIs which follow specific patterns.
+Some resource types have an identifier, a name by which it can be accessed.  Rest.li resource identifiers are URIs which follow specific patterns.
 
 h4. Self-Descriptive Messages
 
@@ -25,16 +25,16 @@ h4. Resource Methods
 Resources are the nouns in the Rest.li world, and Resource Methods are the verbs.  Rest.li provides a standard set of Resource Methods which describe what clients may do with resources.  These verbs are different than the HTTP verbs (GET, POST, PUT, DELETE...) but map onto them (CREATE is a POST, UPDATE is a PUT, FIND is a GET).
 
 * CREATE is used to create an entity.  Create requires that the resource identifier is assigned by the server. (HTTP verb: POST)
-* GET is used to read an entity.  Get requires the client to provide the resource identifier. (HTTP verb: GET)
-* UPDATE is used to modify an entity.  Update requires the client to provide the resource identifier. (HTTP verb: PUT)
-* DELETE is used to remove an entity.  Delete requires the client to provide the resource identifier. (HTTP verb: DELETE)
+* GET is used to read an entity.  Get may require the client to provide the resource identifier depending on the resource type. (HTTP verb: GET)
+* UPDATE is used to modify an entity.  Update may require the client to provide the resource identifier depending on the resource type. (HTTP verb: PUT)
+* DELETE is used to remove an entity.  Delete  may require the client to provide the resource identifier depending on the resource type. (HTTP verb: DELETE)
 * FIND is used to search for entities.  Find allows the client to provide query parameters for the search.  Find methods return a list of entities. (HTTP verb: GET)
 
 CREATE, GET, UPDATE and DELETE also have a corresponding batch method, e.g. BATCH_GET is used to read multiple entities and requires the client to provide a list of resource identifiers, and returns a map from identifiers to entities.
 
 h4. Resource Types
 
-Each Rest.li resource endpoint is one of the following types:  Collection, Association.  Additionally, each resource endpoint may be a subresource of any other resource.
+Each Rest.li resource endpoint is one of the following types:  Collection, Simple, Association.  Additionally, each resource endpoint may be a subresource of any other resource.
 
 <a name="Collection"></a>
 h5. Collection
@@ -71,6 +71,26 @@ Defines a resource with a URI of the form:
 
 <pre><code>
 /widgets/number={number}&thing.make={thing.make}&thing.model={thing.model}
+</code></pre>
+
+<a name="Simple"></a>
+h5. Simple
+
+Simple resource models a singleton entity in a particular scope. Simple resources support the Rest.li resource methods GET, UPDATE and DELETE.
+
+Simple resources are declared by creating a class that extends SimpleResourceTemplate.
+
+For example,
+
+<pre><code>
+@RestLiSimple(name="selectedItem", ...)
+public class SelectedItemResource extends SimpleResourceTemplate<Item>
+</code></pre>
+
+Defines a resource with a URI of the form:
+
+<pre><code>
+/selectedItem
 </code></pre>
 
 <a name="Association"></a>
