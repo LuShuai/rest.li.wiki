@@ -220,12 +220,19 @@ Content-Type: application/json
 
 Read:
 
+for collection and association resources:
 <pre><code>
 GET /widgets/1
 </code></pre>
 
+for simple resources:
+<pre><code>
+GET /currentWidget
+</code></pre>
+
 Update:
 
+for collection and association resources:
 <pre><code>
 PUT /widgets/1
 Content-Type: application/json
@@ -233,9 +240,24 @@ Content-Type: application/json
 {"widgetName":"Lever"}
 </code></pre>
 
+for simple resources:
+<pre><code>
+PUT /currentWidget
+Content-Type: application/json
+
+{"widgetName":"Lever"}
+</code></pre>
+
 Delete:
+
+for collection and association resources:
 <pre><code>
 DELETE /widgets/1
+</code></pre>
+
+for simple resources:
+<pre><code>
+DELETE /currentWidget
 </code></pre>
 
 h3. Batch Create
