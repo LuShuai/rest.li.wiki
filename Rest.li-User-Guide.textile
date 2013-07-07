@@ -142,6 +142,7 @@ Resource annotations are used to mark and register a class as providing as Rest.
 
 |_. Resource type |_. Annotation |_. Interface or Base class |
 | Collection | @RestLiCollection | For simple keys, implement @CollectionResource@ or extend @CollectionResourceTemplate@.  For complex key implement @ComplexKeyResource@, extend @ComplexKeyResourceTemplate@, or implement @KeyValueResource@ for use cases requiring extensive customization |
+| Simple | @RestLiSimple | Implement @SimpleResource", extend @SimpleResourceTemplate or implement @SingleObjectResource@ for use cases requiring extensive customization |
 | Association | @RestLiAssociation | Implement @AssociationResource@, extend @AssociationResourceTemplate@, or implement @KeyValueResource@ for use cases requiring extensive customization |
 | Actions | @RestLiActions | N/A |
 
