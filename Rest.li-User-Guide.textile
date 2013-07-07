@@ -1530,7 +1530,7 @@ At a high level, the restspec contains the following information:
 * name of the resource
 * path to the resource
 * schema type (value type) of the resource
-* resource pattern (collection / association / actionSet)
+* resource pattern (collection / simple / association / actionSet)
 * name and type of the resource key(s)
 * list of supported CRUD methods (CREATE, GET, UPDATE, PARTIAL_UPDATE, DELETE, and corresponding batch methods)
 * description of each FINDER, including
