@@ -165,10 +165,11 @@ h3. Rest.li Modeling Tips
 # Start with nouns (“things”) in your domain.  These will be your resources and entity representations.
 # Think about the keys for each entity -- what is the minimal information you need in order to GET (read) an entity?
 # For any entity that can be accessed with a single key, try creating a root-level Collection resource.  Implement as many of the Rest.li methods as you reasonably can.
+# For a singleton entity, try creating a root-level Simple resource and implement the GET, UPDATE and DELETE methods where applicable. 
 # For entities that require multiple keys to access,
 ## If all but one of the keys belongs to other resources, try modeling as a child resource of another entity.
 ## If all of the keys belong to other resources, consider whether your entity is really a relationship between the other entities.  If so, try creating an association.
-## If all of the keys are unique to this entity, you may have a collection with a compound key.  Rest.li does not currently support compound keys for collections, but you can model your resource as a collection with a String key, and compose the key yourself.
+## If all of the keys are unique to this entity, you may have a collection with a complex key.
 
 h3. Common Modeling Challenges
 
