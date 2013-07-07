@@ -962,7 +962,7 @@ h4. Free-form Resources
 
 Resource Templates provide a convenient way to implement the recommended signatures for the basic CRUD operations (CREATE, GET, UPDATE, PARTIAL_UPDATE, DELETE, and respective batch operations).  When possible, we recommend using the resource templates to ensure that your interface remains simple and uniform.
 
-However, it is sometimes necessary to add custom parameters to CRUD operations.  In these cases, the fixed signatures of resource templates are too constraining.  The solution is to implement a free-form resource by implementing the @KeyValueResource@ marker interface and annotating CRUD methods with @@RestMethod.*@ annotations.
+However, it is sometimes necessary to add custom parameters to CRUD operations.  In these cases, the fixed signatures of resource templates are too constraining.  The solution is to create a free-form resource by implementing the corresponding marker interface for your resource and annotating CRUD methods with @@RestMethod.*@ annotations.The @KeyValueResource@ interface is the marker interface for collection and association resources where the @SingleObjectResource@ interface is the marker interface for simple resources.
 
 <pre><code>
 public class FreeFormResource implements KeyValueResource<K, V>
