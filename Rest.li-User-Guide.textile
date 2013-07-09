@@ -142,7 +142,7 @@ Resource annotations are used to mark and register a class as providing as Rest.
 
 |_. Resource type |_. Annotation |_. Interface or Base class |
 | Collection | @RestLiCollection | For simple keys, implement @CollectionResource@ or extend @CollectionResourceTemplate@.  For complex key implement @ComplexKeyResource@, extend @ComplexKeyResourceTemplate@, or implement @KeyValueResource@ for use cases requiring extensive customization |
-| Simple | @RestLiSimple | Implement @SimpleResource@, extend @SimpleResourceTemplate@ or implement @SingleObjectResource@ for use cases requiring extensive customization |
+| Simple | @RestLiSimpleResource | Implement @SimpleResource@, extend @SimpleResourceTemplate@ or implement @SingleObjectResource@ for use cases requiring extensive customization |
 | Association | @RestLiAssociation | Implement @AssociationResource@, extend @AssociationResourceTemplate@, or implement @KeyValueResource@ for use cases requiring extensive customization |
 | Actions | @RestLiActions | N/A |
 
@@ -275,23 +275,23 @@ The implementation of complex key collection is identical to the regular @RestLi
 
 For details on how a complex key is represented in a request URL see "Rest.li Protocol: Complex Types":/linkedin/rest.li/wiki/Rest.li-Protocol#complex-types
 
-h5. @RestLiSimple
+h5. @RestLiSimpleResource
 
-The @@RestLiSimple@ annotation is applied to classes to mark them as providing a Rest.li simple resource.  Simple resources model an entity which is a singleton in a particular scope. See the description of the "Simple Resource Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li#wiki-Simple for more details.
+The @@RestLiSimpleResource@ annotation is applied to classes to mark them as providing a Rest.li simple resource.  Simple resources model an entity which is a singleton in a particular scope. See the description of the "Simple Resource Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li#wiki-Simple for more details.
 
 The supported annotation parameters are:
 * @name@ - required, defines the name of the resource.
 * @namespace@ - optional, defines the namespace for the resource.  Default is empty (root namespace).  The namespace of the resource appears in the IDL, and is used as the package name for the generated client builders.
 * @parent@ - optional, defines the parent resource for this resource.  Default is root.
 
-Classes annotated with @@RestLiSimple@ must implement the @SimpleResource@ interface. The @SimpleResource@ interface requires a generic type parameter @V@, which is the value type for the resource, a.k.a., the entity type. The value type for a simple resource must be a pegasus record, any subclass of @RecordTemplate@ generated from a @.pdsc@ schema.
+Classes annotated with @@RestLiSimpleResource@ must implement the @SimpleResource@ interface. The @SimpleResource@ interface requires a generic type parameter @V@, which is the value type for the resource, a.k.a., the entity type. The value type for a simple resource must be a pegasus record, any subclass of @RecordTemplate@ generated from a @.pdsc@ schema.
 
 For convenience, Simple resources may extend @SimpleResourceTemplate@ rather than directly implementing the @SimpleResource@ interface.
 
 Examples:
 
 <pre><code>
-@RestLiSimple(name = "todaysPromotedProduct", namespace = "com.example.product")
+@RestLiSimpleResource(name = "todaysPromotedProduct", namespace = "com.example.product")
 public class TodaysPromotedProductResource extends SimpleResourceTemplate<Product>
 {
   ...
