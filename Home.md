@@ -57,7 +57,7 @@ Requirements
 ------------
 
 * Java 1.6+
-* Gradle 1.2+
+* Gradle 1.5+
 
 Documentation
 -------------
