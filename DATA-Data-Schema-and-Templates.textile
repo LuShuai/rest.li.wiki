@@ -880,6 +880,15 @@ h2. Enum Type
 
 The code generator generates a Java enum class. There will be a corresponding symbol in the Java enum class for each symbol in the enum schema. In addition, the code generator will add a @$UNKNOWN@ symbol to the generated enum class. @$UNKNOWN@ will be returned if the value stored in the Data layer cannot be mapped to a symbol present in the Java enum class. For example, this may occur if an enum symbol has been added to a new version of the enum schema and is transmitted to client that has not been updated with the new enum schema.
 
+Enums also supports a symbolDocs attribute to provide documentation for each enum symbol.  E.g.
+
+<pre><code>
+...
+  "symbols" : [ "APPLE", "BANANA" ],
+  "symbolDocs" : { "APPLE":"A red, yellow or green fruit.", "BANANA":"A yellow fruit."} 
+...
+</pre></code>
+
 <pre><code>
 package com.linkedin.pegasus.generator.examples;
 
