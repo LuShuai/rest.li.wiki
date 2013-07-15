@@ -33,7 +33,7 @@ The named schema declarations support the following attributes:
 
 * @type@ a JSON string providing the type of the named schema (required).
 * @name@ a JSON string providing the name of the named schema (required).
-* @namespace@ a JSON string that qualifies the namespace for the named schema;
+* @namespace@ a JSON string that qualifies the namespace for the named schema.
 * @doc@ a JSON string providing documentation to the user of this named schema (optional).
 
 The named schemas with type "enum" also supports a @symbolDocs@ attribute to provide documentation for each enum symbol. 
@@ -45,7 +45,7 @@ com/linkedin/pegasus/generator/examples/Foo.pdsc
   "type" : "record",
   "name" : "Foo",
   "namespace" : "com.linkedin.pegasus.generator.examples",
-  "doc" : "The foo record.",
+  "doc" : "A foo record",
   "fields" : [
     { "name" : "intField",       "type" : "int" },
     { "name" : "longField",      "type" : "long" },
@@ -77,7 +77,7 @@ com/linkedin/pegasus/generator/examples/Fruits.pdsc
   "type" : "enum",
   "name" : "Fruits",
   "namespace" : "com.linkedin.pegasus.generator.examples",
-  "doc" : "The fruits enum.",
+  "doc" : "A fruit",
   "symbols" : [ "APPLE", "BANANA", "ORANGE", "PINEAPPLE" ],
   "symbolDocs" : { "APPLE":"A red, yellow or green fruit.", "BANANA":"A yellow fruit.", "ORANGE":"An orange fruit.", "PINEAPPLE":"A yellow fruit."} 
 }
@@ -88,7 +88,7 @@ com/linkedin/pegasus/generator/examples/MD5.pdsc
   "type" : "fixed",
   "name" : "MD5",
   "namespace" : "com.linkedin.pegasus.generator.examples",
-  "doc" : "The MD5 type.",
+  "doc" : "MD5.",
   "size" : 16
 }
 </code></pre>
@@ -98,7 +98,7 @@ com/linkedin/pegasus/generator/examples/StringList.pdsc
   "type" : "record",
   "name" : "StringList",
   "namespace" : "com.linkedin.pegasus.generator.examples",
-  "doc" : "A list of strings.",
+  "doc" : "A list of strings",
   "fields" : [
     { "name" : "element", "type" : "string" },
     { "name" : "next"   , "type" : "StringList", "optional" : true }
