@@ -29,6 +29,15 @@ h2. Creating a Schema
 
 Each schema should be stored in its own file with an @.pdsc@ extension. The Pegasus code generator implements a resolver that is similar to Java class loaders. If there is a reference to a named schema, the code generator will try to look for a file in the code generator's resolver path. The resolver path is similar to a Java classpath. The fully qualified name of the named schema will be translated to a relative file name. The relative file name is computed by replacing dots (".") in the fully qualified name by the directory path separator (typically "/") and appending an @.pdsc@ extension. This relative file name is appended to each path in the resolver path. The resolver opens each of these files until it finds a file that contains the named schema.
 
+The named schema declarations support the following attributes:
+
+* @type@ a JSON string providing the type of the named schema (required).
+* @name@ a JSON string providing the name of the named schema (required).
+* @namespace@ a JSON string that qualifies the namespace for the named schema;
+* @doc@ a JSON string providing documentation to the user of this named schema (optional).
+
+The named schemas with type "enum" also supports a @symbolDocs@ attribute to provide documentation for each enum symbol. 
+
 The following are a few example schemas and their file names.
 
 com/linkedin/pegasus/generator/examples/Foo.pdsc
@@ -36,6 +45,7 @@ com/linkedin/pegasus/generator/examples/Foo.pdsc
   "type" : "record",
   "name" : "Foo",
   "namespace" : "com.linkedin.pegasus.generator.examples",
+  "doc" : "The foo record.",
   "fields" : [
     { "name" : "intField",       "type" : "int" },
     { "name" : "longField",      "type" : "long" },
@@ -67,7 +77,9 @@ com/linkedin/pegasus/generator/examples/Fruits.pdsc
   "type" : "enum",
   "name" : "Fruits",
   "namespace" : "com.linkedin.pegasus.generator.examples",
-  "symbols" : [ "APPLE", "BANANA", "ORANGE", "PINEAPPLE" ] 
+  "doc" : "The fruits enum.",
+  "symbols" : [ "APPLE", "BANANA", "ORANGE", "PINEAPPLE" ],
+  "symbolDocs" : { "APPLE":"A red, yellow or green fruit.", "BANANA":"A yellow fruit.", "ORANGE":"An orange fruit.", "PINEAPPLE":"A yellow fruit."} 
 }
 </code></pre>
 
@@ -76,6 +88,7 @@ com/linkedin/pegasus/generator/examples/MD5.pdsc
   "type" : "fixed",
   "name" : "MD5",
   "namespace" : "com.linkedin.pegasus.generator.examples",
+  "doc" : "The MD5 type.",
   "size" : 16
 }
 </code></pre>
@@ -85,6 +98,7 @@ com/linkedin/pegasus/generator/examples/StringList.pdsc
   "type" : "record",
   "name" : "StringList",
   "namespace" : "com.linkedin.pegasus.generator.examples",
+  "doc" : "A list of strings.",
   "fields" : [
     { "name" : "element", "type" : "string" },
     { "name" : "next"   , "type" : "StringList", "optional" : true }
