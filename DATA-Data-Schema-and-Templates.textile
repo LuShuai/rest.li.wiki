@@ -884,11 +884,34 @@ The code generator generates a Java enum class. There will be a corresponding sy
 package com.linkedin.pegasus.generator.examples;
 
 ...
-
+/**
+* A fruit
+*
+*/
 public enum Fruits {
+
+    /**
+     * A red, yellow or green fruit.
+     * 
+     */
     APPLE,
+
+    /**
+     * A yellow fruit.
+     * 
+     */
     BANANA,
+
+    /**
+     * An orange fruit.
+     * 
+     */
     ORANGE,
+
+    /**
+     * A yellow fruit.
+     * 
+     */
     PINEAPPLE,
     $UNKNOWN;
 }
