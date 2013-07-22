@@ -29,6 +29,15 @@ h2. Creating a Schema
 
 Each schema should be stored in its own file with an @.pdsc@ extension. The Pegasus code generator implements a resolver that is similar to Java class loaders. If there is a reference to a named schema, the code generator will try to look for a file in the code generator's resolver path. The resolver path is similar to a Java classpath. The fully qualified name of the named schema will be translated to a relative file name. The relative file name is computed by replacing dots (".") in the fully qualified name by the directory path separator (typically "/") and appending an @.pdsc@ extension. This relative file name is appended to each path in the resolver path. The resolver opens each of these files until it finds a file that contains the named schema.
 
+The named schema declarations support the following attributes:
+
+* @type@ a JSON string providing the type of the named schema (required).
+* @name@ a JSON string providing the name of the named schema (required).
+* @namespace@ a JSON string that qualifies the namespace for the named schema.
+* @doc@ a JSON string providing documentation to the user of this named schema (optional).
+
+The named schemas with type "enum" also supports a @symbolDocs@ attribute to provide documentation for each enum symbol. 
+
 The following are a few example schemas and their file names.
 
 com/linkedin/pegasus/generator/examples/Foo.pdsc
@@ -36,6 +45,7 @@ com/linkedin/pegasus/generator/examples/Foo.pdsc
   "type" : "record",
   "name" : "Foo",
   "namespace" : "com.linkedin.pegasus.generator.examples",
+  "doc" : "A foo record",
   "fields" : [
     { "name" : "intField",       "type" : "int" },
     { "name" : "longField",      "type" : "long" },
@@ -67,7 +77,9 @@ com/linkedin/pegasus/generator/examples/Fruits.pdsc
   "type" : "enum",
   "name" : "Fruits",
   "namespace" : "com.linkedin.pegasus.generator.examples",
-  "symbols" : [ "APPLE", "BANANA", "ORANGE", "PINEAPPLE" ] 
+  "doc" : "A fruit",
+  "symbols" : [ "APPLE", "BANANA", "ORANGE", "PINEAPPLE" ],
+  "symbolDocs" : { "APPLE":"A red, yellow or green fruit.", "BANANA":"A yellow fruit.", "ORANGE":"An orange fruit.", "PINEAPPLE":"A yellow fruit."} 
 }
 </code></pre>
 
@@ -76,6 +88,7 @@ com/linkedin/pegasus/generator/examples/MD5.pdsc
   "type" : "fixed",
   "name" : "MD5",
   "namespace" : "com.linkedin.pegasus.generator.examples",
+  "doc" : "MD5",
   "size" : 16
 }
 </code></pre>
@@ -85,6 +98,7 @@ com/linkedin/pegasus/generator/examples/StringList.pdsc
   "type" : "record",
   "name" : "StringList",
   "namespace" : "com.linkedin.pegasus.generator.examples",
+  "doc" : "A list of strings",
   "fields" : [
     { "name" : "element", "type" : "string" },
     { "name" : "next"   , "type" : "StringList", "optional" : true }
@@ -315,6 +329,8 @@ The value of the "include" attribute should be a list of records or typerefs of 
 }
 </code></pre>
 
+<a name="RunningtheCodeGenerator"></a>
+
 h2. Running the Code Generator
 
 The code generator that generates the Java bindings is the @com.linkedin.pegasus.generator.PegasusDataTemplateGenerator@ class.
@@ -348,6 +364,8 @@ and put the @.pdsc@ files in a directory structure of the form: 'src/\<sourceset
 
 Note: this will only generate the data templates, but that further steps will be needed to generate the rest.li IDL and the clientModel.
 
+<a name="HowDataisSerializedforTransport"></a>
+
 h1. How Data is Serialized for Transport
 
 The schema data is serialized for transport using JSON encoding in following the Avro 1.4.1 specification. The primary different being absent fields are not included in the serialized data. This JSON encoding is also the same as the JSON expression used to describe default values.
@@ -375,6 +393,10 @@ object if value is not null, only one name/value pair in the object, with the na
 { "array" : { "s1", "s2", "s3" } } <br />
 { "map" : { "key1" : 10, "key2" : 20, "key3" : 30 } } <br />
 { "com.linkedin.generator.examples.Fruits" : "APPLE" } |
+
+h4. How to serialize data to JSON
+
+@DataMapUtils@ provides convenience methods to serialize and deserialize between data and JSON using @JacksonDataCodec@.
 
 h1. How Data is Represented in Memory
 
@@ -764,10 +786,17 @@ Class name is the name of the typeref.*Example Schema* <br />  <pre><code>
 </code></pre>*Java package and class* <br />
 <br />  <pre><code>
 package a.b.c.d;
-public class Bar extends UnionTemplate {
+public class Bar extends UnionTemplate implements HasTyperefInfo {
   ...
+  public TyperefInfo typerefInfo() 
+  {
+    ... 
+  }
 }
-</code></pre>To avoid generating duplicate classes for the duplicate declarations of unions, it is a good practice to declare unions with a typeref when the same union type is used more than once.<br /> |
+</code></pre>
+When the typeref provides the name of the generated union class.   The generated class will also implement the @HasTyperefInfo@ interface.  This interface declares the @typerefInfo()@ method that will be implemented by the generated class.
+ 
+To avoid generating duplicate classes for the duplicate declarations of unions, it is a good practice to declare unions with a typeref when the same union type is used more than once.<br /> |
 | maps and arrays of unions <br /> | Package name is the namespace of the union. <br />
 The generated class will be declared in the same outer class (for unions without typeref) or same package (form unions with typeref) as the generated class for the union. <br />
 Class name is computed by appending "Map" or "Array" to the name of the generated class for the union. <br />
@@ -851,15 +880,47 @@ h2. Enum Type
 
 The code generator generates a Java enum class. There will be a corresponding symbol in the Java enum class for each symbol in the enum schema. In addition, the code generator will add a @$UNKNOWN@ symbol to the generated enum class. @$UNKNOWN@ will be returned if the value stored in the Data layer cannot be mapped to a symbol present in the Java enum class. For example, this may occur if an enum symbol has been added to a new version of the enum schema and is transmitted to client that has not been updated with the new enum schema.
 
+Enums also supports a symbolDocs attribute to provide documentation for each enum symbol.  E.g.
+
+<pre><code>
+...
+  "symbols" : [ "APPLE", "BANANA", ... ],
+  "symbolDocs" : { "APPLE":"A red, yellow or green fruit.", "BANANA":"A yellow fruit.", ... } 
+...
+</pre></code>
+
 <pre><code>
 package com.linkedin.pegasus.generator.examples;
 
 ...
-
+/**
+* A fruit
+*
+*/
 public enum Fruits {
+
+    /**
+     * A red, yellow or green fruit.
+     * 
+     */
     APPLE,
+
+    /**
+     * A yellow fruit.
+     * 
+     */
     BANANA,
+
+    /**
+     * An orange fruit.
+     * 
+     */
     ORANGE,
+
+    /**
+     * A yellow fruit.
+     * 
+     */
     PINEAPPLE,
     $UNKNOWN;
 }

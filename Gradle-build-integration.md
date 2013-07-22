@@ -1,6 +1,10 @@
-Gradle integration is provided as part of pegasus.  The gradle integration uses the below java classes, included in pegasus to perform the various codegen and validation tasks.  These java classes could be used to integrate with other build tools.
+Gradle integration is provided as part of rest.li.  The 'pegasus' pegasus (pegasus is the codename for the rest.li project) simplifies use of rest.li's code generators and compatibility checking by fully integrating them into the build system.  
 
-# Gradle
+The underlying java classes that enable code generation and validation are part of the rest.li source and could be used to integrate with other build tools.
+
+Adding the plugin is simple, first add a buildscript dependency on the `com.linkedin.pegasus:pegasus-plugin` artifact and then use `apply plugin 'pegasus'` in your build.gradle files.  This is explained in detail below
+
+# An Example
 
 As an example,  let's consider a simple rest.li project with three modules:
 
@@ -56,10 +60,11 @@ As an example,  let's consider a simple rest.li project with three modules:
     apply plugin: 'pegasus'
     
     dependencies {
+      compile "com.linkedin.pegasus:restli-client:<version>"
       dataTemplateCompile "com.linkedin.pegasus:data:<version>"
       dataTemplateGenerator "com.linkedin.pegasus:generator:<version>"
       restTools "com.linkedin.pegasus:restli-tools:<version>"
-      restClientCompile externalDependency.restliClient
+      restClientCompile "com.linkedin.pegasus:restli-client:<version>"
     }
 
 In `/api`,  Pegasus Data Schemas (.pdsc's) should be added under `/src/main/pegasus`.  E.g. `/src/main/pegasus/com/linkedin/restli/example/Hello.pdsc`.
@@ -114,7 +119,29 @@ Once rest client bindings in the api project have been generated,  it is trivial
 
 One must add a compile dependency the 'api' project (or depend on it's published artifacts, more about this below) and be sure to set the dependency configuration to 'restClient'.  Once this is done, it's easy to use the `HelloBuilder` class to construct a request.
 
-# Publishing artifacts
+# Compatibility
+
+To manage compatibility checking use the rest.model.compatibility flag.   There are 4 different options:  'off', 'equivalent', 'backwards' and 'ignore'.
+
+By default the compatibility strategy is 'equivalent'.  Meaning that ALL changes to an interface will cause a build failure.  'equivalent' was selected as the default setting because it ensures automated tooling such as continuous integration test verify that the checked in code exactly corresponds with the interface.
+
+If set to 'off' the compatibility check is skipped entirely.   'ignore' will run the compatibility checker but will not fail for backward incompatible changes (and will print out the incompatibilities).   
+
+'backwards' will only fail on backwards incompatible changes and is the recommended setting to run during normal development.  Note that while 'backwards' must be global default (see above explanation about 'equivalent') it can, and usually should, be set as default by each developer on their development machine.  To set a local default, modify or create a ~/.gradle/gradle.properties to include:
+
+**~/.gradle/gradle.properties:**
+
+    Prest.model.compatibility=backwards
+
+For example, to run a build ignoring backward incompatable interface changes (WARNING: remember that backward incompatible changes could break your clients):
+
+    gradle build -Prest.model.compatibility=ignore
+
+To acknowledge a backwards compatible interface change use:
+
+    gradle build -Prest.model.compatibility=backwards
+
+# Publishing maven artifacts
 
 Often, the client bindings need to be accessible to developers outside the project workspace where the service is developed.  
 
@@ -134,9 +161,10 @@ To publish rest client bindings to any maven repo first modify the api project's
         artifact.name == 'api-rest-client'
       }.artifactId = 'rest-client'
       
-      addFilter('api-data-template') {artifact, file ->
+      addFilter('data-template') {artifact, file ->
         artifact.name == 'api-data-template'
       }.artifactId = 'data-template'
+      // artifact names for 'data-model', 'avro-schema' and 'rest-model' may be added as well if needed
     }
 
 The 'artifacts' section tells gradle to build jar files for the rest client bindings and the data templates.
@@ -167,6 +195,155 @@ Once published, other projects may import the client bindings by depending on th
     dependencies {
       compile "org.example:rest-client:0.1"
       compile "org.example:data-template:0.1"
+    }
+
+# Pegasus plugin in detail
+
+The gradle tasks for pegasus are provided by the 'pegasus' plugin.  The source for this plugin is in `PegasusGeneratorV2Plugin.groovy`.  This plugin defines custom of gradle `SourceDirectorySet`s for the 'idl', 'pegasus' source types and `tasks` for the rest.li code generators.  It also defines custom published artifact "configurations" and dependencies on between these custom published artifact "configurations".
+
+## Source Directory Sets
+
+The plugin recognizes a number of source directories in rest.li projects.  When any of these directories are detected (and they contain at least one source file), the plugin dynamically adds tasks the gradle build dependency tree for these directories. 
+
+In this section we below refers to gradle `sourceSets`.  The most common sourceSets are `main` and `test`.
+
+### `src/{sourceSet}/pegasus`
+
+Used by 'api' modules.
+
+Contains data schemas (.pdsc) files.  If .pdsc files are present in this directory, the `generate{sourceSet}DataTemplate` tasks (e.g. `generateMainDataTemplate`) will generate java data templates (RecordTemplate java classes) in the `src/{sourceSet}GeneratedDataTemplate` directory.  
+
+The .pdsc files are published into a `*-data-template.jar` artifact.  If ivy is used this artifact is published with the module name and under the 'data-template' classification.
+
+The generated java data templates (RecordTemplate java classes) are are published as a `-data-model.jar` artifact.   If ivy is used this artifact is published with the module name and under the 'data-model' classification.
+
+### `src/{sourceSet}GeneratedRest/idl`
+
+Used by 'server' modules.
+
+These files are generated by the `generateRestModel` task, for modules containing {*Resource.java} files (which must be in a package referenced by `pegasus.{sourceSet}.idlOptions.addIdlItem(namespaces)`).   One important aspect of idl is that by convention they are generated by a 'server' module (and written to the `src/{sourceSet}GeneratedRest/idl`) and then are copied to the `/src/{sourceSet}/idl` directory of an api module (via the `ext.apiProject` property).  
+
+No artifacts are published directly from the server for these files,  see `src/{sourceSet}/idl` for details on how they are published from the 'api' project.
+
+### `src/{sourceSet}/idl`
+
+Used by 'api' modules.
+
+Contains published idl (.restspec.json) files.  These files represent the interface definition of the rest.li resources provided by some service.   They should be checked in to source control.   They are copied into the idl directory from server module by the `publishRestModel` task.  For this copy to happen the server module must contain a `ext.apiProject` property referencing this 'api' module.  As part of this copy, idl compatibility validation will be run (see above for details).  
+
+The idl is published as a `*-rest-model.jar` artifact.  If ivy is used this artifact is published with the module name and under the 'rest-model' classification.
+
+### `src/{sourceSet}GeneratedAvroSchema/avro`
+
+Used by 'api' modules.
+
+Avro schema files (.avsc) generated from pegasus data schema files (.pdsc) by the `generateAvroSchema` task.
+
+## Generator Tasks
+
+All the following tasks are automatically added by the 'pegasus' gradle plugin into the gradle task dependency hierarchy.  They run automatically and in the correct order run as part of 'gradle build', 'gradle jar' and 'gradle compileJava' when the plugin detects that they are needed.
+
+### `generateRestModel` 
+
+Generates .restspec.json files from java files annotated as rest.li resources in the namespaces that have been added to the idl list using `pegasus.{sourceSet}.idlOptions.addIdlItem()`.  Writes these .restspec.json files into the `src/{sourceSet}GeneratedRest/idl` directory.  This tasks is depended on by the publishRestModel task.
+
+### `publishRestModel`
+
+Copies idl (restspec.json) from server to api project (or whatever the ext.apiProject property is set to).  This tasks runs compatibility validation (see above).  While not strictly a 'generate' task, it is a essential part of the generator flow.  It is depended on by the jar task.  
+
+### `generate{sourceSet}GeneratedRestRestClient`
+
+Generates java client bindings (`*Builders.java` classes) into the `src/{sourceSet}GeneratedRest/java`.  It depends on the .restspec.json  files in `src/{sourceSet}/idl` directory and the pegasus schemas (.pdsc files) in `src/{sourceSet}/pegasus` as well as from 'dataModel' dependencies (in ivy, these are dependencies from the "data-model" classification).   Depended on by the compileJava task.
+
+### `generateDataTemplate`
+
+Generates java data template bindings (RecordTemplate java classes).  It depends on the pegasus schemas (.pdsc files) in `src/{sourceSet}/pegasus` as well as from 'dataModel' dependencies (in ivy, these are dependencies from the "data-model" classification).  Depended on by the compileJava task.
+
+### `generateAvroSchema`
+
+Generates avro schemas (.avsc files) from the pegasus schemas (.pdsc files) in `src/{sourceSet}/pegasus`.  Requires the same 'dataModel' dependencies as required by the pegasus schemas (in ivy, these are dependencies from the "data-model" classification).  Depended on by generateDataTemplate task.
+
+## Published artifacts and their classifications
+
+### `*-data-model.jar` artifact
+
+Contains .pdsc files, generated by the `generateDataModel` task.   This is only generated from a project if it contains one or more .pdsc files in it's `src/{sourceSet}/pegasus` directory.
+
+* Ivy coordinates: use module's group, name and version, use 'data-model' as classification
+* Maven coordinates: use module's group and version.  Use whatever name was configured for the mavenInstaller, which by convention should be '{modulename}-data-model' (see above section about publish maven artifacts).
+
+###`*-data-template.jar` artifact
+
+Contains java generated bindings (.class files) for accessing the pegasus schemas (.pdsc files) in the module's `src/{sourceSet}/pegasus` directory.  This artifact is generated by the `generateDataTemplate` task.  This artifact is only generated from a project if it contains one or more .pdsc files in it's `src/{sourceSet}/pegasus` directory.
+
+This artifact will also define dependencies in it's .pom or .ivy file to data-template artifacts it depends on (these are specified as `dataTemplate` dependencies in the module's build.gradle).
+
+* Ivy coordinates: use module's group, name and version, use 'data-template' as classification
+* Maven coordinates: use module's group and version.  Use whatever name was configured for the mavenInstaller, which by convention should be '{modulename}-data-template' (see above section about publish maven artifacts).
+
+### `*-avro-schema.jar` artifact
+
+Contains .avro schema files for the pegasus schemas (.pdsc files) in this module's `src/{sourceSet}/pegasus` directory.  This .avro files are generated by the `generateAvroSchema` task.
+
+This artifact will also define dependencies in it's .pom or .ivy file to avro-schemas artifacts it depends on (these are specified as `dataTemplate` dependencies in the module's build.gradle).
+
+* Ivy coordinates: use module's group, name and version, use 'avro-schema' as classification
+* Maven coordinates: use module's group and version.  Use whatever name was configured for the mavenInstaller, which by convention should be '{modulename}-avro-schema' (see above section about publish maven artifacts).
+
+### `*-rest-model.jar` artifact
+
+Contains .idl (restspec.json) files for the idl in the module's `src/{sourceSet}/idl' directory.  These .idl files are generated by the generateRestModel task from a server then copied to an api project by the publishRestModel task (via the ext.apiProject property).  
+
+* Ivy coordinates: use module's group, name and version, use 'rest-model' as classification
+* Maven coordinates: use module's group and version.  Use whatever name was configured for the mavenInstaller, which by convention should be '{modulename}-rest-model' (see above section about publish maven artifacts).
+
+### `*-rest-client.jar`
+
+Contains rest client java bindings (*Builders.java classes) generated from the idl of the source module.
+
+This artifact will also define dependencies in it's .pom or .ivy file to java data template binding artifacts (`*-data-model.jar`) it requires, including the one for the module itself and for any other pegasus schemas it depends on (these are specified as `dataModel` dependencies in the module's build.gradle).
+
+* Ivy coordinates: use module's group, name and version, use 'rest-client' as classification
+* Maven coordinates: use module's group and version.  Use whatever name was configured for the mavenInstaller, which by convention should be '{modulename}-rest-client' (see above section about publish maven artifacts).
+
+## Dependency types
+
+There are two types of pegasus plugin dependency types.  The first type is one required by the plugin for running code generators and compiling code.  The second type is those developers can use to define different sorts dependencies between the various source languages, primarily pegasus schemas (.pdsc files).
+
+### Dependencies used by build tooling
+
+`restTools` - required by 'api' and 'server' modules to generate rest client bindings (*Builders.java files), run compatibility checks, and use rest.li document generation (docgen).   The dependency must refer to a compatible version of the pegasus:rest-tools artifact.
+
+`dataTemplateCompile` - Required by 'api' modules to do data template compilation.  The dependency must refer to a compatible version of the pegasus:data artifact.
+
+`dataTemplateGenerator` - Required by 'api' modules to do data template generation. The dependency must refer to a compatible version of the pegasus:generator artifact.
+
+`restClientCompile` - Required by 'api' modules to compile client java bindings (*Builders.java files) to .class files. The dependency must refer to a compatible version of the pegasus:restli-client artifact.
+
+Example build.gradle for an 'api' module:
+
+    ...
+    dependencies {
+      compile "com.linkedin.pegasus:restli-client:<version>"
+
+      dataTemplateCompile "com.linkedin.pegasus:data:<version>"
+      dataTemplateGenerator "com.linkedin.pegasus:generator:<version>"
+      restTools "com.linkedin.pegasus:restli-tools:<version>"
+      restClientCompile "com.linkedin.pegasus:restli-client:<version>"
+    }
+
+### Pegasus Schema Dependencies
+
+`dataTemplate` - Adds a dependency on the pegasus schemas from another module or artifact.  This is required when the current module's pdsc files refer to schema types that reside in another module or artifact.
+
+Example build.gradle:
+
+    ...
+    dependencies {
+      // for ivy:
+      dataTemplate group: 'org.example', name: 'common-pegasus-schemas', version: '1.0', classifier: 'dataTemplate'
+      // for maven, remove the classifier and change the name to match the artifact name of the published dataTemplate, by convention it should be '{modulename}-data-template}'
+      ...
     }
 
 # Underlying Java Classes for Build Integration

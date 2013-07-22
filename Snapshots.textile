@@ -1,0 +1,20 @@
+h3. *Intro*
+
+Due to the fact that resources and clients can be upgraded separately, it is very important to developers that they be notified of any changes they make that could break backwards or forwards compatibility issues.  To that end, rest.li uses a form of expanded IDLs, called Snapshots, to keep track of the state of resources and check compatibility between resource iterations.
+
+h3. *Running the Compatibility Checker*
+
+The Snapshot Compatibility checker will be automatically run during a basic gradle build.  However, if you wish to run the compatibility checker as a stand-alone on a particular target, you can do so by running gradle :[target]:checkRestModel.  Additionally, there are four compatibility levels that the checker can be run on, by adding the argument -Prest.model.compatibility=[compatibility-level] to the gradle command. The least permissive level is equivalent, which will only cause the compatibility check to pass if resource changes are equivalent between iterations.  The next is backwards, the default, which will only allow the check to pass if all changes are backwards compatible.  The next is ignore, which will run the compatibility checker but will always allow the check to pass. There is also off, which will skip the compatibility check entirely.
+
+h3. *Error Messages*
+
+There are a number of error messages that can appear during compatibility checking. They will look something like this:
+
+<pre><code>
+idl compatibility report between published "/publishedlocation/com.namespace.resource.snapshot.json" and current "/currentlocation/com.namespace.resource.snapshot.json":
+  Incompatible changes:
+    1) /location : detailed error message
+
+</code></pre>
+
+This will tell you what resource is causing the problem, whether the change is backwards incompatible or not, and where exactly in the resource the problem is.  You can then either use this information to fix the problem, or ignore it and re-run the build with a compatibility level that will cause it to pass.

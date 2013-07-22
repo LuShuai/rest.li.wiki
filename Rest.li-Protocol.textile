@@ -31,6 +31,22 @@ h4. Collection URIs
 | Collection | /{collection}?q={finder}{&params*} | /statuses?q=search&keywords=linkedin | GET | FINDER - returns a list containing entities satisfying the query |
 | Collection | /{collection}?action={action}{&params*} | /statuses?action=purge&reason=spam | POST | ACTION - some operation, rest.li does not specify any standard behavior |
 
+h3. Simple Resources
+
+The URI templates below assume variables with types as follows:
+<pre><code>
+simple : simple string
+params : associative array
+</code></pre>
+
+h4. Simple URIs
+
+|_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
+| Simple | /{simple} | /selectedItem | GET | READ - returns the entity |
+| Simple | /{simple} | /selectedItem | PUT | UPDATE - updates the entity |
+| Simple | /{simple} | /selectedItem | DELETE | DELETE - deletes the entity |
+| Simple | /{simple}?action={action}{&params*} | /selectedItem?action=investigate&level=2 | POST | ACTION - some operation, rest.li does not specify any standard behavior |
+
 h3. Association Resources
 
 Associations contain entities referenced by compound keys, referred to here as assockeys
@@ -46,20 +62,62 @@ finder : simple string
 params : associative array
 </code></pre>
 
-h4. assockey syntax
+h4. Association Keys
 
-h5. URI template
-<pre><code>
-{firstkey}{&keys*}
+Association keys are composed of one or more named assocKey parts.  The key is represented over the wire in the form:
+
+<pre><code>{firstkey}{&keys*}
 </code></pre>
 
-h5. URI examples
-<pre><code>
-Complete key:
-followerID=1&followeeID=3
+For example, a two part key identifying an edge in a following graph might be:
+<pre><code>followerID=1&followeeID=3
+</code></pre>
 
-Partial key:
-followerID=1
+in finders, only some keys from the full association key might be required, e.g.:
+
+<pre><code>followerID=1
+</code></pre>
+
+All string values for association keys are url encoded.  E.g.  for the association key composed of code="1=2b" and widget="xyz widget", a GET request using the key would be:
+
+<pre><code>GET /resourceName/code=1%32b&widget=xyz%20widget
+</code></pre>
+
+When association keys are used in a batch operation, each key is url encoded and put in the form:
+
+<pre><code>
+ids=urlencoded(associationKey1)&ids=urlencoded(associationKey2)...
+</code></pre>
+
+Here's the basic form of a batch update request using association keys:
+
+<pre><code>
+PUT /resourceName?ids=urlencoded(key1=urlencoded(value)&key2=urlencoded(value)&...)&ids=...
+
+{
+  "entities": {
+    "key=urlencoded(value)&key2...": { ... },
+    ...
+  }
+}
+</code></pre>
+
+Note that in the URL the ids are url encoded AND any strings values for the assocKey parts are double url encoded.
+
+For example,  for a batch update for the association keys: (code="1=2b", name="xyz widget") and (code="567", name="rachet")
+
+The batch update request would be:
+
+<pre><code>
+PUT /widgets?ids=code%3D1%2532b%26widget%3Dxyz%2520widget&ids=code%3D567%26widget%3Drachet
+
+{
+  "entities": {
+     "code=1%32b&widget=xyz%20widget": {...},
+     "code=567&widget=rachet": {...}
+  }
+}
+
 </code></pre>
 
 h4. Association URIs
@@ -99,7 +157,7 @@ action : simple string
 h4. Action URIs
 
 |_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
-| Collection, Association, ActionSet | {resource}?action={action} | /accounts?action=register | POST | invokes the specified action |
+| Collection, Simple, Association, ActionSet | {resource}?action={action} | /accounts?action=register | POST | invokes the specified action |
 
 h3. URI modifiers
 
@@ -162,12 +220,19 @@ Content-Type: application/json
 
 Read:
 
+for collection and association resources:
 <pre><code>
 GET /widgets/1
 </code></pre>
 
+for simple resources:
+<pre><code>
+GET /currentWidget
+</code></pre>
+
 Update:
 
+for collection and association resources:
 <pre><code>
 PUT /widgets/1
 Content-Type: application/json
@@ -175,9 +240,24 @@ Content-Type: application/json
 {"widgetName":"Lever"}
 </code></pre>
 
+for simple resources:
+<pre><code>
+PUT /currentWidget
+Content-Type: application/json
+
+{"widgetName":"Lever"}
+</code></pre>
+
 Delete:
+
+for collection and association resources:
 <pre><code>
 DELETE /widgets/1
+</code></pre>
+
+for simple resources:
+<pre><code>
+DELETE /currentWidget
 </code></pre>
 
 h3. Batch Create
@@ -200,6 +280,25 @@ X-RestLi-Method: BATCH_CREATE
 }
 </code></pre>
 
+Response:
+
+<pre><code>
+{
+  "elements": [
+    {
+      "status": 201,
+      "id": "100"
+    },
+    {
+      "status": 201,
+      "id": "101"
+    }
+  ]
+}
+</code></pre>
+
+Responses are associated to the request by array index.  E.g. "Trebuchet" was assigned id 100 and Gear was assigned id 101.
+
 Note:  Batch create requests must include the HTTP Header: <pre><code>X-RestLi-Method: BATCH_CREATE</code></pre>
 
 
@@ -217,9 +316,25 @@ X-RestLi-Method: BATCH_UPDATE
 
 {
   "entities": {
-    "1": {"widgetName":"Trebuchet"},
-    "2": {"widgetName":"Gear"}
+    "21": {"widgetName":"Trebuchet"},
+    "22": {"widgetName":"Gear"}
    }
+}
+</code></pre>
+
+Response:
+
+<pre><code>
+{
+  "errors": {},
+  "results": {
+    "21": {
+      "status": 204
+    },
+    "22": {
+      "status": 204
+    }
+  ]
 }
 </code></pre>
 
@@ -241,6 +356,7 @@ Content-Type: application/json
         "city": "Sunnyvale"
       }
     }
+  }
 }
 </code></pre>
 
@@ -289,7 +405,7 @@ Single entities are returned as the JSON serialized DataMap representing that en
 
 h3. List of Entities
 
-Lists of entities are returned in a com.linkedin.rest.CollectionResponse wrapper
+Lists of entities are returned in a com.linkedin.rest.CollectionResponse wrapper.  They are returned by finders and getAll.
 
 CollectionResponse fields:
 * "elements" : JSON serialized list of entity types
@@ -303,6 +419,9 @@ E.g.
     { "id": 1, "message": "Good morning!", "tone": "FRIENDLY" }
     // ...
   ],
+  "metadata" { // only returned by finders that define a metadata schema as part of the interface
+    // ...
+  },
   "paging": {
     "count": 10,
     "links": [
@@ -490,6 +609,25 @@ Where the chars '.[]' are "~ encoded" to their ascii values.  This encoding is t
 ] -> ~5D
 ~ -> ~7E
 
+The @Params@ of a @ComplexResourceKey@ are always prefixed with "$params." when represented in a URI, e.g.:
+
+<pre><code>
+$params.x=a1
+</code></pre>
+
 h3. Complex types as query parameter values
 
-??
+Complex types work the same for query params as they do for keys.  See the above section for details.  E.g. for a complex type:
+
+<pre><code>
+{
+  "a": 1,
+  "b": 2
+}
+</code></pre>
+
+A query param named "param1" of this type would be:
+
+<pre><code>
+...?param1.a=1&param2.b=2
+</code></pre>

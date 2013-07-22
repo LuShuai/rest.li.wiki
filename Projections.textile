@@ -46,7 +46,7 @@ h4. Positive mask syntax
 Positive mask is a JSON object, with number 1 assigned to selected fields e.g.:
 
 <pre><code>{
-  "profile": {
+  "person": {
     "phone": 1,
     "firstname": 1,
     "lastname": 1,
@@ -536,24 +536,6 @@ would translate to the following expression:
 Projections are passed as a value of 'fields' request parameter in URL e.g.
 
 <pre><code>http://host:port/context/resource/id?fields=person:(firstname,lastname)
-</code></pre>
-
-h3. Negative masks
-
-Mask, as described in this document, can be represented as a tree (because any JSON object can be represented as a tree). To extend syntax with negative masks we'll allow notation:
-
-<pre><code>field:(-field1,-field2,field3)
-</code></pre>
-
-which if equivalent to the mask:
-
-<pre><code>{
-  "field": {
-    "field1": 0,
-    "field2": 0,
-    "field3": 1
-  }
-}
 </code></pre>
 
 h3. Array

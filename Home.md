@@ -12,7 +12,7 @@ No, Really.  What is Rest.li?
 
 Oh, you want to see some code, don't you?
 
-Basically, Rest.li is a framework where you define schema's for your data:
+Basically, Rest.li is a framework where you define schemas for your data:
 
     {
       "name" : "Greeting", "namespace" : "com.example.greetings", "type" : "record",
@@ -32,8 +32,8 @@ Write servers:
 
 And then write clients:
 
-    Response<Greeting> response = restClient.sendRequest(new GreetingsBuilders.get().id(1L).build()).get();
-    System.out.println(response.getEntity().getMessage());
+    Greeting response = restClient.sendRequest(new GreetingsBuilders.get().id(1L)).getResponseEntity();
+    System.out.println(response.getMessage());
 
 And get all the benefits of a robust, scalable REST+JSON framework.
 
@@ -57,17 +57,19 @@ Requirements
 ------------
 
 * Java 1.6+
-* Gradle 1.2+
+* Gradle 1.5+
 
 Documentation
 -------------
 
 * [Rest.li](wiki/Rest.li-User-Guide)
+    * Getting Started
+        * [Quickstart: A Tutorial Introduction to Rest.li](wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li)
     * [Architecture Intro](wiki/Rest.li-User-Guide#wiki-ArchitectureOverview)
         * [Server-side Data Flow](wiki/Rest.li-User-Guide#wiki-ServerDataFlow)
         * [Client-side Data Flow](wiki/Rest.li-User-Guide#wiki-ClientDataFlow)
         * [Development Flow](wiki/Rest.li-User-Guide#wiki-DevelopmentFlow)
-    * [Server](wiki/Rest.li-User-Guide#wiki-Server)
+    * [Server Framework](wiki/Rest.li-User-Guide#wiki-Server)
         * [Resources](wiki/Rest.li-User-Guide#wiki-WritingResources)
         * [Resource Types](wiki/Rest.li-User-Guide#wiki-ResourceTypes)
         * Base Operations
@@ -77,8 +79,16 @@ Documentation
             * [Delete](wiki/Rest.li-User-Guide#wiki-DELETE)
         * [Finders](wiki/Rest.li-User-Guide#wiki-FINDER)
         * [Actions](wiki/Rest.li-User-Guide#wiki-ACTION)
-    * [Client](wiki/Rest.li-User-Guide#wiki-Client)
+    * [Client Framework](wiki/Rest.li-User-Guide#chapter-3-restli-client-framework)
+        * [Generated client request builders](wiki/Rest.li-User-Guide#type-safe-builders)
+        * [RestClient](wiki/Rest.li-User-Guide#restclient)
+        * [Error Semantics] (wiki/Rest.li-User-Guide#error-semantics)
     * [Projections](wiki/Projections)
+    * [Projections in Java](wiki/How-to-use-projections-in-Java)
+    * [Validation](blob/master/data/src/main/java/com/linkedin/data/schema/validator/DataSchemaAnnotationValidator.java)
+    * Specifications
+        * [Wire protocol](wiki/Rest.li-Protocol)
+        * [.restspec.json format (aka "idl")](wiki/Rest.li-.restspec.json-Format)
     * Tools
         * [IDL generation](wiki/Rest.li-User-Guide#wiki-IDLGeneratorTool)
         * [Client binding generation](wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool)
@@ -86,6 +96,8 @@ Documentation
 * [Data Schema and Templates](wiki/DATA-Data-Schema-and-Templates)
 * [Dynamic Discovery](wiki/Dynamic-Discovery) (D2)
 * [Request/Response](wiki/Request-Response-Framework) (R2)
+* Best Practices
+    * [Modeling resources](wiki/Modeling-Resources-with-Rest.li)
 * FAQs
     * [Data FAQ](wiki/Data-FAQ)
 * [Checking Out/Building] (wiki/Building-with-Rest.li)

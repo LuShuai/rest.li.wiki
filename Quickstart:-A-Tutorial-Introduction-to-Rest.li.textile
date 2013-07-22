@@ -14,7 +14,7 @@ h2. Example Source Code - Top Level Structure
 
 If you like to do things yourself, you should be able to enter the code in this tutorial into whatever editor you like and construct each step of the process. You can also follow along using the ready-made source directory, in the source repository under the @example-standalone-app@ directory. Using the provided source tree frees you from worrying about the build scripts and directory structure until you want to use Rest.li in your own projects.
 
-The example can be built using gradle. Many of the steps involve code generation that is automated by gradle plugins provided as part of Rest.li. We'll show you the basic build scripts you need for this example as we go along. For more details about the build process see "Build Tool Integration":Build-tool-integration.
+The example can be built using gradle. Many of the steps involve code generation that is automated by gradle plugins provided as part of Rest.li. We'll show you the basic build scripts you need for this example as we go along. For more details about the build process see "Build Tool Integration":Build-tool-integration.  You will need gradle 1.2+ (run gradle --version to check, you can use the gradlew in the rest.li root if you need, e.g. export RESTLI_HOME=/path-to-restli-source/rest.li,  $RESTLI_HOME/gradlew tasks).
 
 Before we get started, you'll need to create a basic directory structure to hold your classes. At the root of the example source tree, you should have three sub-directories, @api/@, @client/@ and @server/@.
 
@@ -37,7 +37,7 @@ h4. file: example-standalone-app/build.gradle
 apply plugin: 'idea'
 apply plugin: 'eclipse'
 
-pegasusVersion = "1.8.3"
+pegasusVersion = "1.9.1"
 spec = [
   "product" : [
     "pegasus" : [
@@ -60,7 +60,7 @@ buildscript {
     mavenLocal()
   }
   dependencies {
-    classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.8.3'
+    classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.9.1'
   }
 }
 
@@ -131,13 +131,12 @@ h4. file: example-standalone-app/api/src/main/pegasus/com/example/fortune/Fortun
   "namespace": "com.example.fortune",
   "doc": "Generate a fortune cookie",
   "fields": [
-    {"name": "fortune","type": "string","doc": "The Fortune cookie string"},
-    {"name": "id","type": "long","doc": "The Fortune cookie id"}
+    {"name": "fortune","type": "string","doc": "The Fortune cookie string"}
   ]
 }
 </code></pre>
 
-Fortune.pdsc defines a record named Fortune, with an associated namespace. The record has two fields, a string whose name is "fortune" and long that functions as the fortune's id. Fields as well as the record itself can have optional documentation strings. This is, of course, a very simple schema. See "Data Schema and Templates":wiki/DATA-Data-Schema-and-Templates for details on the Pegasus Data Schema for details on the syntax and more complex examples.
+Fortune.pdsc defines a record named Fortune, with an associated namespace. The record has one field, a string whose name is "fortune". Fields as well as the record itself can have optional documentation strings. This is, of course, a very simple schema. See "Data Schema and Templates":wiki/DATA-Data-Schema-and-Templates for details on the Pegasus Data Schema for details on the syntax and more complex examples.
 
 h2. Step 2. Generating Java Record Templates
 
@@ -255,7 +254,7 @@ public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
       fortune = "Your luck has run out. No fortune for id="+key;
 
     // return an object that represents the fortune cookie
-    return new Fortune().setId(key).setFortune(fortune);
+    return new Fortune().setFortune(fortune);
   }
 }
 </code></pre>
@@ -355,7 +354,6 @@ With these files in place, your server directory structure should look like this
 ****** *com/*
 ******* *example/*
 ******** *fortune/*
-********* RestLiFortunesServer.java
 ********* *impl/*
 ********** FortunesResource.java
 
@@ -400,7 +398,10 @@ h2. The Server's Public Interface
 
 Before we move on to look at the Rest.Li's client support, notice that the process of building the server generated an additional file. If you look at your directory structure, you should see an IDL file under @server/src/mainGeneratedRest/*. The file is in Json format and defines the interface supported by the server. The interface is generated as a result of the annotations in the Resource class, in this example, FortunesResource.java. However if for some reason the file is not available in your filesystem you can generate it by issuing the following command
 
-<pre><code>gradle generateRestModel</code></pre>
+<pre><code>cd server
+gradle publishRestModel</code></pre>
+
+The @publishRestModel@ task will first run the @generateRestModel@, creating @server/src/mainGeneratedRest/idl/com.example.fortune.fortunes.restspec.json@.  It will then copy this file to @api/src/main/idl/com.example.fortune.fortunes.restspec.json@.
 
 Here is the generated IDL. Notice that all of this information was derived from server's FortunesResource.java, even the documentation string.
 
@@ -460,7 +461,6 @@ Just to verify that everything is in place, here how your project's @api/@ and @
 ****** *com/*
 ******* *example/*
 ******** *fortune/*
-********* RestLiFortunesServer.java
 ********* *impl/*
 ********** FortunesResource.java
 **** *mainGeneratedRest/*
@@ -493,6 +493,7 @@ dependencies {
 
 task startFortunesClient(type: JavaExec) {
   main = 'com.example.fortune.RestLiFortunesClient'
+  // jvmArgs = ["-Xdebug", "-Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5005"] // uncomment to enable remote debugging on port 5005
   classpath = sourceSets.main.runtimeClasspath
 }
 </code></pre>
@@ -557,7 +558,7 @@ public class RestLiFortunesClient
 {
   /**
    * This stand-alone app demos the client-side Rest.li API.
-   * To see the demo, run RestLiFortunesServer, then start the client
+   * To see the demo, run the server, then start the client
    */
   public static void main(String[] args) throws Exception
   {
@@ -645,19 +646,18 @@ We've now completed a quick tour of a few of the most basic features of Rest.li.
 # Create a Resource that responds to REST requests
   (FortuneResource.java) by subclassing CollectionResourceTemplate and
   using RestLiAnnotations to define operations and entry points
-# Write a server that locates our Resource classes and uses
-  RestLiServer to dispatch requests (RestLiFortuneServer)
+# Create a server that locates our Resource classes and uses
+  RestLiServer to dispatch requests
 # Generate IDL (fortune.restpec.json) and java client bindings from
   the server Resource file (FortunesBuilders.java and FortunesGetBuilder.java)
 # Create a client that uses RestClient to send requests constructed by
   calling the Builder classes (RestLiFortuneClient.java)
 
-Notice that (ignoring gradle build files) there are only four files in this
+Notice that (ignoring gradle build files) there are only three files in this
 example that you had to create:
 
 * The original Pegasus Data Model file (Fortune.pdsc)
 * The server resource file (FortunesResource.java)
-* The server  (RestLiFortuneServer.java)
 * The client (RestLiFortuneClient.java)
 
 Although Rest.li has many more features that can be leveraged when creating the server and client, most of your focus will usually be on defining data models and implementing resource classes that provide and/or manipulate the data. 
