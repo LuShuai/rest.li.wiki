@@ -318,8 +318,8 @@ ext.apiProject = project(':api')
 
 dependencies {
   compile project(path: ':api', configuration: 'dataTemplate')
-  compile spec.product.pegasus.r2
   compile spec.product.pegasus.r2Jetty
+  compile spec.product.pegasus.restliServer
 }
 </code></pre>
 
