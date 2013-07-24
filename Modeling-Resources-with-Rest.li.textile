@@ -36,7 +36,6 @@ h4. Resource Types
 
 Each Rest.li resource endpoint is one of the following types:  Collection, Simple, Association.  Additionally, each resource endpoint may be a subresource of any other resource.
 
-<a name="Collection"></a>
 h5. Collection
 
 Collection is the most frequently used resource type.  A collection models a key/value map of entities.  It may be helpful to think of a database table with a primary key.  Collections  have a key type, used for identifying entities in the collection, and a value type used to represent the entity itself.
@@ -73,7 +72,6 @@ Defines a resource with a URI of the form:
 /widgets/number={number}&thing.make={thing.make}&thing.model={thing.model}
 </code></pre>
 
-<a name="Simple"></a>
 h5. Simple
 
 Simple resource models a singleton entity in a particular scope. Simple resources support the Rest.li resource methods GET, UPDATE and DELETE.
@@ -93,7 +91,6 @@ Defines a resource with a URI of the form:
 /selectedItem
 </code></pre>
 
-<a name="Association"></a>
 h5. Association
 
 Associations are structured like specialized collections, but are used for a different modeling purpose.  Associations model relationships between entities.  Associations are like mapping tables in a database.  Associations have a compound key consisting of multiple partial keys.  Each partial key references one of the associated entities.  Like collections, associations have a value type.  However, in the case of associations, the value type is used to model attributes on the relationship between entities.
