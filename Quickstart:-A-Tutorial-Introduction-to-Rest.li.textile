@@ -59,6 +59,18 @@ buildscript {
     mavenCentral()
     mavenLocal()
   }
+
+  afterEvaluate {
+    // add the standard pegasus dependencies wherever the plugin is used
+    if (project.plugins.hasPlugin('pegasus')) {
+      dependencies {
+        dataTemplateCompile spec.product.pegasus.data
+        dataTemplateGenerator spec.product.pegasus.generator
+        restClientCompile spec.product.pegasus.restliClient
+      }
+    }
+  }
+
   dependencies {
     classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.9.3'
   }
