@@ -77,7 +77,6 @@ subprojects {
     if (project.plugins.hasPlugin('pegasus')) {
       dependencies {
         dataTemplateCompile spec.product.pegasus.data
-        dataTemplateGenerator spec.product.pegasus.generator
         restClientCompile spec.product.pegasus.restliClient
       }
     }
