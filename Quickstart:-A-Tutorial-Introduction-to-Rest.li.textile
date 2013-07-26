@@ -259,7 +259,7 @@ public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
 }
 </code></pre>
 
-FortunesResource extends a Rest.li class, CollectionResourceTemplate and, for this simple example, overrides a single method, @get@, which takes a single argument, an id of a resource to be returned. Rest.li will call this method when it dispatches a GET request to the Fortune resource. Additional REST operations could be provided by overriding other methods. See the Rest.li User Guide for more details about supporting additional REST methods and other types of resources.
+FortunesResource extends a Rest.li class, CollectionResourceTemplate and, for this simple example, overrides a single method, @get@, which takes a single argument, an id of a resource to be returned. Rest.li will call this method when it dispatches a GET request to the Fortune resource. Additional REST operations could be provided by overriding other methods. See the "Rest.li User Guide":/linkedin/rest.li/wiki/Rest.li-User-Guide for more details about supporting additional REST methods and other types of resources.
 
 Notice that this if this GET were to perform any IO it would be 'blocking'.  Later we will show how we can build async GET methods that return ParSeq 'tasks' and promises' so that do not block when performing IO.
 
