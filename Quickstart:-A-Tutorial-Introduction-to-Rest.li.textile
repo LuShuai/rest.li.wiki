@@ -188,7 +188,7 @@ Your file system structure should now look like this:
 
 The generated java file contains a java representation of the data model defined in the schema, and includes @get@ and @set@ methods for each element of the model, as well as other supporting methods. You can look at the generated file to see the full implementation if you are curious; the following excerpt should give you the general idea. This class is entirely derived from your data model and should not be modified.
 
-h4. file: example-standalone-app/api/src/main/mainGeneratedTemplate/java/com/example/fortune/Fortune.java
+h4. file: example-standalone-app/api/src/mainGeneratedTemplate/java/com/example/fortune/Fortune.java
 
 <pre><code>
 @Generated(...)
