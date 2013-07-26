@@ -1,10 +1,14 @@
 Rest.li may be run in a variety of http frameworks.  Out of the box,  Rest.li supports both Netty and Servlet containers like Jetty.
 
-This describes how to run Rest.li with Jetty or any other servlet container.
+This describes how to run Rest.li with Jetty or any other servlet container by building a war containing a rest.li servlet.
 
-h2. Step 5. Creating a Server Class
+h2. Step 1. Creating a web.xml file
 
-We've now completed the bulk of our application-specific server-side code. We've defined our data model, and implemented a Resource class that can respond to a GET request by returning data according to the model. The only thing remaining is to configure a web application to call our application logic. Rest.li provides a class RestliServlet, which handles dispatching of requests to your Resource classes. Rest.li also includes a Request Response layer (R2) that provides a transport abstraction and other services.  To use RestliServlet you will add a web.xml file.  @example-standalone-app/server/src/main/webapp/WEB-INF/web.xml@ is an extremely simple web.xml example that creates a RestliServlet and configures it to load all rest.li resources in the @com.example.fortune.impl@ package.
+Rest.li provides a RestliServlet class to integrate rest.li into any java servlet container.
+
+To use RestliServlet you will add a web.xml file.  
+
+For example, below is @example-standalone-app/server/src/main/webapp/WEB-INF/web.xml@, an extremely simple web.xml example that creates a RestliServlet and configures it to load all rest.li resources in the @com.example.fortune.impl@ package.
 
 Notice that RestliServlet automatically scans all resource classes in the specified package and initializes the REST endpoints/routes without any hard-coded connection. Adding additional resources or operations can be done simply by expanding your data schema and providing additional functionality in your Resource class(es).
 
@@ -38,9 +42,29 @@ h4. file: example-standalone-app/server/src/main/webapp/WEB-INF/web.xml
 </web-app>
 </code></pre>
 
-h2. Step 6. Build and Run the Server
+h2. Step 2. Building a War
 
-To compile and run the server, we need a @build.gradle@ file in the server directory, which should look like this:
+To build a war, we need a @build.gradle@ file in the server directory, which should look like this:
+
+h4. file: example-standalone-app/server/build.gradle
+
+<pre><code>
+apply plugin: 'war'
+apply plugin: 'pegasus'
+
+ext.apiProject = project(':api')
+
+dependencies {
+  compile project(path: ':api', configuration: 'dataTemplate')
+  compile spec.product.pegasus.restliServer
+}
+</code></pre>
+
+For on the gradle 'war' plugin, see: "Gradle War Plugin":http://www.gradle.org/docs/current/userguide/war_plugin.html
+
+h2. Jetty
+
+To run Rest.li on Jetty, you may use the "Gradle Jetty Plugin":http://www.gradle.org/docs/current/userguide/jetty_plugin.html .  This plugin makes it easy to not only build a war but also run it from gradle.  To setup, use a build.gradle like the below.
 
 h4. file: example-standalone-app/server/build.gradle
 
@@ -57,4 +81,14 @@ dependencies {
 }
 </code></pre>
 
-Note that you don't need to use 'jetty' when building actual apps, you could use 'war' instead.  We use 'jetty' here because it will allow us to quickly start a jetty container from gradle.
+To start Rest.li on Jetty run:
+
+<pre><code>
+gradle JettyRunWar
+</code></pre>
+
+The server will start on port 8080 under the /server context path.  E.g.
+
+<pre><code>
+curli http://localhost:8080/fortunes/1
+</code></pre>
