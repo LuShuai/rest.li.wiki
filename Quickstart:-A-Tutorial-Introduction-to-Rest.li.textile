@@ -267,7 +267,7 @@ In a real implementation, you would, of course, perform whatever steps are requi
 
 h2. Step 6. Build and Run the Server
 
-We've now completed the bulk of our application-specific server-side code. We've defined our data model, and implemented a Resource class that can respond to a GET request by returning data according to the model. The only thing remaining is to configure a http framework to call our application logic. We will use Netty, but any servlet container may also be used (see Rest.li with Servlet Containers for details).  Rest.li also includes a Request Response layer (R2) that provides a transport abstraction and other services.  
+We've now completed the bulk of our application-specific server-side code. We've defined our data model, and implemented a Resource class that can respond to a GET request by returning data according to the model. The only thing remaining is to configure a http framework to call our application logic. We will use Netty, but any servlet container may also be used (see "Rest.li with Servlet Containers":wiki/Rest.li-with-Servlet-Contianers for details).  Rest.li also includes a Request Response layer (R2) that provides a transport abstraction and other services.  
 
 Notice that Rest.li automatically scans all resource classes in the specified package and initializes the REST endpoints/routes without any hard-coded connection. Adding additional resources or operations can be done simply by expanding your data schema and providing additional functionality in your Resource class(es).
 
@@ -294,7 +294,7 @@ task startFortunesServer(type: JavaExec) {
 }
 </code></pre>
 
-While Netty is an excellent framework to use to run Rest.li because it allows developers to build fully async services, Rest.li works with servlet containers such as Jetty as well.  For details see: Rest.li with Servlet Containers.
+While Netty is an excellent framework to use to run Rest.li because it allows developers to build fully async services, Rest.li works with servlet containers such as Jetty as well.  For details see: "Rest.li with Servlet Containers":wiki/Rest.li-with-Servlet-Contianers .
 
 Next, create a gradle.properties file, containing the following line:
 
