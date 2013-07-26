@@ -35,7 +35,7 @@ h4. file: example-standalone-app/build.gradle
 apply plugin: 'idea'
 apply plugin: 'eclipse'
 
-pegasusVersion = "1.9.3"
+pegasusVersion = "1.9.5"
 spec = [
   "product" : [
     "pegasus" : [
@@ -47,7 +47,7 @@ spec = [
       "pegasusCommon" : "com.linkedin.pegasus:pegasus-common:"+pegasusVersion,
       "restliCommon" : "com.linkedin.pegasus:restli-common:"+pegasusVersion,
       "r2" : "com.linkedin.pegasus:r2:"+pegasusVersion,
-      "r2Jetty" : "com.linkedin.pegasus:r2-jetty:"+pegasusVersion
+      "restliNettyStandalone" : "com.linkedin.pegasus:restli-netty-standalone:"+pegasusVersion
     ]
   ]
 ]
@@ -59,7 +59,7 @@ buildscript {
   }
 
   dependencies {
-    classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.9.3'
+    classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.9.5'
   }
 }
 
@@ -265,64 +265,38 @@ The @RestLiCollection@ annotation at the top of the file marks this class as a R
 
 In a real implementation, you would, of course, perform whatever steps are required to retrieve or construct your response to the request, but ultimately, you will return an instance of your data model class that represents the data defines in your schema.
 
-h2. Step 5. Creating a Server Class
-
-We've now completed the bulk of our application-specific server-side code. We've defined our data model, and implemented a Resource class that can respond to a GET request by returning data according to the model. The only thing remaining is to configure a web application to call our application logic. Rest.li provides a class RestliServlet, which handles dispatching of requests to your Resource classes. Rest.li also includes a Request Response layer (R2) that provides a transport abstraction and other services.  To use RestliServlet you will add a web.xml file.  @example-standalone-app/server/src/main/webapp/WEB-INF/web.xml@ is an extremely simple web.xml example that creates a RestliServlet and configures it to load all rest.li resources in the @com.example.fortune.impl@ package.
-
-Notice that RestliServlet automatically scans all resource classes in the specified package and initializes the REST endpoints/routes without any hard-coded connection. Adding additional resources or operations can be done simply by expanding your data schema and providing additional functionality in your Resource class(es).
-
-h4. file: example-standalone-app/server/src/main/webapp/WEB-INF/web.xml
-
-<pre><code>
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE web-app PUBLIC '-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN' 'http://java.sun.com/dtd/web-app_2_3.dtd'>
-
-<web-app>
-  <display-name>Fortunes App</display-name>
-  <description>Tells fortunes</description>
-
-  <!-- servlet definitions -->
-  <servlet>
-    <servlet-name>FortunesServlet</servlet-name>
-    <servlet-class>com.linkedin.restli.server.RestliServlet</servlet-class>
-      <init-param>
-        <param-name>resourcePackages</param-name>
-        <param-value>com.example.fortune.impl</param-value>
-      </init-param>
-      <load-on-startup>1</load-on-startup>
-  </servlet>
-
-  <!-- servlet mappings -->
-  <servlet-mapping>
-    <servlet-name>FortunesServlet</servlet-name>
-    <url-pattern>/*</url-pattern>
-  </servlet-mapping>
-
-</web-app>
-</code></pre>
-
 h2. Step 6. Build and Run the Server
+
+We've now completed the bulk of our application-specific server-side code. We've defined our data model, and implemented a Resource class that can respond to a GET request by returning data according to the model. The only thing remaining is to configure a http framework to call our application logic. We will use Netty, but any servlet container may also be used (see Rest.li with Servlet Containers for details).  Rest.li also includes a Request Response layer (R2) that provides a transport abstraction and other services.  
+
+Notice that Rest.li automatically scans all resource classes in the specified package and initializes the REST endpoints/routes without any hard-coded connection. Adding additional resources or operations can be done simply by expanding your data schema and providing additional functionality in your Resource class(es).
 
 To compile and run the server, we need a @build.gradle@ file in the server directory, which should look like this:
 
 h4. file: example-standalone-app/server/build.gradle
 
 <pre><code>
-apply plugin: 'jetty'
 apply plugin: 'pegasus'
 
 ext.apiProject = project(':api')
 
 dependencies {
   compile project(path: ':api', configuration: 'dataTemplate')
-  compile spec.product.pegasus.r2Jetty
   compile spec.product.pegasus.restliServer
+  compile spec.product.pegasus.restliNettyStandalone
+}
+
+task startFortunesServer(type: JavaExec) {
+  main = 'com.linkedin.restli.server.NettyStandaloneLauncher'
+  args = ['-port', '8080', '-packages', 'com.example.fortune.impl']
+  classpath = sourceSets.main.runtimeClasspath
+  standardInput = System.in
 }
 </code></pre>
 
-Note that you don't need to use 'jetty' when building actual apps, you could use 'war' instead.  We use 'jetty' here because it will allow us to quickly start a jetty container from gradle.
+While Netty is an excellent framework to use to run Rest.li because it allows developers to build fully async services, Rest.li works with servlet containers such as Jetty as well.  For details see: Rest.li with Servlet Containers.
 
-Also create a gradle.properties file, containing the following line:
+Next, create a gradle.properties file, containing the following line:
 
 h4. file: example-standalone-app/server/gradle.properties
 
@@ -357,18 +331,18 @@ Note: If prompted, run the build command a second time. The first build runs a b
 
 After building the server, you can launch it using gradle:
 
-<pre><code>gradle JettyRunWar</code></pre>
+<pre><code>gradle startFortunesServer</code></pre>
 
 Once the server is running, you can test using curl:
 
 <pre><code>
-curl -v http://localhost:8080/server/fortunes/1
+curl -v http://localhost:8080/fortunes/1
 
-curl -v http://localhost:8080/server/fortunes/1
+curl -v http://localhost:8080/fortunes/1
 * About to connect() to localhost port 8080 (#0)
 *   Trying ::1... connected
 * Connected to localhost (::1) port 8080 (#0)
-> GET /server/fortunes/1 HTTP/1.1
+> GET /fortunes/1 HTTP/1.1
 > User-Agent: curl/7.19.7 (x86_64-redhat-linux-gnu) libcurl/7.19.7 NSS/3.12.9.0 zlib/1.2.3 libidn/1.18 libssh2/1.2.2
 > Host: localhost:8080
 > Accept: */*
@@ -384,7 +358,7 @@ curl -v http://localhost:8080/server/fortunes/1
 {"id":1,"fortune":"Today is your lucky day."}[
 </code></pre>
 
-Here, curl issued a GET request for /server/fortunes/1.  Rest.li routed the request to the FortunesResource, which interpreted the argument @1@, found the corresponding string, and constructed a Fortune object to return. Rest.li automatically transforms the java data model to Json and returns the result to the caller.
+Here, curl issued a GET request for /fortunes/1.  Rest.li routed the request to the FortunesResource, which interpreted the argument @1@, found the corresponding string, and constructed a Fortune object to return. Rest.li automatically transforms the java data model to Json and returns the result to the caller.
 
 h2. The Server's Public Interface 
 
@@ -506,7 +480,7 @@ Request<Fortune> getReq = getBuilder.id(fortuneId).build();
 The process of sending a request from a client basically consists of creating a RestClient object, and invoking its sendRequest() method to send a Request object to the server:
 
 <pre><code>
-RestClient restClient = new RestClient(r2Client, "http://localhost:8080/server/");
+RestClient restClient = new RestClient(r2Client, "http://localhost:8080/");
 ResponseFuture<Fortune> getFuture = restClient.sendRequest(getReq);
 Response<Fortune> resp = getFuture.getResponse();
 </code></pre>
@@ -553,7 +527,7 @@ public class RestLiFortunesClient
                                       http.getClient(Collections.<String, String>emptyMap()));
 
     // Create a RestClient to talk to localhost:8080
-    RestClient restClient = new RestClient(r2Client, "http://localhost:8080/server/");
+    RestClient restClient = new RestClient(r2Client, "http://localhost:8080/");
 
     // Generate a random ID for a fortune cookie, in the range 0-5
     long fortuneId = (long) (Math.random() * 5);
@@ -602,7 +576,7 @@ gradle build
 To test our final client/server pair, start the server in one terminal window:
 
 <pre><code>
-gradle JettyRunWar
+gradle startFortunesServer
 </code></pre>
 
 Then in another window, run:
@@ -616,7 +590,7 @@ If you want to inspect the request being sent by the client, stop the server, an
 
 <pre><code>
 netcat -l -p 8080
-GET /server/fortunes/1 HTTP/1.1
+GET /fortunes/1 HTTP/1.1
 Host: localhost:8080
 X-LI-R2-W-MsgType: REST
 Content-Length: 0
