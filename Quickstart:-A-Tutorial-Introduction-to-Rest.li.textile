@@ -261,7 +261,7 @@ public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
 
 FortunesResource extends a Rest.li class, CollectionResourceTemplate and, for this simple example, overrides a single method, @get@, which takes a single argument, an id of a resource to be returned. Rest.li will call this method when it dispatches a GET request to the Fortune resource. Additional REST operations could be provided by overriding other methods. See the "Rest.li User Guide":/linkedin/rest.li/wiki/Rest.li-User-Guide for more details about supporting additional REST methods and other types of resources.
 
-Notice that this if this GET were to perform any IO it would be 'blocking'.  Later we will show how we can build async GET methods that return ParSeq 'tasks' and promises' so that do not block when performing IO.
+Notice that this if this GET were to perform any IO it would be 'blocking', meaning that the thread handling this request will wait for any IO to complete.  Later we will show how we can build async GET methods that return "ParSeq":https://github.com/linkedin/parseq/wiki @Promise@ and @Task@ classes so that we do not block when performing IO.
 
 The @RestLiCollection@ annotation at the top of the file marks this class as a REST collection, and declares that this resource handles the @/fortunes@ URI. The result is that calling http://localhost/fortunes/<id> (assuming your server is running on localhost) will call @FortunesResource.get()@, which should return a Fortune object corresponding to the given @id@. For this simple implementation, we will create a static HashMap that maps several fortune strings to ids. If a requested id is found in the HashMap, we will construct a @Fortune@ object, set the message and id, and return the object. If the requested id is not found, we'll return a default message. Rest.li will handle delivering the result to the calling client as a Json object. (Recall that Fortune.java was generated in a previous step and is found under the @api@ directory)
 
@@ -269,7 +269,7 @@ In a real implementation, you would, of course, perform whatever steps are requi
 
 h2. Step 6. Build and Run the Server
 
-We've now completed the bulk of our application-specific server-side code. We've defined our data model, and implemented a Resource class that can respond to a GET request by returning data according to the model. The only thing remaining is to configure a http framework to call our application logic.  We will use Netty, an excellent framework for running Rest.li because it works great with rest.li to build fully async services. It's worth mentioning that Rest.li servlet containers such as Jetty as well. For details see: "Rest.li with Servlet Containers":wiki/Rest.li-with-Servlet-Contianers.
+We've now completed the bulk of our application-specific server-side code. We've defined our data model, and implemented a Resource class that can respond to a GET request by returning data according to the model. The only thing remaining is to configure a http framework to call our application logic.  We will use Netty, an excellent framework that works great with Rest.li to build fully async services. It's worth mentioning that Rest.li servlet containers such as Jetty as well. For details see: "Rest.li with Servlet Containers":wiki/Rest.li-with-Servlet-Contianers.
 
 Rest.li also includes a Request Response layer (R2) that provides a transport abstraction and other services.  
 
