@@ -364,12 +364,14 @@ Here, curl issued a GET request for /fortunes/1.  Rest.li routed the request to 
 
 h2. The Server's Public Interface 
 
-Before we move on to look at the Rest.Li's client support, notice that the process of building the server generated an additional file. If you look at your directory structure, you should see an IDL file under @server/src/mainGeneratedRest/*. The file is in Json format and defines the interface supported by the server. The interface is generated as a result of the annotations in the Resource class, in this example, FortunesResource.java. However if for some reason the file is not available in your filesystem you can generate it by issuing the following command
+Before we move on to look at the Rest.Li's client support, notice that the process of building the server generated an additional file. If you look at your directory structure, you should see an IDL file under @server/src/mainGeneratedRest/idl@. The file is in Json format and defines the interface supported by the server. The interface is generated as a result of the annotations in the Resource class, in this example, FortunesResource.java. However if for some reason the file is not available in your filesystem you can generate it by issuing the following command
 
 <pre><code>cd server
-gradle publishRestliIdl publishRestliSnapshot</code></pre>
+gradle publishRestliIdl</code></pre>
 
-The @publishRestliIdl@ task will first run the @generateRestModel@, creating @server/src/mainGeneratedRest/idl/com.example.fortune.fortunes.restspec.json@.  It will then copy this file to @api/src/main/idl/com.example.fortune.fortunes.restspec.json@.  @publishRestliSnapshot@ is similar to @publishRestliIdl@ but creates a @server/src/mainGeneratedRest/snapshot/com.example.fortune.fortunes.snapshot.json@ file which is used by rest.li's compatibility checker.
+The @publishRestliIdl@ task will first run the @generateRestModel@, creating @server/src/mainGeneratedRest/idl/com.example.fortune.fortunes.restspec.json@.  It will then copy this file to @api/src/main/idl/com.example.fortune.fortunes.restspec.json@.
+
+Note: You may also notice a @snapshot@ directory next to the @idl@ directory.  This is used by the compatibility checker to keep track of changes.  You can ignore it for now.
 
 Here is the generated IDL. Notice that all of this information was derived from server's FortunesResource.java, even the documentation string.
 
