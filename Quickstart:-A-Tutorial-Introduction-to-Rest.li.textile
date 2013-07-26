@@ -608,7 +608,7 @@ We've now completed a quick tour of a few of the most basic features of Rest.li.
   (FortuneResource.java) by subclassing CollectionResourceTemplate and
   using RestLiAnnotations to define operations and entry points
 # Create a server that locates our Resource classes and uses
-  RestLiServer to dispatch requests
+  Netty to dispatch requests
 # Generate IDL (fortune.restpec.json) and java client bindings from
   the server Resource file (FortunesBuilders.java and FortunesGetBuilder.java)
 # Create a client that uses RestClient to send requests constructed by
