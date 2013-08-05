@@ -107,7 +107,7 @@ public class MyRelationResource extends AssociationResourceTemplate<Relation> { 
 Defines a child resource with a URI of the form:
 
 <pre><code>
-/myRelations/key1={longKey1}&key1={longKey2}
+/myRelations/key1={longKey1}&key2={longKey2}
 </code></pre>
 
 h5. Child Resources (Subresources)
