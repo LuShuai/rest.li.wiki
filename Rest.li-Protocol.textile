@@ -113,8 +113,8 @@ PUT /widgets?ids=code%3D1%2532b%26widget%3Dxyz%2520widget&ids=code%3D567%26widge
 
 {
   "entities": {
-     "code=1%32b&widget=xyz%20widget": {...},
-     "code=567&widget=rachet": {...}
+     "code=1%32b&name=xyz%20widget": {...},
+     "code=567&name=rachet": {...}
   }
 }
 
