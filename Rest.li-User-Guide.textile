@@ -505,9 +505,10 @@ Finder methods must return either:
 Every parameter of a finder method must be annotated with one of:
 * @@Context@ - indicates that the parameter provides framework context to the method.  Currently all @@Context@ parameters must be of type @PagingContext@.
 * @@QueryParam@ - indicates that the value of the parameter is obtained from a request query parameter.  The value of the annotation indicates the name of the query parameter.  Duplicate names are not allowed for the same finder method.
+* @@ActionParam@ - similar to Query Param, but the parameter information will be located in the request body. Generally, @@QueryParam@ is preferred over @@ActionParam@.
 * @@AssocKey@ - indicates that the value of the parameter is a partial association key, obtained from the request.  The value of the annotation indicates the name of the association key, which must match the name of an @@Key@ provided in the @assocKeys@ field of the @@RestLiAssociation@ annotation.
 
-Parameters marked with @@QueryParam@ and @@AssocKey@ may also be annotated with @@Optional@, which indicates that the parameter is not required.  The @@Optional@ annotation may specify a String value, indicating the default value to be used if the parameter is not provided in the request.  If the method parameter is of primitive type, a default value must be specified in the @@Optional@ annotation.
+Parameters marked with @@QueryParam@, @@ActionParam@, and @@AssocKey@ may also be annotated with @@Optional@, which indicates that the parameter is not required.  The @@Optional@ annotation may specify a String value, indicating the default value to be used if the parameter is not provided in the request.  If the method parameter is of primitive type, a default value must be specified in the @@Optional@ annotation.
 
 Valid types for query parameters are:
 * @String@
@@ -891,6 +892,14 @@ public void sendTestAnnouncement(@ActionParam("subject") String subject,
                                   @ActionParam("message") String message,
                                   @ActionParam("emailAddress") String emailAddress)
 </code></pre>
+
+<a id="ActionParamVQueryParam"></a>
+
+h5.@ActionParam vs. @QueryParam
+
+@@ActionParam@ and @@QueryParam@ can be used almost interchangeably by developers.  The only limitation is that Action methods cannot have @@QueryParam@ params.  Otherwise, everywhere that @@QueryParam@ can be used @@ActionParam@ can be used, and vice versa.
+
+The only difference between the two is how the parameter data is sent to the server. If a parameter is annotated with @@QueryParam@, the information will be sent in the request url. If a parameter is annotated with @@ActionParam@, the information will be sent in the request body. Therefore, one advantage of using @@ActionParam@ would be that the sent parameter can be encoded. One disadvantage is that the purpose of the request itself can become less clear if one only examines the url.
 
 <a id="wiki-ResourceContext"></a>
 
