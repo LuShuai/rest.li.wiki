@@ -75,7 +75,7 @@ The pegasus plugin will detect the presence of .pdsc files and use the `dataTemp
 
 The `dataTemplateCompile` adds pegasus schemas that Hello.pdsc depends on,  in this case,  Hello.pdsc depends only on the core data libraries of pegasus,  but projects containing other .pdsc's could be depended on.
 
-Pegasus will detect when a project contains interface definitions (called idl and locaed in .restspec.json files) in it's `/src/mainGeneratedRest/idl` directory (usually copied in from an idl extraction task from the server, see below) and will generate java bindings.   For example, `HelloBuilder.java` is generated from the idl of the hello resource (`/src/main/idl/com/linkedin/restli/example/impl/Hello.restspec.json) and it written to the `/src/mainGeneratedRest/java' directory of the `/api` project.
+Pegasus will detect when a project contains interface definitions (called idl and located in .restspec.json files) in it's `/src/mainGeneratedRest/idl` directory (usually copied in from an idl extraction task from the server, see below) and will generate java bindings.   For example, `HelloBuilder.java` is generated from the idl of the hello resource (`/src/main/idl/com/linkedin/restli/example/impl/Hello.restspec.json) and it written to the `/src/mainGeneratedRest/java' directory of the `/api` project.
 
 `restTools` is a required dependency for pegasus.
 
