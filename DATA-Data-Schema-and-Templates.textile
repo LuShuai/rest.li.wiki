@@ -404,7 +404,7 @@ To serialize from a DataMap to JSON:
 DataMap dataMap = new DataMap();
 dataMap.put("message", "Hi!");
 byte[] jsonBytes = DataMapUtils.mapToBytes(dataMap);
-String json = new String(jsonBytes, "UTF-8);
+String json = new String(jsonBytes, "UTF-8");
 </pre></code>
 
 To serialize from a RecordTemplate instance to JSON:
@@ -412,7 +412,7 @@ To serialize from a RecordTemplate instance to JSON:
 <pre><code>
 Greeting greeting = new Greeting().setMessage("Hi!"); // Where Greeting is class extending RecordTemplate
 byte[] jsonBytes = DataMapUtils.dataTemplateToBytes(greeting, true);
-String json = new String(jsonBytes, "UTF-8);
+String json = new String(jsonBytes, "UTF-8");
 </pre></code>
 
 To deserialize from JSON to a DataMap:
