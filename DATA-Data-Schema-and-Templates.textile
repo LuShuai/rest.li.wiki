@@ -415,6 +415,8 @@ byte[] jsonBytes = DataMapUtils.dataTemplateToBytes(greeting, true);
 String json = new String(jsonBytes, "UTF-8");
 </pre></code>
 
+h4. How to deserialize JSON to data
+
 To deserialize from JSON to a DataMap:
 
 <pre><code>
