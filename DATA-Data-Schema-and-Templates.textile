@@ -398,6 +398,37 @@ h4. How to serialize data to JSON
 
 @DataMapUtils@ provides convenience methods to serialize and deserialize between data and JSON using @JacksonDataCodec@.
 
+To serialize from a DataMap to JSON:
+
+<pre><code>
+DataMap dataMap = new DataMap();
+dataMap.put("message", "Hi!");
+byte[] jsonBytes = DataMapUtils.mapToBytes(dataMap);
+String json = new String(jsonBytes, "UTF-8);
+</pre></code>
+
+To serialize from a RecordTemplate instance to JSON:
+
+<pre><code>
+Greeting greeting = new Greeting().setMessage("Hi!"); // Where Greeting is class extending RecordTemplate
+byte[] jsonBytes = DataMapUtils.dataTemplateToBytes(greeting, true);
+String json = new String(jsonBytes, "UTF-8);
+</pre></code>
+
+To deserialize from JSON to a DataMap:
+
+<pre><code>
+InputStream in = IOUtils.toInputStream("{'message':'Hi!'}");
+DataMap dataMap = DataMapUtils.readMap(in);
+</pre></code>
+
+To deserialize from JSON to a RecordTemplate:
+
+<pre><code>
+InputStream in = IOUtils.toInputStream("{'message':'Hi!'}");
+Greeting deserialized = DataMapUtils.read(in, Greeting.class); // Where Greeting is class extending RecordTemplate
+</pre></code>
+
 h1. How Data is Represented in Memory
 
 There are three architectural layers that define how data is stored in-memory and provide the API's used to access this data.
