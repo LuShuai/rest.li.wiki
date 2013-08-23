@@ -1057,13 +1057,13 @@ h5. Return @null@
 
 If a resource method returns @null@, the framework will automatically generate a @404@ response to be sent to the client.
 
-h5. Return 4xx/5xx in CreateResponse/UpdateResponse
+h5. Return any HTTP Status Code in a CreateResponse/UpdateResponse
 
-@CreateResponse@ and @UpdateResponse@ allow an HTTP status code to be provided.  Status codes in the @4xx@ and @5xx@ ranges may be used to report errors.
+@CreateResponse@ and @UpdateResponse@ allow an "Http Status Code":http://en.wikipedia.org/wiki/List_of_HTTP_status_codes to be provided.  Status codes in the @4xx@ and @5xx@ ranges may be used to report errors.
 
-h5. Throw RestLiServiceException
+h5. Throw RestLiServiceException to return a 4xx/5xx HTTP Status Code
 
-The framework defines a special exception class, @RestLiServiceException@, which contains an HTTP status field, as well as other fields that are returned to the client in the body of the HTTP response.  Resources may throw @RestLiServiceException@ or a subclass to prompt the framework to return an HTTP error response.
+The framework defines a special exception class, @RestLiServiceException@, which contains an "Http Status Code":http://en.wikipedia.org/wiki/List_of_HTTP_status_codes field, as well as other fields that are returned to the client in the body of the HTTP response.  Resources may throw @RestLiServiceException@ or a subclass to prompt the framework to return an HTTP error response.
 
 h5. Throw another exception
 
