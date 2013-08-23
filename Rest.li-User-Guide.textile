@@ -84,6 +84,13 @@ h2. Chapter 2. Rest.li Server
 
 In this chapter, we will look at Rest.li support for implementing servers.
 
+h3. Runtimes
+
+Rest.li supports the following runtimes:
+
+# "Servlet containers":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Servlet-Contianers (e.g. Jetty)
+# "Netty":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Netty
+
 <a id="wiki-DefiningDataModels"></a>
 
 h3. Defining Data Models
