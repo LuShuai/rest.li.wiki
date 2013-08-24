@@ -444,6 +444,29 @@ Resources providing the BATCH_GET resource method must override the following me
 
 Resources may also return @BatchResult@, which allows errors to be returned along with entities that were successfully retrieved.
 
+Example of a batch get:
+<pre><code>
+  public Map<Long, Greeting> batchGet(Set<Long> ids)
+  {
+    Map<Long, Greeting> batch = new HashMap<Long, Greeting>();
+    Map<Long, RestLiServiceException> errors = new HashMap<Long, RestLiServiceException>();
+    for (long id : ids)
+    {
+      Greeting g = _db.get(id);
+      if (g != null)
+      {
+        batch.put(id, g);
+      }
+      else
+      {
+        errors.put(id, new RestLiServiceException(HttpStatus.S_404_NOT_FOUND));
+      }
+    }
+
+    return new BatchResult<Long, Greeting>(batch, errors);
+  }
+</code></pre>
+
 <a id="GET_ALL"></a>
 
 h5. GET_ALL
@@ -648,6 +671,12 @@ The returned @BatchCreateResult@ object wraps a list of @CreateResponse@ objects
 
 @@RestMethod.BatchCreate@ may be used to indicate a batch create method instead of overriding the batchCreate method of a base class.
 
+Example of a batch create:
+
+<pre><code>
+
+</code></pre>
+
 <a id="UPDATE"></a>
 
 h5. UPDATE
@@ -687,6 +716,33 @@ Resources providing the BATCH_UPDATE resource method must override the following
 The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each key in the @BatchUpdateRequest@.  In the case of failures, @RestLiServiceException@ objects may be added to the @BatchUpdateResult@ for the failed keys.
 
 @@RestMethod.BatchUpdate@ may be used to indicate a batch update method instead of overriding the batchUpdate method of a base class.
+
+Example of a batch update:
+
+<pre><code>
+  public BatchUpdateResult<Long, Greeting> batchUpdate(BatchUpdateRequest<Long, Greeting> entities)
+  {
+    Map<Long, UpdateResponse> responseMap = new HashMap<Long, UpdateResponse>();
+    for (Map.Entry<Long, Greeting> entry : entities.getData().entrySet())
+    {
+      responseMap.put(entry.getKey(), update(entry.getKey(), entry.getValue()));
+    }
+    return new BatchUpdateResult<Long, Greeting>(responseMap);
+  }
+
+  public UpdateResponse update(Long key, Greeting entity)
+  {
+    Greeting g = _db.get(key);
+    if (g == null)
+    {
+      return new UpdateResponse(HttpStatus.S_404_NOT_FOUND);
+    }
+
+    _db.put(key, entity);
+
+    return new UpdateResponse(HttpStatus.S_204_NO_CONTENT);
+  }
+</code></pre>
 
 <a id="PARTIAL_UPDATE"></a>
 
@@ -814,6 +870,42 @@ The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each 
 
 @@RestMethod.BatchPartialUpdate@ may be used to indicate a batch partial update method instead of overriding the batchPartialUpdate method of a base class.
 
+Example of a batch partial update:
+
+<pre><code>
+  public BatchUpdateResult<Long, Greeting> batchUpdate(BatchPatchRequest<Long, Greeting> entityUpdates)
+  {
+    Map<Long, UpdateResponse> responseMap = new HashMap<Long, UpdateResponse>();
+    for (Map.Entry<Long, PatchRequest<Greeting>> entry : entityUpdates.getData().entrySet())
+    {
+      responseMap.put(entry.getKey(), update(entry.getKey(), entry.getValue()));
+    }
+    return new BatchUpdateResult<Long, Greeting>(responseMap);
+  }
+
+    public UpdateResponse update(Long key, PatchRequest<Greeting> patch)
+  {
+    Greeting g = _db.get(key);
+    if (g == null)
+    {
+      return new UpdateResponse(HttpStatus.S_404_NOT_FOUND);
+    }
+
+    try
+    {
+      PatchApplier.applyPatch(g, patch);
+    }
+    catch (DataProcessingException e)
+    {
+      return new UpdateResponse(HttpStatus.S_400_BAD_REQUEST);
+    }
+
+    _db.put(key, g);
+
+    return new UpdateResponse(HttpStatus.S_204_NO_CONTENT);
+  }
+</code></pre>
+
 <a id="DELETE"></a>
 
 h5. DELETE
@@ -849,6 +941,27 @@ The @BatchDeleteRequest@ input contains the list of keys to be deleted. @BatchDe
 The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each key in the @BatchDeleteRequest@.  In the case of failures, @RestLiServiceException@ objects may be added to the @BatchUpdateResult@ for the failed keys.
 
 @@RestMethod.BatchDelete@ may be used to indicate a batch delete method instead of overriding the batchDelete method of a base class.
+
+Example of a batch delete:
+
+<pre><code>
+  public BatchUpdateResult<Long, Greeting> batchDelete(BatchDeleteRequest<Long, Greeting> deleteRequest)
+  {
+    Map<Long, UpdateResponse> responseMap = new HashMap<Long, UpdateResponse>();
+    for (Long id : deleteRequest.getKeys())
+    {
+      responseMap.put(id, delete(id));
+    }
+    return new BatchUpdateResult<Long, Greeting>(responseMap);
+  }
+
+  public UpdateResponse delete(Long key)
+  {
+    boolean removed = _db.remove(key) != null;
+
+    return new UpdateResponse(removed ? HttpStatus.S_204_NO_CONTENT : HttpStatus.S_404_NOT_FOUND);
+  }
+</pre></code>
 
 <a id="ACTION"></a>
 
