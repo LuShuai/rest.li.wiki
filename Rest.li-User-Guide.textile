@@ -674,7 +674,23 @@ The returned @BatchCreateResult@ object wraps a list of @CreateResponse@ objects
 Example of a batch create:
 
 <pre><code>
+  public BatchCreateResult<Long, Greeting> batchCreate(BatchCreateRequest<Long, Greeting> entities)
+  {
+    List<CreateResponse> responses = new ArrayList<CreateResponse>(entities.getInput().size());
 
+    for (Greeting g : entities.getInput())
+    {
+      responses.add(create(g));
+    }
+    return new BatchCreateResult<Long, Greeting>(responses);
+  }
+
+  public CreateResponse create(Greeting entity)
+  {
+    entity.setId(_idSeq.incrementAndGet());
+    _db.put(entity.getId(), entity);
+    return new CreateResponse(entity.getId());
+  }
 </code></pre>
 
 <a id="UPDATE"></a>
