@@ -17,6 +17,8 @@ Rest.li includes a `restli-netty-standalone` artifact containing a single class:
     launcher.start();
     // ... server is running.  launcher.stop() can be called to stop it.
 
+Thread pool sizes may also optionally be configured using the overloaded constructor.
+
 ## Calling the Netty Launcher from the command line
 
     java -cp <classpath> com.linkedin.restli.server.NettyStandaloneLauncher 8080 com.example.fortunes
@@ -29,3 +31,5 @@ Rest.li includes a `restli-netty-standalone` artifact containing a single class:
       classpath = sourceSets.main.runtimeClasspath
       standardInput = System.in
     }
+
+Thread pool sizes may also optionally be configured by providing a number to the '-thread' and '-parseqthreads' args.
