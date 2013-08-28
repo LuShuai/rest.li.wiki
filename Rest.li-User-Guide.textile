@@ -693,6 +693,15 @@ Example of a batch create:
   }
 </code></pre>
 
+Error details can be returned in any CreateResponse by providing a RestLiServiceException, for example:
+
+<pre><code>
+RestLiServiceException exception = new RestLiServiceException(HttpStatus.S_406_NOT_ACCEPTABLE, "...");
+exception.setServiceErrorCode(...);
+exception.setErrorDetails(...);
+new CreateResponse(exception);
+</code></pre>
+
 <a id="UPDATE"></a>
 
 h5. UPDATE
