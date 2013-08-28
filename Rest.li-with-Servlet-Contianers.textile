@@ -42,6 +42,17 @@ h4. file: example-standalone-app/server/src/main/webapp/WEB-INF/web.xml
 </web-app>
 </code></pre>
 
+The parseq thread count (use to make outbound requests) may optionally be configured by setting the parSeqThreadPoolSize servlet init param, e.g.:
+
+<pre><code>
+      <init-param>
+        <param-name>parseqThreadPoolSize</param-name>
+        <param-value>10</param-value>
+      </init-param>
+</code></pre>
+
+To configure jetty's inbound request thread pool size, see jetty's documentation.
+
 h2. Step 2. Building a War
 
 To build a war, we need a @build.gradle@ file in the server directory, which should look like this:
