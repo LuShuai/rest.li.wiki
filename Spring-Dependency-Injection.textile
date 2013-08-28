@@ -1,4 +1,4 @@
-To bind rest.li's dependency injection to spring.
+To bind rest.li's dependency injection to spring.  Use the two below classes, which are not yet added to the rest.li but may be added shortly and are available here under the apache 2.0 license.
 
 <pre><code>
 /*
