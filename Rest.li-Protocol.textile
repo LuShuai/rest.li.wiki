@@ -275,7 +275,8 @@ X-RestLi-Method: BATCH_CREATE
 {
   "elements": [
     {"widgetName":"Ratchet"},
-    {"widgetName":"Cog"}
+    {"widgetName":"Cog"},
+    {"widgetName":"!@&%@$#"}
   ]
 }
 </code></pre>
@@ -292,7 +293,17 @@ Response:
     {
       "status": 201,
       "id": "101"
-    }
+    },
+    {
+      "status": 406,
+      "error": {
+        "status": 406,
+        "stackTrace": "...",
+        "errorDetails": { ... },
+        "serviceErrorCode": 999, 
+        "exceptionClass": "...", 
+        "message": "..."
+      }
   ]
 }
 </code></pre>
