@@ -696,10 +696,20 @@ Example of a batch create:
 Error details can be returned in any CreateResponse by providing a RestLiServiceException, for example:
 
 <pre><code>
-RestLiServiceException exception = new RestLiServiceException(HttpStatus.S_406_NOT_ACCEPTABLE, "...");
-exception.setServiceErrorCode(...);
-exception.setErrorDetails(...);
-new CreateResponse(exception);
+public BatchCreateResult<Long, Greeting> batchCreate(BatchCreateRequest<Long, Greeting> entities) {
+  List<CreateResponse> responses = new ArrayList<CreateResponse>(entities.getInput().size());
+
+  ...
+    if (...) {
+      RestLiServiceException exception = new RestLiServiceException(HttpStatus.S_406_NOT_ACCEPTABLE, "...");
+      exception.setServiceErrorCode(...);
+      exception.setErrorDetails(...);
+      responses.add(new CreateResponse(exception));
+    }
+  ...
+
+  return new BatchCreateResult<Long, Greeting>(responses);
+}
 </code></pre>
 
 <a id="UPDATE"></a>
