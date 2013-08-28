@@ -120,3 +120,187 @@ public class SpringBeanProvider implements BeanProvider
 }
 
 </code></pre>
+
+<pre><code>
+/*
+   Copyright (c) 2013 LinkedIn Corp.
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+ */
+package com.linkedin.restli.server.spring;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.context.support.SpringBeanAutowiringSupport;
+import org.springframework.stereotype.Component;
+import org.springframework.web.HttpRequestHandler;
+
+import com.linkedin.restli.server.RestLiServer;
+import com.linkedin.restli.server.DelegatingTransportDispatcher;
+
+import com.linkedin.r2.transport.http.server.RAPServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.ServletConfig;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.ServletRequest;
+import javax.servlet.ServletResponse;
+
+import java.io.IOException;
+
+public class RestliSpringServlet implements HttpRequestHandler {
+
+  private RAPServlet _r2Servlet;
+  
+  public RestliSpringServlet(RestLiServer restLiServer)
+  {
+    _r2Servlet = new RAPServlet(new DelegatingTransportDispatcher(restLiServer));
+  }
+  
+  public void handleRequest(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException
+  {
+    _r2Servlet.service(req, res);
+  }
+}
+</code></pre>
+
+Example Use:
+
+<pre><code>
+package com.example.fortune.impl;
+
+import java.util.HashMap;
+import java.util.Map;
+import org.springframework.stereotype.Component;
+
+@Component
+public class FortunesBean {
+
+  static Map<Long, String> fortunes = new HashMap<Long, String>();
+  static {
+    fortunes.put(1L, "Today is your lucky day.");
+    fortunes.put(2L, "There's no time like the present.");
+    fortunes.put(3L, "Don't worry, be happy.");
+  }
+  
+  public String getFortune(Long id)
+  {
+    return fortunes.get(id);
+  }
+}
+</code></pre>
+
+<pre><code>
+package com.example.fortune.impl;
+
+import com.linkedin.restli.server.annotations.RestLiCollection;
+import com.linkedin.restli.server.resources.CollectionResourceTemplate;
+import com.example.fortune.Fortune;
+
+import javax.inject.Inject;
+import javax.inject.Named;
+
+/**
+ * Very simple RestLi Resource that serves up a fortune cookie.
+ *
+ * @author Doug Young
+ */
+@RestLiCollection(name = "fortunes", namespace = "com.example.fortune")
+public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
+{
+  @Inject @Named("fortunesBean")
+  public FortunesBean _fortunesBean;
+
+  @Override
+  public Fortune get(Long key)
+  {
+    // Retrieve the requested fortune
+    String fortune = _fortunesBean.getFortune(key);
+    if(fortune == null)
+      fortune = "Your luck has run out. No fortune for id="+key;
+
+    // return an object that represents the fortune cookie
+    return new Fortune().setFortune(fortune);
+  }
+}
+
+</code></pre>
+
+<pre><code>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE web-app PUBLIC '-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN' 'http://java.sun.com/dtd/web-app_2_3.dtd'>
+
+<web-app>
+  <display-name>Fortunes App</display-name>
+  <description>Tells fortunes</description>
+
+  <!-- spring DI -->
+	<context-param>
+		<param-name>contextConfigLocation</param-name>
+		<param-value>/WEB-INF/beans.xml</param-value>
+	</context-param>
+	<listener>
+		<listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+	</listener>
+	
+  <!-- servlet definitions -->
+  <servlet>
+      <display-name>RestliSpringServlet</display-name>
+      <servlet-name>restliSpringServlet</servlet-name>
+      <servlet-class>org.springframework.web.context.support.HttpRequestHandlerServlet</servlet-class>
+  </servlet>
+
+  <!-- servlet mappings -->
+  <servlet-mapping>
+      <servlet-name>restliSpringServlet</servlet-name>
+      <url-pattern>/*</url-pattern>
+  </servlet-mapping>
+
+</web-app>
+
+</code></pre>
+
+<pre><code>
+<?xml version="1.0" encoding="UTF-8"?><beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:mvc="http://www.springframework.org/schema/mvc"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.0.xsd
+    http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-3.0.xsd"
+    default-lazy-init="true">
+    <!-- DispatcherServlet Context: defines this servlet's request-processing infrastructure -->
+
+    <!-- Scans within the base package of the application for @Components to configure as beans -->
+    <!-- @Controller, @Service, @Configuration, etc. -->
+    <context:component-scan base-package="com.example.fortune" />
+
+    <!-- Enables the Spring MVC @Controller programming model -->
+    <mvc:annotation-driven />
+    
+    <bean id="restConfig" class="com.linkedin.restli.server.RestLiConfig">
+      <property name="resourcePackageNames" value="com.example.fortune.impl" />
+    </bean>
+    
+    <bean id="resourceFactory" class="com.linkedin.restli.server.spring.InjectResourceFactory"/>
+    
+    <bean id="restliServer" class="com.linkedin.restli.server.RestLiServer">
+      <constructor-arg ref="restConfig" />
+      <constructor-arg ref="resourceFactory" />
+    </bean>
+    
+    <bean id="restliSpringServlet" class="com.linkedin.restli.server.spring.RestliSpringServlet">
+      <constructor-arg ref="restliServer" />
+    </bean>
+    
+</beans>
+</code></pre>
