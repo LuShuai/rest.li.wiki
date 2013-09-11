@@ -1260,6 +1260,30 @@ catch (RestLiResponseException e)
 }
 </code></pre>
 
+h4. Configuring how errors are represented in an HTTP response
+
+By default,  rest.li returns an extensive HTTP error response that includes:
+
+* HTTP Status Code (manditory)
+* X-LinkedIn-Error-Response header (this will be renamed to X-RestLi-Error-Response shortly)
+* A full stacktrace
+* A response body containing:
+* * A full stack trace
+* * A service error code (optional)
+* * Application specific error details (optional)
+
+The error response format configured to return only a subset of these parts via RestLiConfig.  E.g.:
+
+<pre><code>
+  restliConfig.setErrorResponseFormat(ErrorResponseFormat.MESSAGE_AND_DETAILS);
+</code></pre> 
+
+When rest.li server application code throws an exception, if the exception is of type RestLiServiceException, then the error message provided by the RestLiServiceException is used for the error message in the HTTP response.  But if any other java exception is thrown, rest.li automatically provides a default error message of "Error in application code" in the error response.  This default error message may be customized via RestLiConfig as well.  E.g.:
+
+<pre><code>
+  restliConfig.setErrorResponseFormat("Internal error, please try again later.");
+</code></pre>
+
 <a id="wiki-Projections"></a>
 
 h4. Field Projection
