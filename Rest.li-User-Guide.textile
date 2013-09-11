@@ -1309,7 +1309,12 @@ h4. Dependency Injection
 
 The Rest.li server framework controls the lifecycle of instances of Resource classes, instantiating a new Resource object for each request.  It is therefore frequently necessary/desirable for resources to use a dependency-injection mechanism to obtain the objects they depend upon, e.g., database connections or other resources.
 
-Rest.li provides an extensible dependency-injection mechanism, through the @ResourceFactory@ interface.
+Rest.li includes direct support for the following dependency injection frameworks:
+
+* "Spring":http://www.springsource.org/ via the "rest.li/spring bridge":https://github.com/linkedin/rest.li/wiki/Spring-Dependency-Injection
+* "Guice":https://code.google.com/p/google-guice/ via the "rest.li/guice bridge":https://github.com/linkedin/rest.li/wiki/Guice-Dependency-Injection
+
+Other dependency injection frameworks can be used as well.  Rest.li provides an extensible dependency-injection mechanism, through the @ResourceFactory@ interface.
 
 The most broadly used dependency injection mechanism is based on mapping JSR-330 annotations to the Spring ApplicationContext, and is provided by the @InjectResourceFactory@ from @restli-contrib-spring@.  This is the recommended approach, described below.
 
