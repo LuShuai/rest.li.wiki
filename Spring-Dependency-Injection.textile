@@ -12,6 +12,6 @@ dependencies {
 }
 </code></pre>
 
-Then wire in a rest.li server and a RestliHttpRequestHandler.  For an example, see: "examples/spring-server/server/src/main/webapp/WEB-INF/web.xml":https://github.com/linkedin/rest.li/blob/master/examples/spring-server/server/src/main/webapp/WEB-INF/web.xml
+Then wire in a rest.li server and a RestliHttpRequestHandler.  For an example, see: "/examples/spring-server/server/src/main/webapp/WEB-INF/beans.xml":https://github.com/linkedin/rest.li/blob/master/examples/spring-server/server/src/main/webapp/WEB-INF/beans.xml
 
-Lastly use Spring's HttpRequestHandlerServlet to run the RestliHttpRequestHandler as a servlet.  For an example, see: "/examples/spring-server/server/src/main/webapp/WEB-INF/beans.xml":https://github.com/linkedin/rest.li/blob/master/examples/spring-server/server/src/main/webapp/WEB-INF/beans.xml
+Lastly use Spring's HttpRequestHandlerServlet to run the RestliHttpRequestHandler as a servlet.  For an example, see: "examples/spring-server/server/src/main/webapp/WEB-INF/web.xml":https://github.com/linkedin/rest.li/blob/master/examples/spring-server/server/src/main/webapp/WEB-INF/web.xml
