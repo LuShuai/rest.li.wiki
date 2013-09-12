@@ -98,8 +98,7 @@ ids=urlencoded(associationKey1)&ids=urlencoded(associationKey2)...
 </code></pre>
 
 For example, a batch get for the keys: `src=KEY1&dest=KEY3` and `src=KEY1&dest=KEY2`, would be:
-<pre><code>
-GET /associations?ids=src%3DKEY1%26dest%3DKEY2&ids=src%3DKEY1%26dest%3DKEY3
+<pre><code>GET /associations?ids=src%3DKEY1%26dest%3DKEY2&ids=src%3DKEY1%26dest%3DKEY3
 
 {
   "errors": {},
