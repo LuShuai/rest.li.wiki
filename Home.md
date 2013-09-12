@@ -85,6 +85,7 @@ Documentation
         * [Error Semantics] (wiki/Rest.li-User-Guide#error-semantics)
     * [Projections](wiki/Projections)
     * [Projections in Java](wiki/How-to-use-projections-in-Java)
+    * [Dependency Injection](wiki/Rest.li-User-Guide#wiki-DependencyInjection) incl. Guice & Spring integration
     * [Validation](blob/master/data/src/main/java/com/linkedin/data/schema/validator/DataSchemaAnnotationValidator.java)
     * Specifications
         * [Wire protocol](wiki/Rest.li-Protocol)
