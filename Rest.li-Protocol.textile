@@ -101,7 +101,8 @@ For example, a batch get for the keys: `src=KEY1&dest=KEY3` and `src=KEY1&dest=K
 <pre><code>
 GET /associations?ids=src%3DKEY1%26dest%3DKEY2&ids=src%3DKEY1%26dest%3DKEY3
 
-{"errors": {},
+{
+  "errors": {},
     "results": {
         "dest=KEY3&src=KEY1": {
             "message": "Hi!",
