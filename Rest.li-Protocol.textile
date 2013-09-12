@@ -75,9 +75,8 @@ For example, a two part key identifying an edge in a following graph might be:
 
 Here's an example association GET request/response:
 <pre><code>GET /associations/src=KEY1&desk=KEY2
-
 {
-    "message": "Hi!", 
+    "message": "Hi!",
     "id": "1"
 }
 </code></pre>
@@ -98,23 +97,22 @@ When association keys are used in a batch operation, each key is url encoded and
 ids=urlencoded(associationKey1)&ids=urlencoded(associationKey2)...
 </code></pre>
 
-For example, a batch get for src=KEY1&dest=KEY3 and src=KEY1&dest=KEY2, would be:
+For example, a batch get for the keys: `src=KEY1&dest=KEY3` and `src=KEY1&dest=KEY2`, would be:
 <pre><code>
 GET /associations?ids=src%3DKEY1%26dest%3DKEY2&ids=src%3DKEY1%26dest%3DKEY3
 
-{"errors": {}, 
+{"errors": {},
     "results": {
         "dest=KEY3&src=KEY1": {
-            "message": "Hi!", 
+            "message": "Hi!",
             "id": "1"
-        }, 
+        },
         "dest=KEY2&src=KEY1": {
-            "message": "Hello!", 
+            "message": "Hello!",
             "id": "2"
         }
     }
 }
-
 </code></pre>
 
 
