@@ -64,6 +64,12 @@ h4. Turning off the rest.li framework's automatic projection
 
 If you choose to examine and apply projections in it's application, you may also, as a performance optimization, turn off the frameworks automatic projection processing.
 
+This can be done by setting the "projection mode" to manual on the ResourceContext:
+
+<pre><code>getContext().setProjectionMode(ProjectionMode.MANUAL);</code></pre>
+
+For example:
+
 <pre><code>
 public Greeting get(Long key) {
   MaskTree mask = context.getProjectionMask();
