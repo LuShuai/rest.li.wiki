@@ -59,3 +59,21 @@ if (mask == MaskOperation.NEGATIVE_MASK_OP)
 </code></pre>
 
 You can then use this information in whatever way you wish to.
+
+h4. Turning off the rest.li framework's automatic projection
+
+If you choose to examine and apply projections in it's application, you may also, as a performance optimization, turn off the frameworks automatic projection processing.
+
+<pre><code>
+public Greeting get(Long key) {
+  MaskTree mask = context.getProjectionMask();
+  if(mask != null) { // client has requested a projection of the entity
+    getContext().setProjectionMode(ProjectionMode.MANUAL); // since we're manually applying the projection
+    // manually examine the projection and apply it entity before returning
+    // here we can take advantage of the information the projection provides to only load the data the
+    // client requested
+  } else { // client is requesting the full entity
+    // construct and return the full entity
+  }
+}
+</code></pre>
