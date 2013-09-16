@@ -617,18 +617,16 @@ h3. Complex types as keys
 When DataMaps (any pegasus record type as defined in a .pdsc file) are used as keys, the are represented as a string of the form:
 
 <pre><code>
-ids={complexKey1}&ids={complexKey2}
-</code></pre>
-
-Where each complex key is a URL encoding of it's serialized representation.
-
-If it's serialized representation is:
-
-<pre><code>
 path1=value1&path2=value2&...pathN=valueN
 </code></pre>
 
-If used in batch requests, the entire serialized representation is then url encoded.  This differs from a gi
+If used in batch requests, the entire serialized representation of each key is then url encoded and included as a value of the "ids" param key, which is used once for each batch key, e.g.:
+
+<pre><code>
+...?ids=path1%3Dvalue1%26path2%3Dvalue2%26...pathN%3DvalueN&ids=...
+</code></pre>
+
+Note that while a single key is represented as part of the URI path, batch keys are represented as url encoded query param values:
 
 <pre><code>
 single key in URI: /widgets/path1=value1&path2=value2&...pathN=valueN
