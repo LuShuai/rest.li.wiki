@@ -446,7 +446,7 @@ Resources may also return @BatchResult@, which allows errors to be returned alon
 
 Example of a batch get:
 <pre><code>
-  public Map<Long, Greeting> batchGet(Set<Long> ids)
+  public BatchResult<Long, Greeting> batchGet(Set<Long> ids)
   {
     Map<Long, Greeting> batch = new HashMap<Long, Greeting>();
     Map<Long, RestLiServiceException> errors = new HashMap<Long, RestLiServiceException>();
@@ -462,7 +462,6 @@ Example of a batch get:
         errors.put(id, new RestLiServiceException(HttpStatus.S_404_NOT_FOUND));
       }
     }
-
     return new BatchResult<Long, Greeting>(batch, errors);
   }
 </code></pre>
