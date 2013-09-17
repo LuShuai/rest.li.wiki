@@ -1265,7 +1265,6 @@ By default,  rest.li returns an extensive HTTP error response that includes:
 
 * HTTP Status Code (manditory)
 * X-LinkedIn-Error-Response header (this will be renamed to X-RestLi-Error-Response shortly)
-* A full stacktrace
 * A response body containing:
 * * A full stack trace
 * * A service error code (optional)
