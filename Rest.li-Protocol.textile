@@ -614,13 +614,7 @@ h2. Complex types
 
 h3. Complex types as keys
 
-When DataMaps (any pegasus record type as defined in a .pdsc file) are used as keys, the are represented as a string of the form:
-
-<pre><code>
-path1=value1&path2=value2&...pathN=valueN
-</code></pre>
-
-The serialized form of a complex key uses path keys to specify the location of a data elements in a complex data type.  For example, given the complex data:
+The serialized form of a complex key uses path keys to specify the values of data elements in a complex data type.  For example, given the complex data:
 
 <pre><code>
 {
