@@ -638,10 +638,15 @@ The serialized form of a complex key uses path keys to specify the location of a
 It's serialized form is:
 
 <pre><code>
-// this conceptually is: key.x[0]=a1&key.x[1]=a2&key.y=123&key~2Ewith~2Edots=val
-// but URIs require '[' be escaped as '%5B' and ']' be escaped as '%5D'
+// Complex key as a serialized string:
+key.x[0]=a1&key.x[1]=a2&key.y=123&key~2Ewith~2Edots=val
+</code></pre>
 
-key.x[0]=a1&key.x%5B1%5D=a2&key.y=123&key~2Ewith~2Edots=val
+If this serialized form is put into a URI (as it usually is), the '[' must be escaped as '%5B' and the ']' must be escaped as '%5D' (URIs require this), so you have the URI form:
+
+<pre><code>
+// Complex key as a serialized string, escaped for URI:
+key.x%5B0%5D=a1&key.x%5B1%5D=a2&key.y=123&key~2Ewith~2Edots=val
 </code></pre>
 
 Where, in the values of the query params, the chars '.[]' are "~ encoded" to their ascii values.  This encoding is the same as "% encoding" except that the escape char is '~' and the only reserved chars are '.[]'.
@@ -679,13 +684,18 @@ For example,
 ]
 </code></pre>
 
-Is represented as:
+It's serialized form is:
 
 <pre><code>
-// this conceptually is: ids[0].keypart1=v1&ids[0].keypart2=v2&ids[1].keypart1=v3&ids[1].keypart2=v4
-// but URIs require '[' be escaped as '%5B' and ']' be escaped as '%5D'
+// Complex key as a serialized string:
+ids[0].keypart1=v1&ids[0].keypart2=v2&ids[1].keypart1=v3&ids[1].keypart2=v4
+</code></pre>
 
-ids%5B0].keypart1=v1&ids%5B0%5D.keypart2=v2&ids%5B1%5D.keypart1=v3&ids%5B1%5D.keypart2=v4
+If this serialized form is put into a URI (as it usually is), the '[' must be escaped as '%5B' and the ']' must be escaped as '%5D' (URIs require this), so you have the URI form:
+
+<pre><code>
+// Complex key as a serialized string, escaped for URI:
+ids%5B0%5D.keypart1=v1&ids%5B0%5D.keypart2=v2&ids%5B1%5D.keypart1=v3&ids%5B1%5D.keypart2=v4
 </code></pre>
 
 If $params are in a batch complex key key, they are also prefixed by their key's position in the ids array, e.g. "ids[0].$params.parmkeypart1=v5"
