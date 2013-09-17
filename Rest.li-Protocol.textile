@@ -694,7 +694,24 @@ ids%5B0%5D.keypart1=v1&ids%5B0%5D.keypart2=v2&ids%5B1%5D.keypart1=v3&ids%5B1%5D.
 
 If $params are in a batch complex key key, they are also prefixed by their key's position in the ids array, e.g. "ids[0].$params.parmkeypart1=v5"
 
-h3. Complex types as query parameter values
+When complex keys are used in batch requests, they are often included both in the URI and in the json body.
+
+For example, a batch update request has the ids in the URI as well as the "entities" part of the body:
+
+<pre><code>
+PUT /widgets?ids%5B0%5D.keypart1=v1&ids%5B0%5D.keypart2=v2&ids%5B1%5D.keypart1=v3&ids%5B1%5D.keypart2=v4
+
+{
+  "entities": {
+    "keypart1=v1&keypart2=v2": { <content to put for v1,v2> }
+    "keypart1=v3&keypart2=v4": { <content to put for v3,v4> }
+  }
+}
+</code></pre>
+
+Note how the paths for the keys in the URI are prefixed by an ids array position, but the paths for the keys in the json body are not.
+
+h3. Query parameters as complex types
 
 Complex types work the same for query params as they do for keys.  See the above section for details.  E.g. for a complex type:
 
