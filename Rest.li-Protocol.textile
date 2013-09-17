@@ -620,19 +620,6 @@ When DataMaps (any pegasus record type as defined in a .pdsc file) are used as k
 path1=value1&path2=value2&...pathN=valueN
 </code></pre>
 
-If used in batch requests, the entire serialized representation of each key is then url encoded and included as a value of the "ids" param key, which is used once for each batch key, e.g.:
-
-<pre><code>
-...?ids=path1%3Dvalue1%26path2%3Dvalue2%26...pathN%3DvalueN&ids=...
-</code></pre>
-
-Note that while a single key is represented as part of the URI path, batch keys are represented as url encoded query param values:
-
-<pre><code>
-single key in URI: /widgets/path1=value1&path2=value2&...pathN=valueN
-batch URI:  /widgets?ids=path1%3Dvalue1%26path2%3Dvalue2%26...pathN%3DvalueN&ids=... (ids are URL encoded)
-</code></pre>
-
 The serialized form of a complex key uses path keys to specify the location of a data elements in a complex data type.  For example, given the complex data:
 
 <pre><code>
@@ -651,15 +638,20 @@ The serialized form of a complex key uses path keys to specify the location of a
 It's serialized form is:
 
 <pre><code>
-key.x[0]=a1&key.x[1]=a2&key.y=123&key~2Ewith~2Edots=val
+// this conceptually is: key.x[0]=a1&key.x[1]=a2&key.y=123&key~2Ewith~2Edots=val
+// but URIs require '[' be escaped as '%5B' and ']' be escaped as '%5D'
+
+key.x[0]=a1&key.x%5B1%5D=a2&key.y=123&key~2Ewith~2Edots=val
 </code></pre>
 
-Where the chars '.[]' are "~ encoded" to their ascii values.  This encoding is the same as "% encoding" except that the escape char is '~' and the only reserved chars are '.[]'.
+Where, in the values of the query params, the chars '.[]' are "~ encoded" to their ascii values.  This encoding is the same as "% encoding" except that the escape char is '~' and the only reserved chars are '.[]'.
 
+<pre><code>
 . -> ~2E
 [ -> ~5B
 ] -> ~5D
 ~ -> ~7E
+</code></pre>
 
 The @Params@ of a @ComplexResourceKey@ are always prefixed with "$params." when represented in a URI, e.g.:
 
@@ -667,7 +659,36 @@ The @Params@ of a @ComplexResourceKey@ are always prefixed with "$params." when 
 $params.x=a1
 </code></pre>
 
-Again, note that in a batch URI, this is then url encoded before including it as the value of an "ids" query param.  See above for details.
+h3. Complex keys in batch requests
+
+If used in batch requests, each key in the batch is represented as a element in an array, the complex data representation is:
+
+<pre><code>
+[
+  { <complekey1> }, { <complexkey2> }
+]
+</code></pre>
+
+And it's serialized representation is just the list flattened using the same rules as with any complex key, and with the same "~ encoding" applied.
+
+For example,
+
+<pre><code>
+[
+  { "keypart1":"v1", "keypart2":"v2" }, { "keypart1":"v3", "keypart2":"v4" }
+]
+</code></pre>
+
+Is represented as:
+
+<pre><code>
+// this conceptually is: ids[0].keypart1=v1&ids[0].keypart2=v2&ids[1].keypart1=v3&ids[1].keypart2=v4
+// but URIs require '[' be escaped as '%5B' and ']' be escaped as '%5D'
+
+ids%5B0].keypart1=v1&ids%5B0%5D.keypart2=v2&ids%5B1%5D.keypart1=v3&ids%5B1%5D.keypart2=v4
+</code></pre>
+
+If $params are in a batch complex key key, they are also prefixed by their key's position in the ids array, e.g. "ids[0].$params.parmkeypart1=v5"
 
 h3. Complex types as query parameter values
 
