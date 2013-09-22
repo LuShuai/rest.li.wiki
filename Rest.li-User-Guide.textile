@@ -26,7 +26,7 @@ Rest.li's client implementation is Netty-based and is designed to work seamlessl
 
 There are several server implementations:
 
-* "Servlet":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Servlet-Contianers, Battle tested and ready for production use. Typically the servlet is deployed in a Jetty container.
+* "Servlet":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Servlet-Containers, Battle tested and ready for production use. Typically the servlet is deployed in a Jetty container.
 * "Netty":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Netty, Experimental
 * Embedded Jetty, primarily for integration testing as it's trivial to spin up as part of a test suite
 
