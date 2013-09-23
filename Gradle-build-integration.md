@@ -125,7 +125,9 @@ One must add a compile dependency the 'api' project (or depend on it's published
 
 To manage compatibility checking use the rest.model.compatibility flag.   There are 4 different options:  'off', 'equivalent', 'backwards' and 'ignore'.
 
-By default the compatibility strategy is 'equivalent'.  Meaning that ALL changes to an interface will cause a build failure.  'equivalent' was selected as the default setting because it ensures automated tooling such as continuous integration test verify that the checked in code exactly corresponds with the interface.
+By default the compatibility strategy is 'backwards'. 
+
+If you are building rest.li services in a continuous integration environment, we suggest that you set builds to run on 'equivalent', meaning that ALL changes to an interface will cause a build failure. This will ensure that checked in code exactly corresponds with the interface.
 
 If set to 'off' the compatibility check is skipped entirely.   'ignore' will run the compatibility checker but will not fail for backward incompatible changes (and will print out the incompatibilities).   
 
