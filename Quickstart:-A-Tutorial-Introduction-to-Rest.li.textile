@@ -269,7 +269,7 @@ In a real implementation, you would, of course, perform whatever steps are requi
 
 h2. Step 6. Build and Run the Server
 
-We've now completed the bulk of our application-specific server-side code. We've defined our data model, and implemented a Resource class that can respond to a GET request by returning data according to the model. The only thing remaining is to configure a http framework to call our application logic.  We will use Netty, an excellent framework that works great with Rest.li to build fully async services. It's worth mentioning that Rest.li servlet containers such as Jetty as well. For details see: "Rest.li with Servlet Containers":wiki/Rest.li-with-Servlet-Contianers.
+We've now completed the bulk of our application-specific server-side code. We've defined our data model, and implemented a Resource class that can respond to a GET request by returning data according to the model. The only thing remaining is to configure a http framework to call our application logic.  We will use Netty, an excellent framework that works great with Rest.li to build fully async services. It's worth mentioning that Rest.li servlet containers such as Jetty as well. For details see: "Rest.li with Servlet Containers":wiki/Rest.li-with-Servlet-Containers.
 
 Rest.li also includes a Request Response layer (R2) that provides a transport abstraction and other services.  
 
