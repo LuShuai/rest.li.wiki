@@ -125,17 +125,17 @@ One must add a compile dependency the 'api' project (or depend on it's published
 
 To manage compatibility checking use the rest.model.compatibility flag.   There are 4 different options:  'off', 'equivalent', 'backwards' and 'ignore'.
 
-By default the compatibility strategy is 'backwards'. 
+By default the compatibility strategy is 'backwards'. 'backwards' will only fail on backwards incompatible changes and is the recommended setting to run during normal development.
 
 If you are building rest.li services in a continuous integration environment, we suggest that you set builds to run on 'equivalent', meaning that ALL changes to an interface will cause a build failure. This will ensure that checked in code exactly corresponds with the interface.
 
-If set to 'off' the compatibility check is skipped entirely.   'ignore' will run the compatibility checker but will not fail for backward incompatible changes (and will print out the incompatibilities).   
+If set to 'off' the compatibility check is skipped entirely.   'ignore' will run the compatibility checker but will not fail for backward incompatible changes (and will print out the incompatibilities).    
 
-'backwards' will only fail on backwards incompatible changes and is the recommended setting to run during normal development.  Note that while 'backwards' must be global default (see above explanation about 'equivalent') it can, and usually should, be set as default by each developer on their development machine.  To set a local default, modify or create a ~/.gradle/gradle.properties to include:
+If you wish, you may set a local default compatibility level. To do so, modify or create a ~/.gradle/gradle.properties to include:
 
 **~/.gradle/gradle.properties:**
 
-    Prest.model.compatibility=backwards
+    Prest.model.compatibility=<desired compatibility level here>
 
 For example, to run a build ignoring backward incompatable interface changes (WARNING: remember that backward incompatible changes could break your clients):
 
