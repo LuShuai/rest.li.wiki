@@ -11,7 +11,7 @@ off: The compatibility checker will not be run at all.
 
 By default, the compatibility checker will be run on backwards compatibility mode.  There are two ways to change the mode the compatibility checker is run on.  For one, you can add a flag to the gradle build itself: `--Prest.model.compatibility=<compatLevel>`
 
-Alternately, if you want to change the default compatibility level for all builds on a machine, you can create or edit the file `~/.gradle/gradle.properties` to contain the line`Prest.model.compatibility=<compatLevel>`
+Alternately, if you want to change the default compatibility level for all builds on a machine, you can create or edit the file `~/.gradle/gradle.properties` to contain the line`rest.model.compatibility=<compatLevel>`
 
 ### Why is adding to an enum considered backwards incompatible?
 
@@ -20,7 +20,7 @@ Many developers are surprised that adding to an enum is considered a backwards i
 It is safe to ignore the incompatibility message if you are sure this will not happen, or you can work with your clients to make sure that it doesn't. In general, we only provide notifications about backwards incompatible changes as a tool for the developer.  You are always free to ignore backwards-incompatible change messages if you know that the change will not cause problems, or are willing to take steps to ensure that it will not.
 
 ## Location of Canonical Snapshots/IDLs
-The canonical snapshot for a set of resources will be located in the api project associated with those resources.  If this project is located in some file `project-api`, then the snapshots will be located in `project-api/src/main/snapshot`.  Similarly, idls will be located in `project-api/src/main/idl`.  Though the files in these directories are generated, we suggest that they be checked in. The IDLs must be checked in to correctly generate builders, and checking in the snapshots ensures that developers will receive accurate compatibility messages when making changes.
+The canonical snapshot for a set of resources will be located in the api project associated with those resources.  If this project is located in some directory `project-api`, then the snapshots will be located in `project-api/src/main/snapshot`.  Similarly, idls will be located in `project-api/src/main/idl`.  Though the files in these directories are generated, we suggest that they be checked in. The IDLs must be checked in to correctly generate builders, and checking in the snapshots ensures that developers will receive accurate compatibility messages when making changes.
 
 ## The Compatibility Checker and IDLs
 
@@ -28,4 +28,4 @@ The compatibility checker will also do limited IDL checks.  By default, IDLs wil
 
 ## Continuous Integration Environments
 
-If you are running a continuous integration environment on a rest.li project, you will want to run your compatibility checker on equivalent.  This will prevent your canonical IDLs and Snapshots from getting out of sync with the Resources they represent.  You can do this either by running each build with the flag `-Prest.model.compatibility=equivalent`, or by creating or editing the `~/.gradle/gradle.properties` file to contain the line `Prest.model.compatibility=equivalent`
+If you are running a continuous integration environment on a rest.li project, you will want to run your compatibility checker on equivalent.  This will prevent your canonical IDLs and Snapshots from getting out of sync with the Resources they represent.  You can do this either by running each build with the flag `-Prest.model.compatibility=equivalent`, or by creating or editing the `~/.gradle/gradle.properties` file to contain the line `rest.model.compatibility=equivalent`
