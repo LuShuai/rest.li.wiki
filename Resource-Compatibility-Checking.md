@@ -19,8 +19,10 @@ Many developers are surprised that adding to an enum is considered a backwards i
 
 It is safe to ignore the incompatibility message if you are sure this will not happen, or you can work with your clients to make sure that it doesn't. In general, we only provide notifications about backwards incompatible changes as a tool for the developer.  You are always free to ignore backwards-incompatible change messages if you know that the change will not cause problems, or are willing to take steps to ensure that it will not.
 
-## Location of Canonical Snapshots/IDLs
-The canonical snapshot for a set of resources will be located in the api project associated with those resources.  If this project is located in some directory `project-api`, then the snapshots will be located in `project-api/src/main/snapshot`.  Similarly, idls will be located in `project-api/src/main/idl`.  Though the files in these directories are generated, we suggest that they be checked in. The IDLs must be checked in to correctly generate builders, and checking in the snapshots ensures that developers will receive accurate compatibility messages when making changes.
+## Location of Snapshots/IDLs
+The **canonical** snapshots for a set of resources will be located in the api project associated with those resources.  If this project is located in some directory `project-api`, then the snapshots will be located in `project-api/src/main/snapshot`.  Similarly, canonical idls will be located in `project-api/src/main/idl`.  Though the files in these directories are generated, we strongly suggest that they be checked in. The IDLs must be checked in to correctly generate builders, and checking in the snapshots ensures that developers will receive accurate compatibility messages when making changes.
+
+The **temporary** snapshots for a set of resources will be located within the same project as the java Resource files themselves.  If the project for the Resource file is in a directory `project-impl`, then the snapshots will be located in `project-impl/src/mainGeneratedRest/snapshot`.  Again, similarly, the temporary idls will be located in `project-impl/src/mainGeneratedRest/idl`.  Unlike the canonical files, these generated files should NOT be checked in.
 
 ## The Compatibility Checker and IDLs
 
