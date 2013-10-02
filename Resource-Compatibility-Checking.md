@@ -18,7 +18,11 @@ Alternately, if you want to change the default compatibility level for all build
 
 ### What makes a change backwards incompatible?
 
-A change is considered backwards incompatible if it is possible that either an old client may be unable to deal with a response from a new server, or if an old server may be unable to deal with a request from a new client. This may either be a change predicted to be found during compile time (like changing the response type of a method), or during run time (like removing an allowed value from an enum).
+A change can either be runtime backwards incompatible or compile-time backwards incompatible:
+
+**Runtime Incompatibility:** A change is considered backwards incompatible if it is possible that either an old client may be unable to deal with a response from a new server, or if an old server may be unable to deal with a request from a new client. 
+
+**Compile-Time Incompatibility:** A change is considered backwards incompatible if any code written against the old version of the client request builders cannot compile successfully against newly generated client request builders.
 
 ### Why is adding to an enum considered backwards incompatible?
 
