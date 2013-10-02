@@ -16,6 +16,10 @@ By default, the compatibility checker will be run on backwards compatibility mod
 
 Alternately, if you want to change the default compatibility level for all builds on a machine, you can create or edit the file `~/.gradle/gradle.properties` to contain the line`rest.model.compatibility=<compatLevel>`
 
+### What makes a change backwards incompatible?
+
+A change is considered backwards incompatible if it is possible that either an old client may be unable to deal with a response from a new server, or if an old server may be unable to deal with a request from a new client. This may either be a change predicted to be found during compile time (like changing the response type of a method), or during run time (like removing an allowed value from an enum).
+
 ### Why is adding to an enum considered backwards incompatible?
 
 Many developers are surprised that adding to an enum is considered a backwards incompatible change. However, if some service A using a newer version of your code and sends this enum to some service B using an older version of your code, service B may not handle the unknown case gracefully or correctly.
