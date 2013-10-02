@@ -4,10 +4,13 @@ To help developers be more aware of changes that may potentially break client/se
 
 There are four levels of compatibility.  From least permissive to most, they are:
 
-equivalent : If the check is run in equivalent mode, no changes to Resources or PDSCs will pass.
-backwards: Changes that are considered backwards compatible will pass, otherwise, changes will fail.
-ignore: The compatibility checker is run, but all changes will pass.  All changes, backwards compatible and backwards incompatible, will be printed.
-off: The compatibility checker will not be run at all. 
+**equivalent** : If the check is run in equivalent mode, no changes to Resources or PDSCs will pass.
+
+**backwards**: Changes that are considered backwards compatible will pass, otherwise, changes will fail.
+
+**ignore**: The compatibility checker is run, but all changes will pass.  All changes, backwards compatible and backwards incompatible, will be printed.
+
+**off**: The compatibility checker will not be run at all. 
 
 By default, the compatibility checker will be run on backwards compatibility mode.  There are two ways to change the mode the compatibility checker is run on.  For one, you can add a flag to the gradle build itself: `--Prest.model.compatibility=<compatLevel>`
 
