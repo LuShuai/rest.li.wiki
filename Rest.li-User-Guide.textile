@@ -88,7 +88,7 @@ h3. Runtimes
 
 Rest.li supports the following runtimes:
 
-# "Servlet containers":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Servlet-Contianers (e.g. Jetty)
+# "Servlet containers":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Servlet-Containers (e.g. Jetty)
 # "Netty":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Netty
 
 <a id="wiki-DefiningDataModels"></a>
