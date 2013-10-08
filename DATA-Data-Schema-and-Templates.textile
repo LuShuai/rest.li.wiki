@@ -107,6 +107,67 @@ com/linkedin/pegasus/generator/examples/StringList.pdsc
 }
 </code></pre>
 
+com/linkedin/pegasus/generator/examples/InlinedExample.pdsc
+<pre><code>{
+  "type": "record",
+  "name": "InlinedExample",
+  "namespace": "com.linkedin.pegasus.generator.examples",
+  "doc": "Example on how you can declare an enum and a record inside another record",
+  "fields": [
+    {
+      "name": "myEnumField",
+      "type": {
+      "type" : "enum",
+      "name" : "EnumDeclarationInTheSameFile",
+      "symbols" : ["FOO", "BAR", "BAZ"]
+      },
+      "doc": "This is how we inline enum declaration without creating a new pdsc file",
+      "symbolDocs": {"FOO":"It's a foo!", "HASH":"It's a bar!", "NONE":"It's a baz!"}
+    },
+    {
+      "name": "stringField",
+      "type": "string",
+      "doc": "A regular string"
+    },
+    {
+      "name": "intField",
+      "type": "int",
+      "doc": "A regular int"
+    },
+    {
+      "name": "UnionFieldWithInlineRecordAndEnum",
+      "doc": "In this example we will declare a record and an enum inside a union",
+      "type": [
+        {
+          "type" : "record",
+          "name" : "myRecord",
+          "fields": [
+            {
+              "name": "foo1",
+              "type": "int",
+              "doc": "random int field"
+            },
+            {
+              "name": "foo2",
+              "type": "int",
+              "doc": "random int field"
+            }
+          ]
+        },
+        {
+          "name": "anotherEnum",
+          "type" : "enum",
+          "symbols" : ["FOOFOO", "BARBAR"],
+          "doc": "Random enum",
+          "symbolDocs": {"FOOFOO":"description about FOOFOO", "BARBAR":"description about BARBAR"}
+        }
+      ],
+      "optional": true
+    }
+  ]
+}
+</code></pre>
+
 h2. Typeref
 
 Pegasus supports a new schema type known as a typeref. A typeref is like a typedef in C. It does not declare a new type but declares an alias to an existing type.
