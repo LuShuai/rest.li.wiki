@@ -48,3 +48,9 @@ The second argument dictates the value of the "Accept-Encoding" header. In the s
 * a family: add the "Accept-Encoding" header only for requests for a method that matches the family. A family is specified as method:*. E.g. "action:*" would add it for all actions, "finder:*" would add it for all finder requests etc.
 
 The above three can be mixed. For example, to have compression on get, batch_get and all finders, the third argument would be "get, batch_get, finder:*"
+
+## Using Spring
+
+### Server Configuration
+
+### Client Configuration
