@@ -20,6 +20,8 @@ FilterChain filterChain = FilterChains.create(
 
 When we say that a server supports a particular algorithm for compression, it means that the server can compress and decompress using that algorithm. When to compress and decompress is governed by the client request.
 
+**NOTE: There is no hand-shake protocol between the server and the client to make sure that the server supports a particular compression algorithm. If the client sends a request compressed using an algorithm that the server is not configured with then the client request will fail as the server will not be able to decompress it**
+
 ### Client Configuration
 
 Please take a look at: https://github.com/linkedin/rest.li/blob/master/examples/guice-server/client/src/main/java/com/example/fortune/RestLiFortunesClient.java to see how the client has to be configured.
