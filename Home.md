@@ -86,6 +86,7 @@ Documentation
     * [Projections](wiki/Projections)
     * [Projections in Java](wiki/How-to-use-projections-in-Java)
     * [Dependency Injection](wiki/Rest.li-User-Guide#wiki-DependencyInjection) incl. Guice & Spring integration
+    * [Compression](wiki/Compression) incl. snappy, deflate, gzip
     * [Validation](blob/master/data/src/main/java/com/linkedin/data/schema/validator/DataSchemaAnnotationValidator.java)
     * Specifications
         * [Wire protocol](wiki/Rest.li-Protocol)
