@@ -6,10 +6,6 @@ Please take a look at https://github.com/linkedin/rest.li/blob/master/r2/src/mai
 
 **There is no hand-shake protocol between the server and the client to make sure that the server supports a particular compression algorithm. If the client sends a request compressed using an algorithm that the server is not configured with then the client request will fail as the server will not be able to decompress it**
 
-## Accept Encoding Header
-
-If a client has configured compression for a particular operation (details below), the "Accept-Encoding" header will be set to `gzip;q=1.00,deflate;q=0.80,bzip2;q=0.60,snappy;q=0.40`. 
-
 ## Using Guice
 
 ### Server Configuration
