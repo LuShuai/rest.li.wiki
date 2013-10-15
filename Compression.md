@@ -41,11 +41,11 @@ In particular
 
 This snippet instructs Rest.li to use IDENTITY (a.k.a no compression) for requests to the server. In other words, the HTTP "Content-Encoding" header will be set to "identity". Thus, the first argument dictates the value of the "Content-Encoding" header. 
 
-The second argument dictates the value of the "Accept-Encoding" header. In the snippet above, each request to the server will have "Accept-Encoding" set to "snappy". Why every request? Because the third argument is set to "*". "*" means that each and every request to the server will have an "Accept-Encoding" header present. The third argument is a String of comma separated values, where the values can be "*", a method name, or a family.
+The second argument dictates the value of the "Accept-Encoding" header. In the snippet above, each request to the server will have "Accept-Encoding" set to "snappy". Why every request? Because the third argument is set to "\*". "\*" means that each and every request to the server will have an "Accept-Encoding" header present. The third argument is a String of comma separated values, where the values can be "*", a method name, or a family.
 
 * "*": add the "Accept-Encoding" header to all outgoing requests.
 * a method name: add the "Accept-Encoding" header only for requests for the particular method. E.g. "get" would add it for get requests, "get, batch_get" would add it for get and batch_get requests etc.
-* a family: add the "Accept-Encoding" header only for requests for a method that matches the family. A family is specified as method:*. E.g. "action:*" would add it for all actions, "finder:*" would add it for all finder requests etc.
+* a family: add the "Accept-Encoding" header only for requests for a method that matches the family. A family is specified as method:\*. E.g. "action:\*" would add it for all actions, "finder:*" would add it for all finder requests etc.
 
 The above three can be mixed. For example, to have compression on get, batch_get and all finders, the third argument would be "get, batch_get, finder:*"
 
