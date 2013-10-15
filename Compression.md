@@ -55,4 +55,21 @@ The above three can be mixed. For example, to have compression on get, batch_get
 
 Please take a look at https://github.com/linkedin/rest.li/blob/master/examples/spring-server/server/src/main/webapp/WEB-INF/beans.xml to see how the server has to be configured.
 
+The following snippet from the above file configures the server side compression filter
+```xml
+<bean id="compressionFilter" class="com.linkedin.r2.filter.compression.ServerCompressionFilter" >
+    <constructor-arg value="snappy" />
+</bean>
+```
+
+The `constructor-arg` is a comma separated list of algorithms you want to support on the server. For e.g. to support gzip and snappy you would you the following:
+
+```xml
+<bean id="compressionFilter" class="com.linkedin.r2.filter.compression.ServerCompressionFilter" >
+    <constructor-arg value="snappy, gzip" />
+</bean>
+```
+
 ### Client Configuration
+
+Same as the configuration for Guice.
