@@ -53,4 +53,6 @@ The above three can be mixed. For example, to have compression on get, batch_get
 
 ### Server Configuration
 
+Please take a look at https://github.com/linkedin/rest.li/blob/master/examples/spring-server/server/src/main/webapp/WEB-INF/beans.xml to see how the server has to be configured.
+
 ### Client Configuration
