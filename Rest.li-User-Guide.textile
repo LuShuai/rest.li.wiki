@@ -1369,7 +1369,7 @@ Rest.li allows resources to return results asynchronously through a "ParSeq":htt
 @RestMethod.Get
 public Promise<Greeting> get(Long key)
 {
-  // return a promise (e.g. SettablePromise) and set it asynchronously
+  // return a promise (e.g. SettablePromise) and set it asynchronously
 }
 ```
 
@@ -1386,7 +1386,7 @@ public Task<Greeting> get(Long key)
 @RestMethod.Get
 public void get(Long key, @CallbackParam Callback<Greeting> callback)
 {
-  // use the callback asynchronously
+  // use the callback asynchronously
 }
 ```
 
@@ -1395,7 +1395,7 @@ Furthermore, a @Promise@ based method can take a ParSeq context as an argument.
 @RestMethod.Get
 public Promise<Greeting> get(final Long a, @ParSeqContext final Context psContext)
 {
-  psContext.run(some task, some other task);
+  psContext.run(some task, some other task);
   psContext.after(prereq).run(dependency);
   // return a promise that your task completes
 }
