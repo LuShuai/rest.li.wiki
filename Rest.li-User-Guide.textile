@@ -236,12 +236,12 @@ public class WidgetResource implements extends ComplexKeyResourceTemplate<Widget
 To use EmptyRecord, restli-common must be in the dataModel dependencies for the api project where client bindings are generated, e.g.:
 
 api/build.gradle:
-<pre><code>
+```groovy
 dependencies {
   ...
   dataModel spec.product.pegasus.restliCommon
 }
-</code></pre>
+```
 
 Where WidgetKey.pdsc is defined by the schema:
 
@@ -297,13 +297,13 @@ For convenience, Simple resources may extend @SimpleResourceTemplate@ rather tha
 
 Examples:
 
-<pre><code>
+```java
 @RestLiSimpleResource(name = "todaysPromotedProduct", namespace = "com.example.product")
 public class TodaysPromotedProductResource extends SimpleResourceTemplate<Product>
 {
   ...
 }
-</code></pre>
+```
 
 h5. @RestLiAssociation
 
@@ -311,7 +311,7 @@ The @@RestLiAssociation@ annotation is applied to classes to mark them as provid
 
 For Example:
 
-<pre><code>
+```java
 @RestLiAssociation(name = "memberships", namespace = "com.example",
   assocKeys = {
     @Key(name = "memberId", type = Long.class),
@@ -326,7 +326,7 @@ public class MembershipsAssociation extends AssociationResourceTemplate<Membersh
     return lookup(key.getPartAsLong("memberId", key.getPartAsLong("groupId"));
   }
 }
-</code></pre>
+```
 
 <pre><code>
 curl http://<hostname:port>/memberships/memberId=1&groupId=10
@@ -353,7 +353,7 @@ The @@RestLiActions@ annotation is applied to classes to mark them as providing 
 
 For example:
 
-<pre><code>
+```java
 @RestLiActions(name = "simpleActions",
                namespace = "com.example")
 public class SimpleActionsResource {
@@ -364,7 +364,7 @@ public class SimpleActionsResource {
     return input;
   }
 }
-</code></pre>
+```
 
 The supported annotation parameters are:
 * @name@ - required, defines the name of the resource.
@@ -403,30 +403,35 @@ The GET resource method is intended to retrieve a single entity representation b
 Resources providing the GET resource method must override one of the following method signatures:
 
 for collection and association resources:
-<pre><code>public V get(K key);
-</code></pre>
+```java
+public V get(K key);
+```
 
 for simple resources:
-<pre><code>public V get();
-</code></pre>
+```java
+public V get();
+```
 
 Get methods can also be annotated if not overriding a base class method.  GET supports a method signature with a wrapper return type:
 
 for collection and association resources:
-<pre><code>@RestMethod.Get
+```java
+@RestMethod.Get
 public GetResult<V> getWithStatus(K key);
-</code></pre>
+```
 
 for simple resources:
-<pre><code>@RestMethod.Get
+```java
+@RestMethod.Get
 public GetResult<V> getWithStatus();
-</code></pre>
+```
 
 An annotated get method may also have arbitrary query params added:
 
-<pre><code>@RestMethod.Get
+```java
+@RestMethod.Get
 public GetResult<V> get(K key, QueryParam("viewerId") String viewerId);
-</code></pre>
+```
 
 The return type @GetResult<V>@ allows users to set an arbitrary HTTP status code for the response. For more information about the @RestMethod.Get@ annotation, see "Free-form Resources":#FreeFormResources.
 
