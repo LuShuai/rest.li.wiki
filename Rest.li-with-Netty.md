@@ -8,6 +8,7 @@ Rest.li includes a `restli-netty-standalone` artifact containing a single class:
 
 ## Programmatically calling the Netty Launcher
 
+```java
     import com.linkedin.restli.server.NettyStandaloneLauncher;
     ...
     NettyStandaloneLauncher launcher = new NettyStandaloneLauncher(
@@ -16,6 +17,7 @@ Rest.li includes a `restli-netty-standalone` artifact containing a single class:
     );
     launcher.start();
     // ... server is running.  launcher.stop() can be called to stop it.
+```
 
 Thread pool sizes may also optionally be configured using the overloaded constructor.
 
