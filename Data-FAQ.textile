@@ -16,11 +16,12 @@ Requires data-avro module, or data-avro-*.jar.
 
 At runtime, use
 
-<pre><code>Foo foo = new Foo();
+```java
+Foo foo = new Foo();
 DataSchema pegasusSchema = foo.schema();
 org.apache.avro.Schema avroSchema = SchemaTranslator.dataToAvroSchema(pegasusSchema);
 String avsoSchemaInJson = avroSchema.toString();
-</code></pre>
+```
 
 From command line, to create text files with Avro schema from pdsc files (version 0.17.1 or higher)
 
