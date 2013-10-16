@@ -22,9 +22,11 @@ builder.fields(pathSpec);
 
 the @fields()@ method can take as arguments any number of PathSpecs, or an array of them.
 
-<pre><code>builder.fields(pathSpec1, pathSpec2, pathSpec3);
+```java
+builder.fields(pathSpec1, pathSpec2, pathSpec3);
 
-builder.fields(pathSpecArray);</code></pre>
+builder.fields(pathSpecArray);
+```
 
 This will create a positive projection for your given fields.  The request will only return fields that you have specified with @.fields(...)@.
 
