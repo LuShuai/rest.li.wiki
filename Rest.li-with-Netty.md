@@ -27,11 +27,13 @@ Thread pool sizes may also optionally be configured using the overloaded constru
 
 ## Calling the Netty Launcher from a Gradle task
 
+```groovy
     task startFortunesServer(type: JavaExec) {
       main = 'com.linkedin.restli.server.NettyStandaloneLauncher'
       args = ['-port', '8080', '-packages', 'com.example.fortune.impl']
       classpath = sourceSets.main.runtimeClasspath
       standardInput = System.in
     }
+```
 
 Thread pool sizes may also optionally be configured by providing a number to the '-thread' and '-parseqthreads' args.
