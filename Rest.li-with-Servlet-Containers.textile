@@ -14,7 +14,7 @@ Notice that RestliServlet automatically scans all resource classes in the specif
 
 h4. file: example-standalone-app/server/src/main/webapp/WEB-INF/web.xml
 
-<pre><code>
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE web-app PUBLIC '-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN' 'http://java.sun.com/dtd/web-app_2_3.dtd'>
 
@@ -40,16 +40,16 @@ h4. file: example-standalone-app/server/src/main/webapp/WEB-INF/web.xml
   </servlet-mapping>
 
 </web-app>
-</code></pre>
+```
 
 The parseq thread count (use to make outbound requests) may optionally be configured by setting the parSeqThreadPoolSize servlet init param, e.g.:
 
-<pre><code>
+```xml
       <init-param>
         <param-name>parseqThreadPoolSize</param-name>
         <param-value>10</param-value>
       </init-param>
-</code></pre>
+```
 
 To configure jetty's inbound request thread pool size, see jetty's documentation.
 
@@ -59,7 +59,7 @@ To build a war, we need a @build.gradle@ file in the server directory, which sho
 
 h4. file: example-standalone-app/server/build.gradle
 
-<pre><code>
+```groovy
 apply plugin: 'war'
 apply plugin: 'pegasus'
 
@@ -69,7 +69,7 @@ dependencies {
   compile project(path: ':api', configuration: 'dataTemplate')
   compile spec.product.pegasus.restliServer
 }
-</code></pre>
+```
 
 For on the gradle 'war' plugin, see: "Gradle War Plugin":http://www.gradle.org/docs/current/userguide/war_plugin.html
 
@@ -79,7 +79,7 @@ To run Rest.li on Jetty, you may use the "Gradle Jetty Plugin":http://www.gradle
 
 h4. file: example-standalone-app/server/build.gradle
 
-<pre><code>
+```groovy
 apply plugin: 'jetty'
 apply plugin: 'pegasus'
 
@@ -90,16 +90,16 @@ dependencies {
   compile spec.product.pegasus.r2Jetty
   compile spec.product.pegasus.restliServer
 }
-</code></pre>
+```
 
 To start Rest.li on Jetty run:
 
-<pre><code>
+```
 gradle JettyRunWar
-</code></pre>
+```
 
 The server will start on port 8080 under the /server context path.  E.g.
 
-<pre><code>
+```
 curli http://localhost:8080/fortunes/1
-</code></pre>
+```
