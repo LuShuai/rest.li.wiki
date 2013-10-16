@@ -6,11 +6,11 @@ An example project using spring dependency injection is available in the rest.li
 
 To use, first add a dependency to the restli-spring-bridge module, .e.g:
 
-<pre><code>
+```groovy
 dependencies {
   compile "com.linkedin.pegasus:restli-spring-bridge:1.9.23"
 }
-</code></pre>
+```
 
 Then wire in a rest.li server and a RestliHttpRequestHandler.  For an example, see: "/examples/spring-server/server/src/main/webapp/WEB-INF/beans.xml":https://github.com/linkedin/rest.li/blob/master/examples/spring-server/server/src/main/webapp/WEB-INF/beans.xml
 
