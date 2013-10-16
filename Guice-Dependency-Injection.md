@@ -8,11 +8,11 @@ This example shows how Rest.li's GuiceRestliServlet may be used to run rest.li s
 
 To use, first add a dependency to the restli-guice-bridge module, .e.g:
 
-<pre><code>
+```groovy
 dependencies {
   compile "com.linkedin.pegasus:restli-guice-bridge:1.9.23"
 }
-</code></pre>
+```
 
 Next, setup a setup a [guice servlet](https://code.google.com/p/google-guice/wiki/Servlets), defining a guice GuiceServletContextListener for your application.  For an example, see: [/examples/guice-server/server/src/main/java/com/example/fortune/inject/FortunesGuiceServletConfig.java](https://github.com/linkedin/rest.li/blob/master/examples/guice-server/server/src/main/java/com/example/fortune/inject/FortunesGuiceServletConfig.java)
 
