@@ -122,7 +122,7 @@ public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
   @Override
   public Fortune get(Long key)
   {
-        //  retrieve data and return a Fortune object ...
+    //  retrieve data and return a Fortune object ...
   }
 }
 ```
