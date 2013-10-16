@@ -1,9 +1,10 @@
 h3. *How do I validate a record with default values filled in?*
 
-<pre><code>Foo foo = new Foo();
+```java
+Foo foo = new Foo();
 ValidationResult result = ValidateDataAgainstSchema.validate(foo.data(), foo.schema(), new ValidationOptions(RequiredMode.FIXUP_ABSENT_WITH_DEFAULT));
 assert(result.isValid());
-</code></pre>
+```
 
 This will fail if the underlying data is read-only and default values cannot be set for absent fields.
 
