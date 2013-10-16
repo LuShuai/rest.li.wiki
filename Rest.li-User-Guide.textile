@@ -115,7 +115,7 @@ Steps to define a resource class:
 
 Here is a simple example of a Resource class extends a convenience base class, uses an annotation to defines a REST end-point ("fortunes"), and provides a GET endpoint by overriding the standard signature of the @get()@ method of the base class.
 
-<pre><code>
+```java
 @RestLiCollection(name = "fortunes", namespace = "com.example.fortune")
 public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
 {
@@ -125,7 +125,7 @@ public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
         //  retrieve data and return a Fortune object ...
   }
 }
-</code></pre>
+```
 
 This interface implements an HTTP GET:
 
@@ -183,15 +183,15 @@ For convenience, Collection resources may extend @CollectionResourceTemplate@ ra
 
 Examples:
 
-<pre><code>
+```java
 @RestLiCollection(name = "fortunes", namespace = "com.example.fortune", keyName = "fortuneId")
 public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
 {
   ...
 }
-</code></pre>
+```
 
-<pre><code>
+```java
 @RestLiCollection(name = "subresource", namespace = "com.example.fortune", parent = FortunesResource.class)
 public class SubResource extends CollectionResourceTemplate<Long, SubResourceEntity>
 {
@@ -201,16 +201,16 @@ public class SubResource extends CollectionResourceTemplate<Long, SubResourceEnt
   }
   ...
 }
-</code></pre>
+```
 
 h5. @RestLiCollection with Complex Key
 
 Classes implmementing @ComplexKeyResource@ can use a record type as key.  This allows for arbitrary complex hierarchical structures to be used to key a collection resource,  unlike CollectionResources, which only support primitive type keys (or typerefs to primitive types).  @ComplexKeyResourceTemplate@ is a convenient base class to extend when implementing a @ComplexKeyResource@.
 
 The full interface is:
-<pre><code>
+```java
 public interface ComplexKeyResource<K extends RecordTemplate, P extends RecordTemplate, V extends RecordTemplate> ...
-</code></pre>
+```
 
 A complex key consists of a @Key@ and @Parameter@ part.   The @Key@ should uniquely identify the entities of the collection while the parameters may optionally be added to allow additional information that is not used to lookup an entity such as a versionTag for concurrency control.
 
@@ -218,7 +218,7 @@ Since the parameters are often not needed and @EmptyRecord@ may be used in the g
 
 Example:
 
-<pre><code>
+```java
 @RestLiCollection(name = "widgets", namespace = "com.example.widgets")
 public class WidgetResource implements extends ComplexKeyResourceTemplate<WidgetKey, EmptyRecord, Widget>
 {
@@ -231,7 +231,7 @@ public class WidgetResource implements extends ComplexKeyResourceTemplate<Widget
     return lookupWidget(number, make, model);
   }
 }
-</code></pre>
+```
 
 To use EmptyRecord, restli-common must be in the dataModel dependencies for the api project where client bindings are generated, e.g.:
 
