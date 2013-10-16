@@ -518,13 +518,13 @@ You can access this FINDER method via /resources/orderq=findOrder&buyerType=1&bu
 @RestLiCollection(name="order",keyName="orderId")
 public class OrderResource extends CollectionResourceTemplate<Integer,Order>
 {
-  @Finder("findOrder")
-  public List<Order> findOrder(@Context PagingContext 
+  @Finder("findOrder")
+  public List<Order> findOrder(@Context PagingContext 
                                @QueryParam("buyerId") Integer 
                                @QueryParam("buyerType") Integer 
                                @QueryParam("orderId") Integer orderId)
       throws InternalException
-  {
+  {
     ...
   }
   ...
