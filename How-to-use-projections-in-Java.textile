@@ -6,7 +6,9 @@ h2. Getting the PathSpec of a field
 
 Using projections in java code relies heavily on @PathSpec@ objects, which represent specific fields of an object.  To get a @PathSpec@ of a field _bar_ of a RecordTemplate object _Foo_, you would write the following:
 
-<pre><code>PathSpec pathSpec = Foo.fields().bar();</code></pre>
+```java
+PathSpec pathSpec = Foo.fields().bar();
+```
 
 It is not possible to set projections for non-RecordTemplate objects.
 
@@ -14,7 +16,9 @@ h2. How do I make a rest request with projections using the Java Client?
 
 Projections are set by the request builder.  To set a request projection, create your builder as you normally would, and then add your projection to it:
 
-<pre><code>builder.fields(pathSpec);</code></pre>
+```java
+builder.fields(pathSpec);
+```
 
 the @fields()@ method can take as arguments any number of PathSpecs, or an array of them.
 
