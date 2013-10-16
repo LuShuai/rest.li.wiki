@@ -81,14 +81,20 @@ getContext().setProjectionMode(ProjectionMode.MANUAL);
 For example:
 
 ```java
-public Greeting get(Long key) {
+public Greeting get(Long key)
+{
   MaskTree mask = context.getProjectionMask();
-  if(mask != null) { // client has requested a projection of the entity
+  if(mask != null)
+  { 
+    // client has requested a projection of the entity
     getContext().setProjectionMode(ProjectionMode.MANUAL); // since we're manually applying the projection
     // manually examine the projection and apply it entity before returning
     // here we can take advantage of the information the projection provides to only load the data the
     // client requested
-  } else { // client is requesting the full entity
+  }
+  else
+  { 
+    // client is requesting the full entity
     // construct and return the full entity
   }
 }
