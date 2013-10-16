@@ -470,7 +470,7 @@ Example of a batch get:
     }
     return new BatchResult<Long, Greeting>(batch, errors);
   }
-```java
+```
 
 <a id="GET_ALL"></a>
 
