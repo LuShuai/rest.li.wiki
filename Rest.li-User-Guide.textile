@@ -618,7 +618,7 @@ And the generated java data templates will automatically coerce from CustomObjec
 
 ```java
   CustomObject o = exampleRecord.getMember();
-```java
+```
 
 Once java data templates are generated, the typeref may also be used in Keys, query parameters or action parameters:
 
