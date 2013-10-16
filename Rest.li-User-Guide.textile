@@ -442,15 +442,16 @@ h5. BATCH_GET
 The BATCH_GET resource method is intended to retrieve multiple entity representations given their keys.  BATCH_GET should not have any visible side effects, i.e., it should be safe to call whenever the client wishes.
 
 Resources providing the BATCH_GET resource method must override the following method signature:
-<pre><code>public Map<K, V> batchGet(Set<K> ids);
-</code></pre>
+```java
+public Map<K, V> batchGet(Set<K> ids);
+```
 
 @@RestMethod.BatchGet@ may be used to indicate a batch get method instead of overriding the batchGet method of a base class.
 
 Resources may also return @BatchResult@, which allows errors to be returned along with entities that were successfully retrieved.
 
 Example of a batch get:
-<pre><code>
+```java
   public BatchResult<Long, Greeting> batchGet(Set<Long> ids)
   {
     Map<Long, Greeting> batch = new HashMap<Long, Greeting>();
@@ -469,7 +470,7 @@ Example of a batch get:
     }
     return new BatchResult<Long, Greeting>(batch, errors);
   }
-</code></pre>
+```java
 
 <a id="GET_ALL"></a>
 
@@ -477,20 +478,22 @@ h5. GET_ALL
 
 When a GET is requested on a collection or association resource with no key provided (e.g. /myResource), the GET_ALL resource method is invoked, if present.   The GET_ALL resource method retrieves all entities for the collection and supports the same pagination facilities as a finder.
 
-<pre><code>public List<V> getAll(@Context PagingContext pagingContext);
-</code></pre>
+```java
+public List<V> getAll(@Context PagingContext pagingContext);
+```
 
 @@RestMethod.GetAll@ may be used to indicate a get all method instead of overriding the getAll method of a base class.
 
 To directly control the total and metadata returned by a get all method, do not override getAll, instead create a new method with the @@RestMethod.GetAll@ annotation and return a @CollectionResult@ rather than a list, e.g.:
 
-<pre><code>@RestMethod.GetAll
+```java
+@RestMethod.GetAll
 public CollectionResult<Widgets, WidgetsMetadata> getAllWidgets(@Context PagingContext pagingContext)
 {
   // ...
   return new CollectionResult<Widgets, WidgetsMetadata>(pageOfWidgets, total, metadata);
 }
-</code></pre>
+```
 
 When returning a CollectionResult from GetAll the behavior is identical to a finder,  see below finder documentation for additional details on use of CollectionResult.
 
@@ -510,8 +513,9 @@ For example:
 
 <pre><code>
 // You can access this FINDER method via /resources/order?q=findOrder&buyerType=1&buyerId=309&orderId=1208210101
+</code></pre>
 
-
+```java
 @RestLiCollection(name="order",keyName="orderId")
 public class OrderResource extends CollectionResourceTemplate<Integer,Order>
 {
@@ -529,7 +533,8 @@ public class OrderResource extends CollectionResourceTemplate<Integer,Order>
 
 
   ...
-</code></pre>
+```
+
 Finder methods must return either:
 * @List<V>@
 * @CollectionResult<V, MetaData>@
@@ -556,7 +561,7 @@ Valid types for query parameters are:
 * Record template types (any subclass of @RecordTemplate@ generated from a @.pdsc@ schema)
 * Arrays of one of the types above, e.g. @String[]@, @long[]@, ...
 
-<pre><code>
+```java
 @Finder("simpleFinder")
 public List<V> simpleFind(@Context PagingContext context);
 
@@ -566,7 +571,7 @@ public CollectionResult<V, MyMetaData> complexFinder(@Context(defaultStart = 10,
                                                       @AssocKey("key1") Long key,
                                                       @QueryParam("param1") String requiredParam,
                                                       @QueryParam("param2") @Optional String optionalParam);
-</code></pre>
+```
 
 <a id="TyperefSchema"></a>
 
@@ -578,8 +583,9 @@ First, for the coercer you will need to write an implementation of DirectCoercer
 
 If this is not possible (for example, if you want to use a java built-in class like Date or URI as a custom type) then you can write a separate coercer class and register the coercer with the private variable declaration
 
-<pre><code>private static final Object REGISTER_COERCER = Custom.registerCoercer(new ObjectCoercer(), CustomObject.class);
-</code></pre>
+```java
+private static final Object REGISTER_COERCER = Custom.registerCoercer(new ObjectCoercer(), CustomObject.class);
+```
 
 Typeref Schema
 
@@ -615,33 +621,35 @@ This typeref can then be referenced in other schemas:
 
 And the generated java data templates will automatically coerce from CustomObjectRef to CustomObject when accessing the member field:
 
-<pre><code>
+```java
   CustomObject o = exampleRecord.getMember();
-</code></pre>
+```java
 
 Once java data templates are generated, the typeref may also be used in Keys, query parameters or action parameters:
 
 Keys:
 
-<pre><code>
+```java
 @RestLiCollection(name="entities",
                   namespace = "com.example",
                   keyTyperefClass = CustomObjectRef.class)
 public class EntitiesResource extends CollectionResourceTemplate<Urn, CustomObject>
-</code></pre>
+```
 
 Compound keys:
 
-<pre><code>@RestLiAssociation(name="entities", namespace="com.example",
+```java
+@RestLiAssociation(name="entities", namespace="com.example",
                                         assocKeys={@Key(name="o", type=CustomObject.class, typeref=CustomObjectRef.class)})
-</code></pre>
+```
 
 Query parameters:
 
-<pre><code>@QueryParam(value="o", typeref=CustomObjectRef.class) CustomObject o
+```java
+@QueryParam(value="o", typeref=CustomObjectRef.class) CustomObject o
 
 @QueryParam(value="oArray", typeref=CustomObjectRef.class) CustomObject[] oArray
-</code></pre>
+```
 
 <a id="CREATE"></a>
 
@@ -650,8 +658,9 @@ h5. CREATE
 CREATE methods are intended to model creation of new entities from their representation.  In CREATE, the resource implementation is responsible for assigning a new key to the created entity.  CREATE methods are neither safe nor idempotent.
 
 Resources providing the CREATE resource method must override the following method signature:
-<pre><code>public CreateResponse create(V entity);
-</code></pre>
+```java
+public CreateResponse create(V entity);
+```
 
 The returned @CreateResponse@ object indicates the HTTP status code to be returned (defaults to 201 CREATED), as well as an optional id for the newly created entity.  If provided, the id will be written into the "X-LinkedIn-Id" header by calling @toString()@ on the id object.
 
@@ -664,8 +673,9 @@ h5. BATCH_CREATE
 BATCH_CREATE methods are intended to model creation of a group of new entities from their representations.  In BATCH_CREATE, the resource implementation is responsible for assigning a new key to each created entity.  BATCH_CREATE methods are neither safe nor idempotent.
 
 Resources providing the BATCH_CREATE resource method must override the following method signature:
-<pre><code>public BatchCreateResult<K, V> batchCreate(BatchCreateRequest<K, V> entities);
-</code></pre>
+```java
+public BatchCreateResult<K, V> batchCreate(BatchCreateRequest<K, V> entities);
+```
 
 The @BatchCreateRequest@ object wraps a list of entity representations of type @V@.
 
@@ -677,7 +687,7 @@ The returned @BatchCreateResult@ object wraps a list of @CreateResponse@ objects
 
 Example of a batch create:
 
-<pre><code>
+```java
   public BatchCreateResult<Long, Greeting> batchCreate(BatchCreateRequest<Long, Greeting> entities)
   {
     List<CreateResponse> responses = new ArrayList<CreateResponse>(entities.getInput().size());
@@ -695,11 +705,11 @@ Example of a batch create:
     _db.put(entity.getId(), entity);
     return new CreateResponse(entity.getId());
   }
-</code></pre>
+```
 
 Error details can be returned in any CreateResponse by providing a RestLiServiceException, for example:
 
-<pre><code>
+```java
 public BatchCreateResult<Long, Greeting> batchCreate(BatchCreateRequest<Long, Greeting> entities) {
   List<CreateResponse> responses = new ArrayList<CreateResponse>(entities.getInput().size());
 
@@ -714,7 +724,7 @@ public BatchCreateResult<Long, Greeting> batchCreate(BatchCreateRequest<Long, Gr
 
   return new BatchCreateResult<Long, Greeting>(responses);
 }
-</code></pre>
+```
 
 <a id="UPDATE"></a>
 
@@ -727,12 +737,14 @@ Resources may choose whether to allow an UPDATE of an entity that does not alrea
 Resources providing the UPDATE resource method must override one of the following method signatures:
 
 for collection and association resources:
-<pre><code>public UpdateResponse update(K key, V entity);
-</code></pre>
+```java
+public UpdateResponse update(K key, V entity);
+```
 
 for simple resources:
-<pre><code>public UpdateResponse update(V entity);
-</code></pre>
+```java
+public UpdateResponse update(V entity);
+```
 
 The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
 
@@ -747,8 +759,9 @@ BATCH_UPDATE methods are intended to model updating a set of entities with speci
 Resources may choose whether to allow BATCH_UPDATE for entities that do not already exist, in which case each entity should be created.  This is different from BATCH_CREATE because the client specifies the keys for the entities to be created.
 
 Resources providing the BATCH_UPDATE resource method must override the following method signature:
-<pre><code>public BatchUpdateResult<K, V> batchUpdate(BatchUpdateRequest<K, V> entities);
-</code></pre>
+```java
+public BatchUpdateResult<K, V> batchUpdate(BatchUpdateRequest<K, V> entities);
+```
 
 @BatchUpdateRequest@ contains a map of entity key to entity value.
 
@@ -758,7 +771,7 @@ The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each 
 
 Example of a batch update:
 
-<pre><code>
+```java
   public BatchUpdateResult<Long, Greeting> batchUpdate(BatchUpdateRequest<Long, Greeting> entities)
   {
     Map<Long, UpdateResponse> responseMap = new HashMap<Long, UpdateResponse>();
@@ -781,7 +794,7 @@ Example of a batch update:
 
     return new UpdateResponse(HttpStatus.S_204_NO_CONTENT);
   }
-</code></pre>
+```
 
 <a id="PARTIAL_UPDATE"></a>
 
@@ -790,14 +803,15 @@ h5. PARTIAL_UPDATE
 PARTIAL_UPDATE methods are intended to model updating part of the entity with a given key.  PARTIAL_UPDATE has side effects, and in general is not guaranteed to be idempotent.
 
 Resources providing the PARTIAL_UPDATE resource method must override the following method signature:
-<pre><code>public UpdateResponse update(K key, PatchRequest<V> patch);
-</code></pre>
+```java
+public UpdateResponse update(K key, PatchRequest<V> patch);
+```
 
 The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
 
 Rest.li provides tools to make it easy to handle partial updates to your resources. A typical update function should look something like this:
 
-<pre><code>
+```java
 @Override
 public UpdateResponse update(String key, PatchRequest<YourResource> patch )
 {
@@ -817,7 +831,7 @@ public UpdateResponse update(String key, PatchRequest<YourResource> patch )
    }
    return new UpdateResponse(HttpStatus.S_204_NO_CONTENT);
 }
-</code></pre>
+```
 
 The PatchApplier automatically updates resources defined using the Pegasus Data format. The Rest.li client classes provide support for constructing patch requests, but here is an example update request using curl:
 
@@ -858,7 +872,7 @@ The partial update to change just the street field is:
 
 For the service code to selectively update just the street field (e.g. UPDATE addresses SET street=:street WHERE key=:key).  The partial update can be inspected and the selective update if only the street field is changed:
 
-<pre><code>
+```java
 @Override
 public UpdateResponse update(String key, PatchRequest<YourResource> patchRequest)
 {
@@ -891,7 +905,7 @@ public UpdateResponse update(String key, PatchRequest<YourResource> patchRequest
   }
   return new UpdateResponse(HttpStatus.S_204_NO_CONTENT);
 }
-</code></pre>
+```
 
 <a id="BATCH_PARTIAL_UPDATE"></a>
 
@@ -900,8 +914,9 @@ h5. BATCH_PARTIAL_UPDATE
 BATCH_PARTIAL_UPDATE methods are intended to model partial updates of multiple entities given their keys.  BATCH_PARTIAL_UPDATE has side effects, and in general is not guaranteed to be idempotent.
 
 Resources providing the BATCH_PARTIAL_UPDATE resource method must override the following method signature:
-<pre><code>public BatchUpdateResult<K, V> batchUpdate(BatchPatchRequest<K, V> patches);
-</code></pre>
+```java
+public BatchUpdateResult<K, V> batchUpdate(BatchPatchRequest<K, V> patches);
+```
 
 The @BatchPatchRequest@ input contains a map of entity key to @PatchRequest@.
 
@@ -911,7 +926,7 @@ The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each 
 
 Example of a batch partial update:
 
-<pre><code>
+```java
   public BatchUpdateResult<Long, Greeting> batchUpdate(BatchPatchRequest<Long, Greeting> entityUpdates)
   {
     Map<Long, UpdateResponse> responseMap = new HashMap<Long, UpdateResponse>();
@@ -943,7 +958,7 @@ Example of a batch partial update:
 
     return new UpdateResponse(HttpStatus.S_204_NO_CONTENT);
   }
-</code></pre>
+```
 
 <a id="DELETE"></a>
 
@@ -954,12 +969,14 @@ DELETE methods are intended to model deleting (removing) an entity with a given 
 Resources providing the DELETE resource method must override one of the following method signatures:
 
 for collection and association resources: 
-<pre><code>public UpdateResponse delete(K key);
-</code></pre>
+```java
+public UpdateResponse delete(K key);
+```
 
 for simple resources: 
-<pre><code>public UpdateResponse delete();
-</code></pre>
+```java
+public UpdateResponse delete();
+```
 
 The returned @UpdateResponse@ object indicates the HTTP status code to be returned.
 
@@ -972,8 +989,9 @@ h5. BATCH_DELETE
 BATCH_DELETE methods are intended to model deleting (removing) multiple entities given their keys.  BATCH_DELETE has side effects, but is idempotent.
 
 Resources providing the BATCH_DELETE resource method must override the following method signature:
-<pre><code>public BatchUpdateResult<K, V> batchDelete(BatchDeleteRequest<K, V> ids);
-</code></pre>
+```java
+public BatchUpdateResult<K, V> batchDelete(BatchDeleteRequest<K, V> ids);
+```
 
 The @BatchDeleteRequest@ input contains the list of keys to be deleted. @BatchDeleteRequest@ accepts a generic type parameter @V@ for future extension.
 
@@ -983,7 +1001,7 @@ The returned @BatchUpdateResult@ object indicates the @UpdateResponse@ for each 
 
 Example of a batch delete:
 
-<pre><code>
+```java
   public BatchUpdateResult<Long, Greeting> batchDelete(BatchDeleteRequest<Long, Greeting> deleteRequest)
   {
     Map<Long, UpdateResponse> responseMap = new HashMap<Long, UpdateResponse>();
@@ -1000,7 +1018,7 @@ Example of a batch delete:
 
     return new UpdateResponse(removed ? HttpStatus.S_204_NO_CONTENT : HttpStatus.S_404_NOT_FOUND);
   }
-</pre></code>
+```
 
 <a id="ACTION"></a>
 
@@ -1038,19 +1056,19 @@ Valid parameter types and return types for action are:
 Similar to @GetResult<V>@, since 1.5.8, Rest.li supports an @ActionResult<V>@ wrapper return type that allows you to specify an arbitrary HTTP status code for the response.
 
 Simple example:
-<pre><code>
+```java
 @Action(name="action")
 public void doAction();
-</code></pre>
+```
 
 A more complex example, illustrating multiple parameters:
-<pre><code>
+```java
 @Action(name="sendTestAnnouncement",
         resourceLevel= ResourceLevel.ENTITY)
 public void sendTestAnnouncement(@ActionParam("subject") String subject,
                                   @ActionParam("message") String message,
                                   @ActionParam("emailAddress") String emailAddress)
-</code></pre>
+```
 
 <a id="ActionParamVQueryParam"></a>
 
@@ -1080,7 +1098,7 @@ h5. CollectionResourceTemplate
 
 @CollectionResourceTemplate@ defines methods for all of the CRUD operations.  Subclasses may also implement FINDER and ACTION methods, by annotating as described above.
 
-<pre><code>
+```java
 public CreateResponse create(V entity);
   public BatchCreateResult<K, V> batchCreate(BatchCreateRequest<K, V> entities);
   public V get(K key);
@@ -1091,7 +1109,7 @@ public CreateResponse create(V entity);
   public BatchUpdateResult<K, V> batchUpdate(BatchPatchRequest<K, V> patches);
   public UpdateResponse delete(K key);
   public BatchUpdateResult<K, V> batchDelete(BatchDeleteRequest<K, V> ids);
-</code></pre>
+```
 
 h5. SimpleResourceTemplate
 
@@ -1099,11 +1117,11 @@ h5. SimpleResourceTemplate
 
 @SimpleResourceTemplate@ defines methods for GET, UPDATE and DELETE methods. Subclasses may also implement ACTION methods, by annotating as described above.
 
-<pre><code>
+```java
   public V get();
   public UpdateResponse update(V entity);
   public UpdateResponse delete();
-</code></pre>
+```
 
 h5. AssociationResourceTemplate
 
@@ -1111,7 +1129,7 @@ h5. AssociationResourceTemplate
 
 @AssociationResourceTemplate@ defines methods for all of the CRUD operations except CREATE.  Association resources should implement CREATE by providing up-sert semantics on UPDATE.  Subclasses may also implement FINDER and ACTION methods, by annotating as described above.
 
-<pre><code>
+```java
 public CreateResponse create(V entity);
   public BatchCreateResult<CompoundKey, V> batchCreate(BatchCreateRequest<CompoundKey, V> entities);
   public V get(CompoundKey key);
@@ -1122,7 +1140,7 @@ public CreateResponse create(V entity);
   public BatchUpdateResult<CompoundKey, V> batchUpdate(BatchPatchRequest<CompoundKey, V> patches);
   public UpdateResponse delete(CompoundKey key);
   public BatchUpdateResult<CompoundKey, V> batchDelete(BatchDeleteRequest<CompoundKey, V> ids);
-</code></pre>
+```
 
 <a id="wiki-FreeFormResources"></a>
 
@@ -1132,7 +1150,7 @@ Resource Templates provide a convenient way to implement the recommended signatu
 
 However, it is sometimes necessary to add custom parameters to CRUD operations.  In these cases, the fixed signatures of resource templates are too constraining.  The solution is to create a free-form resource by implementing the corresponding marker interface for your resource and annotating CRUD methods with @@RestMethod.*@ annotations.The @KeyValueResource@ interface is the marker interface for collection and association resources where the @SingleObjectResource@ interface is the marker interface for simple resources.
 
-<pre><code>
+```java
 public class FreeFormCollectionResource implements KeyValueResource<K, V>
 {
   @RestMethod.Create
@@ -1168,9 +1186,9 @@ public class FreeFormCollectionResource implements KeyValueResource<K, V>
   @RestMethod.BatchDelete
   public BatchUpdateResult<K, V> myBatchDelete(BatchDeleteRequest<K, V> ids);
 }
-</code></pre>
+```
 
-<pre><code>
+```java
 public class FreeFormSimpleResource implements SingleObjectResource<K, V>
 {
   @RestMethod.Get
@@ -1182,17 +1200,17 @@ public class FreeFormSimpleResource implements SingleObjectResource<K, V>
   @RestMethod.Delete
   public UpdateResponse myDelete();
 }
-</code></pre>
+```
 
 The advantage of explicitly annotating each resource method is that you can add custom query parameters (see description of @@QueryParam@ for FINDER resource method) and take advantage of wrapper return types. Custom query parameters must be defined *after* the fixed parameters shown above.
 
-<pre><code>
+```java
 @RestMethod.Get
 public V myGet(K key, @QueryParam("myParam") String myParam);
 
 @RestMethod.Get
 public GetResult<V> getWithStatus(K key);
-</code></pre>
+```
 
 Note that each resource may only provide one implementation of each CRUD method, e.g., it is invalid to annotate two different methods with @@RestMethod.Get@.
 
@@ -1232,7 +1250,7 @@ h5. Return errors as part of a BatchResult
 
 BATCH_GET methods may return errors for individual items as part of a @BatchResult@ object.  Each error is represented as a @RestLiServiceException@ object.  In this case, the overall status will still be an HTTP @200@.
 
-<pre><code>
+```java
 public BatchResult<K, V> batchGet((Set<K> ids)
 {
   Map<K, V> results = ...
@@ -1240,7 +1258,7 @@ public BatchResult<K, V> batchGet((Set<K> ids)
   ...
   return new BatchResult(results, errors);
 }
-</code></pre>
+```
 
 h4. Handling Errors on the Client
 
@@ -1248,7 +1266,7 @@ When using client builders to make requests, request related exceptions are thro
 
 To handle 400 and 500 series errors on the client, the recommended approach is to catch RestLiResponseException, check the status of the exception and handle it appropriately.  For example:
 
-<pre><code>
+```java
 try
 {
   Greeting response = restClient.sendRequest(new GreetingsBuilders.get().id(1L)).getResponseEntity();
@@ -1262,7 +1280,7 @@ catch (RestLiResponseException e)
     // ... handle other status codes or rethrow
   }
 }
-</code></pre>
+```
 
 h4. Configuring how errors are represented in an HTTP response
 
@@ -1277,15 +1295,15 @@ By default,  rest.li returns an extensive HTTP error response that includes:
 
 The error response format configured to return only a subset of these parts via RestLiConfig.  E.g.:
 
-<pre><code>
+```java
   restliConfig.setErrorResponseFormat(ErrorResponseFormat.MESSAGE_AND_DETAILS);
-</code></pre> 
+```
 
 When rest.li server application code throws an exception, if the exception is of type RestLiServiceException, then the error message provided by the RestLiServiceException is used for the error message in the HTTP response.  But if any other java exception is thrown, rest.li automatically provides a default error message of "Error in application code" in the error response.  This default error message may be customized via RestLiConfig as well.  E.g.:
 
-<pre><code>
+```java
   restliConfig.setErrorResponseFormat("Internal error, please try again later.");
-</code></pre>
+```
 
 <a id="wiki-Projections"></a>
 
@@ -1352,30 +1370,33 @@ Resource classes may annotate fields with @@Inject@ or @@Named@.  If only @@Inje
 h4. Asynchronous Resources
 
 Rest.li allows resources to return results asynchronously through a "ParSeq":https://github.com/linkedin/parseq/wiki @Promise@, @Task@, or @Callback@. For example, a getter can be declared in any of the following ways:
-<pre><code>
+```java
 @RestMethod.Get
 public Promise<Greeting> get(Long key)
 {
   // return a promise (e.g. SettablePromise) and set it asynchronously
 }
-</code></pre>
-<pre><code>
+```
+
+```java
 @RestMethod.Get
 public Task<Greeting> get(Long key)
 {
   // set up some ParSeq tasks and return the final Task
   return Tasks.seq(Tasks.par(...), ...);
 }
-</code></pre>
-<pre><code>
+```
+
+```java
 @RestMethod.Get
 public void get(Long key, @CallbackParam Callback<Greeting> callback)
 {
   // use the callback asynchronously
 }
-</code></pre>
+```
+
 Furthermore, a @Promise@ based method can take a ParSeq context as an argument.
-<pre><code>
+```java
 @RestMethod.Get
 public Promise<Greeting> get(final Long a, @ParSeqContext final Context psContext)
 {
@@ -1383,7 +1404,7 @@ public Promise<Greeting> get(final Long a, @ParSeqContext final Context psContex
   psContext.after(prereq).run(dependency);
   // return a promise that your task completes
 }
-</code></pre>
+```
 These method signatures can be mixed arbitrarily with the synchronous signatures, including in the same resource class. For instance, simple methods can be implemented synchronously and slow methods can be implemented asynchronously. However, multiple implementations of the same REST method with different signatures may not be provided.
 
 
@@ -1447,7 +1468,8 @@ Usually, developers building Rest.li services publish java client bindings for t
 To add a dependency from a gradle project, first add the artifact containing the rest client bindings to your dependency list. If you are unsure of the name of the artifact, ask the service owners (they are usually the artifact with a name ending in -client, -api or -rest).  Note that the ""configuration"":http://gradle.org/docs/current/userguide/dependency_management.html#sec:dependency_configurations for the dependency must be set to "restClient":
 
 build.gradle:
-<pre><code>...
+```groovy
+...
 ﻿dependencies {
   // for a local project:
   compile project(path: ':example-rest-client', configuration: 'restClient')
@@ -1455,16 +1477,16 @@ build.gradle:
   compile group: 'org.somegroup', name: 'some-rest-client', version: '1.0', configuration: 'restClient'
 }
 ...
-</code></pre>
+```
 
 Then add the dependency to the build.gradle of a module:
 
 build.gradle
-<pre><code>
+```groovy
 ...
   compile spec.product.example.restClient
   ...
-</code></pre>
+```
 
 <a id="wiki-DataTemplates"></a>
 
@@ -1488,22 +1510,22 @@ product_spec.json
 </code></pre>
 
 build.gradle
-<pre><code>
+```groovy
 ...
   compile spec.product.example.data
   ...
-</code></pre>
+```
 
 Note that you should not usually need to add such a dependency when adding a "restClient" dependency as the "restClient" should bring in the "dataTemplate" transitively.
 
 Note:   If you are writing pegasus schemas (.pdsc files) and need to add a dependency on other pegasus schemas, then the build.gradle dependency should be:
 
 build.gradle
-<pre><code>
+```groovy
 ...
   dataModel spec.product.example.data
   ...
-</code></pre>
+```
 
 <a id="wiki-Builders"></a>
 
@@ -1520,7 +1542,7 @@ For each resource described in an IDL file, a corresponding builder factory will
 Standard CRUD methods are named @create()@, @get()@, @update()@, @partialUpdate()@, @delete()@, and @batchGet()@.  Action methods use the name of the action, prefixed by "action", @action<ActionName>()@.  Finder methods use the name of the finder, prefixed by "findBy", @findBy<FinderName>()@
 
 An example for a resource named "Greetings" is shown below:
-<pre><code>
+```java
 public class GreetingsBuilders {
     public GreetingsBuilders()
     public GreetingsBuilders(String primaryResourceName)
@@ -1538,138 +1560,138 @@ public class GreetingsBuilders {
     public FindRequestBuilder<Long, com.linkedin.restli.examples.greetings.api.Greeting> find()
     public GreetingsFindBySearchBuilder findBySearch()
 }
-</code></pre>
+```
 
 h4. GET Request Builder
 
 The generated GET request builder for a resource is named @<Resource>GetBuilder@.  The generated builder supports the full interface of the built-in @GetRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
-<pre><code>
+```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
-</code></pre>
+```
 e.g., for a parent pathKey named "groupId" of type @Integer@ in the "Contacts" resource, the binding method would be:
-<pre><code>
+```java
 public ContactsGetBuilder groupIdKey(Integer key)
-</code></pre>
+```
 
 h4. BATCH_GET Request Builder
 
 The generated BATCH_GET request builder for a resource is named @<Resource>BatchGetBuilder@.  The generated builder supports the full interface of the built-in @BatchGetRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
-<pre><code>
+```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
-</code></pre>
+```
 e.g., for a parent pathKey named "groupId" of type @Integer@ in the "Contacts" resource, the binding method would be:
-<pre><code>
+```java
 public ContactsBatchGetBuilder groupIdKey(Integer key)
-</code></pre>
+```
 
 h4. FINDER Request Builder
 
 The generated FINDER request builder for a resource is named @<Resource>FindBy<FinderName>Builder@.  The generated builder supports the full interface of the built-in @FindRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
-<pre><code>
+```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
-</code></pre>
+```
 
 The generated builder will contain a method to set each of the finder's query parameters, of the form:
-<pre><code>
+```java
 public <BuilderType> <paramName>Param(<ParamType> value);
-</code></pre>
+```
 
 If the finder specifies @AssocKey@ parameters, the builder will contain a method to set each of them, of the form:
-<pre><code>
+```java
 public <BuilderType> <assocKeyName>Key(<AssocKeyType> value);
-</code></pre>
+```
 
 h4. CREATE Request Builder
 
 The generated CREATE request builder for a resource is named @<Resource>CreateBuilder@.  The generated builder supports the full interface of the built-in @CreateRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
-<pre><code>
+```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
-</code></pre>
+```
 
 h4. BATCH_CREATE Request Builder
 
 The generated BATCH_CREATE request builder for a resource is named @<Resource>BatchCreateBuilder@.  The generated builder supports the full interface of the built-in @BatchCreateRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
-<pre><code>
+```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
-</code></pre>
+```
 
 h4. PARTIAL_UPDATE Request Builder
 
 The generated PARTIAL_UPDATE request builder for a resource is named @<Resource>PartialUpdateBuilder@.  The generated builder supports the full interface of the built-in @PartialUpdateRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
-<pre><code>
+```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
-</code></pre>
+```
 
 h4. BATCH_PARTIAL_UPDATE Request Builder
 
 The generated BATCH_PARTIAL_UPDATE request builder for a resource is named @<Resource>BatchPartialUpdateBuilder@.  The generated builder supports the full interface of the built-in @BatchPartialUpdateRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
-<pre><code>
+```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
-</code></pre>
+```
 
 h4. UPDATE Request Builder
 
 The generated UPDATE request builder for a resource is named @<Resource>UpdateBuilder@.  The generated builder supports the full interface of the built-in @UpdateRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
-<pre><code>
+```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
-</code></pre>
+```
 
 h4. BATCH_UPDATE Request Builder
 
 The generated BATCH_UPDATE request builder for a resource is named @<Resource>BatchUpdateBuilder@.  The generated builder supports the full interface of the built-in @BatchUpdateRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
-<pre><code>
+```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
-</code></pre>
+```
 
 h4. DELETE Request Builder
 
 The generated DELETE request builder for a resource is named @<Resource>DeleteBuilder@.  The generated builder supports the full interface of the built-in @DeleteRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
-<pre><code>
+```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
-</code></pre>
+```
 
 h4. BATCH_DELETE Request Builder
 
 The generated BATCH_DELETE request builder for a resource is named @<Resource>BatchDeleteBuilder@.  The generated builder supports the full interface of the built-in @BatchDeleteRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
-<pre><code>
+```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
-</code></pre>
+```
 
 h4. ACTION Request Builder
 
 The generated ACTION request builder for a resource is named @<Resource>Do<ActionName>Builder@.  The generated builder supports the full interface of the built-in @ActionRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
-<pre><code>
+```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
-</code></pre>
+```
 
 The generated builder will contain a method to set each of the finder's query parameters, of the form:
-<pre><code>
+```java
 public <BuilderType> param<ParamName>(<ParamType> value);
-</code></pre>
+```
 
 <a id="wiki-BuiltinRequestBuilders"></a>
 
@@ -1805,7 +1827,7 @@ The ParSeq REST client was added in pegasus 1.20 and is subject to change.
 
 The @ParSeqRestClient@ wrapper facilitates usage with ParSeq by providing methods that return a @Promise@ or a @Task@. For example, users can create multiple requests and use ParSeq to send them in parallel. This feature is independent of the asynchronous resources; in particular, the server resource does not have to be asynchronous.
 
-<pre><code>
+```java
 ParSeqRestClient client = new ParSeqRestClient(plain rest client);
 // send some requests in parallel
 Task<Response<?>> task1 = client.createTask(request1);
@@ -1813,7 +1835,7 @@ Task<Response<?>> task2 = client.createTask(request2);
 Task<Response<?>> combineResults = ...;
 // after we get our parallel requests, combine them
 engine.run(Tasks.seq(Tasks.par(task1, task2), combineResults))
-</code></pre>
+```
 Users of @createTask@ are required to instantiate their own ParSeq engine and start the task themselves.
 
 <a id="ClientCodeGeneratorTool"></a>
