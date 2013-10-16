@@ -44,13 +44,15 @@ In general, examining  a request's projections on the server side will not be ne
 
 However, it is possible for the server to examine a request's projection.
 
-<pre><code>MaskTree projections = getContext().getProjectionMask();</code></pre>
+```java
+MaskTree projections = getContext().getProjectionMask();
+```
 
 this will get you the projections of a request.  If there were no projections, this will be null.
 
 If there were projections, you can check the status of each field.
 
-<pre><code>
+```
 MaskOperation mask = projections.getOperations.get(pathSpec);
 
 if (mask == MaskOperation.POSITIVE_MASK_OP)
@@ -62,7 +64,7 @@ if (mask == MaskOperation.NEGATIVE_MASK_OP)
 {
   // field is not requested.
 }
-</code></pre>
+```
 
 You can then use this information in whatever way you wish to.
 
@@ -72,11 +74,13 @@ If you choose to examine and apply projections in it's application, you may also
 
 This can be done by setting the "projection mode" to manual on the ResourceContext:
 
-<pre><code>getContext().setProjectionMode(ProjectionMode.MANUAL);</code></pre>
+```java
+getContext().setProjectionMode(ProjectionMode.MANUAL);
+```
 
 For example:
 
-<pre><code>
+```java
 public Greeting get(Long key) {
   MaskTree mask = context.getProjectionMask();
   if(mask != null) { // client has requested a projection of the entity
@@ -88,4 +92,4 @@ public Greeting get(Long key) {
     // construct and return the full entity
   }
 }
-</code></pre>
+```
