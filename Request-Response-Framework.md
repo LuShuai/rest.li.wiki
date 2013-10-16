@@ -11,20 +11,20 @@ To use a filter, instantiate a rest.li server/client with a FilterChain that con
 
 As an example, consider the example given in the rest.li client tutorial:
 
-<pre><code>
+```java
 final HttpClientFactory http = new HttpClientFactory();
 final Client r2Client = new TransportClientAdapter(
                                       http.getClient(Collections.<String, String>emptyMap()));`
-</code></pre>
+```
 
 Suppose your filter was implemented in some class myClientFilter. To add this filter, you might do something like this:
 
-<pre><code>
+```java
 FilterChain fc = FilterChains.empty().addFilter(new myClientFilter());
 final HttpClientFactory http = new HttpClientFactory(fc);
 final Client r2Client = new TransportClientAdapter(
                                       http.getClient(Collections.<String, String>emptyMap()));`
-</code></pre>
+```
 
 So how would one go about writing a filter?
 As an example, suppose we wanted to use filters to compress the responses we receive from the server. 
