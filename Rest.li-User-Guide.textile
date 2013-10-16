@@ -511,27 +511,22 @@ The @@Finder@ annotation takes a single required parameter, which indicates the 
 
 For example:
 
-<pre><code>
-// You can access this FINDER method via /resources/order?q=findOrder&buyerType=1&buyerId=309&orderId=1208210101
-</code></pre>
-
 ```java
+/*
+You can access this FINDER method via /resources/orderq=findOrder&buyerType=1&buyerId=309&orderId=1208210101
+*/
 @RestLiCollection(name="order",keyName="orderId")
 public class OrderResource extends CollectionResourceTemplate<Integer,Order>
 {
-
-
   @Finder("findOrder")
-  public List<Order> findOrder(@Context PagingContext ctx,
-                               @QueryParam("buyerId") Integer buyerId,
-                               @QueryParam("buyerType") Integer buyerType,
-                               @QueryParam("orderId") Integer orderId)
+  public List<Order> findOrder(@Context PagingContext 
+                               @QueryParam("buyerId") Integer 
+                               @QueryParam("buyerType") Integer 
+                               @QueryParam("orderId") Integer orderId)
       throws InternalException
   {
     ...
   }
-
-
   ...
 ```
 
