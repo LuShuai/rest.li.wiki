@@ -96,6 +96,11 @@ Documentation
         * [Client binding generation](wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool)
         * [Gradle build integration](wiki/Gradle-build-integration)
 * [Data Schema and Templates](wiki/DATA-Data-Schema-and-Templates)
+    * [Schema Language](wiki/https:/DATA-Data-Schema-and-Templates#schema-definition)
+    * [JSON Serialization](wiki/https:/DATA-Data-Schema-and-Templates#how-to-serialize-data-to-json)
+    * [Validation](wiki/https:/DATA-Data-Schema-and-Templates#data-to-schema-validation)
+    * [DataMaps](wiki/https:/DATA-Data-Schema-and-Templates#the-data-layer)
+    * [Data Templates](wiki/https:/DATA-Data-Schema-and-Templates#the-data-template-layer)
 * [Dynamic Discovery](wiki/Dynamic-Discovery) (D2)
 * [Request/Response](wiki/Request-Response-Framework) (R2)
 * Best Practices
