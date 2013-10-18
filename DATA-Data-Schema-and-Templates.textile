@@ -640,8 +640,7 @@ The @ValidateDataAgainstSchema@ class provides methods for validating Data layer
 Example Usage:
 
 ```java
-RecordDataSchema schema = (RecordDataSchema) DataTemplateUtil.getSchema(Greetings.class);
-ValidationResult validationResult = ValidateDataAgainstSchema.validate(data, schema, new ValidationOptions(RequiredMode.CAN_BE_ABSENT_IF_HAS_DEFAULT, CoercionMode.STRING_TO_PRIMITIVE));
+ValidationResult validationResult = ValidateDataAgainstSchema.validate(dataTemplate, dataTemplate.schema(), new ValidationOptions());
 if (!validationResult.isValid())
 {
   throw new RestliServiceException(HttpStatus.S_400_BAD_REQUEST, validationResult.getMessages().toString());
