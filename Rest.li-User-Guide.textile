@@ -1297,7 +1297,7 @@ The error response format configured to return only a subset of these parts via 
 When rest.li server application code throws an exception, if the exception is of type RestLiServiceException, then the error message provided by the RestLiServiceException is used for the error message in the HTTP response.  But if any other java exception is thrown, rest.li automatically provides a default error message of "Error in application code" in the error response.  This default error message may be customized via RestLiConfig as well.  E.g.:
 
 ```java
-  restliConfig.setErrorResponseFormat("Internal error, please try again later.");
+  restliConfig.setInternalErrorMessage("Internal error, please try again later.");
 ```
 
 <a id="wiki-Projections"></a>
