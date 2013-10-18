@@ -1302,6 +1302,21 @@ When rest.li server application code throws an exception, if the exception is of
 
 <a id="wiki-Projections"></a>
 
+h4. Validation
+
+Data is not validated by default.  If clients or servers need to validate received data, they can do it manually using "Data to Schema Validation":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates#data-to-schema-validation
+
+For example, to validate the input of a create or update request, one might do:
+
+```java
+ValidationResult validationResult = 
+    ValidateDataAgainstSchema.validate(dataTemplate, dataTemplate.schema(), new ValidationOptions());
+if (!validationResult.isValid())
+{
+  throw new RestliServiceException(HttpStatus.S_400_BAD_REQUEST, validationResult.getMessages().toString());
+}
+```
+
 h4. Field Projection
 
 Rest.li provides built-in support for field projections, i.e., structural filtering of responses.  The support includes "Java Projection Bindings":https://github.com/linkedin/rest.li/wiki/How-to-use-projections-in-Java and a "JSON Projection wire protocol":https://github.com/linkedin/rest.li/wiki/Projections.  The Rest.li server framework recognizes the @"fields"@ query parameter in the request, and parses its value as a @MaskTree@.  The resulting @MaskTree@ is available through the @ResourceContext@ (see above).  The projection @MaskTree@ is also automatically applied to the response object before it is transmitted.  The projection is applied separately to each entity object in the response, i.e., to the value-type of the @CollectionResource@ or @AssociationResource@.  If the invoked method is a FINDER that returns a List<V>, the projection is applied to each element of the list individually.  Likewise, if the invoked method is a BATCH_GET that returns a Map<K, V>, the projection is applied to each value in the map individually.
