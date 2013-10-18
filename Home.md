@@ -72,11 +72,7 @@ Documentation
     * [Server Framework](wiki/Rest.li-User-Guide#wiki-Server)
         * [Resources](wiki/Rest.li-User-Guide#wiki-WritingResources)
         * [Resource Types](wiki/Rest.li-User-Guide#wiki-ResourceTypes)
-        * Base Operations
-            * [Create](wiki/Rest.li-User-Guide#wiki-CREATE)
-            * [Get](wiki/Rest.li-User-Guide#wiki-GET)
-            * [Update](wiki/Rest.li-User-Guide#wiki-UPDATE)
-            * [Delete](wiki/Rest.li-User-Guide#wiki-DELETE)
+        * Base Operations - [Create](wiki/Rest.li-User-Guide#wiki-CREATE), [Get](wiki/Rest.li-User-Guide#wiki-GET), [Update](wiki/Rest.li-User-Guide#wiki-UPDATE), [Delete](wiki/Rest.li-User-Guide#wiki-DELETE)
         * [Finders](wiki/Rest.li-User-Guide#wiki-FINDER)
         * [Actions](wiki/Rest.li-User-Guide#wiki-ACTION)
     * [Client Framework](wiki/Rest.li-User-Guide#chapter-3-restli-client-framework)
@@ -87,7 +83,7 @@ Documentation
     * [Projections in Java](wiki/How-to-use-projections-in-Java)
     * [Dependency Injection](wiki/Rest.li-User-Guide#wiki-DependencyInjection) incl. Guice & Spring integration
     * [Compression](wiki/Compression) incl. snappy, deflate, gzip
-    * [Validation](blob/master/data/src/main/java/com/linkedin/data/schema/validator/DataSchemaAnnotationValidator.java)
+    * [Validation](wiki/Rest.li-User-Guide#validation)
     * Specifications
         * [Wire protocol](wiki/Rest.li-Protocol)
         * [.restspec.json format (aka "idl")](wiki/Rest.li-.restspec.json-Format)
