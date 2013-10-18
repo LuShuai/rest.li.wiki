@@ -643,7 +643,7 @@ Example Usage:
 ValidationResult validationResult = ValidateDataAgainstSchema.validate(dataTemplate, dataTemplate.schema(), new ValidationOptions());
 if (!validationResult.isValid())
 {
-  throw new RestliServiceException(HttpStatus.S_400_BAD_REQUEST, validationResult.getMessages().toString());
+  // do something
 }
 ```
 
