@@ -181,7 +181,7 @@ The value type for a collection resource must be a pegasus record, any subclass 
 
 For convenience, Collection resources may extend @CollectionResourceTemplate@ rather than directly implementing the @CollectionResource@ interface.
 
-Examples:
+For example:
 
 ```java
 @RestLiCollection(name = "fortunes", namespace = "com.example.fortune", keyName = "fortuneId")
@@ -191,6 +191,8 @@ public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
 }
 ```
 
+Parent resource keys can be accessed by sub-resources.  For example:
+
 ```java
 @RestLiCollection(name = "subresource", namespace = "com.example.fortune", parent = FortunesResource.class)
 public class SubResource extends CollectionResourceTemplate<Long, SubResourceEntity>
@@ -198,7 +200,18 @@ public class SubResource extends CollectionResourceTemplate<Long, SubResourceEnt
   public SubResourceEntity get(Long subresourceKey)
   {
     Long parentId = getContext().getPathKeys().getAsLong("fortuneId");
+    ...
   }
+  ...
+}
+```
+
+Alternatively, if using free form methods, the path key can be injected in to a method using @Keys annotation, for example:
+
+```java
+@RestMethod.Get
+public Greeting get(Long key, @Keys PathKeys keys) {
+  Long parentId = keys.getAsLong("fortuneId");
   ...
 }
 ```
