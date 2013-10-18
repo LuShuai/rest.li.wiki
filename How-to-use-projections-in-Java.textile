@@ -48,6 +48,15 @@ However, it is possible for the server to examine a request's projection.
 MaskTree projections = getContext().getProjectionMask();
 ```
 
+Or, if you are using free-form resources, you can get the same MaskTree by having it injected in, for example:
+
+```java
+@RestMethod.Get
+public Greeting get(Long key, @Projection MaskTree projection) {
+ // ...
+}
+```
+
 this will get you the projections of a request.  If there were no projections, this will be null.
 
 If there were projections, you can check the status of each field.
