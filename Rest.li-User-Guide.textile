@@ -1323,7 +1323,7 @@ For example, to validate the input of a create or update request, one might do:
 
 ```java
 ValidationResult validationResult = 
-    ValidateDataAgainstSchema.validate(dataTemplate, dataTemplate.schema(), new ValidationOptions());
+    ValidateDataAgainstSchema.validate(dataTemplate.data(), dataTemplate.schema(), new ValidationOptions());
 if (!validationResult.isValid())
 {
   throw new RestliServiceException(HttpStatus.S_400_BAD_REQUEST, validationResult.getMessages().toString());
