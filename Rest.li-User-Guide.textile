@@ -1330,6 +1330,19 @@ if (!validationResult.isValid())
 }
 ```
 
+Validation may also be used to "fixup" data maps.  This is particularly important if a data map contains string values that must be coerced to numeric primitives.  This can be done by running validation with CoercionMode.STRING_TO_PRIMITIVE and then using the "fixed" data map that is returned by the validator. 
+
+```java
+ValidationResult validationResult = ValidateDataAgainstSchema.validate(greeting.data(), greeting.schema(), new ValidationOptions(RequiredMode.FIXUP_ABSENT_WITH_DEFAULT, CoercionMode.STRING_TO_PRIMITIVE));
+if (validationResult.isValid())
+{
+  Greeting fixed = new Greeting(validationResult.getFixed());
+  ...
+}
+```
+
+
+
 h4. Field Projection
 
 Rest.li provides built-in support for field projections, i.e., structural filtering of responses.  The support includes "Java Projection Bindings":https://github.com/linkedin/rest.li/wiki/How-to-use-projections-in-Java and a "JSON Projection wire protocol":https://github.com/linkedin/rest.li/wiki/Projections.  The Rest.li server framework recognizes the @"fields"@ query parameter in the request, and parses its value as a @MaskTree@.  The resulting @MaskTree@ is available through the @ResourceContext@ (see above).  The projection @MaskTree@ is also automatically applied to the response object before it is transmitted.  The projection is applied separately to each entity object in the response, i.e., to the value-type of the @CollectionResource@ or @AssociationResource@.  If the invoked method is a FINDER that returns a List<V>, the projection is applied to each element of the list individually.  Likewise, if the invoked method is a BATCH_GET that returns a Map<K, V>, the projection is applied to each value in the map individually.
