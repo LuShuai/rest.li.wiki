@@ -1330,7 +1330,7 @@ if (!validationResult.isValid())
 }
 ```
 
-Validation may also be used to "fixup" data maps.  This is particularly useful if a data map (a) contains string values that must be coerced to numeric primitives or (b) does not contain values for fields that have defaults but needs to have them populated (since, defaults are usually inferred from the schema when reading fields via data templates and are not materialized automatically).  This can be done by running validation with CoercionMode.STRING_TO_PRIMITIVE and then using the "fixed" data map that is returned by the validator. 
+Validation may also be used to "fixup" data maps.  This is particularly useful if a data map (a) contains string values that must be coerced to numeric primitives or (b) does not contain values for fields that have defaults but needs to have them populated (since, defaults are usually inferred from the schema when reading fields via data templates and are not materialized automatically).  This can be done by running validation with the desired RequiredMode and CoercionMode and then using the "fixed" data map that is returned by the validator.
 
 ```java
 ValidationResult validationResult = ValidateDataAgainstSchema.validate(greeting.data(), greeting.schema(), new ValidationOptions(RequiredMode.FIXUP_ABSENT_WITH_DEFAULT, CoercionMode.STRING_TO_PRIMITIVE));
