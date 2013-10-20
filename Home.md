@@ -14,26 +14,32 @@ Oh, you want to see some code, don't you?
 
 Basically, Rest.li is a framework where you define schemas for your data:
 
+```json
     {
       "name" : "Greeting", "namespace" : "com.example.greetings", "type" : "record",
       "fields" : [
         { "name" : "message", "type" : "string" }
       ]
     }
+```
 
 Write servers:
 
+```java
     @RestLiCollection(name = "greetings")
     class GreetingsResource extends CollectionResourceTemplate<Long, Greeting> {
       public Greeting get(Long key) {
         return new Greeting().setMessage("Good morning!");
       }
     }
+```
 
 And then write clients:
 
+```java
     Greeting response = restClient.sendRequest(new GreetingsBuilders.get().id(1L)).getResponseEntity();
     System.out.println(response.getMessage());
+```
 
 And get all the benefits of a robust, scalable REST+JSON framework.
 
