@@ -1336,7 +1336,7 @@ Validation may also be used to "fixup" data maps.  This is particularly useful i
 ValidationResult validationResult = ValidateDataAgainstSchema.validate(greeting.data(), greeting.schema(), new ValidationOptions(RequiredMode.FIXUP_ABSENT_WITH_DEFAULT, CoercionMode.STRING_TO_PRIMITIVE));
 if (validationResult.isValid())
 {
-  Greeting fixed = new Greeting(validationResult.getFixed());
+  Greeting fixed = new Greeting((DataMap)validationResult.getFixed());
   ...
 }
 ```
