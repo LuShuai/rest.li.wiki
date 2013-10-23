@@ -1,10 +1,14 @@
 h2. URI Syntax
 
-URIs are described using URI templates as defined in the "IETF Draft Spec":http://tools.ietf.org/html/draft-gregorio-uritemplate-07
+URIs are described using URI templates as defined in the "IETF Draft Spec":http://tools.ietf.org/html/draft-gregorio-uritemplate-07.
+
+h2. On-line documentation
+
+Rest.li provides "on-line documentation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#on-line-documentation for any loaded resource. The documentation shows example request and response for the resource methods, finders and actions. Please use it to help understanding the Rest.li protocols.
 
 h2. Content Types
 
-The content types of pegasus data are @application/json@ and @application/pson@.  @pson@ is a compressed version of json.
+The content types of Rest.li data are @application/json@ and @application/pson@. @pson@ is a compressed version of json.
 
 h3. Collection Resources
 
