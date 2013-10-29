@@ -91,6 +91,17 @@ Rest.li supports the following runtimes:
 # "Servlet containers":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Servlet-Containers (e.g. Jetty)
 # "Netty":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Netty
 
+h3. R2 Filter Configuration
+
+Rest.li servers can be configured with different R2 filters as per your use case. How the filters are configured depends on which dependency injection framework (if any) you are using. For example, please take a look at <a href="https://github.com/linkedin/rest.li/wiki/Compression">the compression wiki page</a> to see how we can configure a server for compression. Another example: to add a <code>SimpleLoggingFilter</code> with Spring, you would have to do the following (full file <a href="https://github.com/linkedin/rest.li/blob/master/examples/spring-server/server/src/main/webapp/WEB-INF/beans.xml">here</a>): 
+
+```xml
+<!-- Example of how to add filters,  here we'll enable logging and snappy compression support -->
+  <bean id="loggingFilter" class="com.linkedin.r2.filter.logging.SimpleLoggingFilter" />
+```
+
+<a href="">Other R2 filters</a> can also be configured in a similar way.
+
 <a id="wiki-DefiningDataModels"></a>
 
 h3. Defining Data Models
