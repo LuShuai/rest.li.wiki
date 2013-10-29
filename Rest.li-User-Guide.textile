@@ -2,6 +2,12 @@ Rest.li is a Java framework that allows you to easily create clients and servers
 
 This document describes how to use Rest.li to build RESTful clients and servers. The first section introduces some key architectural elements, and provides an overview of the development process, while the remainder of the document serves as a detailed reference to Rest.li features. It is not necessary to read this entire document before using Rest.li. Once you understand the basic principles, you can refer to specific sections of this guide when you have questions. If you just want to get started exploring a simple sample implementation, go to "Quickstart Guide - a step-by-step tutorial on the basics":./Quickstart:-A-Tutorial-Introduction-to-Rest.li.
 
+h2. Chapters
+
+# <a href="#wiki-ArchitectureOverview">Introduction</a>
+# <a href="#wiki-RestliServer">Rest.li Server</a>
+# <a href="#wiki-ClientFramework">Rest.li Client Framework</a>
+
 <a id="wiki-ArchitectureOverview"></a>
 
 h2. Chapter 1. Introduction to Rest.li Client/Server Architecture
