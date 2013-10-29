@@ -40,12 +40,11 @@ And then write clients:
     Greeting response = restClient.sendRequest(new GreetingsBuilders.get().id(1L)).getResponseEntity();
     System.out.println(response.getMessage());
 ```
+And get all the benefits of a robust, scalable REST+JSON framework.
 
 Discussion Group
 ----------------
 [Linkedin Rest.li Group](http://www.linkedin.com/groups/Restli-4855943)
-
-And get all the benefits of a robust, scalable REST+JSON framework.
 
 Quickstart Guides and Examples
 ------------------------------
