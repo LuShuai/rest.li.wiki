@@ -338,7 +338,7 @@ Response:
 }
 </code></pre>
 
-Responses are associated to the request by array index.  E.g. "Trebuchet" was assigned id 100 and Gear was assigned id 101.
+Responses are associated to the request by array index.  E.g. "Rachet" was assigned id 100, "Cog" was assigned id 101 and "!@&%@$#" resulted on a 406 response code and was not assigned an id.
 
 Note:  Batch create requests must include the HTTP Header: <pre><code>X-RestLi-Method: BATCH_CREATE</code></pre>
 
