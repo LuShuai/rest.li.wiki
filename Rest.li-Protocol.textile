@@ -298,7 +298,7 @@ A DataMap with field
 E.g.
 
 <pre><code>
-POST /widgets HTTP/1.0
+POST /widgets HTTP/1.1
 Content-Type: application/json
 X-RestLi-Method: BATCH_CREATE
 
@@ -351,7 +351,7 @@ A DataMap with field
 E.g.
 
 <pre><code>
-PUT /widgets?ids=1&ids=2 HTTP/1.0
+PUT /widgets?ids=1&ids=2 HTTP/1.1
 Content-Type: application/json
 X-RestLi-Method: BATCH_UPDATE
 
@@ -385,7 +385,7 @@ Partial update is a set of operations on data object, which is also instance of 
 
 E.g.
 <pre><code>
-POST /widgets/1 HTTP/1.0
+POST /widgets/1 HTTP/1.1
 Content-Type: application/json
 
 {
@@ -408,7 +408,7 @@ See Partial Update and Batch Update above for details, here the two are combined
 E.g.
 
 <pre><code>
-POST /widgets?ids=1&ids=2 HTTP/1.0
+POST /widgets?ids=1&ids=2 HTTP/1.1
 Content-Type: application/json
 X-RestLi-Method: BATCH_PARTIAL_UPDATE
 
@@ -427,7 +427,7 @@ h3. Action
 Action params are provided in the request body which must contain a data map keyed by param names.  E.g.
 
 <pre><code>
-POST /widgets?action=purge HTTP/1.0
+POST /widgets?action=purge HTTP/1.1
 Content-Type: application/json
 {
   "reason": "spam",
