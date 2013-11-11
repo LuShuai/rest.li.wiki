@@ -1,6 +1,6 @@
 Pegasus's request/response framework, often called R2,  includes abstractions for REST and RPC requests and responses, filter chains for customized processing, and transport abstraction. 
 
-R2 is intended to be used in conjunction with the Dynamic Discovery, often called D2, system. The combined stack can be referred to as "R2D2".
+R2 can be used in conjunction with the Dynamic Discovery, often called D2, system. The combined stack can be referred to as "R2D2". R2 can be used independently as well.
 
 ### Filters
 The R2 framework in Rest.li contains a filter chain layer. This allows developers to process and modify the content, the associated wire attributes, and the local attributes for each request/response.
