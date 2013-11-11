@@ -1,15 +1,17 @@
 Pegasus's request/response framework, often called R2,  includes abstractions for REST and RPC requests and responses, filter chains for customized processing, and transport abstraction. 
 
-R2 is intended to be used in conjunction with Dynamic Discovery, often called D2, system. The combined stack can be referred to as "R2D2".
+R2 is intended to be used in conjunction with the Dynamic Discovery, often called D2, system. The combined stack can be referred to as "R2D2".
 
 ### Filters
-The R2 framework in rest.li contains a filter chain layer. Essentially, allows developers to process and modify a the content, the associated wire attributes, and the local attributes for each request/response.
+The R2 framework in Rest.li contains a filter chain layer. This allows developers to process and modify the content, the associated wire attributes, and the local attributes for each request/response.
 
-To implement a filter, simply implement the relevant Filter interface (for REST, this is RestFilter; for RPC, use RpcFilter).
+To implement a filter, simply implement the relevant Filter interface (for REST, this is `RestFilter`; for RPC, use `RpcFilter`).
 
-To use a filter, instantiate a rest.li server/client with a FilterChain that contains the filters you want to use in the order that you would like to use them in. Note that the order of processing is as follows: > Requests are processed starting from the beginning of the chain and move towards the end of the filter chain. Responses are processed from the end of the filter chain and move back towards the beginning of the filter chain.
-
-As an example, consider the example given in the rest.li client tutorial:
+To use a filter, instantiate a Rest.li server/client with a `FilterChain` that contains the filters you want to use in the order that you would like to use them in. Note that the order of processing is as follows:
+* Requests are processed starting from the beginning of the chain and move towards the end of the filter chain.
+* Responses are processed from the end of the filter chain and move back towards the beginning of the filter chain.
+ 
+As an example, consider the example given in the Rest.li client tutorial:
 
 ```java
 final HttpClientFactory http = new HttpClientFactory();
@@ -17,10 +19,10 @@ final Client r2Client = new TransportClientAdapter(
                                       http.getClient(Collections.<String, String>emptyMap()));`
 ```
 
-Suppose your filter was implemented in some class myClientFilter. To add this filter, you might do something like this:
+Suppose your filter was implemented in some class `MyClientFilter`. To add this filter, you might do something like this:
 
 ```java
-FilterChain fc = FilterChains.empty().addFilter(new myClientFilter());
+FilterChain fc = FilterChains.empty().addFilter(new MyClientFilter());
 final HttpClientFactory http = new HttpClientFactory(fc);
 final Client r2Client = new TransportClientAdapter(
                                       http.getClient(Collections.<String, String>emptyMap()));`
