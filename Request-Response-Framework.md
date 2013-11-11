@@ -16,7 +16,7 @@ As an example, consider the example given in the Rest.li client tutorial:
 ```java
 final HttpClientFactory http = new HttpClientFactory();
 final Client r2Client = new TransportClientAdapter(
-                                      http.getClient(Collections.<String, String>emptyMap()));`
+                                      http.getClient(Collections.<String, String>emptyMap()));
 ```
 
 Suppose your filter was implemented in some class `MyClientFilter`. To add this filter, you might do something like this:
@@ -25,7 +25,7 @@ Suppose your filter was implemented in some class `MyClientFilter`. To add this 
 FilterChain fc = FilterChains.empty().addFilter(new MyClientFilter());
 final HttpClientFactory http = new HttpClientFactory(fc);
 final Client r2Client = new TransportClientAdapter(
-                                      http.getClient(Collections.<String, String>emptyMap()));`
+                                      http.getClient(Collections.<String, String>emptyMap()));
 ```
 
 So how would one go about writing a filter?
