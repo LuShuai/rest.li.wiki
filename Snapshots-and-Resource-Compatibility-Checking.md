@@ -1,5 +1,3 @@
-# Snapshots and Resource Compatibility Checking
-
 ## Introduction
 
 Due to the fact that resources and clients can be upgraded separately, it is very important to developers that they be notified of any changes they make that could break backwards or forwards compatibility issues. To that end, Rest.li uses a form of expanded [IDLs](http://en.wikipedia.org/wiki/Interface_description_language), called **Snapshots**, to keep track of the state of resources and check compatibility between resource iterations.
