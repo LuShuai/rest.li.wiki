@@ -502,6 +502,12 @@ Example of a batch get:
   }
 ```
 
+Clients should make requests to a batch resource using @buildKV()@ (not @build()@, it is deprecated), e.g.:
+
+```java
+new FortunesBuilders().batchGet().ids(...).buildKV()
+```
+
 <a id="GET_ALL"></a>
 
 h5. GET_ALL
@@ -1629,6 +1635,11 @@ public ContactsGetBuilder groupIdKey(Integer key)
 h4. BATCH_GET Request Builder
 
 The generated BATCH_GET request builder for a resource is named @<Resource>BatchGetBuilder@.  The generated builder supports the full interface of the built-in @BatchGetRequestBuilder@.
+
+When building requests with @BatchGetRequestBuilder@, use the @buildKV()@ method (@build()@ is deprecated), .e.g:
+```java
+new FortunesBuilders().batchGet().ids(...).buildKV()
+```
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
 ```java
