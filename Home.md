@@ -90,6 +90,7 @@ Documentation
         * [Error Semantics] (wiki/Rest.li-User-Guide#error-semantics)
     * [Projections](wiki/Projections)
     * [Projections in Java](wiki/How-to-use-projections-in-Java)
+    * [Partial Updates](wiki/Rest.li-User-Guide#wiki-creating-partial-updates) - How to create patches
     * [Dependency Injection](wiki/Rest.li-User-Guide#wiki-DependencyInjection) incl. Guice & Spring integration
     * [Compression](wiki/Compression) incl. snappy, deflate, gzip
     * [Validation](wiki/Rest.li-User-Guide#validation)
