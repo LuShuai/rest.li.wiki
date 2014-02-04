@@ -95,7 +95,7 @@ Documentation
     * [Validation](wiki/Rest.li-User-Guide#validation)
     * Language Support
         * Java - Native
-        * [Scala](wiki/Rest.li-User-Guide#wiki-Scala-Integration)
+        * [Scala](wiki/Scala-Integration)
     * Specifications
         * [Wire protocol](wiki/Rest.li-Protocol)
         * [.restspec.json format (aka "idl")](wiki/Rest.li-.restspec.json-Format)
