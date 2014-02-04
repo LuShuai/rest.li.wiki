@@ -938,6 +938,18 @@ public UpdateResponse update(String key, PatchRequest<YourResource> patchRequest
 }
 ```
 
+h5.  Creating partial updates
+
+To create a request to modify field(s), PatchGenerator can be used, .e.g:
+
+```java
+Fortune fortune = new Fortune().setMessage("Today's your lucky day.");
+PatchRequest<Fortune> patch = PatchGenerator.diffEmpty(fortune);
+Request<Fortune> request = new FortunesBuilders().partialUpdate().id(1L).input(patch).build();
+```
+
+`PatchGenerator.diff(original, revised)` can also be used to create a minimal partial update.
+
 <a id="BATCH_PARTIAL_UPDATE"></a>
 
 h5. BATCH_PARTIAL_UPDATE
@@ -1695,6 +1707,8 @@ If the resource class is a child resource, the generated builder will include a 
 ```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
 ```
+
+See "Creating partial updates":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-creating-partial-updates for details on how to create a request for a partial update.
 
 h4. BATCH_PARTIAL_UPDATE Request Builder
 
