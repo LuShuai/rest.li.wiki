@@ -35,7 +35,7 @@ h4. file: example-standalone-app/build.gradle
 apply plugin: 'idea'
 apply plugin: 'eclipse'
 
-pegasusVersion = "1.10.6"
+pegasusVersion = "1.13.4"
 spec = [
   "product" : [
     "pegasus" : [
@@ -59,7 +59,7 @@ buildscript {
   }
 
   dependencies {
-    classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.10.6'
+    classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.13.4'
   }
 }
 
@@ -303,7 +303,7 @@ Next, create a gradle.properties file, containing the following line:
 h4. file: example-standalone-app/server/gradle.properties
 
 <pre><code>
-rest.model.compatibility=off
+rest.model.compatibility=ignore
 </code></pre>
 
 This prevents some checks on generated files that you will want in place in a real project, but that complicate the development process for this simple example.
