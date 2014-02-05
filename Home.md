@@ -42,6 +42,10 @@ And then write clients:
 ```
 And get all the benefits of a robust, scalable REST+JSON framework.
 
+Twitter Account
+---------------
+Follow us [@rest_li](https://twitter.com/rest_li)
+
 Discussion Group
 ----------------
 [Linkedin Rest.li Group](http://www.linkedin.com/groups/Restli-4855943)
