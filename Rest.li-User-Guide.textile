@@ -549,7 +549,7 @@ For example:
 
 ```java
 /*
-You can access this FINDER method via /resources/orderq=findOrder&buyerType=1&buyerId=309&orderId=1208210101
+You can access this FINDER method via /resources/order?q=findOrder&buyerType=1&buyerId=309&orderId=1208210101
 */
 @RestLiCollection(name="order",keyName="orderId")
 public class OrderResource extends CollectionResourceTemplate<Integer,Order>
