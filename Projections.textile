@@ -1,5 +1,6 @@
 h1. Contents
 
+For details on how to use Projections from Java, see "How to use projections in Java":How-to-use-projections-in-Java
 
 h2. Motivation
 
