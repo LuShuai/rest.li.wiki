@@ -492,6 +492,16 @@ InputStream in = IOUtils.toInputStream("{'message':'Hi!'}");
 Greeting deserialized = DataMapUtils.read(in, Greeting.class); // Where Greeting is class extending RecordTemplate
 </pre></code>
 
+h4. How to serialize data to PSON
+
+PSON is a binary format that can represent any JSON data but is more compact, requires less computation to serialize and deserialize, and can transmit byte strings directly.
+
+PSON serialization/deserialization works similar to JSON (as described above), but uses these two methods:
+<pre><code>
+DataMapUtils.readMapPson()
+DataMapUtils.mapToPsonBytes()
+</code></pre>
+
 h1. How Data is Represented in Memory
 
 There are three architectural layers that define how data is stored in-memory and provide the API's used to access this data.
