@@ -29,3 +29,11 @@ To do a clean build type:
 To install the gradle jars in your own local repository, do:
 
 <pre><code>gradle install</code></pre>
+
+h4. Out of memory while trying to build?
+
+If the build fails with an error message saying that there isn't enough memory, please increase the memory memory using the following command and try again:
+
+```
+export GRADLE_OPTS="-Xms512M -Xmx1536M -Xss1M -XX:+CMSClassUnloadingEnabled -XX:MaxPermSize=1024M"
+```
