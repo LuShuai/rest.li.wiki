@@ -70,7 +70,7 @@ Requirements
 ------------
 
 * Java 1.6+
-* Gradle 1.8+
+* Gradle 1.8+ or SBT 0.13.0+
 
 Documentation
 -------------
