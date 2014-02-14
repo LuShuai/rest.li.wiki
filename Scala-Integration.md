@@ -1,4 +1,8 @@
-# Writing Resources in Scala
+## SBT Integration
+
+Rest.li is fully integrated with the SBT build system through an SBT plugin.  See [Rest.li SBT Plugin](https://github.com/linkedin/rest.li-sbt-plugin).
+
+## Writing Resources in Scala
 
 Rest.li resource classes may be written in Scala.  For example:
 
