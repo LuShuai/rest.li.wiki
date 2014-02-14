@@ -108,6 +108,7 @@ Documentation
         * [IDL generation](wiki/Rest.li-User-Guide#wiki-IDLGeneratorTool)
         * [Client binding generation](wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool)
         * [Gradle build integration](wiki/Gradle-build-integration)
+        * [SBT build integration](https://github.com/linkedin/rest.li-sbt-plugin) (provided in a separate github project)
 * [Data Schema and Templates](wiki/DATA-Data-Schema-and-Templates)
     * [Schema Language](wiki/DATA-Data-Schema-and-Templates#schema-definition)
     * [JSON Serialization](wiki/DATA-Data-Schema-and-Templates#how-to-serialize-data-to-json)
