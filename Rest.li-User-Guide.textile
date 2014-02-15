@@ -224,9 +224,9 @@ Parent resource keys can be accessed by sub-resources.  For example:
 @RestLiCollection(name = "subresource", namespace = "com.example.fortune", parent = FortunesResource.class)
 public class SubResource extends CollectionResourceTemplate<Long, SubResourceEntity>
 {
-  public SubResourceEntity get(Long subresourceKey)
+  public SubResourceEntity get(@Keys PathKeys pathKeys, Long subresourceKey)
   {
-    Long parentId = getContext().getPathKeys().getAsLong("fortuneId");
+    Long parentId = pathKeys.getAsLong("fortuneId");
     ...
   }
   ...
