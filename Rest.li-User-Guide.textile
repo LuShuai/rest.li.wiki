@@ -1316,21 +1316,43 @@ h4. Handling Errors on the Client
 
 When using client builders to make requests, request related exceptions are thrown when .getResponse() is called on the ResponseFuture of the request.
 
-To handle 400 and 500 series errors on the client, the recommended approach is to catch RestLiResponseException, check the status of the exception and handle it appropriately.  For example:
+To handle 400 and 500 series errors on the client, either catch a RestLiResponseException and check the status of the exception and handle it appropriately, or, set the ErrorHandlingBehavior when calling sendRequest.
+
+Example of catching RestLiResponseException:
 
 ```java
 try
 {
-  Greeting response = restClient.sendRequest(new GreetingsBuilders.get().id(1L)).getResponseEntity();
+  Greeting greeting = restClient.sendRequest(new GreetingsBuilders.get().id(1L)).getResponseEntity();
   // handle successful response
 }
 catch (RestLiResponseException e)
 {
-  if(e.getStatus() == 404) {
-    // handle 404
+  if(e.getStatus() == 400) {
+    // handle 400
   } else {
     // ... handle other status codes or rethrow
   }
+}
+```
+
+Example of setting ErrorHandlingBehavior:
+
+```java
+
+Response<Greeting> response = restClient.sendRequest(new GreetingsBuilders.get().id(1L),
+                                ErrorHandlingBehavior.TREAT_SERVER_ERROR_AS_SUCCESS).getResponse();
+if(response.getStatus() == 200)
+{
+  // handle successful response
+}
+else if (response.getStatus() == 404)
+{
+  // handle 404
+}
+else
+{
+  // ... handle other status codes or rethrow
 }
 ```
 
