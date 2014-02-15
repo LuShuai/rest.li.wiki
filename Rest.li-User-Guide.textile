@@ -210,6 +210,14 @@ public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
 
 h5. Sub-Resources
 
+Sub-resources may be defined by setting the "parent" field on @RestLiCollection to the class of the parent resource of the sub-resource.
+
+For example, a subresource of the fortunes resource would have a URI path of the form:
+
+```
+/fortunes/{fortuneId}/subresource
+```
+
 Parent resource keys can be accessed by sub-resources.  For example:
 
 ```java
