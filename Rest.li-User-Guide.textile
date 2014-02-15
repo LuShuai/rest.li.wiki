@@ -1314,11 +1314,15 @@ public BatchResult<K, V> batchGet((Set<K> ids)
 
 h4. Handling Errors on the Client
 
-When using client builders to make requests, request related exceptions are thrown when .getResponse() is called on the ResponseFuture of the request.
+When making requests using @RestClient@.  A @Response@ future is always returned, e.g.:
 
-To handle 400 and 500 series errors on the client, either catch a RestLiResponseException and check the status of the exception and handle it appropriately, or, set the ErrorHandlingBehavior when calling sendRequest.
+```java
+ResponseFuture<Greeting> future = restClient.sendRequest(new GreetingsBuilders.get().id(1L));
+```
 
-Example of catching RestLiResponseException:
+This future may contain either a successful or failed response.  When calling @.getResponse()@  the default behavior is for a @RestLiResponseException@ to be thrown if the response contains a 400 and 500 series HTTP status code.  
+
+For example:
 
 ```java
 try
@@ -1336,7 +1340,9 @@ catch (RestLiResponseException e)
 }
 ```
 
-Example of setting ErrorHandlingBehavior:
+Alternatively, ErrorHandlingBehavior.TREAT_SERVER_ERROR_AS_SUCCESS can be used.  If used,  @.getResponse()@ will *not* throw @RestLiResponseException@ even if the response contains a 400 or 500 series HTTP status code.
+
+For example:
 
 ```java
 
@@ -1355,6 +1361,8 @@ else
   // ... handle other status codes or rethrow
 }
 ```
+
+Because error responses do not contain an entity.  calling @ResponseFuture.getResponseEntity()@ or @Response.getEntity()@ will *always* throw a @RestLiResponseException@ for 400 or 500 series HTTP status code, regardless of @ErrorHandlingBehavior@.
 
 h4. Configuring how errors are represented in an HTTP response
 
