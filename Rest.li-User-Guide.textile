@@ -1340,7 +1340,7 @@ catch (RestLiResponseException e)
 }
 ```
 
-Alternatively, ErrorHandlingBehavior.TREAT_SERVER_ERROR_AS_SUCCESS can be used.  If used,  @.getResponse()@ will *not* throw @RestLiResponseException@ even if the response contains a 400 or 500 series HTTP status code.
+Alternatively, @ErrorHandlingBehavior.TREAT_SERVER_ERROR_AS_SUCCESS can be used@.  If used,  @.getResponse()@ will *not* throw @RestLiResponseException@ even if the response contains a 400 or 500 series HTTP status code.
 
 For example:
 
