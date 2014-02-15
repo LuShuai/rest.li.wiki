@@ -208,6 +208,8 @@ public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
 }
 ```
 
+h5. Sub-Resources
+
 Parent resource keys can be accessed by sub-resources.  For example:
 
 ```java
