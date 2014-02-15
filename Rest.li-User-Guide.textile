@@ -224,23 +224,24 @@ Parent resource keys can be accessed by sub-resources.  For example:
 @RestLiCollection(name = "subresource", namespace = "com.example.fortune", parent = FortunesResource.class)
 public class SubResource extends CollectionResourceTemplate<Long, SubResourceEntity>
 {
-  public SubResourceEntity get(@Keys PathKeys pathKeys, Long subresourceKey)
-  {
-    Long parentId = pathKeys.getAsLong("fortuneId");
+  @RestMethod.Get
+  public Greeting get(Long key, @Keys PathKeys keys) {
+    Long parentId = keys.getAsLong("fortuneId");
     ...
   }
   ...
 }
 ```
 
-Alternatively, if using free form methods, the path key can be injected in to a method using @Keys annotation, for example:
+Alternatively, if not using free form methods, the path key can retrieved from the resource context.  This approach may be deprecated in future versions in favor of @Keys.
 
 ```java
-@RestMethod.Get
-public Greeting get(Long key, @Keys PathKeys keys) {
-  Long parentId = keys.getAsLong("fortuneId");
+public SubResourceEntity get(Long subresourceKey)
+{
+  Long parentId = getContext().getPathKeys().getAsLong("fortuneId");
   ...
 }
+
 ```
 
 h5. @RestLiCollection with Complex Key
