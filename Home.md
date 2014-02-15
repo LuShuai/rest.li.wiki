@@ -27,7 +27,7 @@ Write servers:
 
 ```java
     @RestLiCollection(name = "greetings")
-    class GreetingsResource implements CollectionResource<Long, Greeting> {
+    class GreetingsResource extends CollectionResourceTemplate<Long, Greeting> {
       public Greeting get(Long key) {
         return new Greeting().setMessage("Good morning!");
       }
