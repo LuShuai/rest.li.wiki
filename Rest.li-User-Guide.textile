@@ -1972,7 +1972,7 @@ In addition, the generator recognizes the following system properties:
 * @generator.default.package@ - the default package name for generated classes
 * @generator.resolver.path@ - a colon-separated list of filesystem paths to search when resolving references to named schemas.  See "Data Template Generator": for more details.
 
-The Rest.li client code generator is integrated as part of the @pegasus@ gradle plugin.
+The Rest.li client code generator is integrated as part of the @pegasus@ gradle plugin.  For details see "Gradle build integration":https://github.com/linkedin/rest.li/wiki/Gradle-build-integration.
 
 <a id="wiki-Extras"></a>
 
