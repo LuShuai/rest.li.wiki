@@ -1889,6 +1889,8 @@ The IDL generator is used to create the language-independent interface descripti
 
 The IDL generator is available as part of the restli-tools JAR, as the @com.linkedin.restli.tools.idlgen.RestLiResourceModelExporterCmdLineApp@ class.
 
+For details on how to use the IDL Generator, see "Gradle build integration":https://github.com/linkedin/rest.li/wiki/Gradle-build-integration.
+
 <a id="Client"></a>
 <a id="RestClient"></a>
 
