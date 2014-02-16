@@ -255,7 +255,7 @@ Generates .restspec.json files from java files annotated as rest.li resources in
 
 Copies idl (restspec.json) from server to api project (or whatever the ext.apiProject property is set to).  These files are normally located in the `src/mainGeneratedRest/idl` directory in the server project and the `src/main/idl` direcotry in the api project.  This tasks runs compatibility validation (see above).  While not strictly a 'generate' task, it is a essential part of the generator flow.  It is depended on by the jar task.  
 
-## `publishRestliSnapshot`
+### `publishRestliSnapshot`
 
 Works the same as `publishRestliIdl` except that it copies "snapshot.json" files usually located in `src/mainGeneratedRest/snapshot` from the server project to the `src/main/snapshot` directory in the api project.
 
