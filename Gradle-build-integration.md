@@ -273,6 +273,15 @@ Generates java data template bindings (RecordTemplate java classes).  It depends
 
 Generates avro schemas (.avsc files) from the pegasus schemas (.pdsc files) in `src/{sourceSet}/pegasus`.  Requires the same 'dataModel' dependencies as required by the pegasus schemas (in ivy, these are dependencies from the "data-model" classification).  Depended on by generateDataTemplate task.
 
+To run this task, the `avroSchemaGenerator` "configuration" must be configured with rest.li's `data-avro-generator` artifact.  This is done by adding the follow dependency:
+
+```groovy
+
+dependencies {
+  avroSchemaGenerator "com.linkedin.pegasus:data-avro-generator:<pegasus-version>"
+}
+```
+
 ## Published artifacts and their classifications
 
 ### `*-data-model.jar` artifact
