@@ -44,6 +44,12 @@ com.linkedin.data.avro.DataTranslator(dataMap, dataSchema);
 com.linkedin.data.avro.DataTranslator(dataMap, dataSchema, avroSchema);
 ```
 
+### Automatically generating avro schemas as part of a build
+
+Rest.li will generate avro schemas for all your pegasus schemas (.pdsc files) automatically if the build is configured to enable this.
+
+See [Gradle generateAvroSchema Task](https://github.com/linkedin/rest.li/wiki/Gradle-build-integration#wiki-generateavroschema) for details on how to enable.
+
 ## Related
 ### How do I get the RecordDataSchema of a particular Record type?
 The RecordDataSchema field of generated Record classes are private, so you cannot get them directly.  However, there is a helper method in `com.linkedin.data.template.DataTemplateUtil` called `getSchema` that can help you get the Schema.  Simply pass in the class of the Record and it will return a basic `DataSchema`.  If you know this Schema is a `RecordDataSchema`, you can safely cast the result to `RecordDataSchema`.
