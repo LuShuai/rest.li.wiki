@@ -1400,9 +1400,11 @@ ValidationResult validationResult =
     ValidateDataAgainstSchema.validate(dataTemplate.data(), dataTemplate.schema(), new ValidationOptions());
 if (!validationResult.isValid())
 {
-  throw new RestliServiceException(HttpStatus.S_400_BAD_REQUEST, validationResult.getMessages().toString());
+  throw new RestliServiceException(HttpStatus.S_422_UNPROCESSABLE_ENTITY, validationResult.getMessages().toString());
 }
 ```
+
+HTTP 400 status codes are sometimes used in this case as well.  Neither are usually considered "incorrect".  422 is a more specific status code, whereas 400 is more general.  Although 422 is not an official status code according to the HTTP specification, it is well recognized and documented.
 
 Validation may also be used to "fixup" data maps.  This is particularly useful if a data map (a) contains string values that must be coerced to numeric primitives or (b) does not contain values for fields that have defaults but needs to have them populated (since, defaults are usually inferred from the schema when reading fields via data templates and are not materialized automatically).  This can be done by running validation with the desired RequiredMode and CoercionMode and then using the "fixed" data map that is returned by the validator.
 
