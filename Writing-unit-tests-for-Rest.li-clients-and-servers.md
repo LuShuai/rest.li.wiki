@@ -1,7 +1,47 @@
+Writing Unit Tests for Rest.li clients and servers
+
 The Rest.li team added classes to Rest.li (starting with Rest.li 1.14.7) to make writing unit tests for Rest.li clients and servers easier. These classes are spread across three modules: `restli-client-testutils`, `restli-common-testutils`, and `restli-server-testutils`.
 
 ### Writing unit tests for Rest.li clients
 
-The classes that help writing unit tests for Rest.li clients are present in `restli-client-testutils`. 
+The classes that help writing unit tests for Rest.li clients are present in `restli-client-testutils`. These classes are mainly builders and factories that help in creating different types of `com.linkedin.restli.client.Response` objects. The expected use case for these classes is where you want to test that your code is able to process a `Response` object that it receives from making a Rest.li request. 
 
-These classes are mainly builders and factories that help in creating different types of `Response` objects.
+Suppose you want to test a method that makes a GET request which returns a `Greeting` entity and then this method returns the property `message` from this entity. Your code that you want to test might look something like this:
+
+```java
+public class MyApplication
+{
+  ...
+  
+  public String getMessage(long id) throws Exception  
+  {
+    GetRequest<Greeting> getRequest = GREETINGS_BUILDERS.get().id(id).build();
+    return _restClient.sendRequest(getRequest).getResponseEntity().getMessage();
+  }
+  
+  ...
+}
+```
+
+To test this method your code might look like this:
+
+```java
+GetRequest<Greeting> expectedRequest = GREETINGS_BUILDERS.get().id(id).build();
+
+// use the test utilities to construct a response that is processed by the method
+// we are testing
+Greeting mockGreeting = new Greeting().setId(1L).setMessage("test message");
+MockSuccessfulResponseFutureBuilder<Greeting> responseFutureBuilder = 
+  new MockSuccessfulResponseFutureBuilder<Greeting>().setEntity(expectedGreeting);
+ResponseFuture<Greeting> mockResponse = responseFutureBuilder.build();
+
+// assume myApplication is an instance of MyApplication
+// assume mockClient is a mock RestClient that has been created using EasyMock
+EasyMock.expect(mockClient.sendRequest(expectedRequest)).andReturn(mockResponse);
+Assert.assertEquals(myClass.getMessage(1L), "test message");
+```
+
+`MockResponseBuilder` is a builder that can be used to easily construct `Response` objects. You can use it to set the headers, entity, HTTP response code, etc. of the `Response` object. The use case that we envision for this class is when you are testing code that uses a version of `sendRequest` in `RestClient` that takes in a `CallBack<Response<T>>` as one of it's parameters. The `CallBack` argument can be filled in using this builder.
+
+The `MockSuccessfulResponseFutureBuilder` class is used to construct `ResponseFuture` objects that represent a successful Rest.li call, i.e. no exceptions are thrown and the HTTP status code is 2xx. This builder can be used to set the entity, HTTP response code, etc. of the response.
+
