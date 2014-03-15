@@ -70,3 +70,63 @@ MockSuccessfulResponseFutureBuilder<CollectionResponse<Greeting>> responseFuture
 // use the ResponseFuture that you will get from the builder in tests
 ``` 
 
+### Writing unit tests for Rest.li servers
+
+#### MockHttpServerFactory
+
+The `MockHttpServerFactory` class is used to create a stand-alone Rest.li server easily that you can then write tests against. The primary use case for this class would be to bring up a Rest.li server at the start of the test, and then each test can test a different endpoint that this server supports. This factory also allows us to pass in beans that would have been injected into your Rest.li server by the Rest.li framework. For more information on bean injection in a Rest.li server please see the [documentation on Dependency Injection](https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#dependency-injection). 
+
+Suppose we want to test that we have implemented the GET method correctly for our resource `GreetingsResource`. Let's assume that `GreetingsResource` needs one bean named "db" of type `DataBase` to be injected. Here is what our test might look like (assuming we are using TestNG):
+
+```java
+
+public class TestGreetingsResource
+{
+  private HttpServer _testServer;
+  private Client _restClient;
+  
+  private static final int PORT = 7777;
+  private static final String HOST = "http://localhost:" + PORT;
+  private static final GreetingsBuilders GREETINGS_BUILDERS = new GreetingsBuilders();
+  
+  @BeforeTest
+  public void init()
+  {
+    DataBase testDataBase = new TestDataBase();
+    Map<String, Object> beans = new HashMap<String, Object>();
+    beans.put("db", testDataBase);
+    Set<Class> resourceClasses = new HashSet<Class>();
+    resourceClasses.put(GreetingsResource.class);
+    
+    // use the factory to create a test server
+    _testServer = MockHttpServerFactory.create(PORT, resourceClasses, beans, true);
+
+    // start the server
+    _testServer.start();
+    
+    // initialize other members
+  }
+  
+  @Test
+  public void testGet()
+  {
+    GetRequest<Greeting> getRequest = GREETINGS_BUILDERS.get().id(1L).build();
+    Greeting expectedGreeting = new Greeting().setId(1L).setMessage("test greeting");
+    // the request sent by the _restClient goes to our _testServer. 
+    Greeting actualGreeting = _restClient.sendRequest(getRequest).getResponseEntity();
+    Assert.assertEquals(actualGreeting, expectedGreeting);
+  }
+  
+  // other tests
+  
+  @AfterTest
+  public void cleanup()
+  {
+    _testServer.stop();
+  }
+}
+
+```
+
+### Writing unit tests for Rest.li data (RecordTemplates and DataMaps)
+
