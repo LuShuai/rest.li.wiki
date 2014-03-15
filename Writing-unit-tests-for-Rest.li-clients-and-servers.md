@@ -41,9 +41,15 @@ EasyMock.expect(mockClient.sendRequest(expectedRequest)).andReturn(mockResponse)
 Assert.assertEquals(myClass.getMessage(1L), "test message");
 ```
 
+#### MockResponseBuilder
+
 `MockResponseBuilder` is a builder that can be used to easily construct `Response` objects. You can use it to set the headers, entity, HTTP response code, etc. of the `Response` object. The use case that we envision for this class is when you are testing code that uses a version of `sendRequest` in `RestClient` that takes in a `CallBack<Response<T>>` as one of it's parameters. The `CallBack` argument can be filled in using this builder.
 
+#### MockSuccessfulResponseFutureBuilder
+
 The `MockSuccessfulResponseFutureBuilder` class is used to construct `ResponseFuture`s that represent a successful Rest.li call, i.e. no exceptions are thrown and the HTTP status code is 2xx. This builder can be used to set the entity, HTTP response code, etc. of the response.
+
+#### MockFailedResponseFutureBuilder
 
 The `MockFailedResponseFutureBuilder` class is used to construct `ResponseFuture`s that represent either a failed Rest.li call. This failed call can be of two types:
 
@@ -51,6 +57,8 @@ The `MockFailedResponseFutureBuilder` class is used to construct `ResponseFuture
 2. The call failed but the server still sent a response. For example you make a GET request and the server returns a partially constructed entity with some fields not filled out because of an internal server problem. In this case there is an entity in the response as well as an error.
 
 Please see the JavaDoc on this class for a detailed explanation on how each of the scenarios above can be modeled. This builder also lets us define how server exceptions should be treated using the `setErrorHandlingBehavior(ErrorHandlingBehavior errorHandlingBehavior)` method. Again, please see the JavaDoc for more details.
+
+#### MockBatchKVResponseFactory, MockBatchResponseFactory, and MockCollectionResponseFactory
 
 The other classes in this module, namely `MockBatchKVResponseFactory`, `MockBatchResponseFactory`, and `MockCollectionResponseFactory` are used to construct specific types of `RecordTemplate` objects. The use case for these classes is that they will be used to construct a specific type of entity which can then be used in the `MockResponseBuilder`, `MockSuccessfulResponseFutureBuilder`, or `MockFailedResponseFutureBuilder` as the entity object. For example, say you are making a request to a Rest.li finder on a `/greetings` resource. You can model the fact that this request returns a `CollectionResponse<Greeting>` as follows:
 
