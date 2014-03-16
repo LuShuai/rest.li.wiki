@@ -1,5 +1,3 @@
-Writing Unit Tests for Rest.li clients and servers
-
 The Rest.li team added classes to Rest.li (starting with Rest.li 1.14.7) to make writing unit tests for Rest.li clients and servers easier. These classes are spread across three modules: `restli-client-testutils`, `restli-common-testutils`, and `restli-server-testutils`.
 
 ### Writing unit tests for Rest.li clients
