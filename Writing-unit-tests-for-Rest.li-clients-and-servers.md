@@ -132,9 +132,18 @@ The `restli-common-testutils` module contains `DataAssert`, a class which allows
 
 #### DataAssert
 
-The `DataAssert` class contains methods which allow you to compare two `DataMap`s, `RecordTemplate`s or `Collection`s of `RecordTemplate`s. These methods print out an easy to read output in case of an inequality, with the error message containing only the field(s) which makes the passed in objects not equal to each other. This is better than using a regular JUnit or TestNG `Assert.assertEquals` method as it might be hard to figure which field(s) caused the inequality, since the vanilla `Assert.assertEquals` print out the `toString()` of both objects which can be hard to read if there are many fields.
+The `DataAssert` class contains methods which allow you to compare two `DataMap`s, `RecordTemplate`s or `Collection`s of `RecordTemplate`s. These methods print out an easy to read output in case of an inequality, with the error message containing only the field(s) which makes the passed in objects not equal to each other. This is better than using a regular JUnit or TestNG `Assert.assertEquals` method as it might be hard to figure which field(s) caused the inequality, since the vanilla `Assert.assertEquals` print out the `toString()` of both objects which can be hard to read if there are many fields. Internally, this class uses TestNG to run assertions.
 
 You can also specify `ValidationOptions` that will be applied to the passed in `RecordTemplate`s before any comparison takes place. Please see the Javadoc for more details. Similarly, when comparing two `DataMap`s you can also specify that `null` is the same as an empty `DataList` or `DataMap`. Again, please see the Javadoc for more details.
 
+Here is an example on how to use this class:
 
+```java
+// we make a request to our server for which we know the expected result.
+// we then compare the actual result with the expected result.
+Greeting actualGreeting = _restClient.sendRequest(request).getResponseEntity();
+Greeting expectedGreeting = new Greeting().setId(1L).setMessage("Greeting 1");
+// we do not want to perform fix-up or coercion, hence we pass in null as the last argument.
+DataAssert.assertRecordTemplateDataEqual(actualGreeting, expectedGreeting, null);
+```
 
