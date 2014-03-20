@@ -42,6 +42,13 @@ And then write clients:
 ```
 And get all the benefits of a robust, scalable REST+JSON framework.
 
+Using Rest.li JARs
+------------------
+
+If you are not modifying the rest.li source code, you don't need to build rest.li.  You can simply depend on the [artifacts in the maven central repository](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.linkedin.pegasus%22)
+
+To build from source, please see [this page](https://github.com/linkedin/rest.li/wiki/Building-Rest.li-from-Source).
+
 Twitter Account
 ---------------
 Follow us [@rest_li](https://twitter.com/rest_li)
