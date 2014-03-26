@@ -82,6 +82,8 @@ Requirements
 Documentation
 -------------
 
+Make sure to check out the [various wiki pages as well!](https://github.com/linkedin/rest.li/wiki/_pages)
+
 * [Rest.li](wiki/Rest.li-User-Guide)
     * Getting Started
         * [Quickstart: A Tutorial Introduction to Rest.li](wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li)
