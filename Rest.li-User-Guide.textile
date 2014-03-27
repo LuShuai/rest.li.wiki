@@ -471,7 +471,7 @@ An annotated get method may also have arbitrary query params added:
 
 ```java
 @RestMethod.Get
-public GetResult<V> get(K key, QueryParam("viewerId") String viewerId);
+public GetResult<V> get(K key, @QueryParam("viewerId") String viewerId);
 ```
 
 The return type @GetResult<V>@ allows users to set an arbitrary HTTP status code for the response. For more information about the @RestMethod.Get@ annotation, see "Free-form Resources":#FreeFormResources.
