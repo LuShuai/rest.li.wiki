@@ -1453,6 +1453,16 @@ The Data layer can throw two exceptions:
 
 h2. Translating schemas to and from Avro
 
+The schema and data translators inspect your classpath to determine which version of avro you are using.
+
+If you are using avro 1.6,  add a dependency on the pegasus data-avro-1_6 module:
+
+```
+com.linkedin.pegasus:data-avro-1_6:<current-version>
+```
+
+If you are using avro 1.4,  this is not required. 
+
 Schema translation is implemented by the `com.linkedin.data.avro.SchemaTranslator` class.
 
 For example, to convert from a avro schema, do:
