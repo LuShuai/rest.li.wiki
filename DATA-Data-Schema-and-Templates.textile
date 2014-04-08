@@ -1450,3 +1450,40 @@ The Data layer can throw two exceptions:
 
 * @java.lang.ClassCastException@ - This exception is thrown if the input argument to a method is not the expected type, cannot be cast or coerced to the expected type.
 * @com.linkedin.data.TemplateOutputCastException@ - This exception if the underlying data cannot be wrapped, cast or coerced to the type to type of the output argument.
+
+h2. Translating schemas to and from Avro
+
+Schema translation is implemented by the `com.linkedin.data.avro.SchemaTranslator` class.
+
+For example, to convert from a avro schema, do:
+
+```
+DataSchema pegasusDataSchema = SchemaTranslator.avroToDataSchema(avroSchema, options);
+```
+
+And to convert to an avro schema, do:
+
+```
+Schema avroSchema = SchemaTranslator.dataToAvroSchema(pegasusDataSchema, options);
+```
+
+h2. Translating data to and from Avro
+
+Data translation is implemented by the `com.linkedin.data.avro.DataTranslator` class.  Translating data requires that one has schemas for both formats (.avsc and .pdsc).  Please see above section section about translating schemas for details.   Once both schemas are available, data can be converted.
+
+For example, to convert avro data, do:
+
+```
+DataTranslator.dataMapToGenericRecord(data, pegasusDataSchema, avroSchema);
+```
+
+Or,
+
+```
+GenericRecord avroRecord = DataTranslator.dataMapToGenericRecord(recordTemplate.data(), recordTemplate(), avroSchema);
+```
+
+And to convert from avro data, do:
+```
+DataMap pegasusData = genericRecordToDataMap(avroRecord, pegasusDataSchema, avroSchema);
+```
