@@ -1474,13 +1474,9 @@ Data translation is implemented by the `com.linkedin.data.avro.DataTranslator` c
 For example, to convert avro data, do:
 
 ```
-DataTranslator.dataMapToGenericRecord(data, pegasusDataSchema, avroSchema);
-```
-
-Or,
-
-```
-GenericRecord avroRecord = DataTranslator.dataMapToGenericRecord(recordTemplate.data(), recordTemplate(), avroSchema);
+DataTranslator.dataMapToGenericRecord(data, pegasusDataSchema, avroSchema); // for dataMaps
+// OR
+GenericRecord avroRecord = DataTranslator.dataMapToGenericRecord(recordTemplate.data(), recordTemplate(), avroSchema); // for record templates
 ```
 
 And to convert from avro data, do:
