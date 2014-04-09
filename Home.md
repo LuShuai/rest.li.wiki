@@ -27,9 +27,9 @@ Website
 
 Community
 ---------
-Discussion Group: [Linkedin Rest.li Group](http://www.linkedin.com/groups/Restli-4855943)
-Follow us on twitter: [@rest_li](https://twitter.com/rest_li)
-Issue Tracking: [github issue tracking](https://github.com/linkedin/rest.li/issues)
+* Discussion Group: [Linkedin Rest.li Group](http://www.linkedin.com/groups/Restli-4855943)
+* Follow us on twitter: [@rest_li](https://twitter.com/rest_li)
+* Issue Tracking: [github issue tracking](https://github.com/linkedin/rest.li/issues)
 
 Using Rest.li JARs
 ------------------
