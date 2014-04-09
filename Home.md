@@ -23,7 +23,7 @@ Features
 
 Website
 -------
-[http://rest.li]
+[http://rest.li](http://rest.li)
 
 Community
 ---------
