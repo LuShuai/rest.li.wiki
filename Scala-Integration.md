@@ -33,16 +33,9 @@ class SampleScalaResource extends CollectionResourceTemplate[java.lang.Long, Sam
 ```gradle
 project.ext.externalDependency = [
   // ...
-  'scalaLibrary_2_10': 'org.scala-lang:scala-library:2.10.3'
+  'scalaLibrary_2_10': 'org.scala-lang:scala-library:2.10.3',
+  "restliToolsScala_2_10" : "com.linkedin.pegasus:restli-tools-scala_2.10:"+pegasusVersion
 ],
-spec = [
-  "product" : [
-    "pegasus" : [
-      // ...
-      "restliToolsScala_2_10" : "com.linkedin.pegasus:restli-tools-scala_2.10:"+pegasusVersion
-    ]
-  ]
-]
 ```
 
 ```gradle
@@ -53,6 +46,6 @@ ext.apiProject = ...
 dependencies {
   // ...
   compile externalDependency.scalaLibrary_2_10
-  compile product.pegasus.restliToolsScala_2_10
+  compile externalDependency.restliToolsScala_2_10
 }
 ```
