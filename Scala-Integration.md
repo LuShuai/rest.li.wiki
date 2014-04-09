@@ -53,6 +53,6 @@ ext.apiProject = ...
 dependencies {
   // ...
   compile externalDependency.scalaLibrary_2_10
-  compile restliToolsScala_2_10
+  compile product.pegasus.restliToolsScala_2_10
 }
 ```
