@@ -6,6 +6,8 @@ fills a niche for applying RESTful principals at scale with an end-to-end develo
 workflow for buildings REST APIs that promotes clean REST practices, uniform
 interface design and consistent data modeling.
 
+<p align="center">[Source](https://github.com/linkedin/rest.li) | [Documentation](https://github.com/linkedin/rest.li/wiki) | [Discussion Group](http://www.linkedin.com/groups/Restli-4855943)</p>
+
 Features
 --------
 
