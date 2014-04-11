@@ -1452,7 +1452,7 @@ Validators used in schemas must have a matching a validator java class in the cu
 To enforce validation, use @ValidateDataAgainstSchema.validate()@, passing in a @DataSchemaAnnotationValidator@.  E.g.
 
 ```java
-DataSchemaAnnotationValidator validator = DataSchemaAnnotationValidator();
+DataSchemaAnnotationValidator validator = DataSchemaAnnotationValidator(record.schema());
 ValidationOptions options = new ValidationOptions(RequiredMode.FIXUP_ABSENT_WITH_DEFAULT, CoercionMode.STRING_TO_PRIMITIVE);
 ValidationResult result = ValidateDataAgainstSchema.validate(record.data(), record.schema(), options, validator);
 if (!result.isValid()) {
