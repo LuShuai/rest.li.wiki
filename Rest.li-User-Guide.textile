@@ -1421,11 +1421,9 @@ if (validationResult.isValid())
 
 h5. Custom validation rules
 
-Rest.li includes "some customizable validators":https://github.com/linkedin/rest.li/tree/master/data/src/main/java/com/linkedin/data/schema/validator that can be added to schemas such as the "strlen" and "regex" validators.  Additional validators can be written for any specific need.
+Rest.li includes "some customizable validators":https://github.com/linkedin/rest.li/tree/master/data/src/main/java/com/linkedin/data/schema/validator,  such as "strlen" and "regex", that can be added to schemas.  Developers can write additional validators for any specific need.
 
-For example, to validate a string is between 1 and 20 chars long, use the "strlen" validator.   Validator names like "strlen" are case sensitive.
-
-Validators are added to fields in schemas in the "validate" section of field that should be validated.  E.g.
+For example, to use "strlen" to validate a string between 1 and 20 chars long,  we add it to the "validate" map of the field in the schema.  E.g.
 
 ```
 {
@@ -1447,7 +1445,7 @@ Validators are added to fields in schemas in the "validate" section of field tha
 }
 ```
 
-Validators used in schemas must have a matching a validator java class in the current classpath.  Rest.li finds the java class by uppercasing the first letter of the validator name and appending the "Validator" suffix.  E.g.  "strlen" maps to "StrlenValidator":https://github.com/linkedin/rest.li/blob/master/data/src/main/java/com/linkedin/data/schema/validator/StrlenValidator.java.
+Validator names are case sensitive and must have a matching a validator java class in the current classpath.  Rest.li finds the validator class by uppercasing the first letter of the validator name and appending the "Validator" suffix.  E.g.  "strlen" maps to "StrlenValidator":https://github.com/linkedin/rest.li/blob/master/data/src/main/java/com/linkedin/data/schema/validator/StrlenValidator.java.  Developers writing additional validators only need to write a class extending @AbstractValidator@ and include it in the classpath to use it.
 
 To enforce validation, use @ValidateDataAgainstSchema.validate()@, passing in a @DataSchemaAnnotationValidator@.  E.g.
 
