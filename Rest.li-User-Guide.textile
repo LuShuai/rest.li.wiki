@@ -1423,7 +1423,7 @@ h5. Custom validation rules
 
 Rest.li includes "some customizable validators":https://github.com/linkedin/rest.li/tree/master/data/src/main/java/com/linkedin/data/schema/validator that can be added to schemas such as the "strlen" and "regex" validators.  Additional validators can be written for any specific need.
 
-For example, to validate a string is between 1 and 20 chars long, use the "strlen" validator. 
+For example, to validate a string is between 1 and 20 chars long, use the "strlen" validator.   Validator names like "strlen" are case sensitive.
 
 Validators are added to fields in schemas in the "validate" section of field that should be validated.  E.g.
 
@@ -1452,6 +1452,7 @@ Validators used in schemas must have a matching a validator java class in the cu
 To enforce validation, use @ValidateDataAgainstSchema.validate()@, passing in a @DataSchemaAnnotationValidator@.  E.g.
 
 ```java
+Fortune record = new Fortune(); // the record template class to validate
 DataSchemaAnnotationValidator validator = DataSchemaAnnotationValidator(record.schema());
 ValidationOptions options = new ValidationOptions(RequiredMode.FIXUP_ABSENT_WITH_DEFAULT, CoercionMode.STRING_TO_PRIMITIVE);
 ValidationResult result = ValidateDataAgainstSchema.validate(record.data(), record.schema(), options, validator);
