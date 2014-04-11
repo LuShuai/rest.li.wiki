@@ -1435,7 +1435,7 @@ For example, to use "strlen" to validate a string between 1 and 20 chars long,  
       "name": "message",
       "type": "string",
       "validate": {
-        "strLen": {
+        "strlen": {
           "min": 1,
           "max": 20
         }
