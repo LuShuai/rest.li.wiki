@@ -35,7 +35,7 @@ h4. file: example-standalone-app/build.gradle
 apply plugin: 'idea'
 apply plugin: 'eclipse'
 
-pegasusVersion = "1.13.4"
+pegasusVersion = "1.15.9"
 spec = [
   "product" : [
     "pegasus" : [
@@ -59,7 +59,7 @@ buildscript {
   }
 
   dependencies {
-    classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.13.4'
+    classpath group: 'com.linkedin.pegasus', name: 'gradle-plugins', version: '1.15.9'
   }
 }
 
