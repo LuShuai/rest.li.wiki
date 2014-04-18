@@ -200,6 +200,8 @@ TODO: add download for CLI
 
 h4. Adding Cluster Properties to ZooKeeper
 
+Use `lb-tool.sh`, located in  `d2/src/main/sh/` to interact with D2.
+
 To add a cluster to ZooKeeper, issue a command like:
 <pre><code>
 ./lb-tool.sh --put-cluster=cluster-1 --schemes=http --store=zk://localhost:2181/d2/clusters
