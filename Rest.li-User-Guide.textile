@@ -32,9 +32,11 @@ Rest.li's client implementation is Netty-based and is designed to work seamlessl
 
 There are several server implementations:
 
-* "Servlet":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Servlet-Containers, Battle tested and ready for production use. Containers supporting "Servlet 3.0 API":http://download.oracle.com/otndocs/jcp/servlet-3.0-fr-eval-oth-JSpec/) are required to benefit from asynchronous, non-blocking request processing.  Jetty 8.x supports Servlet 3.0 and is commonly used.
+* "Servlet":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Servlet-Containers, Battle tested and ready for production use. Containers supporting "Servlet 3.0 API":http://download.oracle.com/otndocs/jcp/servlet-3.0-fr-eval-oth-JSpec/ are required to benefit from asynchronous, non-blocking request processing.  *Jetty 8.x* supports Servlet 3.0 and has been used in large production environments.
 * "Netty":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Netty, Experimental
 * Embedded Jetty, primarily for integration testing as it's trivial to spin up as part of a test suite
+
+See "asynchronous-resources":https://github.com/linkedin/rest.li/wiki/_preview#asynchronous-resources for more details on how to handle requests using non-blocking request processing.
 
 The remainder of this guide will assume use of the servlet server implementation.
 
