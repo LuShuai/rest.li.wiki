@@ -82,7 +82,7 @@ Make sure to check out the [various wiki pages as well!](https://github.com/link
         * [Generated client request builders](wiki/Rest.li-User-Guide#type-safe-builders)
         * [RestClient](wiki/Rest.li-User-Guide#restclient)
         * [Error Semantics] (wiki/Rest.li-User-Guide#error-semantics)
-    * [Asynchronous APIs](wiki/Rest.li-User-Guide#asynchronous-resources)
+    * [Asynchronous APIs](wiki/Rest.li-User-Guide#asynchronous-resources) - How to write non-blocking request handling
     * [Projections](wiki/Projections)
     * [Projections in Java](wiki/How-to-use-projections-in-Java)
     * [Partial Updates](wiki/Rest.li-User-Guide#wiki-creating-partial-updates) - How to create patches
