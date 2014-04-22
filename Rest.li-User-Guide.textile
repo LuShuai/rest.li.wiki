@@ -1985,10 +1985,7 @@ Failure Scenarios
 
 <a id="wiki-ParSeq"></a>
 
-h3. ParSeq integrated client
-
-bq. *Experimental feature*
-The ParSeq REST client was added in pegasus 1.20 and is subject to change.
+h3. ParSeq integrated Rest client
 
 The @ParSeqRestClient@ wrapper facilitates usage with ParSeq by providing methods that return a @Promise@ or a @Task@. For example, users can create multiple requests and use ParSeq to send them in parallel. This feature is independent of the asynchronous resources; in particular, the server resource does not have to be asynchronous.
 
