@@ -180,7 +180,7 @@ The @@RestLiCollection@ annotation is applied to classes to mark them as providi
 The supported annotation parameters are:
 * @name@ - required, defines the name of the resource.
 * @namespace@ - optional, defines the namespace for the resource.  Default is empty (root namespace).  The namespace of the resource appears in the IDL, and is used as the package name for the generated client builders.
-* @keyName@ - optional, defines the key name for the resource.  Default is "<ResourceName>Id".
+* @keyName@ - optional, defines the key name for the resource.  Default is "&lt;ResourceName&gt;Id".
 * @parent@ - optional, defines the parent resource for this resource.  Default is root.
 
 Classes annotated with @@RestLiCollection@ must implement the @CollectionResource@ interface.  The @CollectionResource@ interface requires two generic type parameters:
