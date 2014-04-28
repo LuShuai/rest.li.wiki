@@ -4,7 +4,7 @@ The underlying java classes that enable code generation and validation are part 
 
 Adding the plugin is simple, first add a buildscript dependency on the `com.linkedin.pegasus:pegasus-plugin` artifact and then use `apply plugin 'pegasus'` in your build.gradle files.  This is explained in detail below
 
-**Gradle 1.6+ is required.**
+**Gradle 1.8+ is required.**
 
 # An Example
 
@@ -36,11 +36,24 @@ As an example,  let's consider a simple rest.li project with three modules:
     }
     
     subprojects {
-      apply plugin: 'eclipse'
       apply plugin: 'maven'
-      apply plugin: 'idea'
     
-      sourceCompatibility = JavaVersion.VERSION_1_6
+      afterEvaluate {
+        if (project.plugins.hasPlugin('java')) {
+          sourceCompatibility = JavaVersion.VERSION_1_6
+        }
+    
+        // add the standard pegasus dependencies wherever the plugin is used
+        if (project.plugins.hasPlugin('pegasus')) {
+          dependencies {
+            dataTemplateCompile spec.product.pegasus.data
+            restClientCompile spec.product.pegasus.restliClient
+    
+            // needed for Gradle 1.9+
+            restClientCompile spec.product.pegasus.restliCommon
+          }
+        }
+      }
     
       repositories {
         mavenLocal()
@@ -58,26 +71,15 @@ As an example,  let's consider a simple rest.li project with three modules:
 
 /api/build.gradle:
 
-    apply plugin: 'java'
     apply plugin: 'pegasus'
-    
-    dependencies {
-      compile "com.linkedin.pegasus:restli-client:<version>"
-      dataTemplateCompile "com.linkedin.pegasus:data:<version>"
-      dataTemplateGenerator "com.linkedin.pegasus:generator:<version>"
-      restTools "com.linkedin.pegasus:restli-tools:<version>"
-      restClientCompile "com.linkedin.pegasus:restli-client:<version>"
-    }
 
 In `/api`,  Pegasus Data Schemas (.pdsc's) should be added under `/src/main/pegasus`.  E.g. `/src/main/pegasus/com/linkedin/restli/example/Hello.pdsc`.
 
-The pegasus plugin will detect the presence of .pdsc files and use the `dataTemplateGenerator` to generate java bindings for the .pdsc's.  In this example,  a `Hello.java` class would be generated.
+The pegasus plugin will detect the presence of .pdsc files and automatically use the `dataTemplateGenerator` task to generate java bindings for the .pdsc's.  In this example,  a `Hello.java` class would be generated.
 
-The `dataTemplateCompile` adds pegasus schemas that Hello.pdsc depends on,  in this case,  Hello.pdsc depends only on the core data libraries of pegasus,  but projects containing other .pdsc's could be depended on.
+The `dataTemplateCompile` task automatically adds pegasus schemas that Hello.pdsc depends on,  in this case,  Hello.pdsc depends only on the core data libraries of pegasus,  but projects containing other .pdsc's could be depended on.
 
 Pegasus will detect when a project contains interface definitions (called idl and located in .restspec.json files) in it's `/src/mainGeneratedRest/idl` directory (usually copied in from an idl extraction task from the server, see below) and will generate java bindings.   For example, `HelloBuilder.java` is generated from the idl of the hello resource (`/src/main/idl/com/linkedin/restli/example/impl/Hello.restspec.json) and it written to the `/src/mainGeneratedRest/java' directory of the `/api` project.
-
-`restTools` is a required dependency for pegasus.
 
 ## build.gradle for Server project
 
@@ -87,12 +89,11 @@ Pegasus will detect when a project contains interface definitions (called idl an
     apply plugin: 'pegasus'
     
     ext.apiProject = project(':api')
-    pegasus.main.idlOptions.addIdlItem(['com.linkedin.restli.example.impl'])
+    pegasus.main.idlOptions.addIdlItem(['com.linkedin.restli.example.impl']) // optional, if not set, all packages are scanned for resource classes
     
     dependencies {
       compile project(path: ':api', configuration: 'dataTemplate')
       compile "com.linkedin.pegasus:restli-server:<version>"
-      restTools "com.linkedin.pegasus:restli-tools:<version>"
       // ...
     }
 
@@ -104,8 +105,6 @@ Once the idl has been generated, it will be copied to the project identified by 
 
 The compile dependency on `:api` is required if the HelloResource.java depends on Hello.pdsc and it's generated binding Hello.java.   Note that the dependency includes a 'configuration' identifying this as a 'dataTemplate' dependency.
 
-Again, `restTools` is a required dependency for pegasus.
-
 ## build.gradle for Example Java Client
 
 /client/build.gradle:
@@ -114,7 +113,6 @@ Again, `restTools` is a required dependency for pegasus.
     
     dependencies {
       compile project(path: ':api', configuration: 'restClient')
-      compile "com.linkedin.pegasus:restli-client:<version>"
     }
 
 Once rest client bindings in the api project have been generated,  it is trivial for a engineer to depend on the api project and use the generated client bindings to make calls to the new rest.li interface from any remote service.
