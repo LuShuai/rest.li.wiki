@@ -26,8 +26,23 @@ Alternately, if you want to change the default compatibility level for all build
 
 ## Why is adding to an enum considered backwards incompatible?
 
-Many developers are surprised that adding to an enum is considered a backwards incompatible change. However, if some service A using a newer version of your code and sends this enum to some service B using an older version of your code, service B may not handle the unknown case gracefully or correctly.
+Many developers are surprised that adding to an enum is considered a backwards incompatible change.
 
+But, while Rest.li is designed with features to make it easier to add symbols to enums, it cannot possibly offer a guarantee that adding a enum symbols is backward compatible.
+
+To make it easier to add enums,  when Rest.li generates a java enum for a enum data schema, it always generates a special "$UKNOWN" symbol.  And whenever a rest.li application deserializes data that contains an symbol that is in the java enum (usually because it's new),  Rest.li automatically deserializes that data to the "$UNKNOWN" symbol.  This gives readers of the data the opportunity to check if the enum is "$UNKNOWN", and if it is,  handle is in a special way.
+
+However, it's not possible to guarantee backward compatibility, even with the "$UKNOWN" symbol available.  It's possible that clients are not written to handle the "$UKNOWN" symbol in a reasonable way.  And even if they where somehow required to handle the "$UNKNOWN" symbol, it may be that the reader cannot do anything other than fail with an error if they do not recognize a enum symbol.   And in many practical applications,  it is not feasible to know for certain if all clients will handle a new enum value in a reasonable way, particularly when there are many clients.
+
+If a few, very specific use cases,  it may be that a API has only a single client, sometimes maintained by the same developers as the REST Resource implementation.   In these very specific cases it may be easy for the developers to know that new enum symbols can be safely added at any time.  But if additional client might be added in the future,  it is still risky to get in the habit of adding enum symbols as-if they are backward compatible changes, because once additional clients start using the API,  adding a symbol could break them.
+
+Given all these potential issues with adding a enum symbol.  It's important to think of adding enum symbols as backward compatible and have a strategy for adding enum symbols for any particular application.  A strategy for adding a enum symbol should look something like:
+* Add the symbol as a backward incompatible change to the data schema,  use the rest.li "gradle rest.model.compatibility flag":https://github.com/linkedin/rest.li/wiki/Gradle-build-integration#compatibility to "ignore" the backward incompatible change.  If you are using "semantic versioning:http://semver.org/, you should also increment your MAJOR version number.
+* As part of the backward incompatible change, REST API clients must be notified to the change. They should be provided with details on the enum symbol that has been added.
+* Only once all clients have migrated to the new (backward incompatible version) data can be produced by writers using the new enum symbol.
+
+Some things to watch out for when adding enum symbols:
+* Rest.li provides schema and data translation to avro.  While the "$UNKNOWN" enum symbol works for rest.li data schema deserialization, it doesn't work for data persisted as Avro binary.  Any attempt to deserialize an avro/binary record containing the new enumeration value with an older schema lacking that enum will fail.
 It is safe to ignore the incompatibility message if you are sure this will not happen, or you can work with your clients to make sure that it doesn't. In general, we only provide notifications about backwards incompatible changes as a tool for the developer.  You are always free to ignore backwards-incompatible change messages if you know that the change will not cause problems, or are willing to take steps to ensure that it will not.
 
 ## Error Messages
