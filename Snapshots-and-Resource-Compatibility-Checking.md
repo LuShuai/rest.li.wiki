@@ -30,7 +30,7 @@ Many developers are surprised that adding to an enum is considered a backwards i
 
 But, while Rest.li is designed with features to make it easier to add symbols to enums, it cannot possibly guarantee that adding a enum symbols is backward compatible.
 
-To make it easier to add enums,  when Rest.li generates a java enum for a enum data schema, it always generates a special "$UKNOWN" symbol.  And whenever rest.li deserializes data that contains a symbol that is in the java enum, it deserializes it to the "$UNKNOWN" symbol.  This gives readers of the enum the opportunity to check if the enum is "$UNKNOWN", and if it is,  handle is in a special way.
+To make it easier to add enums,  when Rest.li generates a java enum for a enum data schema, it always generates a special "$UKNOWN" symbol.  And whenever rest.li deserializes data that contains a symbol that is in the java enum, it deserializes it to the "$UNKNOWN" symbol.  This gives readers of the enum the opportunity to check if the enum is "$UNKNOWN", and if it is,  handle is in the best possible way.
 
 However, it's still not possible to guarantee backward compatibility, even with the "$UKNOWN" symbol available.  It's possible that clients are not written to handle the "$UKNOWN" symbol in a reasonable way.  And even if they where somehow required to handle the "$UNKNOWN" symbol, it may be that they cannot do anything other than fail if they do not recognize a enum symbol.   In many practical applications,  it is not feasible to assess how all clients have been coded to handle new enum symbols, particularly when there are many clients.
 
