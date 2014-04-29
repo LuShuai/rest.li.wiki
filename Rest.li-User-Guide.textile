@@ -131,13 +131,20 @@ Steps to define a resource class:
 * For each exposed method, each parameter must either:
 ** Be part of the standard signature, for overridden methods
 ** Be annotated with one of the parameter-level annotations described for the Resource Method.
+* All documentation is written in the resource source file using javadoc (or scaladoc, see below for details)
 
 Here is a simple example of a Resource class extends a convenience base class, uses an annotation to defines a REST end-point ("fortunes"), and provides a GET endpoint by overriding the standard signature of the @get()@ method of the base class.
 
 ```java
+/**
+ * A collection of fortunes, keyed by random number.
+ */
 @RestLiCollection(name = "fortunes", namespace = "com.example.fortune")
 public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
 {
+  /**
+   * Gets a fortune for a random number.
+   */
   @Override
   public Fortune get(Long key)
   {
@@ -157,6 +164,10 @@ This interface implements an HTTP GET:
 Note that Rest.li does not automatically use the names of your Java identifiers - class names, method names, and parameter names have no direct bearing on the interface your resource exposes through annotations. 
 
 The above example supports the GET operation by overriding the CollectionResourceTemplate, and you can also choose to support other operations by overriding other methods. However, you can also define any method of your class as handling operations by using Resource Annotations, described in detail in the next section.
+
+<a id="wiki-Documentation"></a>
+
+Rest.li recognizes javadoc (or scaladoc, see "Scala Integration":https://github.com/linkedin/rest.li/wiki/Scala-Integration for details).  All javadoc on Rest.li resources, methods and params is extracted by Rest.li and included in all generated files, including "interface definitions" (.restspec.json files), and generated client bindings.  This allows REST API clients and tools to easily gain access to the documentation.  For example, "Rest.li API Hub":https://github.com/linkedin/rest.li-api-hub is an opensource web UI that displays REST API documentation, including all javadoc, for Rest.li APIs.
 
 <a id="wiki-ResourceAnnotations"></a>
 
