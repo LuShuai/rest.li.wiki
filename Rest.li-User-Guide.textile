@@ -165,7 +165,9 @@ Note that Rest.li does not automatically use the names of your Java identifiers 
 
 The above example supports the GET operation by overriding the CollectionResourceTemplate, and you can also choose to support other operations by overriding other methods. However, you can also define any method of your class as handling operations by using Resource Annotations, described in detail in the next section.
 
-<a id="wiki-Documentation"></a>
+<a id="wiki-DocumentingResources"></a>
+
+h4. Documenting Resources
 
 Rest.li recognizes javadoc (or scaladoc, see "Scala Integration":https://github.com/linkedin/rest.li/wiki/Scala-Integration for details).  All javadoc on Rest.li resources, methods and params is extracted by Rest.li and included in all generated files, including "interface definitions" (.restspec.json files), and generated client bindings.  This allows REST API clients and tools to easily gain access to the documentation.  For example, "Rest.li API Hub":https://github.com/linkedin/rest.li-api-hub is an opensource web UI that displays REST API documentation, including all javadoc, for Rest.li APIs.
 
