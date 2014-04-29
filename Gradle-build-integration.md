@@ -143,6 +143,8 @@ To acknowledge a backwards compatible interface change use:
 
     gradle build -Prest.model.compatibility=backwards
 
+For additional details on compatibility checking, see [Resource Compatibility Checking](https://github.com/linkedin/rest.li/wiki/Snapshots-and-Resource-Compatibility-Checking).
+
 # Publishing maven artifacts
 
 Often, the client bindings need to be accessible to developers outside the project workspace where the service is developed.  
