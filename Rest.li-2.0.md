@@ -21,7 +21,7 @@
   <li>Removing the existing <code>batchGet</code> implementation and making <code>batchGetKV</code> the new implementation of <code>batchGet.</code>
   </li>
   <li>Fix inconsistencies in the Java client builder code for setting parameters for Actions and Finders. If you have a param <code>foo</code> for your Action that generated client builder uses <code>paramFoo</code> to set its value. However, if you have a param <code>foo</code> for your Finder the generated client builder uses <code>fooParam</code> to set its value. We will fix this inconsistency and have both the client builders use <span style="color: rgb(0,0,0);">&lt;param name&gt;Param (e.g. <code>fooParam</code>)</span> to set the values</li>
-  <li>Removing inconsistencies between getContext() and injection of params in resource implementations (details below)</li>
+  <li>Removing inconsistencies between `getContext()` and injection of params in resource implementations (details below)</li>
   <li>Remove the RPC related methods from our R2 interfaces</li>
 </ol>
 <p>
