@@ -1,5 +1,5 @@
 <h1>Overview</h1>
-<p>This is a summary of the wire protocol and developer API changes that the Rest.li team will be introducing in Rest.li 2.0.</p>
+<p>This is a summary of the wire protocol and developer API changes that the Rest.li team will be introducing in Rest.li 2.0. <strong>This is not an official list of changes!</strong> The purpose of this page is to document the changes we are planning to make for Rest.li 2.0 and is subject to change. When we release Rest.li 2.0 we will update the <a href="https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol">Rest.li protocol documentation</a> to document the new protocol in detail, and we will also release a Rest.li 2.0 CHANGELOG with all our changes.</p>
 <p>The "2.0" (short for 2.0.*) is intended as a semantic version number to indicate the version contains backward incompatible changes,  "2.0" is not a rewrite of Rest.li, nor does it indicate a large set of new features for developers.</p>
 <p>
   <strong>Deprecation Strategy:</strong>   All code marked deprecated in Rest.li 1.* is slated for removal.  We guarantee developers that if they upgrade to the most recent 1.* version of Rest.li and resolve all deprecated warnings,  that their code will compile against Rest.li 2.0 with they migrate to it.</p>
@@ -158,7 +158,7 @@
     </tr>
   </tbody>
 </table>
-<p>In general the above changes are changes to the way keys are encoded.  Since keys show up in other places the impact of this change is not constrainted to URIs.  In particular, response bodies that contain keys (like a response from a batchKV request, or a batchUpdate, etc.) will have the new encoding format.  Here are some examples of how keys will look in request or response bodies:</p>
+<p>In general the above changes are changes to the way keys are encoded.  Since keys show up in other places the impact of this change is not constrainted to URIs.  In particular, response bodies that contain keys (like a response from a <code>batchGetKV</code> request, or a <code>batchUpdate</code>, etc.) will have the new encoding format.  Here are some examples of how keys will look in request or response bodies:</p>
 <table>
   <tbody>
     <tr>
@@ -197,7 +197,7 @@
   <em>*note that Complex Keys in response bodies do not contain their params, and in Rest.li 1.0, they are URI encoded.</em>
 </p>
 <h1>Removing inconsistencies between getContext() and injection of params in resource implementations</h1>
-<p>If you want to access a query parameter in a method in your resource implementation you use the @QueryParam annotation. However, if you want to access a header value you have to do getContext().getRequestHeaders(...). If you are using a free form resource (i.e. one that implements the KeyValueResource interface) there is no way to access the context.</p>
+<p>If you want to access a query parameter in a method in your resource implementation you use the <code>@QueryParam</code> annotation. However, if you want to access a header value you have to do <code>getContext().getRequestHeaders(...)</code>. If you are using a free form resource (i.e. one that implements the <code>KeyValueResource</code> interface) there is no way to access the context.</p>
 <p>In order to remove the above inconsistencies we will use injection for query params as well as headers. The following table describes the changes:</p>
 <table>
   <tbody>
@@ -213,55 +213,90 @@
       </th>
     </tr>
     <tr>
-      <td>getContext()</td>
-      <td>@Context (on param)</td>
+      <td>
+        <code>getContext()</code>
+      </td>
+      <td>
+        <code>@Context (on param)</code>
+      </td>
       <td colspan="1">
-        <p>To access ResourceContext, replace getContext() with a @Context injector.  E.g.</p>
+        <p>To access <code>ResourceContext</code>, replace <code>getContext()</code> with a <code>@Context</code> injector.  E.g.</p>
         <pre>public Greeting get(Key key, @Context context) { ... }</pre>
       </td>
     </tr>
     <tr>
-      <td colspan="1">@QueryParam</td>
-      <td colspan="1">@QueryParam</td>
-      <td colspan="1"> </td>
-    </tr>
-    <tr>
-      <td colspan="1">@Projection</td>
-      <td colspan="1">@ProjectionParam</td>
-      <td colspan="1">Uniformly use the "param" suffix.</td>
-    </tr>
-    <tr>
-      <td>@ParSeqContext</td>
-      <td>@ParSeqContext</td>
-      <td colspan="1"> </td>
-    </tr>
-    <tr>
-      <td colspan="1">@Keys</td>
-      <td colspan="1">@KeysParam</td>
-      <td colspan="1">Uniformly use the "param" suffix.</td>
-    </tr>
-    <tr>
-      <td>@Context</td>
-      <td>@PagingParam</td>
       <td colspan="1">
-        <p>Rename the pre-existing @Context to @PagingParam</p>
+        <code>@QueryParam</code>
+      </td>
+      <td colspan="1">
+        <code>@QueryParam</code>
+      </td>
+      <td colspan="1"> </td>
+    </tr>
+    <tr>
+      <td colspan="1">
+        <code>@Projection</code>
+      </td>
+      <td colspan="1">
+        <code>@ProjectionParam</code>
+      </td>
+      <td colspan="1">Uniformly use the "param" suffix.</td>
+    </tr>
+    <tr>
+      <td>
+        <code>@ParSeqContext</code>
+      </td>
+      <td>
+        <code>@ParSeqContext</code>
+      </td>
+      <td colspan="1"> </td>
+    </tr>
+    <tr>
+      <td colspan="1">
+        <code>@Keys</code>
+      </td>
+      <td colspan="1">
+        <code>@KeysParam</code>
+      </td>
+      <td colspan="1">Uniformly use the "param" suffix.</td>
+    </tr>
+    <tr>
+      <td>
+        <code>@Context</code>
+      </td>
+      <td>
+        <code>@PagingParam</code>
+      </td>
+      <td colspan="1">
+        <p>Rename the pre-existing <code>@Context</code> to <code>@PagingParam</code>
+        </p>
       </td>
     </tr>
     <tr>
-      <td colspan="1">@CallbackParam</td>
-      <td colspan="1">@CallbackParam</td>
-      <td colspan="1"> </td>
-    </tr>
-    <tr>
-      <td colspan="1">@ActionParam</td>
-      <td colspan="1">@ActionParam</td>
-      <td colspan="1"> </td>
-    </tr>
-    <tr>
-      <td colspan="1"> </td>
-      <td colspan="1">@HeaderParam</td>
       <td colspan="1">
-        <p>Add @HeaderParam("&lt;header-name&gt;") to read a particular request header.</p>
+        <code>@CallbackParam</code>
+      </td>
+      <td colspan="1">
+        <code>@CallbackParam</code>
+      </td>
+      <td colspan="1"> </td>
+    </tr>
+    <tr>
+      <td colspan="1">
+        <code>@ActionParam</code>
+      </td>
+      <td colspan="1">
+        <code>@ActionParam</code>
+      </td>
+      <td colspan="1"> </td>
+    </tr>
+    <tr>
+      <td colspan="1"> </td>
+      <td colspan="1">
+        <code>@HeaderParam</code>
+      </td>
+      <td colspan="1">
+        <p>Add <code>@HeaderParam("&lt;header-name&gt;")</code> to read a particular request header.</p>
       </td>
     </tr>
   </tbody>
