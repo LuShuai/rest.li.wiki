@@ -28,9 +28,9 @@ Alternately, if you want to change the default compatibility level for all build
 
 Many developers are surprised that adding to an enum is considered a backwards incompatible change.
 
-But, while Rest.li is designed with features to make it easier to add symbols to enums, it cannot possibly guarantee that adding a enum symbols is backward compatible.
+But, while rest.li is designed with features to make it easier to add symbols to enums, it cannot possibly guarantee that adding a enum symbols is backward compatible.
 
-To make it easier to add enums,  when Rest.li generates a java enum for a enum data schema, it always generates a special "$UKNOWN" symbol.  And whenever rest.li deserializes data that contains a symbol that is in the java enum, it deserializes it to the "$UNKNOWN" symbol.  This gives readers of the enum the opportunity to check if the enum is "$UNKNOWN", and if it is,  handle is in the best possible way.
+For the java enum class, to make it easier to add enums, when Rest.li generates a java enum class for a enum data schema, it always generates a special "$UKNOWN" symbol.  And whenever rest.li deserializes data that contains a symbol that is not in the java enum, the internal representation is would be the new symbol, when the enum is accessed via accessor implemented by a data template, the accessor will return the new symbol as the java "$UNKNOWN" symbol.  This gives readers of the enum the opportunity to check if the enum is "$UNKNOWN", and if it is, handle is in the best possible way.
 
 However, it's still not possible to guarantee backward compatibility, even with the "$UKNOWN" symbol available.  It's possible that clients did not handle the "$UKNOWN" symbol in the best possible way,  and even if they did it may be that they cannot do anything other than fail if they encounter a enum symbol they do not recognize.   In many practical applications,  it is not feasible to assess how all clients have been coded to handle new enum symbols, particularly when there are many clients.  In such cases, adding a new enum symbol might break a unknown number of clients.
 
@@ -44,7 +44,7 @@ One possible backwards incompatible migration strategy for adding a enum symbol 
 * Only once all clients have migrated to the new (backward incompatible version) of the API, clients and the resource implementation may start writing data using the new symbol.
 
 Some things to watch out for when adding enum symbols:
-* Rest.li provides schema and data translation to avro.  While the "$UNKNOWN" enum symbol works for rest.li data schema deserialization, it doesn't work for data persisted as Avro binary.  Any attempt to deserialize an avro/binary record containing the new enumeration value with an older schema lacking that enum will fail.
+* Rest.li provides schema and data translation to avro.  While unknown symbols can be deserialized by older rest.li consumers (because rest.li does not require the schema to de-serialize), it doesn't work for data persisted as Avro.  Any attempt to deserialize an avro record containing the new enumeration value with an older schema lacking that enum will fail.
 It is safe to ignore the incompatibility message if you are sure this will not happen, or you can work with your clients to make sure that it doesn't. In general, we only provide notifications about backwards incompatible changes as a tool for the developer.  You are always free to ignore backwards-incompatible change messages if you know that the change will not cause problems, or are willing to take steps to ensure that it will not.
 
 ## Error Messages
