@@ -31,6 +31,12 @@ Community
 * Follow us on twitter: [@rest_li](https://twitter.com/rest_li)
 * Issue Tracking: [github issue tracking](https://github.com/linkedin/rest.li/issues)
 
+Requirements
+------------
+
+* Java 1.6+
+* Gradle 1.8+ or SBT 0.13.0+
+
 Using Rest.li JARs
 ------------------
 
@@ -42,20 +48,3 @@ Quickstart Guides and Examples
 ------------------------------
 
 * [Quickstart Guide - a step-by-step tutorial on the basics](wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li)
-
-Design Principles
------------------
-
-* Promote uniform interfaces through consistent data modeling and REST conventions
-* Seamlessly integrate a JSON serializable data layer including a data schema language and generated language bindings
-* Provide published interface definitions, generated from server code
-* Make calling services dead simple with generated type-safe client bindings
-* Versioning with automated compatibility checking
-* Simple asynchronous API
-* Dynamic discovery with load balancing
-
-Requirements
-------------
-
-* Java 1.6+
-* Gradle 1.8+ or SBT 0.13.0+
