@@ -1,4 +1,4 @@
-* [Rest.li](wiki/Rest.li-User-Guide)
+* [Rest.li](Rest.li-User-Guide)
     * Getting Started
         * [Quickstart](wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li)
     * [Architecture Intro](wiki/Rest.li-User-Guide#wiki-ArchitectureOverview)
