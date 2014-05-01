@@ -1,6 +1,6 @@
 * [Rest.li](Rest.li-User-Guide)
     * Getting Started 
-        * [Quickstart](Quickstart:-A-Tutorial-Introduction-to-Rest.li)
+        * [Quickstart](https://github.com/linkedin/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li)
     * [Architecture Intro](Rest.li-User-Guide#wiki-ArchitectureOverview)
         * [Server-side Data Flow](Rest.li-User-Guide#server-data-flow)
         * [Client-side Data Flow](Rest.li-User-Guide#client-data-flow)
