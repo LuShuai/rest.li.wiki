@@ -46,5 +46,5 @@
     * [Modeling resources](Modeling-Resources-with-Rest.li)
 * FAQs
     * [Data FAQ](Data-FAQ)
-* [Checking Out/Building] (Building-with-Rest.li)
+* [Checking Out/Building] (Building-Rest.li-from-Source)
 * [How to Contribute](How-To-Contribute)
