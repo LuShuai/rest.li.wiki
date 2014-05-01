@@ -1,5 +1,5 @@
 * [Rest.li](Rest.li-User-Guide)
-    * Getting Started
+    * Getting Started 
         * [Quickstart](Quickstart:-A-Tutorial-Introduction-to-Rest.li)
     * [Architecture Intro](Rest.li-User-Guide#wiki-ArchitectureOverview)
         * [Server-side Data Flow](Rest.li-User-Guide#server-data-flow)
@@ -15,7 +15,7 @@
     * [Client Framework](Rest.li-User-Guide#chapter-3-restli-client-framework)
         * [Generated client request builders](Rest.li-User-Guide#type-safe-builders)
         * [RestClient](Rest.li-User-Guide#restclient)
-        * [Asynchronous APIs](parseq-integrated-rest-client)
+        * [Asynchronous APIs](Rest.li-User-Guide#parseq-integrated-rest-client)
         * [Error Semantics](Rest.li-User-Guide#error-semantics)
     * [Projections](Projections)
     * [Projections in Java](How-to-use-projections-in-Java)
