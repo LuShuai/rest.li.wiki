@@ -1,7 +1,6 @@
-
 * [Rest.li](wiki/Rest.li-User-Guide)
     * Getting Started
-        * [Quickstart: A Tutorial Introduction to Rest.li](wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li)
+        * [Quickstart](wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li)
     * [Architecture Intro](wiki/Rest.li-User-Guide#wiki-ArchitectureOverview)
         * [Server-side Data Flow](wiki/Rest.li-User-Guide#wiki-ServerDataFlow)
         * [Client-side Data Flow](wiki/Rest.li-User-Guide#wiki-ClientDataFlow)
@@ -12,7 +11,7 @@
         * Base Operations - [Create](wiki/Rest.li-User-Guide#wiki-CREATE), [Get](wiki/Rest.li-User-Guide#wiki-GET), [Update](wiki/Rest.li-User-Guide#wiki-UPDATE), [Delete](wiki/Rest.li-User-Guide#wiki-DELETE)
         * [Finders](wiki/Rest.li-User-Guide#wiki-FINDER)
         * [Actions](wiki/Rest.li-User-Guide#wiki-ACTION)
-        * [Asynchronous APIs](wiki/Rest.li-User-Guide#asynchronous-resources) - How to write non-blocking request handling
+        * [Asynchronous APIs](wiki/Rest.li-User-Guide#asynchronous-resources)
     * [Client Framework](wiki/Rest.li-User-Guide#chapter-3-restli-client-framework)
         * [Generated client request builders](wiki/Rest.li-User-Guide#type-safe-builders)
         * [RestClient](wiki/Rest.li-User-Guide#restclient)
@@ -20,8 +19,8 @@
         * [Error Semantics](wiki/Rest.li-User-Guide#error-semantics)
     * [Projections](wiki/Projections)
     * [Projections in Java](wiki/How-to-use-projections-in-Java)
-    * [Partial Updates](wiki/Rest.li-User-Guide#wiki-creating-partial-updates) - How to create patches
-    * [Dependency Injection](wiki/Rest.li-User-Guide#wiki-DependencyInjection) incl. Guice & Spring integration
+    * [Partial Updates](wiki/Rest.li-User-Guide#wiki-creating-partial-updates)
+    * [Dependency Injection](wiki/Rest.li-User-Guide#wiki-DependencyInjection)
     * [Compression](wiki/Compression) incl. snappy, deflate, gzip
     * [Validation](wiki/Rest.li-User-Guide#validation)
     * Language Support
@@ -34,7 +33,7 @@
         * [IDL generation](wiki/Rest.li-User-Guide#wiki-IDLGeneratorTool)
         * [Client binding generation](wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool)
         * [Gradle build integration](wiki/Gradle-build-integration)
-        * [SBT build integration](https://github.com/linkedin/rest.li-sbt-plugin) (provided in a separate github project)
+        * [SBT build integration](https://github.com/linkedin/rest.li-sbt-plugin)
 * [Data Schema and Templates](wiki/DATA-Data-Schema-and-Templates)
     * [Schema Language](wiki/DATA-Data-Schema-and-Templates#schema-definition)
     * [JSON Serialization](wiki/DATA-Data-Schema-and-Templates#how-to-serialize-data-to-json)
