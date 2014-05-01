@@ -8,7 +8,7 @@
     * [Server Framework](Rest.li-User-Guide#chapter-2-restli-server)
         * [Resources](Rest.li-User-Guide#writing-resources)
         * [Resource Types](Rest.li-User-Guide#resource-annotations)
-        * Base Operations - [Create](Rest.li-User-Guide#create), [Get](Rest.li-User-Guide#get), [Update](Rest.li-User-Guide#update), [Delete](Rest.li-User-Guide#delete
+        * Base Operations - [Create](Rest.li-User-Guide#create), [Get](Rest.li-User-Guide#get), [Update](Rest.li-User-Guide#update), [Delete](Rest.li-User-Guide#delete)
         * [Finders](Rest.li-User-Guide#finder)
         * [Actions](Rest.li-User-Guide#action)
         * [Asynchronous APIs](Rest.li-User-Guide#asynchronous-resources)
