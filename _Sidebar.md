@@ -15,13 +15,13 @@
     * [Client Framework](wiki/Rest.li-User-Guide#chapter-3-restli-client-framework)
         * [Generated client request builders](wiki/Rest.li-User-Guide#type-safe-builders)
         * [RestClient](wiki/Rest.li-User-Guide#restclient)
-        * [Asynchronous APIs](wiki/parseq-integrated-rest-client) - How to make non-blocking REST requests using ParSeq
+        * [Asynchronous APIs](wiki/parseq-integrated-rest-client)
         * [Error Semantics](wiki/Rest.li-User-Guide#error-semantics)
     * [Projections](wiki/Projections)
     * [Projections in Java](wiki/How-to-use-projections-in-Java)
     * [Partial Updates](wiki/Rest.li-User-Guide#wiki-creating-partial-updates)
     * [Dependency Injection](wiki/Rest.li-User-Guide#wiki-DependencyInjection)
-    * [Compression](wiki/Compression) incl. snappy, deflate, gzip
+    * [Compression](wiki/Compression)
     * [Validation](wiki/Rest.li-User-Guide#validation)
     * Language Support
         * Java - Native
