@@ -20,7 +20,7 @@
     * [Projections](Projections)
     * [Projections in Java](How-to-use-projections-in-Java)
     * [Partial Updates](Rest.li-User-Guide#wiki-creating-partial-updates)
-    * [Dependency Injection](Rest.li-User-Guide#wiki-DependencyInjection)
+    * [Dependency Injection](Rest.li-User-Guide#dependency-injection)
     * [Compression](Compression)
     * [Validation](Rest.li-User-Guide#validation)
     * Language Support
@@ -30,8 +30,8 @@
         * [Wire protocol](Rest.li-Protocol)
         * [.restspec.json format (aka "idl")](Rest.li-.restspec.json-Format)
     * Tools
-        * [IDL generation](Rest.li-User-Guide#wiki-IDLGeneratorTool)
-        * [Client binding generation](Rest.li-User-Guide#wiki-ClientCodeGeneratorTool)
+        * [IDL generation](Rest.li-User-Guide#idl-generator-tool)
+        * [Client binding generation](Rest.li-User-Guide#client-code-generator-tool)
         * [Gradle build integration](Gradle-build-integration)
         * [SBT build integration](https://github.com/linkedin/rest.li-sbt-plugin)
 * [Data Schema and Templates](DATA-Data-Schema-and-Templates)
