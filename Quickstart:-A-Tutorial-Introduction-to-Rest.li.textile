@@ -190,7 +190,7 @@ The generated java file contains a java representation of the data model defined
 
 h4. file: example-standalone-app/api/src/mainGeneratedDataTemplate/java/com/example/fortune/Fortune.java
 
-<pre><code>
+<pre><code language="java">
 @Generated(...)
 public class Fortune
     extends RecordTemplate
