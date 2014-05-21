@@ -36,7 +36,14 @@ No.  If you want a large number of fields you will need to include them all in t
 
 h3. If a field's type is itself a RecordTemplate, can I create a projection on it?
 
-At present, you cannot make nested projections using the Java client.
+Yes,  the simplest way to is to use the @RecordTemplate.fields()@ method to help construct the appropriate pathspec to pass to the builder's @.fields(...)@ method call.  E.g.
+
+```java
+new ExampleBuilders(options).get().id(id).fields(RootRecord.fields().message().id()).build()
+```
+
+Applies projection on a GET request to a resource where the “message” field of “RootRecord.pdsc” is a record type called “Message.pdsc”, and only the “id” fields of the message is being projected.
+
  
 h2. Can I examine a request's projections on the server side?
 
