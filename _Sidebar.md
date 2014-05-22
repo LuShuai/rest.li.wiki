@@ -34,6 +34,8 @@
         * [Client binding generation](Rest.li-User-Guide#client-code-generator-tool)
         * [Gradle build integration](Gradle-build-integration)
         * [SBT build integration](https://github.com/linkedin/rest.li-sbt-plugin)
+    * Testing
+        * [Writing unit tests](Writing-unit-tests-for-Rest.li-clients-and-servers)
 * [Data Schema and Templates](DATA-Data-Schema-and-Templates)
     * [Schema Language](DATA-Data-Schema-and-Templates#schema-definition)
     * [JSON Serialization](DATA-Data-Schema-and-Templates#how-to-serialize-data-to-json)
