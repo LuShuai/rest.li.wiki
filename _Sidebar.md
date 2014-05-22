@@ -40,7 +40,7 @@
     * [Validation](DATA-Data-Schema-and-Templates#data-to-schema-validation)
     * [DataMaps](DATA-Data-Schema-and-Templates#the-data-layer)
     * [Data Templates](DATA-Data-Schema-and-Templates#the-data-template-layer)
-    * [Converting to Avro](How-To:-rest.li-Avro-conversions)
+    * [Converting to Avro](How-To-rest.li-Avro-conversions)
 * [Dynamic Discovery](Dynamic-Discovery) (D2)
 * [Request/Response](Request-Response-Framework) (R2)
 * Best Practices
