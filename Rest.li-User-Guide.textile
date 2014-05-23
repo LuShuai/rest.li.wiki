@@ -263,6 +263,8 @@ public SubResourceEntity get(Long subresourceKey)
 
 ```
 
+For details on how to make requests to sub-resources from a client, see: <a href="#wiki-CallingSubResources">Calling Sub-resources</a>
+
 h5. @RestLiCollection with Complex Key
 
 Classes implmementing @ComplexKeyResource@ can use a record type as key.  This allows for arbitrary complex hierarchical structures to be used to key a collection resource,  unlike CollectionResources, which only support primitive type keys (or typerefs to primitive types).  @ComplexKeyResourceTemplate@ is a convenient base class to extend when implementing a @ComplexKeyResource@.
@@ -1871,6 +1873,27 @@ public <BuilderType> <pathKeyName>Key(<KeyType> key);
 The generated builder will contain a method to set each of the finder's query parameters, of the form:
 ```java
 public <BuilderType> param<ParamName>(<ParamType> value);
+```
+<a id="wiki-CallingSubResources"></a>
+
+h4. Calling Sub-resources
+
+To call a subresource of the fortunes resource, .e.g:
+
+```
+GET /fortunes/1/subresource/100
+```
+
+The parent keys can be specified by calling generated setters on the builder.  In this case the @fortunesIdKey()@ method.  E.g.,
+
+```java
+new SubresourceBuilders().get().fortunesIdKey(1l).id(100l).build()
+```
+
+Parent path keys can also be set directly builder classes using the @setPathKey()@ method on the builders classes.  E.g.
+
+```java
+.setPathKey("dest", "dest").setPathKey("src", "src")
 ```
 
 <a id="wiki-BuiltinRequestBuilders"></a>
