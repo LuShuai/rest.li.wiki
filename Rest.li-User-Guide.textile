@@ -263,7 +263,7 @@ public SubResourceEntity get(Long subresourceKey)
 
 ```
 
-For details on how to make requests to sub-resources from a client, see: <a href="#wiki-CallingSubResources">Calling Sub-resources</a>
+For details on how to make requests to sub-resources from a client, see: <a href="#wiki-calling-sub-resources">Calling Sub-resources</a>
 
 h5. @RestLiCollection with Complex Key
 
