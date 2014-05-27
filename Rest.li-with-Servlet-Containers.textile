@@ -75,20 +75,33 @@ For on the gradle 'war' plugin, see: "Gradle War Plugin":http://www.gradle.org/d
 
 h2. Jetty
 
-To run Rest.li on Jetty, you may use the "Gradle Jetty Plugin":http://www.gradle.org/docs/current/userguide/jetty_plugin.html .  This plugin makes it easy to not only build a war but also run it from gradle.  To setup, use a build.gradle like the below.
+To run Rest.li on Jetty, use the war plugin like you would for any other servlet (above).  For convenience,  you can optionally setup a gradle task to run your application in jetty.  Here's an example:
 
 h4. file: example-standalone-app/server/build.gradle
 
 ```groovy
-apply plugin: 'jetty'
+apply plugin: 'war'
 apply plugin: 'pegasus'
 
 ext.apiProject = project(':api')
 
 dependencies {
   compile project(path: ':api', configuration: 'dataTemplate')
-  compile spec.product.pegasus.r2Jetty
   compile spec.product.pegasus.restliServer
+}
+
+configurations {
+  jetty8
+}
+
+dependencies {
+  jetty8 "org.mortbay.jetty:jetty-runner:8.1.15.v20140411" // set to whatever version of jetty you want to test with
+}
+
+task JettyRunWar(type: JavaExec) {
+  main = "org.mortbay.jetty.runner.Runner"
+  args = [war.archivePath]
+  classpath configurations.jetty8
 }
 ```
 
