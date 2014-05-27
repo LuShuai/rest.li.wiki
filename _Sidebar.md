@@ -24,6 +24,11 @@
     * [Dependency Injection](Rest.li-User-Guide#dependency-injection)
     * [Compression](Compression)
     * [Validation](Rest.li-User-Guide#validation)
+    * Containers
+        * [Servlet Containers](Rest.li-with-Servlet-Containers)
+        * [Jetty](Rest.li-with-Servlet-Containers#jetty)
+        * [Netty](Rest.li-with-Netty) (Experimental)
+        * [Play](https://github.com/linkedin/rest.li-sbt-plugin/tree/master/examples/play-app) (Experimental)
     * Language Support
         * Java - Native
         * [Scala](Scala-Integration)
