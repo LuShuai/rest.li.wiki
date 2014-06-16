@@ -185,9 +185,9 @@
     </tr>
     <tr>
       <td colspan="1">Complex Key*</td>
-      <td colspan="1">$complex.a=value&amp;$complex.b=value&amp;keyPart1=value1&amp;keyPart2=value2</td>
+      <td colspan="1">$param.a=value&amp;$param.b=value&amp;keyPart1=value1&amp;keyPart2=value2</td>
       <td colspan="1">
-        <span>($complex:(a:value,b:value),keyPart1:value1,keyPart2=value2</span>
+        <span>($param:(a:value,b:value),keyPart1:value1,keyPart2=value2</span>
         <span>)</span>
       </td>
     </tr>
