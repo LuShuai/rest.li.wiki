@@ -357,8 +357,8 @@ X-RestLi-Method: BATCH_UPDATE
 
 {
   "entities": {
-    "21": {"widgetName":"Trebuchet"},
-    "22": {"widgetName":"Gear"}
+    "1": {"widgetName":"Trebuchet"},
+    "2": {"widgetName":"Gear"}
    }
 }
 </code></pre>
@@ -369,10 +369,10 @@ Response:
 {
   "errors": {},
   "results": {
-    "21": {
+    "1": {
       "status": 204
     },
-    "22": {
+    "2": {
       "status": 204
     }
   ]
