@@ -123,6 +123,7 @@ h3. Writing Resources
 Once you have defined your data models, the principle programming task when implementing a Rest.li server is to create resource classes. In Rest.li, resource classes define the RESTful endpoints your server  provides.  You create a resource class by adding a class level annotation and by implementing or extending a Rest.li interface or base class corresponding to the annotation.  The annotations help describe the mapping from your Java code to the REST interface protocol.  When possible, the framework uses conventions to help minimize the annotations you need to write.
 
 Steps to define a resource class:
+* The class must have the default constructor. The default constructor will be used by Rest.li to instantiate the resource class for each request execution.
 * The class must be annotated with one of the Resource Annotations
 * If required by the annotation, the class must @implement@ the necessary Resource interface or extend one of the convenience base classes that implements the interface
 * To expose methods on the resource, each method must either:
