@@ -19,6 +19,7 @@
         * [Asynchronous APIs](Rest.li-User-Guide#parseq-integrated-rest-client)
         * [Error Semantics](Rest.li-User-Guide#error-semantics)
     * [Projections](Projections)
+    * [Filters](Rest.li-Filters)
     * [Projections in Java](How-to-use-projections-in-Java)
     * [Partial Updates](Rest.li-User-Guide#wiki-creating-partial-updates)
     * [Dependency Injection](Rest.li-User-Guide#dependency-injection)
