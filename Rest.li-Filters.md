@@ -35,7 +35,7 @@ public class Rest.liExampleRequestFilter implements RequestFilter
   @Override
   public void onRequest(FilterRequestContext requestContext)
   {
-    System.out.println(String.format("Received %s request for %s resource.", requestContext.getMethodType(),
+    log.debug(String.format("Received %s request for %s resource.", requestContext.getMethodType(),
                                      requestContext.getFilterResourceModel().getResourceName()));
   }
 }
@@ -52,9 +52,7 @@ interface. The `com.linkedin.RestLi.server.filter.ResponseFilter`
 interface has only one method -- `onResponse`, which is invoked
 AFTER the actual resource is invoked and BEFORE the response is
 handed to the underlying R2 stack. The implementation of the
-`onResponse` method can inspect the outgoing response body is free
-to modify the outgoing HTTP status, headers, and body as it sees
-fit. Moreover, the response filter can return an error to the
+`onResponse` method can inspect and modify the outgoing response body, HTTP status, and headers. Moreover, the response filter can return an error to the
 client by throwing an exception in the implementation of the
 `onResponse` method.
 
