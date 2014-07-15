@@ -107,12 +107,12 @@ Example Spring Configuration:
 <bean class="com.linkedin.restli.server.RestLiConfig">
 	<property name=“requestFilters>
 		<list>
-		<bean class="RestLiExampleRequestFilter”/>
+		    <bean class="RestLiExampleRequestFilter”/>
 		</list>
 	</property>
 	<property name=“responseFilters>
 		<list>
-		<bean class=“RestLiExampleResponseFilter”/>
+		    <bean class=“RestLiExampleResponseFilter”/>
 		</list>
 	</property>
 </bean>
