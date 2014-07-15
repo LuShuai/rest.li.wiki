@@ -163,8 +163,8 @@ Approach 4 to chain three request and response filters.
 <bean class="com.linkedin.restli.server.RestLiConfig">
 	<property name=“requestFilters>
 		<list>
-		    <bean class="ReqFilterOne”/>
-		    <bean class="ReqFilterTwo”/>
+		    <bean class=“ReqFilterOne”/>
+		    <bean class=“ReqFilterTwo”/>
 		    <bean class="ReqFilterThree”/>
 		</list>
 	</property>
