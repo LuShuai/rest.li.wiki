@@ -12,18 +12,18 @@ and encrypting sensitive information in the response payload.
 # Request Filters
 
 Creating a concrete request filter is simple. All you need to do
-is implement the com.linkedin.RestLi.server.filter.RequestFilter
-interface. The com.linkedin.RestLi.server.filter.RequestFilter
-interface has only one method -- onRequest, which is invoked
+is implement the `com.linkedin.RestLi.server.filter.RequestFilter`
+interface. The `com.linkedin.RestLi.server.filter.RequestFilter`
+interface has only one method -- `onRequest`, which is invoked
 before the actual resource is invoked. The implementation of the
-onRequest method is free to modify the incoming request and/or
+`onRequest` method is free to modify the incoming request and/or
 reject the incoming request by throwing an exception.
 
-The request filter has access to the FilterRequestContext, an
+The request filter has access to the `FilterRequestContext`, an
 interface that abstracts information regarding the incoming
 request, including the request URI, projection mask, request
 query parameters, and request headers. Please see documentation
-of FilterRequestContext for more info.
+of `FilterRequestContext` for more info.
 
 ## Example Request Filter
 
@@ -47,24 +47,24 @@ every incoming request.
 # Response Filters
 
 Creating a concrete response filter is simple. All you need to do
-is implement the com.linkedin.RestLi.server.filter.ResponseFilter
-interface. The com.linkedin.RestLi.server.filter.ResponseFilter
-interface has only one method -- onResponse, which is invoked
+is implement the `com.linkedin.RestLi.server.filter.ResponseFilter`
+interface. The `com.linkedin.RestLi.server.filter.ResponseFilter`
+interface has only one method -- `onResponse`, which is invoked
 AFTER the actual resource is invoked and BEFORE the response is
 handed to the underlying R2 stack. The implementation of the
-onResponse method can inspect the outgoing response body is free
+`onResponse` method can inspect the outgoing response body is free
 to modify the outgoing HTTP status, headers, and body as it sees
 fit. Moreover, the response filter can return an error to the
 client by throwing an exception in the implementation of the
-onResponse method.
+`onResponse` method.
 
-The response filter has access to the FilterRequestContext and
-FilterResponseContext. The FilterResponseContext is an interface
+The response filter has access to the `FilterRequestContext` and
+`FilterResponseContext`. The `FilterResponseContext` is an interface
 that abstracts information regarding the outgoing response,
 including the response HTTP status, response body, and response
-headers. Please see documentation of FilterResponseContext for
+headers. Please see documentation of `FilterResponseContext` for
 more info.  Rest.li guarantees that for a given request-response
-pair, the same instance of FilterRequestContext is made available
+pair, the same instance of `FilterRequestContext` is made available
 to both the request filter and response filter.
 
 ## Example Response Filter
@@ -87,10 +87,10 @@ type and resource name for every outgoing response.
 
 # Configuring Filters
 
-Configuring filters is done via Rest.liConfig. Rest.liConfig
+Configuring filters is done via `Rest.liConfig`. `Rest.liConfig`
 provides a couple of methods to configure request and response
-filters. These are addRequestFilter, setRequestFilters,
-addResponseFilter, and setResponseFilters.
+filters. These are `addRequestFilter`, `setRequestFilters`,
+`addResponseFilter`, and `setResponseFilters`.
 
 Example configuration:
 ```java
@@ -115,7 +115,7 @@ hosted by the given Rest.li server.
 Rest.li supports chaining of request filters and response
 filters. When a Rest.li server is configured to use multiple
 request filters/response filters, the request/response filters
-are invoked as per the order specified in the Rest.liConfig. All
+are invoked as per the order specified in the `Rest.liConfig`. All
 request filters are invoked BEFORE the resource implementation is
 invoked and all response filters are invoked AFTER the resource
 implementation is invoked.
@@ -146,9 +146,9 @@ Approach 3 to chain three request and response filters.
 
 It is recommended that Rest.li filters be stateless. To
 facilitate transfer of state between filters, Rest.li provides a
-scratch pad in the form of a Java Map. This scratch pad can be
-accessed via the getFilterScratchpad method on the
-FilterRequestContext. See below for an example Rest.li filter
+scratch pad in the form of a Java `Map`. This scratch pad can be
+accessed via the `getFilterScratchpad` method on the
+`FilterRequestContext`. See below for an example Rest.li filter
 that computes the request processing time and print it to
 standard out.
 
