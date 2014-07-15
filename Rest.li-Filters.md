@@ -90,7 +90,7 @@ provides a couple of methods to configure request and response
 filters. These are `addRequestFilter`, `setRequestFilters`,
 `addResponseFilter`, and `setResponseFilters`.
 
-Example configuration:
+Example Java configuration:
 ```java
     final Rest.liConfig config = new Rest.liConfig();
     ...
@@ -101,6 +101,23 @@ Example configuration:
     ...
     ...
 ```
+
+Example Spring Configuration:
+```xml
+<bean class="com.linkedin.restli.server.RestLiConfig">
+	<property name=“requestFilters>
+		<list>
+		<bean class="RestLiExampleRequestFilter”/>
+		</list>
+	</property>
+	<property name=“responseFilters>
+		<list>
+		<bean class=“RestLiExampleResponseFilter”/>
+		</list>
+	</property>
+</bean>
+```
+
 When a RestLiServer is configured to use filters, the filters
 will be invoked for ALL incoming requests and outgoing responses
 of ALL resources hosted by that server. Therefore, when
