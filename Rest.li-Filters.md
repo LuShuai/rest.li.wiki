@@ -157,6 +157,27 @@ Approach 3 to chain three request and response filters.
     config.addRequestFilter(Arrays.asList(new ReqFilterOne(), new ReqFilterTwo(), new ReqFilterThree()));
     config.addResponseFilter(Arrays.asList(new RespFilterOne(), new RespFilterTwo(), new RespFilterThree()));
 ```
+
+Approach 4 to chain three request and response filters.
+```xml
+<bean class="com.linkedin.restli.server.RestLiConfig">
+	<property name=“requestFilters>
+		<list>
+		    <bean class="ReqFilterOne”/>
+		    <bean class="ReqFilterTwo”/>
+		    <bean class="ReqFilterThree”/>
+		</list>
+	</property>
+	<property name=“responseFilters>
+		<list>
+		    <bean class=“RespFilterOne”/>
+		    <bean class=“RespFilterTwo”/>
+		    <bean class=“RespFilterThree”/>
+		</list>
+	</property>
+</bean>
+```
+
 # Transferring State Between Filters
 
 It is recommended that Rest.li filters be stateless. To
