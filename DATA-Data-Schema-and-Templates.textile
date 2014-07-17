@@ -18,7 +18,7 @@ The Pegasus schema definition language is inspired by the "Avro 1.4.1 specificat
 The Pegasus schema differs from Avro in the following ways:
 * Pegasus uses "optional" to indicate that a field in a record is optional. Union with null should not be used to indicate an optional field. Future versions of Pegasus may remove the null type from the schema definition language.
 * Pegasus default values for union types must include the member type discriminator. Avro default values for union types do not include the member type discriminator. The type of the Avro union default value is always the 1st member type of the union.
-* Pegasus implements a mechanism for including all the fields from another record into the current current.
+* Pegasus implements a mechanism for including all the fields from another record into the current record.
 * Pegasus schema files have file names that ends with @.pdsc@ instead of @.avsc@.
 * The Pegasus code generator also implements resolvers similar to Java class loaders that allow each named schema to be specified in a different source file.
 (Note: The Avro code generator requires all referenced named schemas to be in the same source file. The schema resolver of the Pegasus code generator is unrelated to the schema resolution feature of Avro.)
