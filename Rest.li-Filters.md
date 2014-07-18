@@ -1,11 +1,17 @@
 On the server side, Rest.li provides a mechanism to intercept
 incoming requests and outgoing responses via filters. Rest.li
-filters are primarily of two kinds: 1. request filters and
-2. response filters.  As the name suggests, request filters
+filters are primarily of two kinds: 
+
+1. request filters and
+2. response filters.  
+
+As the name suggests, request filters
 intercept incoming requests, and response filters intercept
 outgoing responses. Request filters can be used for a wide range
 of use cases, including request validation, admission control,
-and throttling. Similarly, response filters can be used for a
+and throttling. 
+
+Similarly, response filters can be used for a
 wide range of use cases, including augmentation of response body
 and encrypting sensitive information in the response payload.
 
