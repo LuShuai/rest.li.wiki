@@ -2,8 +2,8 @@ On the server side, Rest.li provides a mechanism to intercept
 incoming requests and outgoing responses via filters. Rest.li
 filters are primarily of two kinds: 
 
-1. request filters and
-2. response filters.  
+1. request filters
+2. response filters  
 
 As the name suggests, request filters
 intercept incoming requests, and response filters intercept
@@ -18,9 +18,8 @@ and encrypting sensitive information in the response payload.
 # Request Filters
 
 Creating a concrete request filter is simple. All you need to do
-is implement the `com.linkedin.RestLi.server.filter.RequestFilter`
-interface. The `com.linkedin.RestLi.server.filter.RequestFilter`
-interface has only one method -- `onRequest`, which is invoked
+is implement the `com.linkedin.restli.server.filter.RequestFilter`
+interface. This interface has only one method -- `onRequest`, which is invoked
 before the actual resource is invoked. The implementation of the
 `onRequest` method is free to modify the incoming request and/or
 reject the incoming request by throwing an exception.
@@ -34,9 +33,9 @@ of `FilterRequestContext` for more info.
 ## Example Request Filter
 
 ```java
-import com.linkedin.RestLi.server.filter.RequestFilter;
+import com.linkedin.restli.server.filter.RequestFilter;
 
-public class Rest.liExampleRequestFilter implements RequestFilter
+public class RestliExampleRequestFilter implements RequestFilter
 {
   @Override
   public void onRequest(FilterRequestContext requestContext)
@@ -53,10 +52,9 @@ every incoming request.
 # Response Filters
 
 Creating a concrete response filter is simple. All you need to do
-is implement the `com.linkedin.RestLi.server.filter.ResponseFilter`
-interface. The `com.linkedin.RestLi.server.filter.ResponseFilter`
-interface has only one method -- `onResponse`, which is invoked
-AFTER the actual resource is invoked and BEFORE the response is
+is implement the `com.linkedin.restli.server.filter.ResponseFilter`
+interface. This interface has only one method -- `onResponse`, which is invoked
+**after** the actual resource is invoked and **before** the response is
 handed to the underlying R2 stack. The implementation of the
 `onResponse` method can inspect and modify the outgoing response body, HTTP status, and headers. Moreover, the response filter can return an error to the
 client by throwing an exception in the implementation of the
@@ -74,9 +72,9 @@ to both the request filter and response filter.
 ## Example Response Filter
 
 ```java
-import com.linkedin.RestLi.server.filter.ResponseFilter;
+import com.linkedin.restli.server.filter.ResponseFilter;
 
-public class Rest.liExampleResponseFilter implements ResponseFilter
+public class RestliExampleResponseFilter implements ResponseFilter
 {
   @Override
   public void onResponse(FilterRequestContext requestContext, FilterResponseContext responseContext)
@@ -86,19 +84,19 @@ public class Rest.liExampleResponseFilter implements ResponseFilter
   }
 }
 ```
-This simple filter print the HTTP response code along with request
+This simple filter prints the HTTP response code along with request
 type and resource name for every outgoing response.
 
 # Configuring Filters
 
-Configuring filters is done via `Rest.liConfig`. `Rest.liConfig`
+Configuring filters is done via `com.linkedin.restli.server.RestLiConfig`. `RestLiConfig`
 provides a couple of methods to configure request and response
 filters. These are `addRequestFilter`, `setRequestFilters`,
 `addResponseFilter`, and `setResponseFilters`.
 
 Example Java configuration:
 ```java
-    final Rest.liConfig config = new Rest.liConfig();
+    final RestLiConfig config = new RestLiConfig();
     ...
     ...
     // Add request and response filters to the config.
@@ -124,9 +122,9 @@ Example Spring Configuration:
 </bean>
 ```
 
-When a RestLiServer is configured to use filters, the filters
-will be invoked for ALL incoming requests and outgoing responses
-of ALL resources hosted by that server. Therefore, when
+When a Rest.li server is configured to use filters, the filters
+will be invoked for **all** incoming requests and outgoing responses
+of **all** resources hosted by that server. Therefore, when
 implementing filters, please keep in mind that filters are
 cross-cutting and should be applicable to all resources that are
 hosted by the given Rest.li server.
@@ -136,20 +134,20 @@ hosted by the given Rest.li server.
 Rest.li supports chaining of request filters and response
 filters. When a Rest.li server is configured to use multiple
 request filters/response filters, the request/response filters
-are invoked as per the order specified in the `Rest.liConfig`. All
-request filters are invoked BEFORE the resource implementation is
-invoked and all response filters are invoked AFTER the resource
+are invoked as per the order specified in the `RestLiConfig`. All
+request filters are invoked **before** the resource implementation is
+invoked and all response filters are invoked **after** the resource
 implementation is invoked.
 
 Approach 1 to chain three request and response filters.
 ```java
-    final Rest.liConfig config = new Rest.liConfig();
+    final RestLiConfig config = new RestLiConfig();
     config.addRequestFilter(new ReqFilterOne(), new ReqFilterTwo(), new ReqFilterThree());
     config.addResponseFilter(new RespFilterOne(), new RespFilterTwo(), new RespFilterThree());
 ```
 Approach 2 to chain three request and response filters.
 ```java
-    final Rest.liConfig config = new Rest.liConfig();
+    final RestLiConfig config = new RestLiConfig();
     config.addRequestFilter(new ReqFilterOne());
     config.addRequestFilter(new ReqFilterTwo());
     config.addRequestFilter(new ReqFilterThree());
@@ -159,7 +157,7 @@ Approach 2 to chain three request and response filters.
 ```
 Approach 3 to chain three request and response filters.
 ```java
-    final Rest.liConfig config = new Rest.liConfig();
+    final RestLiConfig config = new RestLiConfig();
     config.addRequestFilter(Arrays.asList(new ReqFilterOne(), new ReqFilterTwo(), new ReqFilterThree()));
     config.addResponseFilter(Arrays.asList(new RespFilterOne(), new RespFilterTwo(), new RespFilterThree()));
 ```
@@ -197,7 +195,7 @@ standard out.
 ```java
 import com.linkedin.RestLi.server.filter.Filter;
 
-public class Rest.liExampleFilter implements Filter
+public class RestLiExampleFilter implements Filter
 {
   private static final String START_TIME = "StartTime";
   @Override
@@ -222,7 +220,7 @@ If an exception is thrown by a filter that's part of the request
 filter chain, further processing of the request is terminated and
 the error handling logic is invoked on the Rest.li callback. In
 other words, in order for the incoming request to reach the
-resource implementation, invocation of ALL request filters need
+resource implementation, invocation of **all** request filters need
 to be successful.
 
 Exception/error handling in the context of response filters is a
