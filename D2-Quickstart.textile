@@ -1,6 +1,6 @@
 In this tutorial, we will explain the basic concepts of D2 using a simple client server project. Apache Zookeeper (http://zookeeper.apache.org/) is required for doing this tutorial. The completed code for this tutorial is available in rest.li's examples/d2-quickstart.
 
-# What is D2 in a nutshell?
+h1. What is D2 in a nutshell?
 
 Imagine we have a Service Oriented Architecture. Let's say we have hundreds of servers. Each server can host different set of services. Some of those services maybe partitioned so a server may belong to some specific partitions for those services. We use D2 to store information about which server can serve what service. So this means with D2, a client requesting a particular service doesn't need to know where the physical servers are. The client can ask D2 to route a request to the right server. So D2 is similar to DNS in some ways. At the core, what D2 does is nothing but a layer of indirection between a client and a server. But D2 supports many other goodies like client side load balancing, partitioning and multi-data-center routing.
 
@@ -12,15 +12,15 @@ A client attempting to send request to a service first consults zookeeper to fin
 
 That is all you need to know about D2 in a nutshell.
 
-# The tutorial
+h1. The tutorial
 
 We will create a basic client server application in Java. We use gradle for our build process. The top level structure of our project will have 3 subdirectories:
 <pre><code>/server
 /client
 /config
 </code></pre>
-You also need a settings.gradle and build.gradle file in the root directory. 
 
+You also need a settings.gradle and build.gradle file in the root directory. Here are the directory structure of our project:
 <pre><code> --- For settings.gradle ---
 include 'server'
 include 'client'
@@ -53,8 +53,58 @@ subprojects {
 }
 </code></pre>
 
-This tells gradle that it should use pegasus artifact version 1.15.9 from maven central repository. This also tells gradle we have dependency to r2 and d2 libraries from pegasus open source. 
+This tells gradle that it should use pegasus artifact version 1.15.9 from maven central repository. This also tells gradle we have dependency to r2 and d2 libraries. 
 
-## Step 1. Create a server
+h2. Step 1. Create a server
 
-For this example we are creating an echo server to represent a real production ready server. The server always returns 200 success and prints out to stdout when a request comes in. We used 
+For this example we are creating an echo server to represent a real production ready server. The echo server always returns 200 success and prints out to stdout when a request comes in. Here is the implementation of the echo server
+Our coding convention follows this directory structure
+
+* *example-standalone-app/*
+** *client/*
+** *config/*
+** *server/*
+*** *src/*
+**** *main/*
+***** *java/*
+****** *com/*
+******* *example/*
+******** *d2/*
+********* *config/*
+********** *ConfigRunner.java*
+
+<pre><code>
+
+</code></pre>
+
+h2. Step 2. Create a config runner
+
+* *example-standalone-app/*
+** *client/*
+** *config/*
+*** *src/*
+**** *main/*
+***** *java/*
+****** *com/*
+******* *example/*
+******** *d2/*
+********* *config/*
+********** *ConfigRunner.java*
+***** *d2Config/*
+****** *d2Config.json*
+** *server/*
+
+h2. Step 3. Create a client
+
+* *example-standalone-app/*
+** *client/*
+*** *src/*
+**** *main/*
+***** *java/*
+****** *com/*
+******* *example/*
+******** *d2/*
+********* *client/*
+********** *ExampleD2Client.java*
+** *config/*
+** *server/*
