@@ -60,7 +60,7 @@ h2. Step 1. Create a server
 For this example we are creating an echo server to represent a real production ready server. The echo server always returns 200 success and prints out to stdout when a request comes in. Here is the implementation of the echo server
 Our coding convention follows this directory structure
 
-* *example-standalone-app/*
+* *d2-quickstart/*
 ** *client/*
 ** *config/*
 ** *server/*
@@ -72,6 +72,8 @@ Our coding convention follows this directory structure
 ******** *d2/*
 ********* *config/*
 ********** *ConfigRunner.java*
+***** *config/*
+****** *server.json*
 
 <pre><code>
 
@@ -79,7 +81,7 @@ Our coding convention follows this directory structure
 
 h2. Step 2. Create a config runner
 
-* *example-standalone-app/*
+* *d2-quickstart/*
 ** *client/*
 ** *config/*
 *** *src/*
@@ -96,7 +98,7 @@ h2. Step 2. Create a config runner
 
 h2. Step 3. Create a client
 
-* *example-standalone-app/*
+* *d2-quickstart/*
 ** *client/*
 *** *src/*
 **** *main/*
@@ -106,5 +108,7 @@ h2. Step 3. Create a client
 ******** *d2/*
 ********* *client/*
 ********** *ExampleD2Client.java*
+***** *config/*
+****** *client.json*
 ** *config/*
 ** *server/*
