@@ -21,7 +21,7 @@ We will create a basic client server application in Java. We use gradle for our 
 </code></pre>
 You also need a settings.gradle and build.gradle file in the root directory. 
 
-<pre><code> For settings.gradle
+<pre><code> --- For settings.gradle ---
 include 'server'
 include 'client'
 include 'config'
@@ -29,7 +29,7 @@ include 'config'
 
 This will tell gradle that gradle should search for 'server', 'client', 'config' directories and mark them as part of the project. 
 
-<pre><code> For build.gradle
+<pre><code> --- For build.gradle ---
 allprojects {
     apply plugin: 'idea'
     apply plugin: 'eclipse'
