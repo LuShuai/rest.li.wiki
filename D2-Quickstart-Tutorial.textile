@@ -76,9 +76,21 @@ Create the following project structure for 'server' subdirectory. We need EchoSe
 ***** *config/*
 ****** *server.json*
 
-For this example we are creating an echo server to represent a real production server. The echo server always returns 200 success and prints out to stdout when a request comes in. Here is the implementation of the echo server
+In this example we are creating an echo server to illustrate a real production server. The echo server always returns http status code 200 and prints out to stdout when a request comes in. Here is the implementation of the echo server
 
 <pre><code>
+package com.example.d2.server;
+
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpHandler;
+import com.sun.net.httpserver.HttpServer;
+
+import java.io.IOException;
+import java.io.OutputStream;
+import java.net.InetSocketAddress;
+import java.util.Date;
+import java.util.List;
+
 public class EchoServer
 {
   private final int        _port;
@@ -133,6 +145,132 @@ public class EchoServer
 
 }
 </code></pre>
+
+We store the configuration for the servers in server.json. Here is the content of server.json:
+ 
+<pre><code>
+{
+    "echoServers" :
+        [
+            {
+                "name" : "RecommendationService-1",
+                "port" : 39901,
+                "threadPoolSize" : 1,
+                "contextPaths" : [
+                    "/myArticleRecommendationPath",
+                    "/youCanPutWhateverPathAsLongAsYourServerCanHandleIt"
+                ]
+            },
+            {
+                "name" : "RecommendationService-2",
+                "port" : 39902,
+                "threadPoolSize" : 1,
+                "contextPaths" : [
+                    "/myArticleRecommendationPath",
+                    "/youCanPutWhateverPathAsLongAsYourServerCanHandleIt"
+                ]
+            },
+            {
+                "name" : "RecommendationService-3",
+                "port" : 39903,
+                "threadPoolSize" : 1,
+                "contextPaths" : [
+                    "/myArticleRecommendationPath",
+                    "/youCanPutWhateverPathAsLongAsYourServerCanHandleIt"
+                ]
+            },
+            {
+                "name" : "NewsService-1",
+                "port" : 39904,
+                "threadPoolSize" : 1,
+                "contextPaths" : [
+                    "/thisPathWillOnlyBeAppendedInFinalRequestUri"
+                ]
+            },
+            {
+                "name" : "NewsService-2",
+                "port" : 39905,
+                "threadPoolSize" : 1,
+                "contextPaths" : [
+                    "/thisPathWillOnlyBeAppendedInFinalRequestUri"
+                ]
+            },
+            {
+                "name" : "NewsService-3",
+                "port" : 39906,
+                "threadPoolSize" : 1,
+                "contextPaths" : [
+                    "/thisPathWillOnlyBeAppendedInFinalRequestUri"
+                ]
+            }
+        ],
+    "d2Servers" :
+        [
+            {
+                "serverUri" : "http://localhost:39901",
+                "d2Cluster" : "RecommendationService",
+                "partitionData" : {
+                    "0" : {
+                        "weight" : "1.0"
+                    }
+                }
+            },
+            {
+                "serverUri" : "http://localhost:39902",
+                "d2Cluster" : "RecommendationService",
+                "partitionData" : {
+                    "0" : {
+                        "weight" : "1.0"
+                    }
+                }
+            },
+            {
+                "serverUri" : "http://localhost:39903",
+                "d2Cluster" : "RecommendationService",
+                "partitionData" : {
+                    "0" : {
+                        "weight" : "1.0"
+                    }
+                }
+            },
+            {
+                "serverUri" : "http://localhost:39904",
+                "d2Cluster" : "NewsService",
+                "partitionData" : {
+                    "0" : {
+                        "weight" : "1.0"
+                    }
+                }
+            },
+            {
+                "serverUri" : "http://localhost:39905",
+                "d2Cluster" : "NewsService",
+                "partitionData" : {
+                    "0" : {
+                        "weight" : "1.0"
+                    }
+                }
+            },
+            {
+                "serverUri" : "http://localhost:39906",
+                "d2Cluster" : "NewsService",
+                "partitionData" : {
+                    "0" : {
+                        "weight" : "1.0"
+                    }
+                }
+            }
+        ],
+    "zkConnectString" : "localhost:2181",
+    "zkSessionTimeout" : 5000,
+    "zkBasePath" : "/d2",
+    "zkRetryLimit" : 10,
+    "announcerStartTimeout" : 5000,
+    "announcerShutdownTimeout" : 5000
+}
+</code></pre>
+
+We have 6 echo servers and 6 d2 servers. There are 2 flavors of echo servers: RecommendationService and NewsService. You can imagine there are 2 services running in your system. One for recommendation and another one for news. //TODO
 
 h2. Step 2. Create a config runner
 
