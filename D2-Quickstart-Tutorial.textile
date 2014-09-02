@@ -20,16 +20,17 @@ We will create a basic client server application in Java. We use gradle for our 
 /config
 </code></pre>
 
-You also need a settings.gradle and build.gradle file in the root directory. Here are the directory structure of our project:
-<pre><code> --- For settings.gradle ---
+You also need a settings.gradle and build.gradle file in the root directory.
+--- For settings.gradle ---
+<pre><code> 
 include 'server'
 include 'client'
 include 'config'
 </code></pre>
 
 This will tell gradle that gradle should search for 'server', 'client', 'config' directories and mark them as part of the project. 
-
-<pre><code> --- For build.gradle ---
+--- For build.gradle ---
+<pre><code> 
 allprojects {
     apply plugin: 'idea'
     apply plugin: 'eclipse'
@@ -57,8 +58,7 @@ This tells gradle that it should use pegasus artifact version 1.15.9 from maven 
 
 h2. Step 1. Create a server
 
-For this example we are creating an echo server to represent a real production ready server. The echo server always returns 200 success and prints out to stdout when a request comes in. Here is the implementation of the echo server
-Our coding convention follows this directory structure
+Create the following project structure for 'server' subdirectory. We need EchoServer.java and ExampleD2Server.java.
 
 * *d2-quickstart/*
 ** *client/*
@@ -70,13 +70,68 @@ Our coding convention follows this directory structure
 ****** *com/*
 ******* *example/*
 ******** *d2/*
-********* *config/*
-********** *ConfigRunner.java*
+********* *server/*
+********** *EchoServer.java*
+********** *ExampleD2Server.java*
 ***** *config/*
 ****** *server.json*
 
-<pre><code>
+For this example we are creating an echo server to represent a real production server. The echo server always returns 200 success and prints out to stdout when a request comes in. Here is the implementation of the echo server
 
+<pre><code>
+public class EchoServer
+{
+  private final int        _port;
+  private final HttpServer _server;
+
+  public EchoServer (int port, final String name, List<String> contextPaths)
+      throws IOException
+  {
+    _port = port;
+    _server = HttpServer.create(new InetSocketAddress(_port), 0);
+    for (String contextPath : contextPaths)
+    {
+      _server.createContext(contextPath, new MyHandler(contextPath, name));
+    }
+    _server.setExecutor(null);
+  }
+
+  static class MyHandler implements HttpHandler
+  {
+    private final String _name;
+    private final String _serverName;
+
+    private MyHandler(String name, String serverName)
+    {
+      _name = name;
+      _serverName = serverName;
+    }
+
+    public void handle(HttpExchange t) throws IOException
+    {
+      System.out.println(new Date().toString() + ": " + _serverName
+                             + " received a request for the context handler = " + _name );
+      String response = "Successfully contacted server " + _serverName;
+      t.sendResponseHeaders(200, response.length());
+      OutputStream os = t.getResponseBody();
+      os.write(response.getBytes());
+      os.close();
+    }
+  }
+
+  public void start()
+      throws IOException
+  {
+    _server.start();
+  }
+
+  public void stop()
+      throws IOException
+  {
+    _server.stop(0);
+  }
+
+}
 </code></pre>
 
 h2. Step 2. Create a config runner
