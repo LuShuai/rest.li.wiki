@@ -323,7 +323,7 @@ Create the following project structure in the 'config' sub-directory:
 ****** *d2Config.json*
 ** *server/*
 
-We specify the mapping of clusters and services in d2Config.json. In real production scenario, we can do a lot more with d2Config. We can configure how the load balancer behaves in d2Config.json. We can also set up partitioning and sticky routings in d2Config.json. 
+We specify the mapping of clusters and services in d2Config.json. In real production scenario, we can do a lot more with d2Config. We can configure how the load balancer behaves. We can also set up partitioning and sticky routings. 
 
 But for simplicity we won't include all these in this example. Here is how our d2Config.json going to look like:
 
@@ -760,7 +760,7 @@ To run the client, run the following command in a different terminal console: <c
 
 h1. Next steps. 
 
-Congratulations! You have finished this tutorial. Now you can build your own d2 client/server applications. Next you learn the advanced features of D2 examples like the following:
+Congratulations! You have finished this tutorial. Now you can build your own d2 client/server applications. Next, you learn the advanced features of D2 examples like the following:
 
 * Partitioning and sticky routing. 
 * Tuning load balancer.
