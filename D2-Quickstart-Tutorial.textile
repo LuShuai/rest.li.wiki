@@ -36,7 +36,7 @@ allprojects {
     apply plugin: 'eclipse'
 }
 
-final pegasusVersion = '1.15.9'
+final pegasusVersion = '1.20.0'
 ext.spec = [
     'product' : [
         'pegasus' : [
@@ -54,11 +54,11 @@ subprojects {
 }
 </code></pre>
 
-This tells gradle that it should use pegasus artifact version 1.15.9 from maven central repository. This also tells gradle we have dependency to r2 and d2 libraries. 
+This tells gradle that it should use pegasus artifact version 1.20.0 from maven central repository. This also tells gradle we have dependency to r2 and d2 libraries. 
 
 h2. Step 1. Create a server
 
-Create the following project structure for 'server' subdirectory. We need EchoServer.java and ExampleD2Server.java.
+Create the following project structure for 'server' subdirectory. 
 
 * *d2-quickstart/*
 ** *client/*
@@ -77,9 +77,9 @@ Create the following project structure for 'server' subdirectory. We need EchoSe
 ***** *config/*
 ****** *server.json*
 
-In this example we are creating an echo server to illustrate a real production server. The echo server always returns http status code 200 and prints out to stdout when a request comes in. 
+In this example we are creating an echo server to illustrate a real production server. The echo server always returns http status code 200 and prints to stdout when a request comes in. 
 
-First we create build.gradle to declare java library dependencies
+First we add our compile dependencies to the server's build.gradle
 
 <pre><code>
 apply plugin: 'java'
@@ -288,7 +288,7 @@ We store the configuration for the servers in server.json. Here is the content o
 
 In the configuration above we have 6 echo servers and 6 d2 announcers. The first 3 echo servers belong to RecommendationService and the remaining echo servers belong to NewsService. 
 
-Finally, we add the task of running this server to build.gradle.
+Finally, we add the task of running this server to the server's build.gradle.
 
 <pre><code>
 
@@ -305,6 +305,8 @@ In order to run the server you run this command
 
 h2. Step 2. Create a config runner
 
+Create the following project structure:
+
 * *d2-quickstart/*
 ** *client/*
 ** *config/*
@@ -320,6 +322,144 @@ h2. Step 2. Create a config runner
 ***** *d2Config/*
 ****** *d2Config.json*
 ** *server/*
+
+We describe the mapping of clusters and services in d2Config.json. In real production scenario, we can do a lot more with d2Config. We can configure how the load balancer behaves. We can set partitioning and sticky routings through this configuration. But for simplicity we won't have all the bells and whistles in this example. Here is how our d2Config.json going to look like:
+
+<pre><code>
+{
+    "d2Clusters" : {
+        "RecommendationService": {
+            "services":
+                {
+                    "articleRecommendation": {
+                        "path" : "/articleRecommendation"
+                    },
+                    "jobRecommendation": {
+                        "path" : "/jobRecommendation"
+                    }
+                }
+
+        },
+        "NewsService": {
+            "services":
+                {
+                    "newsArticle" : {
+                        "path" : "/newsArticle"
+                    }
+                }
+
+        }
+    },
+    "defaultServiceProperties" : {
+        "loadBalancerStrategyList" : [
+            "degraderV3",
+            "degraderV2"
+        ],
+        "prioritizedSchemes" : [
+            "http"
+        ],
+        "loadBalancerStrategyProperties" : {
+            "http.loadBalancer.updateIntervalMs" : "5000",
+            "http.loadBalancer.pointsPerWeight" : "100"
+        },
+        "transportClientProperties" : {
+            "http.requestTimeout" : "10000"
+        },
+        "degraderProperties" : {
+            "degrader.minCallCount" : "10",
+            "degrader.lowErrorRate" : "0.01",
+            "degrader.highErrorRate" : "0.1"
+        }
+    },
+    "zkConnectString" : "localhost:2181",
+    "zkSessionTimeout" : 5000,
+    "zkBasePath" : "/d2",
+    "zkRetryLimit" : 10
+}
+</code></pre>
+
+Then we modify the config's build.gradle to add our java dependencies.
+
+<pre><code>
+apply plugin: 'java'
+
+dependencies {
+    compile 'com.googlecode.json-simple:json-simple:1.1.1'
+    compile spec.product.pegasus.d2
+}
+</code></pre>
+
+Next we will create a java class that reads this config and publish it to zookeeper. We have a utility class called D2Config that does this for you. But we have to feed D2Config some parameters in order for it to work. For the list of all configuration you can change please see https://github.com/linkedin/rest.li/wiki/D2-Zookeeper-Properties. In this example we are only modifying a subset of them because most of them already come with default values. 
+
+Here's the java class for running the D2Config.
+
+<pre><code>
+package com.example.d2.config;
+import com.linkedin.d2.discovery.util.D2Config;
+import org.json.simple.JSONObject;
+import org.json.simple.parser.JSONParser;
+
+import java.io.File;
+import java.io.FileReader;
+import java.util.Collections;
+import java.util.Map;
+
+public class ConfigRunner
+{
+  public static void main(String[] args)
+      throws Exception
+  {
+    //get server configuration
+    String path = new File(new File(".").getAbsolutePath()).getCanonicalPath() +
+        "/src/main/d2Config/d2Config.json";
+    JSONParser parser = new JSONParser();
+    Object object = parser.parse(new FileReader(path));
+    JSONObject json = (JSONObject) object;
+    System.out.println("Finished parsing d2 topology config");
+
+    String zkConnectString = (String)json.get("zkConnectString");
+    int zkSessionTimeout = ((Long)json.get("zkSessionTimeout")).intValue();
+    String zkBasePath = (String)json.get("zkBasePath");
+    int zkRetryLimit = ((Long)json.get("zkRetryLimit")).intValue();
+
+    Map<String,Object> serviceDefaults = (Map<String, Object>)json.get(
+        "defaultServiceProperties");
+
+    //this contains the topology of our system
+    Map<String,Object> clusterServiceConfigurations =
+        (Map<String, Object>)json.get("d2Clusters");
+
+    System.out.println("Populating zookeeper with d2 configuration");
+
+    //d2Config is the utility class for populating zookeeper with our topology
+    //some the params are not needed for this simple example so we will just use
+    //default value by passing an empty map
+    D2Config d2Config = new D2Config(zkConnectString, zkSessionTimeout, zkBasePath,
+                                     zkSessionTimeout, zkRetryLimit,
+                                     (Map<String, Object>)Collections.EMPTY_MAP,
+                                     serviceDefaults,
+                                     clusterServiceConfigurations,
+                                     (Map<String, Object>)Collections.EMPTY_MAP,
+                                     (Map<String, Object>)Collections.EMPTY_MAP);
+
+    //populate zookeeper
+    d2Config.configure();
+    System.out.println("Finished populating zookeeper with d2 configuration");
+  }
+}
+</code></pre>
+
+Finally, we add a task in config's build.gradle to run the above Java class.
+
+<pre><code>
+task runConfigRunner(type: JavaExec) {
+    main = 'com.example.d2.config.ConfigRunner'
+    classpath = sourceSets.main.runtimeClasspath
+    standardInput = System.in
+}
+</code></pre>
+
+In order to run D2Config run <code>../../gradlew runConfigRunner</code>
 
 h2. Step 3. Create a client
 
