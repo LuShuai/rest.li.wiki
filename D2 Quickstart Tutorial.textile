@@ -64,6 +64,7 @@ Create the following project structure for 'server' subdirectory. We need EchoSe
 ** *client/*
 ** *config/*
 ** *server/*
+*** *build.gradle*
 *** *src/*
 **** *main/*
 ***** *java/*
@@ -307,6 +308,7 @@ h2. Step 2. Create a config runner
 * *d2-quickstart/*
 ** *client/*
 ** *config/*
+*** *build.gradle*
 *** *src/*
 **** *main/*
 ***** *java/*
@@ -323,6 +325,7 @@ h2. Step 3. Create a client
 
 * *d2-quickstart/*
 ** *client/*
+*** *build.gradle*
 *** *src/*
 **** *main/*
 ***** *java/*
