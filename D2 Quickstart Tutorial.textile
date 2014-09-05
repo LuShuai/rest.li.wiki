@@ -380,7 +380,11 @@ But for simplicity we won't include all these in this example. Here is how our d
 }
 </code></pre>
 
-From reading the configuration above you might wonder about these properties. Here are some explanation for some non-obvious ones. "loadBalancerStrategyList" was set to a list of "degraderV3" and "degraderV2". This means, we try to use degraderV3 if possible. The difference is degraderV3 supports partitioning while degraderV2 does not. For schemes we support "https" and "http", but for simplicity we'll use only "http". Using "https" require us to wire in SSL parameter that's beyond the scope of this example. The rest of the config values should be pretty obvious. For the list of all configuration you can change please see "D2 Zookeeper Properties":https://github.com/linkedin/rest.li/wiki/D2-Zookeeper-Properties
+From reading the configuration above you probably have questions about these properties. So here are some explanation for some non-obvious ones. 
+* *loadBalancerStrategyList* was set to a list consisting of *degraderV3* and *degraderV2*. This means, we try to use *degraderV3* if possible. The difference between *degraderV3* and *degraderV2* is degraderV3 supports _partitioning_ while degraderV2 does not. 
+* For schemes we support *https* and *http*, but for simplicity we'll use only *http*. Using *https* require us to wire in SSL parameter and that's beyond the scope of this example. 
+
+The rest of the config values should be pretty obvious. For the list of all configuration please see "D2 Zookeeper Properties":https://github.com/linkedin/rest.li/wiki/D2-Zookeeper-Properties
 
 Then we modify the config's build.gradle to add our java dependencies.
 
@@ -754,7 +758,7 @@ task runClient(type: JavaExec) {
 
 To run the client, run the following command in a different terminal console: <code>../../gradlew runClient</code>
 
-H1. Next steps. 
+h1. Next steps. 
 
 Congratulations! You have finished this tutorial. Now you can build your own d2 client/server applications. Next you learn the advanced features of D2 examples like the following:
 
