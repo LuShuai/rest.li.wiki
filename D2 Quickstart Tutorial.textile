@@ -1,4 +1,4 @@
-In this tutorial, we will explain the basic concepts of D2 using a simple client server project. Apache Zookeeper (http://zookeeper.apache.org/) is required for doing this tutorial. The completed code for this tutorial is available in rest.li's examples/d2-quickstart.
+In this tutorial, we will explain the basic concepts of D2 using a simple client server project. "Apache Zookeeper":http://zookeeper.apache.org/ is required for doing this tutorial. The completed code for this tutorial is available in rest.li's examples/d2-quickstart.
 
 h1. What is D2 in a nutshell?
 
@@ -58,7 +58,7 @@ This tells gradle that it should use pegasus artifact version 1.20.0 from maven 
 
 h2. Step 1. Create a server
 
-Create the following project structure for 'server' subdirectory. 
+Create the following project structure in the 'server' sub-directory:
 
 * *d2-quickstart/*
 ** *client/*
@@ -305,7 +305,7 @@ In order to run the server you run this command
 
 h2. Step 2. Create a config runner
 
-Create the following project structure:
+Create the following project structure in the 'config' sub-directory:
 
 * *d2-quickstart/*
 ** *client/*
@@ -389,7 +389,7 @@ dependencies {
 }
 </code></pre>
 
-Next we will create a java class that reads this config and publish it to zookeeper. We have a utility class called D2Config that does this for you. But we have to feed D2Config some parameters in order for it to work. For the list of all configuration you can change please see https://github.com/linkedin/rest.li/wiki/D2-Zookeeper-Properties. In this example we are only modifying a subset of them because most of them already come with default values. 
+Next we will create a java class that reads this config and publish it to zookeeper. We have a utility class called D2Config that does this for you. But we have to feed D2Config some parameters in order for it to work. For the list of all configuration you can change please see "D2 Zookeeper Properties":https://github.com/linkedin/rest.li/wiki/D2-Zookeeper-Properties. In this example we are only modifying a subset of them because most of them already come with default values. 
 
 Here's the java class for running the D2Config.
 
@@ -463,6 +463,8 @@ In order to run D2Config run <code>../../gradlew runConfigRunner</code>
 
 h2. Step 3. Create a client
 
+Create the following project structure in the 'client' subdirectory:
+
 * *d2-quickstart/*
 ** *client/*
 *** *build.gradle*
@@ -478,3 +480,4 @@ h2. Step 3. Create a client
 ****** *client.json*
 ** *config/*
 ** *server/*
+
