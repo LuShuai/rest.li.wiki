@@ -76,7 +76,22 @@ Create the following project structure for 'server' subdirectory. We need EchoSe
 ***** *config/*
 ****** *server.json*
 
-In this example we are creating an echo server to illustrate a real production server. The echo server always returns http status code 200 and prints out to stdout when a request comes in. Here is the implementation of the echo server
+In this example we are creating an echo server to illustrate a real production server. The echo server always returns http status code 200 and prints out to stdout when a request comes in. 
+
+First we create build.gradle to declare java library dependencies
+
+<pre><code>
+apply plugin: 'java'
+
+dependencies {
+    compile 'com.googlecode.json-simple:json-simple:1.1.1'
+    compile spec.product.pegasus.r2
+    compile spec.product.pegasus.d2
+}
+
+</code></pre>
+
+Here is the implementation of the echo server
 
 <pre><code>
 package com.example.d2.server;
@@ -157,8 +172,8 @@ We store the configuration for the servers in server.json. Here is the content o
                 "port" : 39901,
                 "threadPoolSize" : 1,
                 "contextPaths" : [
-                    "/myArticleRecommendationPath",
-                    "/youCanPutWhateverPathAsLongAsYourServerCanHandleIt"
+                    "/articleRecommendation",
+                    "/jobRecommendation"
                 ]
             },
             {
@@ -166,8 +181,8 @@ We store the configuration for the servers in server.json. Here is the content o
                 "port" : 39902,
                 "threadPoolSize" : 1,
                 "contextPaths" : [
-                    "/myArticleRecommendationPath",
-                    "/youCanPutWhateverPathAsLongAsYourServerCanHandleIt"
+                    "/articleRecommendation",
+                    "/jobRecommendation"
                 ]
             },
             {
@@ -175,8 +190,8 @@ We store the configuration for the servers in server.json. Here is the content o
                 "port" : 39903,
                 "threadPoolSize" : 1,
                 "contextPaths" : [
-                    "/myArticleRecommendationPath",
-                    "/youCanPutWhateverPathAsLongAsYourServerCanHandleIt"
+                    "/articleRecommendation",
+                    "/jobRecommendation"
                 ]
             },
             {
@@ -184,7 +199,7 @@ We store the configuration for the servers in server.json. Here is the content o
                 "port" : 39904,
                 "threadPoolSize" : 1,
                 "contextPaths" : [
-                    "/thisPathWillOnlyBeAppendedInFinalRequestUri"
+                    "/newsArticle"
                 ]
             },
             {
@@ -192,7 +207,7 @@ We store the configuration for the servers in server.json. Here is the content o
                 "port" : 39905,
                 "threadPoolSize" : 1,
                 "contextPaths" : [
-                    "/thisPathWillOnlyBeAppendedInFinalRequestUri"
+                    "/newsArticle"
                 ]
             },
             {
@@ -200,7 +215,7 @@ We store the configuration for the servers in server.json. Here is the content o
                 "port" : 39906,
                 "threadPoolSize" : 1,
                 "contextPaths" : [
-                    "/thisPathWillOnlyBeAppendedInFinalRequestUri"
+                    "/newsArticle"
                 ]
             }
         ],
@@ -270,7 +285,21 @@ We store the configuration for the servers in server.json. Here is the content o
 }
 </code></pre>
 
-We have 6 echo servers and 6 d2 servers. The first 3 echo servers belong to RecommendationService and the remaining echo servers belong to NewsService. You can imagine there are 2 services running in your system. One for recommendation and another one for news. In order to run the server you run this command
+In the configuration above we have 6 echo servers and 6 d2 announcers. The first 3 echo servers belong to RecommendationService and the remaining echo servers belong to NewsService. 
+
+Finally, we add the task of running this server to build.gradle.
+
+<pre><code>
+
+task runServer(type: JavaExec) {
+    main = 'com.example.d2.server.ExampleD2Server'
+    classpath = sourceSets.main.runtimeClasspath
+    standardInput = System.in
+}
+
+</code></pre>
+
+In order to run the server you run this command
 <code>../../gradlew runServer</code>
 
 h2. Step 2. Create a config runner
