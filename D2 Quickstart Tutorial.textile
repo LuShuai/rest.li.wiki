@@ -54,7 +54,7 @@ subprojects {
 }
 </code></pre>
 
-This tells gradle that it should use pegasus artifact version 1.20.0 from maven central repository. This also tells gradle we have dependency to r2 and d2 libraries. 
+This tells gradle that it should use pegasus artifact version 1.20.0 from maven central repository. This also tells gradle we have dependencies to r2 and d2 libraries. 
 
 h2. Step 1. Create a server
 
