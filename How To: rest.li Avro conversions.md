@@ -2,7 +2,7 @@ Sometimes it is necessary to convert between Avro and Rest.li formats. That is, 
 
 ## Converting Schemas
 The key class for converting schemas is the `SchemaTranslator` class.
-### Converting Avro to rest.li
+### Converting Avro to Rest.li
 To convert from Avro to rest.li, you will use the `avroToDataSchema` methods in SchemaTranslator.
 The default method takes in only the avro schema you wish to convert as input:
 ```java
@@ -12,7 +12,7 @@ This schema can either be a stringified version of the Schema or an `org.apache.
 
 There is also a similar method that also accepts an `AvroToDataSchemaTranslationMode`.  Generally, this method doesn't need to be used.  However, if you have embedded your rest.li schema within your avro schema, and you can use this with the `AvroToDataSchemaTranslationMode` to speed up the translation process. This is normally done when translating from rest.li format to avro format.  See the section for converting from rest.li to avro to learn more about this.
 
-### Converting rest.li to Avro
+### Converting Rest.li to Avro
 To convert from rest.li to Avro, you will use the `dataToAvroSchema` methods in SchemaTranslator. Like the `avroToDataSchema` method, it can take in either a stringified restli schema, or a  `DataSchema`, and, optionally, a `DataToAvroSchemaTranslationOptions`
 ```java
 com.linkedin.data.avro.SchemaTranslator.dataToAvroSchema(dataSchema);
@@ -37,7 +37,7 @@ com.linkedin.data.avro.DataTranslator.genericRecordToDataMap(genericRecord, reco
 ```
 There are no versions of this method that accept any special options.
 
-### Converting rest.li to Avro
+### Converting Rest.li to Avro
 To convert from rest.li to Avro, you will use the `dataMapToGenericRecord` methods in `DataTranslator`.  You will need the rest.li `DataMap` you are converting, the `RecordDataTemplate` your `DataMap` conforms to, and, optionally, the avro `Schema` you are converting your data to. If you do not pass in an avro `Schema`, then the schema translator will be used to convert your passed in `RecordDataSchema` to an avro `Schema`, using default settings.
 ```java
 com.linkedin.data.avro.DataTranslator(dataMap, dataSchema);
