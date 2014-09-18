@@ -1,5 +1,6 @@
 * "Dynamic Discovery":https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery (D2)
 ** "Dynamic Discovery Quickstart":https://github.com/linkedin/rest.li/wiki/D2-Quickstart-Tutorial
+** "List of D2 configuration properties":https://github.com/linkedin/rest.li/wiki/D2-Zookeeper-Properties
 * "Data Schema and Templates":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates
 * "Rest.li":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide
 ** "Server":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-Server
