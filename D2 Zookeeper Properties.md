@@ -7,26 +7,29 @@
         <ul>
             <li><b>cluster A</b></li>
             <ul>
-                <li>cluser level configuration (see below for more info)</li>
+                <li><em>cluser level configuration (see below for more info)</em></li>
                 <li>services (all the services that belong to cluster A)</li>
                   <ul>
                       <li><em><b>service A-1</b></em></li>
                       <ul>
-                          <li>service level properties (see below for more info)</li>
+                          <li><em>service level properties (see below for more info)</em></li>
                           <li>loadBalancerStrategyProperties</li>
                             <ul>
+                                <li><em>"loadBalancerStrategy" level properties</em></li>
                                 <li>http.loadBalancer.updateIntervalMs</li>
                                 <li>http.loadBalancer.globalStepDown</li>
                                 <li>other load balancer properties</li>
                             </ul>
                           <li>transportClientProperties</li>
                           <ul>
+                              <li><em>"transportClient" level properties</em></li>
                               <li>http.maxResponseSize</li>
                               <li>http.shutdownTimeout</li>
                               <li>other transport client properties</li>
                           </ul>
                           <li>degraderProperties</li>
                           <ul>
+                              <li><em>"degraderProperties" level properties</em></li>
                               <li>degrader.lowLatency</li>
                               <li>degrader.maxDropDuration</li>
                               <li>other degrader properties</li>
@@ -34,12 +37,13 @@
                       </ul>
                       <li><em><b>service A-2</b></em></li>
                       <ul>
-                          <li>service level properties</li>
+                          <li><em>service level properties</em></li>
                       </ul>
                       <li><em><b>other services under cluster A</b></em></li>
                   </ul>
                 <li>partitionProperties for cluster A</li>
                 <ul>
+                    <li><em>"partitionProperties" level properties</em></li>
                     <li>partitionType</li>
                     <li>partitionKeyRegex</li>
                     <li>other partitionProperties level properties</li>
@@ -114,7 +118,7 @@ levels and the configurations that belong to that level.
         <p>partitionType</p>
     </td>
     <td>
-        <p>The type partitioning your cluster use. Valid values are RANGE, HASH, NONE.</p>
+        <p>The type partitioning your cluster use. Valid values are RANGE and HASH.</p>
     </td>
 </tr>
 <tr>
@@ -146,7 +150,7 @@ levels and the configurations that belong to that level.
         <p>keyRangeStart</p>
     </td>
     <td>
-        <p>Only if you choose partitionType RANGE.</p>
+        <p>Only if you choose partitionType RANGE. This is the number where the key starts. Normally we start at 0. </p>
     </td>
 </tr>
 <tr>
@@ -176,7 +180,8 @@ levels and the configurations that belong to that level.
         <p>loadBalancerStrategyList</p>
     </td>
     <td>
-        <p>The list of Strategies that you want to use in your LoadBalancer. Valid values are random, degraderV2, degraderV3. Only degraderV3 support partitioning.</p>
+        <p>The list of Strategies that you want to use in your LoadBalancer. Valid values are random, degraderV2, degraderV3. Only degraderV3 support partitioning.
+        Random load balancer just choose any random server to send the request to. So you can't do sticky routing if you choose random load balancer. </p>
     </td>
 </tr>
 <tr>
