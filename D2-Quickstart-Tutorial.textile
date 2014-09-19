@@ -760,8 +760,11 @@ To run the client, run the following command in a different terminal console: <c
 
 h1. Next steps. 
 
-Congratulations! You have finished this tutorial. Now you can build your own d2 client/server applications. Next, you learn the advanced features of D2 examples like the following:
+Congratulations! You have finished this tutorial. Now you can build your own d2 client/server applications. Next, you can learn the advanced features of D2 examples like the following:
 
 * Partitioning and sticky routing. 
 * Tuning load balancer.
-* Multiple data center routing
+* Overriding client properties
+* and many more.
+
+To do so, please check out the examples in restli source code. Go to /example/d2-advanced-examples.
