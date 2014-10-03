@@ -96,12 +96,12 @@ In such cases, filter writers should **verify** that the response is not an erro
 For example, if an exception is thrown by a server and the element list inside of a CollectionResult is null, then it would behoove the filter writer to quickly bail fast if there is an error. Otherwise a NullPointerException could arise later on in the response filter when this list is accessed. Here is an example on how to bail early if there is an error:
 
 ```java
-    RestLiResponseData responseData = filterResponseContext.getResponseData();
-    // Fast bail if response is an error response.
-    if (responseData.isErrorResponse())
-    {
-      return;
-    }
+ RestLiResponseData responseData = filterResponseContext.getResponseData();
+ //Fail fast if the response is an error response.
+ if (responseData.isErrorResponse())
+ {
+   return;
+ }
 ```
 
 # Configuring Filters
