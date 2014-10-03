@@ -15,6 +15,7 @@
 *** "Actions":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-ACTION
 ** "Client":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-Client
 ** "Projections":https://github.com/linkedin/rest.li/wiki/Projections
+** "Filters":https://github.com/linkedin/rest.li/wiki/Rest.li-Filters
 ** Tools
 *** "IDL generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-IDLGeneratorTool
 *** "Client binding generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool
