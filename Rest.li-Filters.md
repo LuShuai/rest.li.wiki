@@ -87,6 +87,23 @@ public class RestliExampleResponseFilter implements ResponseFilter
 This simple filter prints the HTTP response code along with request
 type and resource name for every outgoing response.
 
+## Verifying a successful response before inspecting data
+
+It may be helpful for response filters to bail early in cases of exceptions returned by the server. See below on exception handling in response filters for more details.
+
+In such cases, filter writers should **verify** that the response is not an error before examining the body of a response. 
+
+For example, if an exception is thrown by a server and the element list inside of a CollectionResult is null, then it would behoove the filter writer to quickly bail fast if there is an error. Otherwise a NullPointerEception could arise later on in the response filter when this list is accessed. Here is an example on how to bail early if there is an error:
+
+```java
+RestLiResponseData responseData = filterResponseContext.getResponseData();
+    // Fast bail if response is an error response.
+    if (responseData.isErrorResponse())
+{
+return;
+}
+```
+
 # Configuring Filters
 
 Configuring filters is done via `com.linkedin.restli.server.RestLiConfig`. `RestLiConfig`
