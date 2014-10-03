@@ -93,7 +93,9 @@ It may be helpful for response filters to bail early in cases of exceptions retu
 
 In such cases, filter writers should **verify** that the response is not an error before examining the body of a response. 
 
-For example, if an exception is thrown by a server and the element list inside of a CollectionResult is null, then it would behoove the filter writer to quickly bail fast if there is an error. Otherwise a NullPointerException could arise later on in the response filter when this list is accessed. Here is an example on how to bail early if there is an error:
+For example, if an exception is thrown by a server and the element list inside of a CollectionResult is null, then it would behoove the filter writer to quickly bail fast if there is an error. Otherwise a NullPointerException could arise later on in the response filter when this list is accessed. There is one notable exception to this and that is Actions and anything that returns UpdateResponse. Since these responses don't contain entities, lists, maps, etc in their responses, it's not possible run into accidental access of null objects. 
+
+Here is an example on how to bail early if there is an error:
 
 ```java
  RestLiResponseData responseData = filterResponseContext.getResponseData();
