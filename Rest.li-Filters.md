@@ -231,7 +231,9 @@ Exception/error handling in the context of response filters is a
 little more involved than in the case of request filters. Response 
 filters are applied to both successful responses as well as all types 
 of errors. 
+
 Such errors can include:
+
 1. 3xx/4xx/5xx responses by the resource method.
 2. Explicit exceptions thrown by the resource method, including runtime 
 exceptions such as NullPointerException or RestLiServiceException.
