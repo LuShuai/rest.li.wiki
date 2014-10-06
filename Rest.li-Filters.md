@@ -93,7 +93,7 @@ It may be helpful for response filters to fail early, if needed, in cases of exc
 
 In such cases, filter writers should **verify** that the response is not an error before examining the body of a response. 
 
-For example, if an exception is thrown by the server, the `getEntityResponse()` would return null. It would then behoove the filter writer to quickly fail fast if there is an error, otherwise a NullPointerException could arise later on in the response filter. There is one notable exception to this, and that is responses that don't contain data which would require a filter to perform any examination. Such methods include Actions and anything that returns UpdateResponse. Since these responses only contain an HttpStatus and do not contain entities, lists, maps, etc in their responses, it's not possible run into accidental access of null objects. 
+For example, if an exception is thrown by the server, the `getEntityResponse()` would return null. It would then behoove the filter writer to quickly fail fast if there is an error, otherwise a NullPointerException could arise later on in the response filter. There is one notable exception to this, and that is responses that don't contain data which would require a filter to perform any examination. Such methods include Actions and anything that returns UpdateResponse (Updates and Deletes). Since these responses only contain an HttpStatus and do not contain entities, lists, maps, etc in their responses, it's not possible to run into accidental access of null objects. 
 
 Here is an example on how to fail early if there is an error:
 
