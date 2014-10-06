@@ -106,7 +106,7 @@ Here is an example on how to fail early if there is an error:
  }
 ```
 
-Note that this advice of failing fast due to errors in the response applies only if the filter wants to exclusively deal with successful, happy-path responses by the server. If the filter writer wants to intentionally deal with error responses, they can also use the 'isErrorResponse()' behavior described above to specifically deal with errors.
+Note that this advice of failing fast due to errors in the response applies only if the filter wants to exclusively deal with successful, happy-path responses by the server. If the filter writer wants to intentionally deal with error responses, they can also use the `isErrorResponse()` behavior described above to specifically deal with errors.
 
 # Configuring Filters
 
@@ -263,8 +263,8 @@ indirectly such as null values inside of returned objects (e.g a null element
 list inside of a CollectionResult).
 
 Subsequently, response filters can transform a successful response from the 
-resource to an error response and vice versa. In addition, successful resource from
-an filter earlier in the filter chain can be transformed into a error
+resource to an error response and vice versa. In addition, a successful response from
+a filter earlier in the filter chain can be transformed into a error
 response and vice versa by filters that are subsequent in the filter
 chain.
 
