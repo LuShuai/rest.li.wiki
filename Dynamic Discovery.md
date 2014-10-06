@@ -180,7 +180,6 @@ The random load balancer strategy simply chooses a random tracker client from th
 <h4> Degrader </h4>
 
 The load balancer strategy that attempts to do degradation is the DegraderLoadBalancerStrategy. Here are some facts about the degrader strategy:
-
         <ul>
 <li> Each node in a cluster (TrackerClient) has an associated CallTracker and Degrader.</li>
 <li> The CallTracker tracks things like latency, number of exceptions, number of calls, etc for a given URI endpoint in the cluster.</li>
