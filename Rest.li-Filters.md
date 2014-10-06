@@ -89,13 +89,13 @@ type and resource name for every outgoing response.
 
 ## Verifying a successful response
 
-It may be helpful for response filters to bail early in cases of exceptions returned by the server. See further below on exception handling in response filters for more details.
+It may be helpful for response filters to fail early, if needed, in cases of exceptions returned by the server. See further below on exception handling in response filters for more details.
 
 In such cases, filter writers should **verify** that the response is not an error before examining the body of a response. 
 
-For example, if an exception is thrown by a server and the element list inside of a CollectionResult is null, then it would behoove the filter writer to quickly bail fast if there is an error. Otherwise a NullPointerException could arise later on in the response filter when this list is accessed. There is one notable exception to this and that is Actions and anything that returns UpdateResponse. Since these responses don't contain entities, lists, maps, etc in their responses, it's not possible run into accidental access of null objects. 
+For example, if an exception is thrown by the server, the `getEntityResponse()` would return null. It would then behoove the filter writer to quickly fail fast if there is an error, otherwise a NullPointerException could arise later on in the response filter. There is one notable exception to this, and that is responses that don't contain data which would require a filter to perform any examination. Such methods include Actions and anything that returns UpdateResponse. Since these responses only contain an HttpStatus and do not contain entities, lists, maps, etc in their responses, it's not possible run into accidental access of null objects. 
 
-Here is an example on how to bail early if there is an error:
+Here is an example on how to fail early if there is an error:
 
 ```java
  RestLiResponseData responseData = filterResponseContext.getResponseData();
@@ -105,6 +105,8 @@ Here is an example on how to bail early if there is an error:
    return;
  }
 ```
+
+Note that this advice of failing fast due to errors in the response applies only if the filter wants to exclusively deal with successful, happy-path responses by the server. If the filter writer wants to intentionally deal with error responses, they can also use the 'isErrorResponse()' behavior described above to specifically deal with errors.
 
 # Configuring Filters
 
