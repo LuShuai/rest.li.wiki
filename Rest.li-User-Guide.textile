@@ -1326,7 +1326,7 @@ If a resource method returns @null@ for GET, the framework will automatically ge
 
 Note that returning @null@ for resource methods is generally forbidden with the exception of GET and ACTION. Returning a @null@ for a GET returns a 404 and returning a @null@ for an ACTION returns 200.
 
-Returning a @null@ for any other type of resource method will cause the rest.li framework to return an HTTP @500@ to be sent back to the client with a message indicating 'Unexpected null encountered'. This is described in detail above: "Returning Nulls":#ReturningNulls.
+Returning a @null@ for any other type of resource method will cause the rest.li framework to return an HTTP @500@ to be sent back to the client with a message indicating 'Unexpected null encountered'. This is described in detail above: <a href="#wiki-ReturningNulls">Returning Nulls</a>
 
 h5. Return any HTTP Status Code in a CreateResponse/UpdateResponse
 
