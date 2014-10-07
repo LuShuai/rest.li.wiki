@@ -1152,7 +1152,7 @@ h5. @ActionParam vs. @QueryParam
 
 @@ActionParam@ and @@QueryParam@ are used in different methods. @@ActionParam@ is only allowed in Action methods, while @@QueryParam@ is allowed in all non-Action methods. Besides, they are also different in terms of how the parameter data is sent to the server. If a parameter is annotated with @@QueryParam@, the information will be sent in the request url. If a parameter is annotated with @@ActionParam@, the information will be sent in the request body. Therefore, one advantage of using @@ActionParam@ would be that the sent parameter can be encoded. One disadvantage is that the purpose of the request itself can become less clear if one only examines the url.
 
-<a id="ReturningNulls"></a>
+<a id="wiki-ReturningNulls"></a>
 
 h5. Returning Nulls
 
