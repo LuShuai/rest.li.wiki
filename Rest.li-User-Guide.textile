@@ -1279,7 +1279,7 @@ public class FreeFormCollectionResource implements KeyValueResource<K, V>
 ```
 
 ```java
-public class FreeFormSimpleResource implements SingleObjectResource<K, V>
+public class FreeFormSimpleResource implements SingleObjectResource<V>
 {
   @RestMethod.Get
   public V myGet();
