@@ -448,9 +448,9 @@ The set of possible resource methods is constrained by the resource type, as des
 | BATCH_GET / GET_ALL | x | | x | |
 | FINDER | x | | x | |
 | CREATE / BATCH_CREATE | x | | | |
-| UPDATE | x | x | x | |
-| BATCH_UPDATE | x | | x | |
-| PARTIAL_UPDATE / BATCH_PARTIAL_UPDATE | x | | x | |
+| UPDATE / PARTIAL_UPDATE | x | x | x | |
+| BATCH_UPDATE /
+  BATCH_PARTIAL_UPDATE | x | | x | |
 | DELETE | x | x | x | |
 | BATCH_DELETE | x | | x | |
 | ACTION | x | x | x | x |
