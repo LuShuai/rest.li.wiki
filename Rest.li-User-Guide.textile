@@ -1505,7 +1505,15 @@ Additional details are described in the javadoc for "DataSchemaAnnotationValidat
 
 h4. Field Projection
 
-Rest.li provides built-in support for field projections, i.e., structural filtering of responses.  The support includes "Java Projection Bindings":https://github.com/linkedin/rest.li/wiki/How-to-use-projections-in-Java and a "JSON Projection wire protocol":https://github.com/linkedin/rest.li/wiki/Projections.  The Rest.li server framework recognizes the @"fields"@ query parameter in the request, and parses its value as a @MaskTree@.  The resulting @MaskTree@ is available through the @ResourceContext@ (see above).  The projection @MaskTree@ is also automatically applied to the response object before it is transmitted.  The projection is applied separately to each entity object in the response, i.e., to the value-type of the @CollectionResource@ or @AssociationResource@.  If the invoked method is a FINDER that returns a List<V>, the projection is applied to each element of the list individually.  Likewise, if the invoked method is a BATCH_GET that returns a Map<K, V>, the projection is applied to each value in the map individually.
+Rest.li provides built-in support for field projections, i.e., structural filtering of responses.  The support includes "Java Projection Bindings":https://github.com/linkedin/rest.li/wiki/How-to-use-projections-in-Java and a "JSON Projection wire protocol":https://github.com/linkedin/rest.li/wiki/Projections.  The projection is applied separately to each entity object in the response, i.e., to the value-type of the CollectionResource or AssociationResource. If the invoked method is a FINDER that returns a List, the projection is applied to each element of the list individually. Likewise, if the invoked method is a BATCH_GET that returns a Map<K, V>, the projection is applied to each value in the map individually.
+
+For resource methods that return CollectionResult, the Rest.li framework also provides the ability to project the MetaData and as well as the Paging that is sent back to the client. More info on Collection Pagination is provided below.
+
+The Rest.li server framework recognizes the "fields", "metadataFields" or "pagingFields" query parameters in the request. If available, the Rest.li framework then parses each of these as individual MaskTrees. The resulting MaskTrees are available through the ResourceContext (see above) or directly to the resource methods. 
+
+Projection can also be toggled between AUTOMATIC and MANUAL. The latter precludes the Rest.li framework from performing any projection while the former forces the Rest.li framework to perform the projection. 
+
+Additional details are described in "How to use projections in Java":https://github.com/linkedin/rest.li/wiki/How-to-use-projections-in-Java
 
 <a id="wiki-Pagination"></a>
 
