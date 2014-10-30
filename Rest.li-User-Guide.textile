@@ -1507,11 +1507,11 @@ h4. Field Projection
 
 Rest.li provides built-in support for field projections, i.e., structural filtering of responses.  The support includes "Java Projection Bindings":https://github.com/linkedin/rest.li/wiki/How-to-use-projections-in-Java and a "JSON Projection wire protocol":https://github.com/linkedin/rest.li/wiki/Projections.  The projection is applied separately to each entity object in the response, i.e., to the value-type of the CollectionResource or AssociationResource. If the invoked method is a FINDER that returns a List, the projection is applied to each element of the list individually. Likewise, if the invoked method is a BATCH_GET that returns a Map<K, V>, the projection is applied to each value in the map individually.
 
-For resource methods that return CollectionResult, the Rest.li framework also provides the ability to project the MetaData and as well as the Paging that is sent back to the client. More info on Collection Pagination is provided below.
+For resource methods that return CollectionResult, the Rest.li framework also provides the ability to project the Metadata and as well as the Paging that is sent back to the client. More info on Collection Pagination is provided below.
 
-The Rest.li server framework recognizes the "fields", "metadataFields" or "pagingFields" query parameters in the request. If available, the Rest.li framework then parses each of these as individual MaskTrees. The resulting MaskTrees are available through the ResourceContext (see above) or directly to the resource methods. 
+The Rest.li server framework recognizes the "fields", "metadataFields" or "pagingFields" query parameters in the request. If available, the Rest.li framework then parses each of these as individual @MaskTrees@. The resulting @MaskTrees@ are available through the ResourceContext (see above) or directly to the resource methods. 
 
-Projection can also be toggled between AUTOMATIC and MANUAL. The latter precludes the Rest.li framework from performing any projection while the former forces the Rest.li framework to perform the projection. 
+Projection can also be toggled between @AUTOMATIC@ and @MANUAL@. The latter precludes the Rest.li framework from performing any projection while the former forces the Rest.li framework to perform the projection. 
 
 Additional details are described in "How to use projections in Java":https://github.com/linkedin/rest.li/wiki/How-to-use-projections-in-Java
 
