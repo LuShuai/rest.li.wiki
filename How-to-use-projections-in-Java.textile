@@ -6,11 +6,11 @@ h2. What can I project?
 
 Clients can project the entity object(s) in a response. For example, one can project:
 
-* Each of the RecordTemplate objects in a list returned by a FINDER
-* Each of the RecordTemplate objects in the values returned in a map by a BATCH_GET
 * The RecordTemplate value provided in a GetResult from a GET
+* Each of the RecordTemplate objects in the values returned in a map by a BATCH_GET
+* Each of the RecordTemplate objects in a list returned by a FINDER
 
-For resource methods returning CollectionResult, the MetaData may also be projected as well as the Paging that is sent back to the client.
+For resource methods returning CollectionResult, the Metadata and Paging that is sent back to the client may also be projected. 
  
 h2. Getting the PathSpec of a field
 
@@ -45,7 +45,7 @@ builder.fields(pathSpecArray);
 
 This will create a positive projection for your given fields.  The request will only return fields that you have specified with @.fields(...)@.
 
-Similarly, you can do the same for custom MetaData projection and Paging projection for resource methods that return @CollectionResult@, for example:
+Similarly, you can do the same for custom Metadata projection and Paging projection for resource methods that return @CollectionResult@, for example:
 
 ```java
 builder.metadataFields(pathSpec1, pathSpec2);
@@ -64,7 +64,7 @@ Yes,  the simplest way to is to use the @RecordTemplate.fields()@ method to help
 new ExampleBuilders(options).get().id(id).fields(RootRecord.fields().message().id()).build()
 ```
 
-Applies projection on a GET request to a resource where the “message” field of “RootRecord.pdsc” is a record type called “Message.pdsc”, and only the “id” fields of the message is being projected. The same logic can be applied to RecordTemplates within custom MetaData projection as well as Paging projection.
+Applies projection on a GET request to a resource where the “message” field of “RootRecord.pdsc” is a record type called “Message.pdsc”, and only the “id” fields of the message is being projected. The same logic can be applied to RecordTemplates within custom Metadata and Paging projection.
 
  
 h2. Can I examine a request's projections on the server side?
@@ -80,7 +80,7 @@ MaskTree pagingProjection = getContext().getPagingProjectionMask();
 
 ```
 
-Or, if you are using free-form resources, you can get the same MaskTree by having it injected in, for example:
+Or, if you are using free-form resources, you can get the same @MaskTree@ by having it injected in, for example:
 
 ```java
 @RestMethod.Get
@@ -90,7 +90,7 @@ public Greeting get(Long key, @ProjectionParam MaskTree projection,
 }
 ```
 
-This will get you all possible projections of a request.  If there were no projections available, the respective MaskTrees would be @null@. Note that the use of these annotations is mandatory if you specify @MaskTrees@ in your method signatures.
+This will get you all possible projections of a request.  If there were no projections available, the respective @MaskTrees@ would be @null@. Note that the use of these annotations is mandatory if you specify @MaskTrees@ in your method signatures.
 
 If there were projections, you can check the status of each field.
 
@@ -101,6 +101,10 @@ if (mask == MaskOperation.POSITIVE_MASK_OP)
 {
   // field is requested.
 }
+else 
+{
+  // field is not requested 
+}
 
 MaskOperation totalMask = pagingProjections.getOperations.get(CollectionMetadata.fields().total());
 
@@ -108,13 +112,17 @@ if (totalMask == MaskOperation.POSITIVE_MASK_OP)
 {
   // the total field in pagination is requested.
 }
+else 
+{
+  // total is not requested
+}
 ```
 
 You can then use this information in whatever way you wish to. For example, resource methods may choose to exclude the calculation of 'total' (thereby passing @null@ for total into @CollectionResult@) if the client decided they didn't need it. 
 
-h4. Turning off the rest.li framework's automatic projection
+h4. Turning off the rest.li framework's @AUTOMATIC@ projection
 
-If you choose to examine and apply projections manually, or if you simply would like to disable them for performance optimization, you can turn off the framework's automatic projection processing.
+If you choose to examine and apply projections manually, or if you simply would like to disable them for performance optimization, you can turn off the framework's @AUTOMATIC@ projection processing.
 
 This can be done by setting the "projection mode" to @MANUAL@ on the ResourceContext:
 
@@ -122,7 +130,7 @@ This can be done by setting the "projection mode" to @MANUAL@ on the ResourceCon
 //For entity objects in the response 
 getContext().setProjectionMode(ProjectionMode.MANUAL);
 
-//For custom MetaData projection (CollectionResult only)
+//For custom Metadata projection (CollectionResult only)
 getContext().setMetadataProjectionMode(ProjectionMode.MANUAL);
 ```
 
@@ -132,7 +140,7 @@ For example:
 public Greeting get(Long key)
 {
   MaskTree mask = context.getProjectionMask();
-  if(mask != null)
+  if (mask != null)
   { 
     // client has requested a projection of the entity
     getContext().setProjectionMode(ProjectionMode.MANUAL); // since we're manually applying the projection
@@ -160,7 +168,7 @@ public CollectionResult<SomeEntity, SomeCustomEntity> myFinderResourceMethod(
   {
 
   final List<SomeEntity> responseList = new ArrayList<>();
-  if(entityObjectProjection != null)
+  if (entityObjectProjection != null)
   { 
     // client has requested a projection of the entity
     getContext().setProjectionMode(ProjectionMode.MANUAL); // since we're manually applying the projection
@@ -177,7 +185,7 @@ public CollectionResult<SomeEntity, SomeCustomEntity> myFinderResourceMethod(
   }
 
   final SomeCustomEntity customEntity;
-  if(metadataProjection != null)
+  if (metadataProjection != null)
   { 
     // client has requested a projection of the custom metadata
     getContext().setMetadataProjectionMode(ProjectionMode.MANUAL); // since we're manually applying the meta data projection
@@ -194,7 +202,7 @@ public CollectionResult<SomeEntity, SomeCustomEntity> myFinderResourceMethod(
   }
 
   final Integer total;
-  if(pagingProjection != null)
+  if (pagingProjection != null)
   { 
     // client has requested a projection of the paging information
     // since the rest.li framework will always automatically project paging, we can still selectively calculate the total based on the path spec
@@ -211,4 +219,4 @@ public CollectionResult<SomeEntity, SomeCustomEntity> myFinderResourceMethod(
   return new CollectionResult(responseList, total, customEntity);
 }
 ```
-Note that Paging projection is always automatically applied by the Rest.li framework if there is a request by the client to do so. The @MaskTree@ provided for Paging is simply provided as a reference to the resource method with the most common use case being whether or not to pass @null@ for the total in the construction of @CollectionResult@.
+Note that Paging projection is always automatically applied by the Rest.li framework if there is a request by the client to do so. This is because it is the Rest.li framework who is responsible for constructing the pagination (@CollectionMetadata@) which includes items such as the next/prev links . The @MaskTree@ provided for Paging is simply provided as a reference to the resource method with the most common use case being whether or not to pass @null@ for the total in the construction of @CollectionResult@.
