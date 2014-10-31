@@ -264,7 +264,7 @@ mask2:
 composition of mask1 and mask2:
 <pre><code>"array_field": {
     "$start": 15,
-    "$count": 50,
+    "$count": 35,
     "$*": {
       /* composition of masks from mask1 and mask2 */
       (...)
