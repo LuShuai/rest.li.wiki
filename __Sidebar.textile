@@ -5,7 +5,7 @@
 * "Rest.li":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide
 ** "Server":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#chapter-2-restli-server
 *** "Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources
-*** "Resource Types":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-ResourceTypes
+*** "Resource Types":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#resource-annotations
 *** Base Operations
 **** "Create":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#create
 **** "Get":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#get
@@ -17,7 +17,7 @@
 ** "Projections":https://github.com/linkedin/rest.li/wiki/Projections
 ** "Filters":https://github.com/linkedin/rest.li/wiki/Rest.li-Filters
 ** Tools
-*** "IDL generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-IDLGeneratorTool
-*** "Client binding generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-ClientCodeGeneratorTool
+*** "IDL generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#idl-generator-tool
+*** "Client binding generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#client-code-generator-tool
 * FAQs
 ** "Data FAQ":https://github.com/linkedin/rest.li/wiki/Data-FAQ
