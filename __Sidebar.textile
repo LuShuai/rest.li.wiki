@@ -3,17 +3,17 @@
 ** "List of D2 configuration properties":https://github.com/linkedin/rest.li/wiki/D2-Zookeeper-Properties
 * "Data Schema and Templates":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates
 * "Rest.li":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide
-** "Server":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-Server
-*** "Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-WritingResources
+** "Server":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#chapter-2-restli-server
+*** "Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#writing-resources
 *** "Resource Types":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-ResourceTypes
 *** Base Operations
-**** "Create":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-CREATE
-**** "Get":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-GET
-**** "Update":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-UPDATE
-**** "Delete":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-DELETE
-*** "Finders":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-FINDER
-*** "Actions":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-ACTION
-** "Client":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-Client
+**** "Create":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#create
+**** "Get":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#get
+**** "Update":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#update
+**** "Delete":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#delete
+*** "Finders":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#finder
+*** "Actions":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#action
+** "Client":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#chapter-3-restli-client-framework
 ** "Projections":https://github.com/linkedin/rest.li/wiki/Projections
 ** "Filters":https://github.com/linkedin/rest.li/wiki/Rest.li-Filters
 ** Tools
