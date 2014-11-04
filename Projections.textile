@@ -545,6 +545,8 @@ Projections are passed as a value of 'fields' request parameter in URL e.g.
 <pre><code>http://host:port/context/resource/id?fields=person:(firstname,lastname)
 </code></pre>
 
+Please note that, as mentioned above, negative projections **should not** be used.
+
 h3. Array
 
 The syntax for array representation is the following:
@@ -563,8 +565,6 @@ will be represented as:
 
 <pre><code>array_field:($*:(field1,field2),$start=10,$count=15)
 </code></pre>
-
-Please note that, as mentioned above, negative projections **should not** be used.
 
 h3. Map
 
