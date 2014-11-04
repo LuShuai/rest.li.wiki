@@ -38,6 +38,12 @@ There are two types of structural filters users might want to express:
 # positive mask: select only specified fields from the object
 # negative mask: remove specified fields from the object
 
+h3. Negative Projection Support
+
+It is important to note that even though the Rest.li framework can process negative masks for negative projections, the generated client builders do **NOT** allow such negative masks to be created. Only positive masks can be created by the generated request builders and hence all projection use cases within LinkedIn use positive projections.
+
+The documentation listed below here for positive and negative masks is provided simply for reference purposes. At some point in the future, it may be possible that the Rest.li framework supports negative projection. 
+
 h3. Syntax
 
 Structural filtering can be expressed as a JSON or any equivalent in memory representation. Ability of expressing filters as JSON objects is beneficial because it can be easily processed by clients and is language agnostic.
