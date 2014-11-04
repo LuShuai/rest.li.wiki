@@ -564,6 +564,8 @@ will be represented as:
 <pre><code>array_field:($*:(field1,field2),$start=10,$count=15)
 </code></pre>
 
+Please note that, as mentioned above, negative projections **should not** be used.
+
 h3. Map
 
 The syntax for map representation follows similarity between Object and Map data structure. The syntax is the following, for mask on map:
