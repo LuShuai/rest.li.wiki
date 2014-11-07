@@ -167,6 +167,13 @@ Note: followerID%3D1%26followeeID%3D1 unescapes to followerID=1&followeeID=1 | G
 | Association | /{association}/{+assockey}?q={finder}{&params*} | /follows/followerID=1?q=other&someParam=value | GET | FINDER - returns a list containing the entities satisfying the query |
 | Association | /{association}?action={action} | /follows?action=purge | POST | ACTION - some operation, rest.li does not specify any standard behavior |
 
+h5. Rest.li Protocol 2
+
+Association keys are composed of one or more named assocKey parts. The key is represented over the wire in the form:
+
+<pre><code>(firstkey}{,keys*})
+</code></pre>
+
 h3. Finders
 
 The URI templates below assume variables with types as follows:
