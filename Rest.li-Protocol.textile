@@ -188,12 +188,12 @@ Here's an example association GET request/response:
 
 in finders, only some keys from the full association key might be required, e.g.:
 
-<pre><code>followerID=1
+<pre><code>(followerID:1)
 </code></pre>
 
 All string values for association keys are url encoded.  E.g.  for the association key composed of code="1=2b" and widget="xyz widget", a GET request using the key would be:
 
-<pre><code>GET /resourceName/code=1%32b&widget=xyz%20widget
+<pre><code>GET /resourceName/(code:1%32b,widget:xyz%20widget)
 </code></pre>
 
 When association keys are used in a batch operation, each key is url encoded and put in the form:
