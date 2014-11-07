@@ -68,6 +68,8 @@ params : associative array
 
 h4. Association Keys
 
+h5. Rest.li Protocol 1
+
 Association keys are composed of one or more named assocKey parts.  The key is represented over the wire in the form:
 
 <pre><code>{firstkey}{&keys*}
