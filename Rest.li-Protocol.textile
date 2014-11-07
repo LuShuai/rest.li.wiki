@@ -202,17 +202,17 @@ When association keys are used in a batch operation, each key is url encoded and
 ids=List((associationKey1),(associationKey2),...)
 </code></pre>
 
-For example, a batch get for the keys: <code>src=KEY1&dest=KEY3</code> and `src=KEY1&dest=KEY2`, would be:
-<pre><code>GET /associations?ids=src%3DKEY1%26dest%3DKEY2&ids=src%3DKEY1%26dest%3DKEY3
+For example, a batch get for the keys: <code>(src:KEY1,dest:KEY3)</code> and <code>(src:KEY1,dest:KEY2)</code>, would be:
+<pre><code>GET /associations?ids=List((src:KEY1,dest:KEY3),(src:KEY1,dest:KEY2))
 
 {
   "errors": {},
     "results": {
-        "dest=KEY3&src=KEY1": {
+        "(dest:KEY3,src:KEY1)": {
             "message": "Hi!",
             "id": "1"
         },
-        "dest=KEY2&src=KEY1": {
+        "(dest:KEY2,src:KEY1)": {
             "message": "Hello!",
             "id": "2"
         }
