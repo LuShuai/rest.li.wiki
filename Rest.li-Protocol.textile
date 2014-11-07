@@ -199,10 +199,10 @@ All string values for association keys are url encoded.  E.g.  for the associati
 When association keys are used in a batch operation, each key is url encoded and put in the form:
 
 <pre><code>
-ids=urlencoded(associationKey1)&ids=urlencoded(associationKey2)...
+ids=List((associationKey1),(associationKey2),...)
 </code></pre>
 
-For example, a batch get for the keys: `src=KEY1&dest=KEY3` and `src=KEY1&dest=KEY2`, would be:
+For example, a batch get for the keys: <code>src=KEY1&dest=KEY3</code> and `src=KEY1&dest=KEY2`, would be:
 <pre><code>GET /associations?ids=src%3DKEY1%26dest%3DKEY2&ids=src%3DKEY1%26dest%3DKEY3
 
 {
