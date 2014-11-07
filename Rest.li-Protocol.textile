@@ -175,11 +175,11 @@ Association keys are composed of one or more named assocKey parts.  The key is r
 </code></pre>
 
 For example, a two part key identifying an edge in a following graph might be:
-<pre><code>followerID=1&followeeID=3
+<pre><code>(followerID:1,followeeID:3)
 </code></pre>
 
 Here's an example association GET request/response:
-<pre><code>GET /associations/src=KEY1&desk=KEY2
+<pre><code>GET /associations/(src:KEY1,desk:KEY2)
 {
     "message": "Hi!",
     "id": "1"
