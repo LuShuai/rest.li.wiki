@@ -169,10 +169,102 @@ Note: followerID%3D1%26followeeID%3D1 unescapes to followerID=1&followeeID=1 | G
 
 h5. Rest.li Protocol 2
 
-Association keys are composed of one or more named assocKey parts. The key is represented over the wire in the form:
+Association keys are composed of one or more named assocKey parts.  The key is represented over the wire in the form:
 
-<pre><code>(firstkey}{,keys*})
+<pre><code>({firstkey}{,&keys*})
 </code></pre>
+
+For example, a two part key identifying an edge in a following graph might be:
+<pre><code>followerID=1&followeeID=3
+</code></pre>
+
+Here's an example association GET request/response:
+<pre><code>GET /associations/src=KEY1&desk=KEY2
+{
+    "message": "Hi!",
+    "id": "1"
+}
+</code></pre>
+
+in finders, only some keys from the full association key might be required, e.g.:
+
+<pre><code>followerID=1
+</code></pre>
+
+All string values for association keys are url encoded.  E.g.  for the association key composed of code="1=2b" and widget="xyz widget", a GET request using the key would be:
+
+<pre><code>GET /resourceName/code=1%32b&widget=xyz%20widget
+</code></pre>
+
+When association keys are used in a batch operation, each key is url encoded and put in the form:
+
+<pre><code>
+ids=urlencoded(associationKey1)&ids=urlencoded(associationKey2)...
+</code></pre>
+
+For example, a batch get for the keys: `src=KEY1&dest=KEY3` and `src=KEY1&dest=KEY2`, would be:
+<pre><code>GET /associations?ids=src%3DKEY1%26dest%3DKEY2&ids=src%3DKEY1%26dest%3DKEY3
+
+{
+  "errors": {},
+    "results": {
+        "dest=KEY3&src=KEY1": {
+            "message": "Hi!",
+            "id": "1"
+        },
+        "dest=KEY2&src=KEY1": {
+            "message": "Hello!",
+            "id": "2"
+        }
+    }
+}
+</code></pre>
+
+
+Here's the basic form of a batch update request using association keys:
+
+<pre><code>
+PUT /resourceName?ids=urlencoded(key1=urlencoded(value)&key2=urlencoded(value)&...)&ids=...
+
+{
+  "entities": {
+    "key=urlencoded(value)&key2...": { ... },
+    ...
+  }
+}
+</code></pre>
+
+Note that in the URL the ids are url encoded AND any strings values for the assocKey parts are double url encoded.
+
+For example,  for a batch update for the association keys: (code="1=2b", name="xyz widget") and (code="567", name="rachet")
+
+The batch update request would be:
+
+<pre><code>
+PUT /widgets?ids=code%3D1%2532b%26widget%3Dxyz%2520widget&ids=code%3D567%26widget%3Drachet
+
+{
+  "entities": {
+     "code=1%32b&name=xyz%20widget": {...},
+     "code=567&name=rachet": {...}
+  }
+}
+</code></pre>
+
+h4. Association URIs
+
+|_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
+| Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | GET | READ - returns the referenced association entity |
+| Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | PUT | UPDATE - updates the referenced association entity |
+| Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | DELETE | DELETE - deletes the referenced association entity |
+| Association | /{association}/{+assockeys*} | /follows/?ids=followerID%3D1%26followeeID%3D1& ids=followerID%3D1%26followeeID%3D3& ids=followerID%3D1%26followeeID%3D2 \\
+Note: followerID%3D1%26followeeID%3D1 unescapes to followerID=1&followeeID=1 | GET | BATCH_GET - returns a map containing the referenced association entities |
+| Association | /{association} | /follows | GET | GET_ALL - returns all the association entities |
+| Association | /{association}?q={finder} | /follows?q=search | GET | FINDER - returns a list containing entities satisfying the query |
+| Association | /{association}?q={finder}{&params*} | /follows?q=followers&userID=1 | GET | FINDER - returns a list containing entities satisfying the query |
+| Association | /{association}/{+assockey} | /follows/followerID=1?q=other | GET | FINDER - returns a list containing the entities satisfying the query |
+| Association | /{association}/{+assockey}?q={finder}{&params*} | /follows/followerID=1?q=other&someParam=value | GET | FINDER - returns a list containing the entities satisfying the query |
+| Association | /{association}?action={action} | /follows?action=purge | POST | ACTION - some operation, rest.li does not specify any standard behavior |
 
 h3. Finders
 
