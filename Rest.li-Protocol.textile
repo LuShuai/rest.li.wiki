@@ -243,7 +243,7 @@ PUT /widgets?ids=List((code:1%202b,name:xyz%20widget),(code:567,name:rachet))
 
 {
   "entities": {
-     "(code1%202b,name:xyz%20widget)": {...},
+     "(code:1=2b,name:xyz widget)": {...},
      "(code:567,name:rachet)": {...}
   }
 }
