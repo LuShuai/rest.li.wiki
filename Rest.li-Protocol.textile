@@ -252,16 +252,15 @@ PUT /widgets?ids=List((code:1%202b,name:xyz%20widget),(code:567,name:rachet))
 h4. Association URIs
 
 |_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
-| Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | GET | READ - returns the referenced association entity |
-| Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | PUT | UPDATE - updates the referenced association entity |
-| Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | DELETE | DELETE - deletes the referenced association entity |
-| Association | /{association}/{+assockeys*} | /follows/?ids=followerID%3D1%26followeeID%3D1& ids=followerID%3D1%26followeeID%3D3& ids=followerID%3D1%26followeeID%3D2 \\
-Note: followerID%3D1%26followeeID%3D1 unescapes to followerID=1&followeeID=1 | GET | BATCH_GET - returns a map containing the referenced association entities |
+| Association | /{association}/{+assockey} | /follows/(followerID:1,followeeID:1) | GET | READ - returns the referenced association entity |
+| Association | /{association}/{+assockey} | /follows/(followerID:1,followeeID:1) | PUT | UPDATE - updates the referenced association entity |
+| Association | /{association}/{+assockey} | /follows/(followerID:1,followeeID:1) | DELETE | DELETE - deletes the referenced association entity |
+| Association | /{association}/{+assockeys*} | /follows/?ids=List((followerID:1,followeeID:1),(followerID:1,followeeID:2))  | GET | BATCH_GET - returns a map containing the referenced association entities |
 | Association | /{association} | /follows | GET | GET_ALL - returns all the association entities |
 | Association | /{association}?q={finder} | /follows?q=search | GET | FINDER - returns a list containing entities satisfying the query |
 | Association | /{association}?q={finder}{&params*} | /follows?q=followers&userID=1 | GET | FINDER - returns a list containing entities satisfying the query |
-| Association | /{association}/{+assockey} | /follows/followerID=1?q=other | GET | FINDER - returns a list containing the entities satisfying the query |
-| Association | /{association}/{+assockey}?q={finder}{&params*} | /follows/followerID=1?q=other&someParam=value | GET | FINDER - returns a list containing the entities satisfying the query |
+| Association | /{association}/{+assockey} | /follows/(followerID:1)?q=other | GET | FINDER - returns a list containing the entities satisfying the query |
+| Association | /{association}/{+assockey}?q={finder}{&params*} | /follows/(followerID:1)?q=other&someParam=value | GET | FINDER - returns a list containing the entities satisfying the query |
 | Association | /{association}?action={action} | /follows?action=purge | POST | ACTION - some operation, rest.li does not specify any standard behavior |
 
 h3. Finders
