@@ -239,12 +239,12 @@ For example,  for a batch update for the association keys: (code="1=2b", name="x
 The batch update request would be:
 
 <pre><code>
-PUT /widgets?ids=code%3D1%2532b%26widget%3Dxyz%2520widget&ids=code%3D567%26widget%3Drachet
+PUT /widgets?ids=List((code:1%202b,name:xyz%20widget),(code:567,name:rachet))
 
 {
   "entities": {
-     "code=1%32b&name=xyz%20widget": {...},
-     "code=567&name=rachet": {...}
+     "(code1%202b,name:xyz%20widget)": {...},
+     "(code:567,name:rachet)": {...}
   }
 }
 </code></pre>
