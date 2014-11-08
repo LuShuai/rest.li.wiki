@@ -1,3 +1,5 @@
+*NOTE - Any time there is a difference between Rest.li protocol 1.0 and Rest.li protocol 2.0 it will be explicitly mentioned. If nothing is said that means that there is no difference.*
+
 h2. URI Syntax
 
 URIs are described using URI templates as defined in the "IETF Draft Spec":http://tools.ietf.org/html/draft-gregorio-uritemplate-07.
