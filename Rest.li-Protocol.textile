@@ -68,18 +68,28 @@ params : associative array
 
 h4. Association Keys
 
-h5. Rest.li Protocol 1
+Association keys are composed of one or more named assocKey parts.  
 
-Association keys are composed of one or more named assocKey parts.  The key is represented over the wire in the form:
+In protocol 1.0 the key is represented over the wire in the form:
 
 <pre><code>{firstkey}{&keys*}
 </code></pre>
 
-For example, a two part key identifying an edge in a following graph might be:
+In protocol 2.0 the key is represented over the wire in the form:
+
+<pre><code>({firstkey}{,&keys*})
+</code></pre> 
+
+For example, a two part key identifying an edge in a following graph in protocol 1.0 might be:
 <pre><code>followerID=1&followeeID=3
 </code></pre>
 
-Here's an example association GET request/response:
+In protocol 2.0 the key would be
+
+<pre><code>(followerID:1,followeeID:3)
+</code></pre>
+
+Here's an example association GET request/response. In protocol 1.0:
 <pre><code>GET /associations/src=KEY1&desk=KEY2
 {
     "message": "Hi!",
@@ -87,23 +97,46 @@ Here's an example association GET request/response:
 }
 </code></pre>
 
-in finders, only some keys from the full association key might be required, e.g.:
+In protocol 2.0:
+<pre><code>GET /associations/(src:KEY1,desk:KEY2)
+{
+    "message": "Hi!",
+    "id": "1"
+}
+</code></pre>
 
+In finders, only some keys from the full association key might be required. For example, in protocol 1.0:
 <pre><code>followerID=1
 </code></pre>
 
-All string values for association keys are url encoded.  E.g.  for the association key composed of code="1=2b" and widget="xyz widget", a GET request using the key would be:
+In protocol 2.0:
+
+<pre><code>(followerID:1)
+</code></pre>
+
+All string values for association keys are url encoded.  E.g.  for the association key composed of code="1=2b" and widget="xyz widget", a GET request in protocol 1.0 using the key would be:
 
 <pre><code>GET /resourceName/code=1%32b&widget=xyz%20widget
 </code></pre>
 
-When association keys are used in a batch operation, each key is url encoded and put in the form:
+In protocol 2.0 it would be:
+
+<pre><code>GET /resourceName/(code:1%32b,widget:xyz%20widget)
+</code></pre>
+
+When association keys are used in a batch operation, each key is url encoded. For protocol 1.0 the form is:
 
 <pre><code>
 ids=urlencoded(associationKey1)&ids=urlencoded(associationKey2)...
 </code></pre>
 
-For example, a batch get for the keys: `src=KEY1&dest=KEY3` and `src=KEY1&dest=KEY2`, would be:
+For protocol 2.0 the form is:
+
+<pre><code>
+ids=List((associationKey1),(associationKey2),...)
+</code></pre>
+
+For example, in protocol 1.0 a batch get for the keys: <code>src=KEY1&dest=KEY3</code> and <code>src=KEY1&dest=KEY2</code>, would be:
 <pre><code>GET /associations?ids=src%3DKEY1%26dest%3DKEY2&ids=src%3DKEY1%26dest%3DKEY3
 
 {
@@ -114,6 +147,24 @@ For example, a batch get for the keys: `src=KEY1&dest=KEY3` and `src=KEY1&dest=K
             "id": "1"
         },
         "dest=KEY2&src=KEY1": {
+            "message": "Hello!",
+            "id": "2"
+        }
+    }
+}
+</code></pre>
+
+In protocol 2.0 a batch get for the keys: <code>(src:KEY1,dest:KEY3)</code> and <code>(src:KEY1,dest:KEY2)</code>, would be:
+<pre><code>GET /associations?ids=List((src:KEY1,dest:KEY3),(src:KEY1,dest:KEY2))
+
+{
+  "errors": {},
+    "results": {
+        "(dest:KEY3,src:KEY1)": {
+            "message": "Hi!",
+            "id": "1"
+        },
+        "(dest:KEY2,src:KEY1)": {
             "message": "Hello!",
             "id": "2"
         }
