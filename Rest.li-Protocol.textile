@@ -173,7 +173,7 @@ In protocol 2.0 a batch get for the keys: <code>(src:KEY1,dest:KEY3)</code> and 
 </code></pre>
 
 
-Here's the basic form of a batch update request using association keys:
+Here's the basic form of a batch update request using association keys. In protocol 1.0:
 
 <pre><code>
 PUT /resourceName?ids=urlencoded(key1=urlencoded(value)&key2=urlencoded(value)&...)&ids=...
@@ -188,9 +188,22 @@ PUT /resourceName?ids=urlencoded(key1=urlencoded(value)&key2=urlencoded(value)&.
 
 Note that in the URL the ids are url encoded AND any strings values for the assocKey parts are double url encoded.
 
+In protocol 2.0:
+
+<pre><code>
+PUT /resourceName?ids=List((urlencoded(key):urlencoded(value1)),(urlencoded(key):urlencoded(value2)))
+
+{
+  "entities": {
+    "(key:value)": { ... },
+    ...
+  }
+}
+</code></pre>
+
 For example,  for a batch update for the association keys: (code="1=2b", name="xyz widget") and (code="567", name="rachet")
 
-The batch update request would be:
+The batch update request in protocol 1.0 would be:
 
 <pre><code>
 PUT /widgets?ids=code%3D1%2532b%26widget%3Dxyz%2520widget&ids=code%3D567%26widget%3Drachet
@@ -203,10 +216,24 @@ PUT /widgets?ids=code%3D1%2532b%26widget%3Dxyz%2520widget&ids=code%3D567%26widge
 }
 </code></pre>
 
+In protocol 2.0 the request would be:
+
+<pre><code>
+PUT /widgets?ids=List((code:1%202b,name:xyz%20widget),(code:567,name:rachet))
+
+{
+  "entities": {
+     "(code:1=2b,name:xyz widget)": {...},
+     "(code:567,name:rachet)": {...}
+  }
+}
+</code></pre>
+
 h4. Association URIs
 
 |_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
-| Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | GET | READ - returns the referenced association entity |
+| Association | /{association}/{+assockey} | Protocol 1.0 /follows/followerID=1&followeeID=1 
+Protocol 2.0 /follows/(followerID:1,followeeID:1) | GET | READ - returns the referenced association entity |
 | Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | PUT | UPDATE - updates the referenced association entity |
 | Association | /{association}/{+assockey} | /follows/followerID=1&followeeID=1 | DELETE | DELETE - deletes the referenced association entity |
 | Association | /{association}/{+assockeys*} | /follows/?ids=followerID%3D1%26followeeID%3D1& ids=followerID%3D1%26followeeID%3D3& ids=followerID%3D1%26followeeID%3D2 \\
