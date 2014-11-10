@@ -24,6 +24,14 @@ In Rest.li 2.0, the way to represent a complex or compound type in the URL is us
 (urlEncoded(k1):urlEncoded(v1),urlEncoded(k2):urlEncoded(v2),...)
 </code></pre>
 
+Since the keys are strings all we need to do is URL encode them.
+
+For the values, there are 3 cases possible -
+
+* the value is a primitive: we simply URL encode the value.
+* the value is a map: we encode the map using the Rest.li 2.0 protocol object notation.
+* the value is an array: we encode the array using the <code>List</code> notation described below.
+
 h2. Rest.li 2.0 Protocol Array Notation
 
 Coming soon!
