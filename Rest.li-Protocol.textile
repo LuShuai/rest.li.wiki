@@ -26,6 +26,8 @@ In Rest.li 2.0, the way to represent a complex or compound type in the URL is us
 
 h2. Rest.li 2.0 Protocol Array Notation
 
+Coming soon!
+
 h2. Collection Resources
 
 The URI templates below assume variables with types as follows:
