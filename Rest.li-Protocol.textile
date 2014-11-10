@@ -12,7 +12,7 @@ h2. Content Types
 
 The content types of Rest.li data are @application/json@ and @application/pson@. @pson@ is a compressed version of json.
 
-h3. Collection Resources
+h2. Collection Resources
 
 The URI templates below assume variables with types as follows:
 <pre><code>
@@ -23,7 +23,7 @@ finder : simple string
 params : associative array
 </code></pre>
 
-h4. Collection URIs
+h3. Collection URIs
 
 |_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
 | Collection | /{collection} | /statuses | POST | CREATE - creates an entity in the collection |
@@ -37,7 +37,7 @@ h4. Collection URIs
 | Collection | /{collection}?q={finder}{&params*} | /statuses?q=search&keywords=linkedin | GET | FINDER - returns a list containing entities satisfying the query |
 | Collection | /{collection}?action={action} | /statuses?action=purge | POST | ACTION - some operation, rest.li does not specify any standard behavior |
 
-h3. Simple Resources
+h2. Simple Resources
 
 The URI templates below assume variables with types as follows:
 <pre><code>
@@ -45,7 +45,7 @@ simple : simple string
 params : associative array
 </code></pre>
 
-h4. Simple URIs
+h3. Simple URIs
 
 |_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
 | Simple | /{simple} | /selectedItem | GET | READ - returns the entity |
@@ -53,7 +53,7 @@ h4. Simple URIs
 | Simple | /{simple} | /selectedItem | DELETE | DELETE - deletes the entity |
 | Simple | /{simple}?action={action} | /selectedItem?action=investigate | POST | ACTION - some operation, rest.li does not specify any standard behavior |
 
-h3. Association Resources
+h2. Association Resources
 
 Associations contain entities referenced by compound keys, referred to here as assockeys
 
@@ -68,7 +68,7 @@ finder : simple string
 params : associative array
 </code></pre>
 
-h4. Association Keys
+h3. Association Keys
 
 Association keys are composed of one or more named assocKey parts.  
 
@@ -231,7 +231,7 @@ PUT /widgets?ids=List((code:1%202b,name:xyz%20widget),(code:567,name:rachet))
 }
 </code></pre>
 
-h4. Association URIs
+h3. Association URIs
 
 |_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
 | Association | /{association}/{+assockey} | Protocol 1.0 - /follows/followerID=1&followeeID=1 
@@ -252,31 +252,31 @@ Protocol 2.0 - /follows/(followerID:1)?q=other | GET | FINDER - returns a list c
 Protocol 2.0 - /follows/(followerID:1)?q=other&someParam=value | GET | FINDER - returns a list containing the entities satisfying the query |
 | Association | /{association}?action={action} | /follows?action=purge | POST | ACTION - some operation, rest.li does not specify any standard behavior |
 
-h3. Finders
+h2. Finders
 
 The URI templates below assume variables with types as follows:
 <pre><code>
 finder : simple string identifying a finder
 </code></pre>
 
-h4. Finder URIs
+h3. Finder URIs
 
 |_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
 | Collection, Association, ActionSet | {resource}?q={finder} | /accounts?q=keywordSearch | GET | invokes the specified finder |
 
-h3. Actions
+h2. Actions
 
 The URI templates below assume variables with types as follows:
 <pre><code>
 action : simple string
 </code></pre>
 
-h4. Action URIs
+h3. Action URIs
 
 |_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
 | Collection, Simple, Association, ActionSet | {resource}?action={action} | /accounts?action=register | POST | invokes the specified action |
 
-h3. URI modifiers
+h2. URI modifiers
 
 The URI templates below assume variables with types as follows:
 <pre><code>
@@ -287,7 +287,7 @@ count : simple string
 fields : list
 </code></pre>
 
-h4. URIs
+h3. URIs
 
 |_. Feature |_. Base URI Type |_. URI Template |_. Example |
 | Paging | Finder | {+finder_uri}{&start,count} | /statuses?q=search&start=0&count=10 |
