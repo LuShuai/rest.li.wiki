@@ -12,6 +12,20 @@ h2. Content Types
 
 The content types of Rest.li data are @application/json@ and @application/pson@. @pson@ is a compressed version of json.
 
+h2. Rest.li 2.0 Protocol Object Notation
+
+In order to simplify the String serialized representation of compound (also known as association) and complex types, as well as to make the representations consistent with each other, the Rest.li 2.0 protocol introduces a new object notation for compound and complex types. 
+
+Compound and complex types have a similar structure: they are essentially a collection of key-value pairs. In other words, they are a map. In both cases the keys are always strings. In compound types the values are primitives (strings, ints, etc.). In complex types the values are primitives, or arrays, or a map.
+
+In Rest.li 2.0, the way to represent a complex or compound type in the URL is using <code>key:value</code> pairs. More concretely - 
+
+<pre><code>
+(urlEncoded(k1):urlEncoded(v1),urlEncoded(k2):urlEncoded(v2),...)
+</code></pre>
+
+h2. Rest.li 2.0 Protocol Array Notation
+
 h2. Collection Resources
 
 The URI templates below assume variables with types as follows:
