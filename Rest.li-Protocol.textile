@@ -868,7 +868,7 @@ Note how the paths for the keys in the URI are prefixed by an ids array position
 
 h3. Complex keys in batch requests in protocol 2.0
 
-If used in batch requests, each key in the batch is represented as a serialized element in the <code>ids</code> array.
+If used in batch requests, each key in the batch is represented as an element in the <code>ids</code> array using the protocol 2.0 array notation.
 
 For example,
 
