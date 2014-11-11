@@ -989,4 +989,4 @@ Empty strings are now a special case. They must be represented with two single q
 
 |_. Request Details |_. Protocol 1.0 URL |_. Protocol 2.0 URL |
 | FINDER with string param; client attempts to send empty string | /resource?q=finderWithString&myStringParam= | /resource?q=finderWithString&myStringParam='' |
-| FINDER with list param; client attempts to send list containing a single empty string | /resource?q=finderWithList&myListParam[0]= | /resource?q=finderWithList&myListParam=List('') |
+| FINDER with list param; client attempts to send list containing a single empty string | /resource?q=finderWithList&myListParam[ 0 ]= | /resource?q=finderWithList&myListParam=List('') |
