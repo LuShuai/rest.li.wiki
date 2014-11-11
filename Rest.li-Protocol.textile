@@ -600,13 +600,13 @@ E.g.
 
 h3. Map of Entities
 
-Maps of entities are returned in a com.linkedin.rest.BatchResponse wrapper.  BatchResponse is used as the response for BATCH_GET requests.
+Maps of entities are returned in a <code>com.linkedin.restli.common.BatchResponse</code> or <code>com.linkedin.restli.client.response.BatchKVResponse</code> wrapper.
 
 BatchResponse fields:
 * "results" : JSON object containing name/value pairs
-** name is the string value of each map key
-** value is the JSON serialized entity for each map value
-* "errors": Errors for 
+** name is the string value of each map key. This is serialized according to the protocol version.
+** value is the JSON serialized entity for each map value. This is serialized according to the protocol version.
+* "errors": another map mapping keys which failed to generate a 2xx response to the reason, which is a <code>ErrorResponse</code>
 
 
 <pre><code>
