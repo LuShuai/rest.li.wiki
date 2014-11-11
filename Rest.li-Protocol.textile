@@ -285,7 +285,7 @@ Protocol 2.0 - /follows/?ids=List((followerID:1,followeeID:1),(followerID:1,foll
 Protocol 2.0 - /follows/(followerID:1)?q=other | GET | FINDER - returns a list containing the entities satisfying the query |
 | Association | /{association}/{+assockey}?q={finder}{&params*} | Protocol 1.0 - /follows/followerID=1?q=other&someParam=value 
 Protocol 2.0 - /follows/(followerID:1)?q=other&someParam=value | GET | FINDER - returns a list containing the entities satisfying the query |
-| Association | /{association}?action={action} | /follows?action=purge | POST | ACTION - some operation, rest.li does not specify any standard behavior |
+| Association | /{association}?action={action} | /follows?action=purge | POST | ACTION - some operation, Rest.li does not specify any standard behavior |
 
 h2. Finders
 
@@ -347,13 +347,14 @@ Common status codes used in Rest.li:
 h2. Message Headers
 
 |_. Message Type |_. Header |_. Semantics |_. Notes |
-| Response | X-LinkedIn-Error-Response | indicates whether the message body contains a JSON-serialized ErrorResponse object | The header value is set to "true" when an error response is returned.  The header is omitted otherwise. Only used in protocol 1.0 |
-| Response | X-RestLi-Error-Response | indicates whether the message body contains a JSON-serialized ErrorResponse object | The header value is set to "true" when an error response is returned.  The header is omitted otherwise. Only used in protocol 2.0 |
-| Response | X-LinkedIn-Id | indicates the id assigned by the server to a new entity created in a collection. | set on response messages resulting from a successful POST request to create an entity. The header value is set to the entity id, represented as a string. Only used in protocol 1.0 |
-| Response | X-RestLi-Id | indicates the id assigned by the server to a new entity created in a collection. | set on response messages resulting from a successful POST request to create an entity. The header value is set to the entity id, represented as a string. Only used in protocol 2.0 |
+| Response | X-LinkedIn-Error-Response | indicates whether the message body contains a JSON-serialized ErrorResponse object | The header value is set to "true" when an error response is returned.  The header is omitted otherwise. *Only used in protocol 1.0* |
+| Response | X-RestLi-Error-Response | indicates whether the message body contains a JSON-serialized ErrorResponse object | The header value is set to "true" when an error response is returned.  The header is omitted otherwise. *Only used in protocol 2.0* |
+| Response | X-LinkedIn-Id | indicates the id assigned by the server to a new entity created in a collection. | set on response messages resulting from a successful POST request to create an entity. The header value is set to the entity id, represented as a string. *Only used in protocol 1.0* |
+| Response | X-RestLi-Id | indicates the id assigned by the server to a new entity created in a collection. | set on response messages resulting from a successful POST request to create an entity. The header value is set to the entity id, represented as a string. *Only used in protocol 2.0* |
 | Response | Location | indicates the URI of a new entity created in a collection. | Location is set on response messages resulting from a successful POST request to create an entity. The header value is set to a URI referencing the newly created entity |
 | Response | Content-Type | | The Content-Type is always set to "application/json" |
 | Request | X-RestLi-Method | Set whenever content is POSTed. Can be "GET_ALL", "GET", "BATCH_GET", "CREATE", "BATCH_CREATE", "UPDATE", "PARTIAL_UPDATE", "DELETE", "BATCH_DELETE", "ACTION", "FINDER", "BATCH_PARTIAL_UPDATE" | Is only required for "BATCH_CREATE", "BATCH_PARTIAL_UPDATE", all other method types can be inferred by a RestLi server from the URI string and HTTP Method. |
+| Request and Response | X-RestLi-Protocol-Version | Version of the Rest.li protocol used to generate the request or response | The version that we get back in the response is dictated by the version sent in the request. They will always be the same. |
 
 h2. Request Message Body
 
