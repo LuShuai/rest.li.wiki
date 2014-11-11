@@ -1,978 +1,308 @@
-*NOTE - Any time there is a difference between Rest.li protocol 1.0 and Rest.li protocol 2.0 it will be explicitly mentioned. If nothing is said that means that there is no difference.*
-
-h2. URI Syntax
-
-URIs are described using URI templates as defined in the "IETF Draft Spec":http://tools.ietf.org/html/draft-gregorio-uritemplate-07.
-
-h2. On-line documentation
-
-Rest.li provides "on-line documentation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#on-line-documentation for any loaded resource. The documentation shows example request and response for the resource methods, finders and actions. Please use it to help understanding the Rest.li protocols.
-
-h2. Content Types
-
-The content types of Rest.li data are @application/json@ and @application/pson@. @pson@ is a compressed version of json.
-
-h2. Rest.li 2.0 Protocol Object Notation
-
-In order to simplify the String serialized representation of compound (also known as association) and complex types, as well as to make the representations consistent with each other, the Rest.li 2.0 protocol introduces a new object notation for compound and complex types. 
-
-Compound and complex types have a similar structure: they are essentially a collection of key-value pairs. In other words, they are a map. In both cases the keys are always strings. In compound types the values are primitives (strings, ints, etc.). In complex types the values are primitives, or arrays, or a map.
-
-h3. URL Representation
-
-In Rest.li 2.0, the way to represent a complex or compound type in the URL is using <code>key:value</code> pairs. More concretely - 
-
-<pre><code>
-(urlEncoded(k1):encoded(v1),urlEncoded(k2):encoded(v2),...)
-</code></pre>
-
-Since the keys are strings all we need to do is URL encode them.
-
-h4. Encoding the values in the URL
-
-Based on the value, <code>encoded</code> is defined as follows - 
-
-* the value is a primitive: we simply URL encode the value.
-* the value is a map: we encode the map using the Rest.li 2.0 protocol object notation.
-* the value is an array: we encode the array using the <code>List</code> notation described below.
-
-h3. HTTP body representation
-
-In general, keys and values do not have to be URL encoded when present in the HTTP body. *However, since <code>,</code>, <code>(</code>, <code>)</code>, and <code>:</code> are special Rest.li characters those must be URL encoded.*
-
-h2. Rest.li 2.0 Protocol Array Notation
-
-h3. URL Representation
-
-An array <code>[a1, a2, a3, ...]</code> is encoded in the URL as -
-
-<pre><code>
-List(encoded(a1),encoded(a2),encoded(a3),...)
-</code></pre>
-
-Based on the value, <code>encoded</code> is defined as follows - 
-
-* the value is a primitive: we simply URL encode the value.
-* the value is a map: we encode the map using the Rest.li 2.0 protocol object notation described above.
-* the value is an array: we encode the array using the <code>List</code> notation.
-
-h3. HTTP body representation
-
-In general, values do not have to be URL encoded when present in the HTTP body. *However, since <code>,</code>, <code>(</code>, and <code>)</code> are special Rest.li characters those must be URL encoded.*
-
-h2. Collection Resources
-
-The URI templates below assume variables with types as follows:
-<pre><code>
-collection : simple string or "complex key"
-entity_id : simple string
-ids : list
-finder : simple string
-params : associative array
-</code></pre>
-
-h3. Collection URIs
-
-|_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
-| Collection | /{collection} | /statuses | POST | CREATE - creates an entity in the collection |
-| Collection | /{collection}/{entity_id} | /statuses/1 | GET | READ - returns the referenced entity |
-| Collection | /{collection}/{entity_id} | /statuses/1 | PUT | UPDATE - updates the referenced entity |
-| Collection | /{collection}/{entity_id} | /statuses/1 | POST | PARTIAL UPDATE - partially updates the referenced entity |
-| Collection | /{collection}/{entity_id} | /statuses/1 | DELETE | DELETE - deletes the referenced entity |
-| Collection | /{collection}?{ids} | Protocol 1.0 - /statuses?ids=1&ids=2&ids=3
-Protocol 2.0 - /statuses?ids=List(1,2,3) | GET | BATCH_GET - returns a map containing the referenced entities |
-| Collection | /{collection} | /statuses | GET | GET_ALL - returns all entities in the collection |
-| Collection | /{collection}?q={finder} | /statuses?q=search | GET | FINDER - returns a list containing entities satisfying the query |
-| Collection | /{collection}?q={finder}{&params*} | /statuses?q=search&keywords=linkedin | GET | FINDER - returns a list containing entities satisfying the query |
-| Collection | /{collection}?action={action} | /statuses?action=purge | POST | ACTION - some operation, rest.li does not specify any standard behavior |
-
-h2. Simple Resources
-
-The URI templates below assume variables with types as follows:
-<pre><code>
-simple : simple string
-params : associative array
-</code></pre>
-
-h3. Simple URIs
-
-|_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
-| Simple | /{simple} | /selectedItem | GET | READ - returns the entity |
-| Simple | /{simple} | /selectedItem | PUT | UPDATE - updates the entity |
-| Simple | /{simple} | /selectedItem | DELETE | DELETE - deletes the entity |
-| Simple | /{simple}?action={action} | /selectedItem?action=investigate | POST | ACTION - some operation, rest.li does not specify any standard behavior |
-
-h2. Association Resources
-
-Associations contain entities referenced by compound keys, referred to here as assockeys
-
-The URI templates below assume variables with types as follows:
-<pre><code>
-firstkey : associative array containing a single element
-keys : associative array
-association : simple string
-assockey : simple string conforming to the assockey syntax described below
-assockeys : list of strings conforming to the assockey syntax
-finder : simple string
-params : associative array
-</code></pre>
-
-h3. Association Keys
-
-Association keys are composed of one or more named assocKey parts.  
-
-In protocol 1.0 the key is represented over the wire in the form:
-
-<pre><code>{firstkey}{&keys*}
-</code></pre>
-
-In protocol 2.0 the key is represented using the protocol 2.0 object notation, with each assocKey being a key in the map.
-
-For example, a two part key identifying an edge in a following graph in protocol 1.0 might be:
-<pre><code>followerID=1&followeeID=3
-</code></pre>
-
-In protocol 2.0 the key would be
-
-<pre><code>(followerID:1,followeeID:3)
-</code></pre>
-
-Here's an example association GET request/response. In protocol 1.0:
-<pre><code>GET /associations/src=KEY1&desk=KEY2
-{
-    "message": "Hi!",
-    "id": "1"
-}
-</code></pre>
-
-In protocol 2.0:
-<pre><code>GET /associations/(src:KEY1,desk:KEY2)
-{
-    "message": "Hi!",
-    "id": "1"
-}
-</code></pre>
-
-In finders, only some keys from the full association key might be required. For example, in protocol 1.0:
-<pre><code>followerID=1
-</code></pre>
-
-In protocol 2.0:
-
-<pre><code>(followerID:1)
-</code></pre>
-
-All string values for association keys are url encoded.  E.g.  for the association key composed of code="1=2b" and widget="xyz widget", a GET request in protocol 1.0 using the key would be:
-
-<pre><code>GET /resourceName/code=1%32b&widget=xyz%20widget
-</code></pre>
-
-In protocol 2.0 it would be:
-
-<pre><code>GET /resourceName/(code:1%32b,widget:xyz%20widget)
-</code></pre>
-
-When association keys are used in a batch operation, each key is url encoded. For protocol 1.0 the form is:
-
-<pre><code>
-ids=urlencoded(associationKey1)&ids=urlencoded(associationKey2)...
-</code></pre>
-
-For protocol 2.0 is ids use the protocol 2.0 array notation.
-
-<pre><code>
-ids=List((encoded(associationKey1)),(encoded(associationKey2)),...)
-</code></pre>
-
-For example, in protocol 1.0 a batch get for the keys: <code>src=KEY1&dest=KEY3</code> and <code>src=KEY1&dest=KEY2</code>, would be:
-<pre><code>GET /associations?ids=src%3DKEY1%26dest%3DKEY2&ids=src%3DKEY1%26dest%3DKEY3
-
-{
-  "errors": {},
-    "results": {
-        "dest=KEY3&src=KEY1": {
-            "message": "Hi!",
-            "id": "1"
-        },
-        "dest=KEY2&src=KEY1": {
-            "message": "Hello!",
-            "id": "2"
-        }
-    }
-}
-</code></pre>
-
-In protocol 2.0 a batch get for the keys: <code>(src:KEY1,dest:KEY3)</code> and <code>(src:KEY1,dest:KEY2)</code>, would be:
-<pre><code>GET /associations?ids=List((src:KEY1,dest:KEY3),(src:KEY1,dest:KEY2))
-
-{
-  "errors": {},
-    "results": {
-        "(dest:KEY3,src:KEY1)": {
-            "message": "Hi!",
-            "id": "1"
-        },
-        "(dest:KEY2,src:KEY1)": {
-            "message": "Hello!",
-            "id": "2"
-        }
-    }
-}
-</code></pre>
-
-
-Here's the basic form of a batch update request using association keys. In protocol 1.0:
-
-<pre><code>
-PUT /resourceName?ids=urlencoded(key1=urlencoded(value)&key2=urlencoded(value)&...)&ids=...
-
-{
-  "entities": {
-    "key=urlencoded(value)&key2...": { ... },
-    ...
-  }
-}
-</code></pre>
-
-Note that in the URL the ids are url encoded AND any strings values for the assocKey parts are double url encoded.
-
-In protocol 2.0 the protocol 2.0 array representation is used for the ids.
-
-For example,  for a batch update for the association keys: (code="1=2b", name="xyz widget") and (code="567", name="rachet")
-
-The batch update request in protocol 1.0 would be:
-
-<pre><code>
-PUT /widgets?ids=code%3D1%2532b%26widget%3Dxyz%2520widget&ids=code%3D567%26widget%3Drachet
-
-{
-  "entities": {
-     "code=1%32b&name=xyz%20widget": {...},
-     "code=567&name=rachet": {...}
-  }
-}
-</code></pre>
-
-In protocol 2.0 the request would be:
-
-<pre><code>
-PUT /widgets?ids=List((code:1%202b,name:xyz%20widget),(code:567,name:rachet))
-
-{
-  "entities": {
-     "(code:1=2b,name:xyz widget)": {...},
-     "(code:567,name:rachet)": {...}
-  }
-}
-</code></pre>
-
-h3. Association URIs
-
-|_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
-| Association | /{association}/{+assockey} | Protocol 1.0 - /follows/followerID=1&followeeID=1 
-Protocol 2.0 - /follows/(followerID:1,followeeID:1) | GET | READ - returns the referenced association entity |
-| Association | /{association}/{+assockey} | Protocol 1.0 - /follows/followerID=1&followeeID=1 
-Protocol 2.0 - /follows/(followerID:1,followeeID:1) | PUT | UPDATE - updates the referenced association entity |
-| Association | /{association}/{+assockey} | Protocol 1.0 - /follows/followerID=1&followeeID=1 
-Protocol 2.0 - /follows/(followerID:1,followeeID:1) | DELETE | DELETE - deletes the referenced association entity |
-| Association | /{association}/{+assockeys*} | Protocol 1.0 - /follows/?ids=followerID%3D1%26followeeID%3D1& ids=followerID%3D1%26followeeID%3D3& ids=followerID%3D1%26followeeID%3D2 \\
-Note: followerID%3D1%26followeeID%3D1 unescapes to followerID=1&followeeID=1 
-Protocol 2.0 - /follows/?ids=List((followerID:1,followeeID:1),(followerID:1,followeeID:2)) | GET | BATCH_GET - returns a map containing the referenced association entities |
-| Association | /{association} | /follows | GET | GET_ALL - returns all the association entities |
-| Association | /{association}?q={finder} | /follows?q=search | GET | FINDER - returns a list containing entities satisfying the query |
-| Association | /{association}?q={finder}{&params*} | /follows?q=followers&userID=1 | GET | FINDER - returns a list containing entities satisfying the query |
-| Association | /{association}/{+assockey} | Protocol 1.0 - /follows/followerID=1?q=other
-Protocol 2.0 - /follows/(followerID:1)?q=other | GET | FINDER - returns a list containing the entities satisfying the query |
-| Association | /{association}/{+assockey}?q={finder}{&params*} | Protocol 1.0 - /follows/followerID=1?q=other&someParam=value 
-Protocol 2.0 - /follows/(followerID:1)?q=other&someParam=value | GET | FINDER - returns a list containing the entities satisfying the query |
-| Association | /{association}?action={action} | /follows?action=purge | POST | ACTION - some operation, rest.li does not specify any standard behavior |
-
-h2. Finders
-
-The URI templates below assume variables with types as follows:
-<pre><code>
-finder : simple string identifying a finder
-</code></pre>
-
-h3. Finder URIs
-
-|_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
-| Collection, Association, ActionSet | {resource}?q={finder} | /accounts?q=keywordSearch | GET | invokes the specified finder |
-
-h2. Actions
-
-The URI templates below assume variables with types as follows:
-<pre><code>
-action : simple string
-</code></pre>
-
-h3. Action URIs
-
-|_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
-| Collection, Simple, Association, ActionSet | {resource}?action={action} | /accounts?action=register | POST | invokes the specified action |
-
-h2. URI modifiers
-
-The URI templates below assume variables with types as follows:
-<pre><code>
-finder_uri : simple string ...
-base_uri : simple string generated via one of the uri templates above
-start : simple string
-count : simple string
-fields : list
-</code></pre>
-
-h3. URIs
-
-|_. Feature |_. Base URI Type |_. URI Template |_. Example |
-| Paging | Finder | {+finder_uri}{&start,count} | /statuses?q=search&start=0&count=10 |
-| Projection | Get, BatchGet, Finder | {+base_uri}{&fields} | /groups?q=emailDomain&fields=locale,state |
-| Schema Return | Any | {+base_uri}&metaDesc | |
-| Links | Any | {+base_uri}&metaLinks | |
-
-h2. Response Status Codes
-
-Status codes should be interpreted according to the "HTTP specification":http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html
-
-Common status codes used in Rest.li:
-* 200 OK
-* 201 Created
-* 204 No Content
-* 400 Bad Request
-* 404 Not Found
-* 405 Method Not Allowed
-* 500 Internal Server Error
-
-
-h2. Message Headers
-
-|_. Message Type |_. Header |_. Semantics |_. Notes |
-| Response | X-LinkedIn-Error-Response | indicates whether the message body contains a JSON-serialized ErrorResponse object | The header value is set to "true" when an error response is returned.  The header is omitted otherwise. Only used in protocol 1.0 |
-| Response | X-RestLi-Error-Response | indicates whether the message body contains a JSON-serialized ErrorResponse object | The header value is set to "true" when an error response is returned.  The header is omitted otherwise. Only used in protocol 2.0 |
-| Response | X-LinkedIn-Id | indicates the id assigned by the server to a new entity created in a collection. | set on response messages resulting from a successful POST request to create an entity. The header value is set to the entity id, represented as a string. Only used in protocol 1.0 |
-| Response | X-RestLi-Id | indicates the id assigned by the server to a new entity created in a collection. | set on response messages resulting from a successful POST request to create an entity. The header value is set to the entity id, represented as a string. Only used in protocol 2.0 |
-| Response | Location | indicates the URI of a new entity created in a collection. | Location is set on response messages resulting from a successful POST request to create an entity. The header value is set to a URI referencing the newly created entity |
-| Response | Content-Type | | The Content-Type is always set to "application/json" |
-| Request | X-RestLi-Method | Set whenever content is POSTed. Can be "GET_ALL", "GET", "BATCH_GET", "CREATE", "BATCH_CREATE", "UPDATE", "PARTIAL_UPDATE", "DELETE", "BATCH_DELETE", "ACTION", "FINDER", "BATCH_PARTIAL_UPDATE" | Is only required for "BATCH_CREATE", "BATCH_PARTIAL_UPDATE", all other method types can be inferred by a RestLi server from the URI string and HTTP Method. |
-
-h2. Request Message Body
-
-h3. Single Entity
-
-Single entities are sent as the JSON serialized DataMap representing that entity.  The @"Content-Type: application/json"@ header may be included for PUT and POST requests, if omitted, the server will assume the request is content type is @"application/json"@.
-
-Create:
-
-<pre><code>
-POST /widgets
-Content-Type: application/json
-
-{"widgetName":"Lever"}
-</code></pre>
-
-Read:
-
-for collection and association resources:
-<pre><code>
-GET /widgets/1
-</code></pre>
-
-for simple resources:
-<pre><code>
-GET /currentWidget
-</code></pre>
-
-Update:
-
-for collection and association resources:
-<pre><code>
-PUT /widgets/1
-Content-Type: application/json
-
-{"widgetName":"Lever"}
-</code></pre>
-
-for simple resources:
-<pre><code>
-PUT /currentWidget
-Content-Type: application/json
-
-{"widgetName":"Lever"}
-</code></pre>
-
-Delete:
-
-for collection and association resources:
-<pre><code>
-DELETE /widgets/1
-</code></pre>
-
-for simple resources:
-<pre><code>
-DELETE /currentWidget
-</code></pre>
-
-h3. Batch Create
-
-A DataMap with field
-* "elements": A JSON array of the resources to batch create/update and the objects are the json serialized values of each resource to create.
-
-E.g.
-
-<pre><code>
-POST /widgets HTTP/1.1
-Content-Type: application/json
-X-RestLi-Method: BATCH_CREATE
-
-{
-  "elements": [
-    {"widgetName":"Ratchet"},
-    {"widgetName":"Cog"},
-    {"widgetName":"!@&%@$#"}
-  ]
-}
-</code></pre>
-
-Response:
-
-<pre><code>
-{
-  "elements": [
-    {
-      "status": 201,
-      "id": "100"
-    },
-    {
-      "status": 201,
-      "id": "101"
-    },
-    {
-      "status": 406,
-      "error": {
-        "status": 406,
-        "stackTrace": "...",
-        "errorDetails": { ... },
-        "serviceErrorCode": 999, 
-        "exceptionClass": "...", 
-        "message": "..."
-      }
-  ]
-}
-</code></pre>
-
-Responses are associated to the request by array index.  E.g. "Rachet" was assigned id 100, "Cog" was assigned id 101 and "!@&%@$#" resulted on a 406 response code and was not assigned an id.
-
-Note:  Batch create requests must include the HTTP Header: <pre><code>X-RestLi-Method: BATCH_CREATE</code></pre>
-
-
-h3. Batch Update
-
-A DataMap with field
-* "entities": A JSON serialized map where the keys are keys of the resources to update and the objects are the json serialized replacement values of each resource to update.
-
-E.g.
-
-<pre><code>
-PUT /widgets?ids=1&ids=2 HTTP/1.1
-Content-Type: application/json
-X-RestLi-Method: BATCH_UPDATE
-
-{
-  "entities": {
-    "1": {"widgetName":"Trebuchet"},
-    "2": {"widgetName":"Gear"}
-   }
-}
-</code></pre>
-
-Response:
-
-<pre><code>
-{
-  "errors": {},
-  "results": {
-    "1": {
-      "status": 204
-    },
-    "2": {
-      "status": 204
-    }
-  ]
-}
-</code></pre>
-
-h3. Partial Update
-
-Partial update is a set of operations on data object, which is also instance of DataMap. Operations are expressed using fields with reserved word names. Every operation relates to the object that contains it i.e. it's parent. Following sections describe all currently supported operations.  See [ENGS:Partial Update] for details.
-
-E.g.
-<pre><code>
-POST /widgets/1 HTTP/1.1
-Content-Type: application/json
-
-{
-  "patch": {
-    "$set": {
-      "name": "John",
-      "address": {
-        "street": "10th",
-        "city": "Sunnyvale"
-      }
-    }
-  }
-}
-</code></pre>
-
-h3. Batch Partial Update
-
-See Partial Update and Batch Update above for details, here the two are combined.
-
-E.g.
-
-<pre><code>
-POST /widgets?ids=1&ids=2 HTTP/1.1
-Content-Type: application/json
-X-RestLi-Method: BATCH_PARTIAL_UPDATE
-
-{
-  "entities": {
-    "1": {"patch": { "$set": { "name":"Sam"}}}
-    "2": {"patch": { "$delete": ["name"]}}
-   }
-}
-</code></pre>
-
-<a id="ActionRequest"></a>
-
-h3. Action
-
-Action params are provided in the request body which must contain a data map keyed by param names.  E.g.
-
-<pre><code>
-POST /widgets?action=purge HTTP/1.1
-Content-Type: application/json
-{
-  "reason": "spam",
-  "purgedByAdminId": 1
-}
-</code></pre>
-
-The @X-RestLi-Method: ACTION@ may optionally be included, but is not required because rest.li is able to determine the request is an action based on the "action" query param key.
-
-
-h2. Response Message Body
-
-h3. Single Entity
-
-Single entities are returned as the JSON serialized DataMap representing that entity
-
-h3. List of Entities
-
-Lists of entities are returned in a com.linkedin.rest.CollectionResponse wrapper.  They are returned by finders and getAll.
-
-CollectionResponse fields:
-* "elements" : JSON serialized list of entity types
-* (optional) "paging" : JSON serialized CollectionMetadata object
-
-E.g.
-
-<pre><code>
-{
-  "elements: [
-    { "id": 1, "message": "Good morning!", "tone": "FRIENDLY" }
-    // ...
-  ],
-  "metadata" { // only returned by finders that define a metadata schema as part of the interface
-    // ...
-  },
-  "paging": {
-    "count": 10,
-    "links": [
-      "href": "/greetings?count=10&start=10&q=search",
-      "rel": "next",
-      "type": "application/json"
-    ],
-    "start": 0
-  }
-}
-</code></pre>
-
-h3. Map of Entities
-
-Maps of entities are returned in a com.linkedin.rest.BatchResponse wrapper.  BatchResponse is used as the response for BATCH_GET requests.
-
-BatchResponse fields:
-* "results" : JSON object containing name/value pairs
-** name is the string value of each map key
-** value is the JSON serialized entity for each map value
-* "errors": Errors for 
-
-
-<pre><code>
-GET /fortunes?ids=1&ids=2&ids=unacceptableKey&ids=faultyKey
-{
-  "errors": {
-     "unacceptableKey": {
-       "status": 416,
-       "message": "Not Acceptable"
-     },
-     "faultyKey": {
-       "status": 500,
-       "exceptionClass": "org.example.SomeServerException",
-       "stacktrace": "SomeServerException at org.example.SomeClass.someMethod(SomeClass.java:1)\n..."
-     }
-   },
-  "results": {
-    "1": {...},
-    "2": {...}
-    }
-  }
-}
-</code></pre>
-
-h3. Collection Metadata
-
-<pre><code>
-{"type":"record",
- "name":"CollectionMetadata",
- "namespace":"com.linkedin.common.rest",
- "doc":"Metadata and pagination links for this collection",
- "fields":[
- {
-   "name":"start",
-   "type":"int",
-   "doc":"The start index of this collection"
- },{
-   "name":"count",
-   "type":"int",
-   "doc":"The number of elements in this collection segment"
- },{
-   "name":"total",
-   "type":"int",
-   "doc":"The total number of elements in the entire collection (not just this segment)",
-   "default":0
- },{
-   "name":"links",
-   "type":{
-     "type":"array",
-     "items":{
-       "type":"record",
-       "name":"Link",
-       "doc":"A atom:link-inspired link",
-       "fields":[
-       {
-         "name":"rel",
-         "type":"string",
-         "doc":"The link relation e.g. 'self' or 'next'"
-       },{
-         "name":"href",
-         "type":"string",
-         "doc":"The link URI"
-       },{
-         "name":"type",
-         "type":"string",
-         "doc":"The type (media type) of the resource"
-       }]
-     }
-   },
-   "doc":"Previous and next links for this collection"
-}]}
-</code></pre>
-
-h3. Error Response
-
-
-<pre><code>
-{
-  "type":"record",
-  "name":"ErrorResponse",
-  "namespace":"com.linkedin.common.rest",
-  "doc":"A generic ErrorResponse",
-  "fields":[
-  {
-    "name":"status",
-    "type":"int",
-    "doc":"The HTTP status code"
-  },{
-    "name":"serviceErrorCode",
-    "type":"int",
-    "doc":"An service-specific error code (documented in prose)"
-  },{
-    "name":"message",
-    "type":"string",
-    "doc":"A human-readable explanation of the error"
-  },{
-    "name":"exceptionClass",
-    "type":"string",
-    "doc":"The FQCN of the exception thrown by the server (included the case of a server fault)"
-  },{
-    "name":"stackTrace",
-    "type":"string",
-    "doc":"The full (??) stack trace (included the case of a server fault)"
-  }]
-}
-</code></pre>
-
-<a id="ActionResponse"></a>
-
-h3. Action Response
-
-Actions may optionally return a response body.  If they do,  it must contain a data map with a single "value" key, where the value of the key is either a primitive type, e.g.:
-
-<pre><code>
-{
-  "value": 1
-}
-</code></pre>
-
-or complex data type, e.g.:
-
-<pre><code>
-{
-  "value": {
-    "firstName": "John",
-    "lastName": "Smith"
-  }
-}
-</code></pre>
-
-h2. Complex types
-
-h3. Complex types as keys in protocol 1.0
-
-The serialized form of a complex key uses path keys to specify the values of data elements in a complex data type.  For example, given the complex data:
-
-<pre><code>
-{
-  "key": {
-    "x": [
-      "a1",
-      "a2"
-    ],
-    "y": 123,
-    "key.with.dots": "val"
-  }
-}
-</code></pre>
-
-Its serialized form is:
-
-<pre><code>
-// Complex key as a serialized string:
-key.x[0]=a1&key.x[1]=a2&key.y=123&key~2Ewith~2Edots=val
-</code></pre>
-
-If this serialized form is put into a URI (as it usually is), the '[' must be escaped as '%5B' and the ']' must be escaped as '%5D' (URIs require this), so you have the URI form:
-
-<pre><code>
-// Complex key as a serialized string, escaped for URI:
-key.x%5B0%5D=a1&key.x%5B1%5D=a2&key.y=123&key~2Ewith~2Edots=val
-</code></pre>
-
-Where, in the values of the query params, the chars '.[]' are "~ encoded" to their ascii values.  This encoding is the same as "% encoding" except that the escape char is '~' and the only reserved chars are '.[]'.
-
-<pre><code>
-. -> ~2E
-[ -> ~5B
-] -> ~5D
-~ -> ~7E
-</code></pre>
-
-The @Params@ of a @ComplexResourceKey@ are always prefixed with "$params." when represented in a URI, e.g.:
-
-<pre><code>
-$params.x=a1
-</code></pre>
-
-h3. Complex types as keys in protocol 2.0
-
-The serialized form of a complex key uses the Rest.li 2.0 protocol object notation. For example, given the complex data:
-
-<pre><code>
-{
-  "key": {
-    "x": [
-      "a1",
-      "a2"
-    ],
-    "y": 123
-  }
-}
-</code></pre>
-
-Its serialized form is:
-
-<pre><code>
-// Complex key as a serialized string:
-(key:(x:List(a1,a2)),y:123)
-</code></pre>
-
-The @Params@ of a @ComplexResourceKey@ are always prefixed with "$params." when represented in a URI, e.g.:
-
-<pre><code>
-$params:(x:a1)
-</code></pre>
-
-h3. Complex keys in batch requests in protocol 1.0
-
-If used in batch requests, each key in the batch is represented as a element in an array, the complex data representation is:
-
-<pre><code>
-[
-  { <complekey1> }, { <complexkey2> }
-]
-</code></pre>
-
-And it's serialized representation is just the list flattened using the same rules as with any complex key, and with the same "~ encoding" applied.
-
-For example,
-
-<pre><code>
-[
-  { "keypart1":"v1", "keypart2":"v2" }, { "keypart1":"v3", "keypart2":"v4" }
-]
-</code></pre>
-
-It's serialized form is:
-
-<pre><code>
-// Complex key as a serialized string:
-ids[0].keypart1=v1&ids[0].keypart2=v2&ids[1].keypart1=v3&ids[1].keypart2=v4
-</code></pre>
-
-If this serialized form is put into a URI (as it usually is), the '[' must be escaped as '%5B' and the ']' must be escaped as '%5D' (URIs require this), so you have the URI form:
-
-<pre><code>
-// Complex key as a serialized string, escaped for URI:
-ids%5B0%5D.keypart1=v1&ids%5B0%5D.keypart2=v2&ids%5B1%5D.keypart1=v3&ids%5B1%5D.keypart2=v4
-</code></pre>
-
-If $params are in a batch complex key key, they are also prefixed by their key's position in the ids array, e.g. "ids[0].$params.parmkeypart1=v5"
-
-When complex keys are used in batch requests, they are often included both in the URI and in the json body.
-
-For example, a batch update request has the ids in the URI as well as the "entities" part of the body:
-
-<pre><code>
-PUT /widgets?ids%5B0%5D.keypart1=v1&ids%5B0%5D.keypart2=v2&ids%5B1%5D.keypart1=v3&ids%5B1%5D.keypart2=v4
-
-{
-  "entities": {
-    "keypart1=v1&keypart2=v2": { <content to put for v1,v2> }
-    "keypart1=v3&keypart2=v4": { <content to put for v3,v4> }
-  }
-}
-</code></pre>
-
-Note how the paths for the keys in the URI are prefixed by an ids array position, but the paths for the keys in the json body are not.
-
-h3. Complex keys in batch requests in protocol 2.0
-
-If used in batch requests, each key in the batch is represented as an element in the <code>ids</code> array using the protocol 2.0 array notation.
-
-For example,
-
-<pre><code>
-[
-  { "keypart1":"v1", "keypart2":"v2" }, { "keypart1":"v3", "keypart2":"v4" }
-]
-</code></pre>
-
-It's serialized form is:
-
-<pre><code>
-// Complex key as a serialized string:
-ids=List((keypart1:v1,keypart2:v2),(keypart1:v3,keypart2:v4))
-</code></pre>
-
-If <code>$params</code> are in a batch complex key key, they included in the same object as their id portion. e.g. 
-
-<pre><code>
-ids=List($params:(parmkeypart1:v5),keypart1:v1,keypart2:v2)
-</code></pre>
-
-When complex keys are used in batch requests, they are often included both in the URI and in the JSON body.
-
-For example, a batch update request has the ids in the URI as well as the "entities" part of the body:
-
-<pre><code>
-PUT /widgets?ids=List((keypart1:v1,keypart2:v2),(keypart1:v3,keypart2:v4))
-
-{
-  "entities": {
-    "(keypart1:v1,keypart2:v2)": { <content to put for v1,v2> }
-    "(keypart1:v3,keypart2:v4)": { <content to put for v3,v4> }
-  }
-}
-</code></pre>
-
-h3. Query parameters as complex types in protocol 1.0
-
-Complex types work the same for query params as they do for keys.  See the above sections for details.  E.g. for a complex type:
-
-<pre><code>
-{
-  "a": 1,
-  "b": 2
-}
-</code></pre>
-
-In protocol 1.0 a query param named "param1" of this type would be:
-
-<pre><code>
-...?param1.a=1&param1.b=2
-</code></pre>
-
-In protocol 2.0 a query param named "param1" of this type would be:
-
-<pre><code>
-...?param1=(a:1,b:2)
-</code></pre>
-
-h2. Empty list parameters
-
-Suppose you have a finder called <code>search</code> with a parameter called <code>filters</code> which is a list of some type.
-
-In protocol 1, if a client attempted to send an empty list the URL would look as follows - 
-
-<pre><code>
-/resource?q=search
-</code></pre>
-
-Note that the parameter is lost in this case, and on the server side it would be treated as a null or uninitialized field. This was a bug in protocol 1!
-
-We have fixed this in protocol 2. Here is how the URL looks in protocol 2 when you send in an empty list - 
-
-<pre><code>
-/resource?q=search&filters=List()
-</code></pre>
-
-In other words, <code>List()</code> denotes an empty list in protocol 2. This applies to all cases in protocol 2 where lists are being used.
-
-h2. Empty map parameters
-
-Suppose you have a finder called <code>search</code> with a parameter called <code>preferences</code> which is a map of some type.
-
-In protocol 1, if a client attempted to send an empty map the URL would look as follows - 
-
-<pre><code>
-/resource?q=search
-</code></pre>
-
-Note that the parameter is lost in this case, and on the server side it would be treated as a null or uninitialized field. This was a bug in protocol 1!
-
-We have fixed this in protocol 2. Here is how the URL looks in protocol 2 when you send in an empty map - 
-
-<pre><code>
-/resource?q=search&preferences=()
-</code></pre>
-
-In other words, <code>()</code> denotes an empty map in protocol 2. This applies to all cases in protocol 2 where maps are being used.
-
-h2. Empty string parameters
-
-Empty strings are now a special case. They must be represented with two single quotes <code>''</code>. Previously all empty Strings would simply appear as nothing.
-
-|_. Request Details |_. Protocol 1.0 URL |_. Protocol 2.0 URL |
-| FINDER with string param; client attempts to send empty string | /resource?q=finderWithString&myStringParam= | /resource?q=finderWithString&myStringParam='' |
-| FINDER with list param; client attempts to send list containing a single empty string | /resource?q=finderWithList&myListParam[ 0 ]= | /resource?q=finderWithList&myListParam=List('') |
+<h1>Overview</h1>
+<p>This is a summary of the wire protocol and developer API changes that the Rest.li team will be introducing in Rest.li 2.0. <strong>This is not an official list of changes!</strong> The purpose of this page is to document the changes we are planning to make for Rest.li 2.0 and is subject to change. When we release Rest.li 2.0 we will update the <a href="https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol">Rest.li protocol documentation</a> to document the new protocol in detail, and we will also release a Rest.li 2.0 CHANGELOG with a list of all our changes.</p>
+<p>The "2.0" (short for 2.0.*) is intended as a semantic version number to indicate the version contains backward incompatible changes,  "2.0" is not a rewrite of Rest.li, nor does it indicate a large set of new features for developers.</p>
+<p>
+  <strong>Deprecation Strategy:</strong>   All code marked deprecated in Rest.li 1.* is slated for removal.  We guarantee developers that if they upgrade to the most recent 1.* version of Rest.li and resolve all deprecated warnings,  that their code will compile against Rest.li 2.0 with they migrate to it.</p>
+<h2>What does this mean for the Rest.li project?</h2>
+<ul>
+  <li>Remove code that has been marked as deprecated for a long time</li>
+  <li>We can simplify key sections of the code base, resulting in less code to maintain and fewer touch points when making changes</li>
+  <li>A code base that is easier to build additional features and layers on</li>
+</ul>
+<h2>What does this mean for Rest.li users?</h2>
+<ul>
+  <li>Significant performance improvements for specific use cases, particularly those that make heavy use of query parameters</li>
+  <li>Simpler and more consistent developer API</li>
+</ul>
+<h1>Summary of changes that will affect Rest.li users</h1>
+<ol>
+  <li>New URI representations (details below)</li>
+  <li>Rename <code>X-LinkedIn</code> headers to <code>X-RestLi</code>. Specifically, <code>X-LinkedIn-Error-Response</code> will be renamed to <code>X-RestLi-Error-Response</code>, and <code>X-LinkedIn-Id</code> to <code>X-RestLi-Id</code>.</li>
+  <li>Removing the existing <code>batchGet</code> implementation and making <code>batchGetKV</code> the new implementation of <code>batchGet.</code>
+  </li>
+  <li>Fix inconsistencies in the Java client builder code for setting parameters for Actions and Finders. If you have a param <code>foo</code> for your Action that generated client builder uses <code>paramFoo</code> to set its value. However, if you have a param <code>foo</code> for your Finder the generated client builder uses <code>fooParam</code> to set its value. We will fix this inconsistency and have both the client builders use <span style="color: rgb(0,0,0);">&lt;param name&gt;Param (e.g. <code>fooParam</code>)</span> to set the values</li>
+  <li>Removing inconsistencies between <code>getContext()</code> and injection of params in resource implementations (details below)</li>
+  <li>Remove the RPC related methods from our R2 interfaces</li>
+</ol>
+<p>
+  <em>Note: If you are using the generated Java client builders and Java clients, you will not be affected by changes (1) and (2) above as our code internally handles differences between the 1.0 and 2.0 protocols. These changes only come into play if you are not using Java client builders and are handcrafting request URIs and manually parsing responses.</em>
+</p>
+<h1>New URI Representations</h1>
+<h2>Why are we making these changes?</h2>
+<p>URIs in Rest.li 1.0 are currently quite complex and hard to read. There are also several inconsistencies in our URI format. We believe that Rest.li 2.0 would be a good time to reduce this complexity, fix our inconsistencies, and improve our URI format.</p>
+<h2>How the URIs will change</h2>
+<p>
+  <em>(spaces added artificially to improve readability. Actual wire protocol will not use spaces)</em>
+</p>
+<table>
+  <tbody>
+    <tr>
+      <th>Request Details</th>
+      <th>Rest.li 1.0 URI</th>
+      <th>Rest.li 2.0 URI</th>
+    </tr>
+    <tr>
+      <td>GET on a resource with primitive-type keys</td>
+      <td>/resource/1</td>
+      <td>/resource/1</td>
+    </tr>
+    <tr>
+      <td>BATCH GET on a resource with primitive-type keys</td>
+      <td>
+        <p>
+          <span>/resource?ids=1&amp;ids=2&amp;ids=3&amp;ids=4</span>
+        </p>
+      </td>
+      <td>
+        <p>
+          <span>/resource?ids=List(1,2,3,4)</span>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td>GET on a resource with complex keys</td>
+      <td>
+        <span>/resource/$params.a=value&amp;$params.b=value&amp;keyPart1=value1&amp;keyPart2=value2</span>
+      </td>
+      <td>
+        <p>
+          <span>/resource/($params:(a:value,b:value),</span>
+          <span>
+            <span>keyPart1:value1,keyPart2:value2</span>
+          </span>
+          <span>)</span>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">BATCH GET on a resource with complex keys</td>
+      <td colspan="1">
+        <p>
+          <span>/resource?</span>
+          <span>ids[0].$params.a=value&amp;ids[0].$params.b=value&amp;ids[0].keyPart1=value1&amp;ids[0].keyPart2=value2&amp; </span>
+          <span>ids[1].$params.a=anotherValue&amp;ids[1]$params.b=anotherValue&amp;</span>
+          <span>ids[1].keyPart1=value21&amp;ids[1].keyPart2=value22</span>
+        </p>
+      </td>
+      <td colspan="1">
+        <p>
+          <span>/resource?ids=List(($params:(a:value,b:value),keyPart1:value1,keyPart2=value2</span>
+          <span>),($params:(a:anotherValue, b:yetAnotherValue),keyPart1:value21,keypart2:value22))</span>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">GET on an association resource (compound key)</td>
+      <td colspan="1">/resource/stringKey=string&amp;longKey=5</td>
+      <td colspan="1">/resource/(stringKey:string,longKey:5)</td>
+    </tr>
+    <tr>
+      <td colspan="1">BATCH GET on an association resource (compound key)</td>
+      <td colspan="1">/resource?ids=stringKey%3Done%26longKey%3D1&amp;ids=stringKey%3Dtwo%26longKey%3D2</td>
+      <td colspan="1">/resource?ids=List((stringKey:one,longKey:1),(stringKey:two,longKey:2))</td>
+    </tr>
+    <tr>
+      <td colspan="1">FINDER with a complex query parameter</td>
+      <td colspan="1">
+        <p>/resource?<span>q=myFinder&amp;param.aList[0]=foo&amp;param.aList[1]=bar&amp;param.aList[2]=baz&amp; </span>
+          <span>param.anObject.aField=1&amp;param.anObject.anotherField=value</span>
+        </p>
+      </td>
+      <td colspan="1">/resource?q=myFinder&amp;param=(aList:List(foo,bar,baz), anObject:(aField:1,anotherField:value))</td>
+    </tr>
+  </tbody>
+</table>
+<p>Unlike Rest.li 1.0 URIs, Rest.li 2.0 URIs can also send empty maps/objects and empty list information in the URI.  If you attempted to send this sort of information previously, it would become lost, and treated as if it was a null/uninitialized field. Users had to work around this bug as fixing it would be a backwards incompatible change that we did not want to introduce in our 1.x releases. However, since 2.x will be backwards incompatible with 1.x we are free to make the following changes:</p>
+<table>
+  <tbody>
+    <tr>
+      <th>Request Details</th>
+      <th>Rest.li 1.0 URI</th>
+      <th>Rest.li 2.0 URI</th>
+    </tr>
+    <tr>
+      <td>FINDER with list param; client attempts to send empty list</td>
+      <td>
+        <p>/resource?q=finderWithList</p>
+        <p>(note the lack of myListParam at all)</p>
+      </td>
+      <td>/resource?q=finderWithList&amp;myListParam=List()</td>
+    </tr>
+    <tr>
+      <td>FINDER with map param; one of the param's map values is an empty object</td>
+      <td>
+        <p>/resource?q=finderWithMap&amp;myMapParam.key1.a=1&amp;myMapParam.key1.b=2</p>
+        <p>(note the complete lack of key2 in the URI at all)</p>
+      </td>
+      <td>/resource?q=finderWithObject&amp;myMapParam=(key1:(a:1,b:2),key2:())</td>
+    </tr>
+  </tbody>
+</table>
+<p>Empty strings are now a special case. They must be represented with two single quotes. Previously all empty Strings would simply appear as nothing. Here is what the empty string looks like in a URI:</p>
+<table>
+  <tbody>
+    <tr>
+      <th>Request Details</th>
+      <th>Rest.li 1.0</th>
+      <th>Rest.li 2.0</th>
+    </tr>
+    <tr>
+      <td>FINDER with string param; client attempts to send empty string</td>
+      <td>/resource?q=finderWithString&amp;myStringParam=</td>
+      <td>/resource?q=finderWithString&amp;myStringParam=''</td>
+    </tr>
+    <tr>
+      <td colspan="1">FINDER with list param; client attempts to send list containing a single empty string</td>
+      <td colspan="1">/resource?q=finderWithList&amp;myListParam[0]=</td>
+      <td colspan="1">/resource?q=finderWithList&amp;myListParam=List('')</td>
+    </tr>
+  </tbody>
+</table>
+<p>In general the above changes are changes to the way keys are encoded.  Since keys show up in other places the impact of this change is not constrainted to URIs.  In particular, response bodies that contain keys (like a response from a <code>batchGetKV</code> request, or a <code>batchUpdate</code>, etc.) will have the new encoding format.  Here are some examples of how keys will look in request or response bodies:</p>
+<table>
+  <tbody>
+    <tr>
+      <th>Key Type</th>
+      <th>Rest.li 1.0</th>
+      <th>Rest.li 2.0</th>
+    </tr>
+    <tr>
+      <td>primitive key, long</td>
+      <td>3</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>primitive key, string</td>
+      <td>someKey</td>
+      <td>someKey</td>
+    </tr>
+    <tr>
+      <td colspan="1">Compound Key, like those from an Association</td>
+      <td colspan="1">
+        <span>stringKey=string&amp;longKey=5</span>
+      </td>
+      <td colspan="1">(stringKey:string,longKey:5)</td>
+    </tr>
+    <tr>
+      <td colspan="1">Complex Key*</td>
+      <td colspan="1">$param.a=value&amp;$param.b=value&amp;keyPart1=value1&amp;keyPart2=value2</td>
+      <td colspan="1">
+        <span>($param:(a:value,b:value),keyPart1:value1,keyPart2=value2</span>
+        <span>)</span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>
+  <em>*note that Complex Keys in response bodies do not contain their params, and in Rest.li 1.0, they are URI encoded.</em>
+</p>
+<h1>Removing inconsistencies between getContext() and injection of params in resource implementations</h1>
+<p>If you want to access a query parameter in a method in your resource implementation you use the <code>@QueryParam</code> annotation. However, if you want to access a header value you have to do <code>getContext().getRequestHeaders(...)</code>. If you are using a free form resource (i.e. one that implements the <code>KeyValueResource</code> interface) there is no way to access the context.</p>
+<p>In order to remove the above inconsistencies we will use injection for query params as well as headers. The following table describes the changes:</p>
+<table>
+  <tbody>
+    <tr>
+      <th>
+        <div class="tablesorter-header-inner">Rest.li 1.0</div>
+      </th>
+      <th>
+        <div class="tablesorter-header-inner">Rest.li 2.0</div>
+      </th>
+      <th colspan="1">
+        <div class="tablesorter-header-inner">Notes</div>
+      </th>
+    </tr>
+    <tr>
+      <td>
+        <code>getContext()</code>
+      </td>
+      <td>
+        <code>@Context (on param)</code>
+      </td>
+      <td colspan="1">
+        <p>To access <code>ResourceContext</code>, replace <code>getContext()</code> with a <code>@Context</code> injector.  E.g.</p>
+        <pre>public Greeting get(Key key, @Context context) { ... }</pre>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">
+        <code>@QueryParam</code>
+      </td>
+      <td colspan="1">
+        <code>@QueryParam</code>
+      </td>
+      <td colspan="1"> </td>
+    </tr>
+    <tr>
+      <td colspan="1">
+        <code>@Projection</code>
+      </td>
+      <td colspan="1">
+        <code>@ProjectionParam</code>
+      </td>
+      <td colspan="1">Uniformly use the "param" suffix.</td>
+    </tr>
+    <tr>
+      <td>
+        <code>@ParSeqContext</code>
+      </td>
+      <td>
+        <code>@ParSeqContext</code>
+      </td>
+      <td colspan="1"> </td>
+    </tr>
+    <tr>
+      <td colspan="1">
+        <code>@Keys</code>
+      </td>
+      <td colspan="1">
+        <code>@KeysParam</code>
+      </td>
+      <td colspan="1">Uniformly use the "param" suffix.</td>
+    </tr>
+    <tr>
+      <td>
+        <code>@Context</code>
+      </td>
+      <td>
+        <code>@PagingParam</code>
+      </td>
+      <td colspan="1">
+        <p>Rename the pre-existing <code>@Context</code> to <code>@PagingParam</code>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">
+        <code>@CallbackParam</code>
+      </td>
+      <td colspan="1">
+        <code>@CallbackParam</code>
+      </td>
+      <td colspan="1"> </td>
+    </tr>
+    <tr>
+      <td colspan="1">
+        <code>@ActionParam</code>
+      </td>
+      <td colspan="1">
+        <code>@ActionParam</code>
+      </td>
+      <td colspan="1"> </td>
+    </tr>
+    <tr>
+      <td colspan="1"> </td>
+      <td colspan="1">
+        <code>@HeaderParam</code>
+      </td>
+      <td colspan="1">
+        <p>Add <code>@HeaderParam("&lt;header-name&gt;")</code> to read a particular request header.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>
+  <em>
+    <br/>
+  </em>
+</p>
