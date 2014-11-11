@@ -10,7 +10,7 @@ Rest.li provides "on-line documentation":https://github.com/linkedin/rest.li/wik
 
 h2. Content Types
 
-The content types of Rest.li data are @application/json@ and @application/pson@. @pson@ is a compressed version of json.
+The content types of Rest.li data are @application/json@ and @application/pson@. PSON is a compressed version of JSON.
 
 h2. Rest.li 2.0 Protocol Object Notation
 
