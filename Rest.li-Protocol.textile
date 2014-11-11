@@ -38,7 +38,7 @@ Based on the value, <code>encoded</code> is defined as follows -
 
 h3. HTTP body representation
 
-In general, keys and values do not have to be URL encoded when present in the HTTP body. *However, since ',', '(', ')', and ':' are special Rest.li characters those must be URL encoded.*
+In general, keys and values do not have to be URL encoded when present in the HTTP body. *However, since <code>,</code>, <code>(</code>, <code>)</code>, and <code>:</code> are special Rest.li characters those must be URL encoded.*
 
 h2. Rest.li 2.0 Protocol Array Notation
 
@@ -58,7 +58,7 @@ Based on the value, <code>encoded</code> is defined as follows -
 
 h3. HTTP body representation
 
-In general, values do not have to be URL encoded when present in the HTTP body. *However, since ',', '(', and ')' are special Rest.li characters those must be URL encoded.*
+In general, values do not have to be URL encoded when present in the HTTP body. *However, since <code>,</code>, <code>(</code>, and <code>)</code> are special Rest.li characters those must be URL encoded.*
 
 h2. Collection Resources
 
