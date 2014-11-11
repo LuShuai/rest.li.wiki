@@ -126,10 +126,7 @@ In protocol 1.0 the key is represented over the wire in the form:
 <pre><code>{firstkey}{&keys*}
 </code></pre>
 
-In protocol 2.0 the key is represented over the wire in the form:
-
-<pre><code>({firstkey}{,&keys*})
-</code></pre> 
+In protocol 2.0 the key is represented using the protocol 2.0 object notation, with each assocKey being a key in the map.
 
 For example, a two part key identifying an edge in a following graph in protocol 1.0 might be:
 <pre><code>followerID=1&followeeID=3
@@ -181,10 +178,10 @@ When association keys are used in a batch operation, each key is url encoded. Fo
 ids=urlencoded(associationKey1)&ids=urlencoded(associationKey2)...
 </code></pre>
 
-For protocol 2.0 the form is:
+For protocol 2.0 is ids use the protocol 2.0 array notation.
 
 <pre><code>
-ids=List((associationKey1),(associationKey2),...)
+ids=List((encoded(associationKey1)),(encoded(associationKey2)),...)
 </code></pre>
 
 For example, in protocol 1.0 a batch get for the keys: <code>src=KEY1&dest=KEY3</code> and <code>src=KEY1&dest=KEY2</code>, would be:
@@ -239,18 +236,7 @@ PUT /resourceName?ids=urlencoded(key1=urlencoded(value)&key2=urlencoded(value)&.
 
 Note that in the URL the ids are url encoded AND any strings values for the assocKey parts are double url encoded.
 
-In protocol 2.0:
-
-<pre><code>
-PUT /resourceName?ids=List((urlencoded(key):urlencoded(value1)),(urlencoded(key):urlencoded(value2)))
-
-{
-  "entities": {
-    "(key:value)": { ... },
-    ...
-  }
-}
-</code></pre>
+In protocol 2.0 the protocol 2.0 array representation is used for the ids.
 
 For example,  for a batch update for the association keys: (code="1=2b", name="xyz widget") and (code="567", name="rachet")
 
