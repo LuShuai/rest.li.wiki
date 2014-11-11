@@ -84,8 +84,7 @@ Or, if you are using free-form resources, you can get the same @MaskTree@ by hav
 
 ```java
 @RestMethod.Get
-public Greeting get(Long key, @ProjectionParam MaskTree projection, 
-@MetadataProjectionParam MaskTree metadataProjection, @PagingProjectionParam MaskTree pagingProjection) {
+public Greeting get(Long key, @ProjectionParam MaskTree projection) {
  // ...
 }
 ```
