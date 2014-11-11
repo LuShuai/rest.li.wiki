@@ -313,46 +313,6 @@ h3. Finder URIs
 |_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
 | Collection, Association, ActionSet | {resource}?q={finder} | /accounts?q=keywordSearch | GET | invokes the specified finder |
 
-h4. Finder with empty list parameter
-
-Suppose you have a finder called <code>search</code> with a parameter called <code>filters</code> which is a list of some type.
-
-In protocol 1, if a client attempted to send an empty list the URL would look as follows - 
-
-<pre><code>
-/resource?q=search
-</code></pre>
-
-Note that the parameter is lost in this case, and on the server side it would be treated as a null or uninitialized field. This was a bug in protocol 1!
-
-We have fixed this in protocol 2. Here is how the URL looks in protocol 2 when you send in an empty list - 
-
-<pre><code>
-/resource?q=search&filters=List()
-</code></pre>
-
-In other words, <code>List()</code> denotes an empty list.
-
-h4. Finder with empty map parameter
-
-Suppose you have a finder called <code>search</code> with a parameter called <code>preferences</code> which is a map of some type.
-
-In protocol 1, if a client attempted to send an empty map the URL would look as follows - 
-
-<pre><code>
-/resource?q=search
-</code></pre>
-
-Note that the parameter is lost in this case, and on the server side it would be treated as a null or uninitialized field. This was a bug in protocol 1!
-
-We have fixed this in protocol 2. Here is how the URL looks in protocol 2 when you send in an empty map - 
-
-<pre><code>
-/resource?q=search&preferences=()
-</code></pre>
-
-In other words, <code>()</code> denotes an empty map.
-
 h2. Actions
 
 The URI templates below assume variables with types as follows:
@@ -982,3 +942,43 @@ In protocol 2.0 a query param named "param1" of this type would be:
 <pre><code>
 ...?param1=(a:1,b:2)
 </code></pre>
+
+h2. Empty list parameters and values
+
+Suppose you have a finder called <code>search</code> with a parameter called <code>filters</code> which is a list of some type.
+
+In protocol 1, if a client attempted to send an empty list the URL would look as follows - 
+
+<pre><code>
+/resource?q=search
+</code></pre>
+
+Note that the parameter is lost in this case, and on the server side it would be treated as a null or uninitialized field. This was a bug in protocol 1!
+
+We have fixed this in protocol 2. Here is how the URL looks in protocol 2 when you send in an empty list - 
+
+<pre><code>
+/resource?q=search&filters=List()
+</code></pre>
+
+In other words, <code>List()</code> denotes an empty list in protocol 2. This applies to all cases in protocol 2 where lists are being used.
+
+h2. Empty map parameters and values
+
+Suppose you have a finder called <code>search</code> with a parameter called <code>preferences</code> which is a map of some type.
+
+In protocol 1, if a client attempted to send an empty map the URL would look as follows - 
+
+<pre><code>
+/resource?q=search
+</code></pre>
+
+Note that the parameter is lost in this case, and on the server side it would be treated as a null or uninitialized field. This was a bug in protocol 1!
+
+We have fixed this in protocol 2. Here is how the URL looks in protocol 2 when you send in an empty map - 
+
+<pre><code>
+/resource?q=search&preferences=()
+</code></pre>
+
+In other words, <code>()</code> denotes an empty map in protocol 2. This applies to all cases in protocol 2 where maps are being used.
