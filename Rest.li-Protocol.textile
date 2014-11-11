@@ -943,7 +943,7 @@ In protocol 2.0 a query param named "param1" of this type would be:
 ...?param1=(a:1,b:2)
 </code></pre>
 
-h2. Empty list parameters and values
+h2. Empty list parameters
 
 Suppose you have a finder called <code>search</code> with a parameter called <code>filters</code> which is a list of some type.
 
@@ -963,7 +963,7 @@ We have fixed this in protocol 2. Here is how the URL looks in protocol 2 when y
 
 In other words, <code>List()</code> denotes an empty list in protocol 2. This applies to all cases in protocol 2 where lists are being used.
 
-h2. Empty map parameters and values
+h2. Empty map parameters
 
 Suppose you have a finder called <code>search</code> with a parameter called <code>preferences</code> which is a map of some type.
 
@@ -982,3 +982,11 @@ We have fixed this in protocol 2. Here is how the URL looks in protocol 2 when y
 </code></pre>
 
 In other words, <code>()</code> denotes an empty map in protocol 2. This applies to all cases in protocol 2 where maps are being used.
+
+h2. Empty string parameters
+
+Empty strings are now a special case. They must be represented with two single quotes <code>''</code>. Previously all empty Strings would simply appear as nothing.
+
+|_. Request Details |_. Protocol 1.0 URL |_. Protocol 2.0 URL |
+| FINDER with string param; client attempts to send empty string | /resource?q=finderWithString&myStringParam= | /resource?q=finderWithString&myStringParam='' |
+| FINDER with list param; client attempts to send list containing a single empty string | /resource?q=finderWithList&myListParam[0]= | /resource?q=finderWithList&myListParam=List('') |
