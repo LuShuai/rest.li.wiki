@@ -18,6 +18,8 @@ In order to simplify the String serialized representation of compound (also know
 
 Compound and complex types have a similar structure: they are essentially a collection of key-value pairs. In other words, they are a map. In both cases the keys are always strings. In compound types the values are primitives (strings, ints, etc.). In complex types the values are primitives, or arrays, or a map.
 
+h3. URL Representation
+
 In Rest.li 2.0, the way to represent a complex or compound type in the URL is using <code>key:value</code> pairs. More concretely - 
 
 <pre><code>
@@ -26,7 +28,7 @@ In Rest.li 2.0, the way to represent a complex or compound type in the URL is us
 
 Since the keys are strings all we need to do is URL encode them.
 
-h3. Encoding the values in the URL
+h4. Encoding the values in the URL
 
 Based on the value, <code>encoded</code> is defined as follows - 
 
@@ -34,7 +36,13 @@ Based on the value, <code>encoded</code> is defined as follows -
 * the value is a map: we encode the map using the Rest.li 2.0 protocol object notation.
 * the value is an array: we encode the array using the <code>List</code> notation described below.
 
+h3. HTTP body representation
+
+In general, keys and values do not have to be URL encoded when present in the HTTP body. *However, since ',', '(', ')', and ':' are special Rest.li characters those must be URL encoded.*
+
 h2. Rest.li 2.0 Protocol Array Notation
+
+h3. URL Representation
 
 An array <code>[a1, a2, a3, ...]</code> is encoded in the URL as -
 
@@ -45,8 +53,12 @@ List(encoded(a1),encoded(a2),encoded(a3),...)
 Based on the value, <code>encoded</code> is defined as follows - 
 
 * the value is a primitive: we simply URL encode the value.
-* the value is a map: we encode the map using the Rest.li 2.0 protocol object notation.
-* the value is an array: we encode the array using the <code>List</code> notation described below.
+* the value is a map: we encode the map using the Rest.li 2.0 protocol object notation described above.
+* the value is an array: we encode the array using the <code>List</code> notation.
+
+h3. HTTP body representation
+
+In general, values do not have to be URL encoded when present in the HTTP body. *However, since ',', '(', and ')' are special Rest.li characters those must be URL encoded.*
 
 h2. Collection Resources
 
