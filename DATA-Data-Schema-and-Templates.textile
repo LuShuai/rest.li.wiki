@@ -209,7 +209,6 @@ h2. Record Field Attributes
 
 You can use the following record field attributes to annotate fields with metadata.
 * @optional@ - marks the field as optional, meaning it doesn't require a value. See "Optional Fields":#OptionalFields.
-* @derived@ - marks the field as derived. A derived field is not persisted; its value is calculated by the service, and cannot be modified.
 
 <a name="OptionalFields"></a>
 
