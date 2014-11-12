@@ -230,7 +230,7 @@ public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
 
 h5. Sub-Resources
 
-Sub-resources may be defined by setting the "parent" field on `@RestLiCollection` to the class of the parent resource of the sub-resource.
+Sub-resources may be defined by setting the "parent" field on <code>@RestLiCollection</code> to the class of the parent resource of the sub-resource.
 
 For example, a subresource of the fortunes resource would have a URI path of the form:
 
@@ -253,7 +253,7 @@ public class SubResource extends CollectionResourceTemplate<Long, SubResourceEnt
 }
 ```
 
-Alternatively, if not using free form methods, the path key can retrieved from the resource context.  This approach may be deprecated in future versions in favor of `@Keys`.
+Alternatively, if not using free form methods, the path key can retrieved from the resource context.  This approach may be deprecated in future versions in favor of <code>@Keys</code>.
 
 ```java
 public SubResourceEntity get(Long subresourceKey)
@@ -277,7 +277,7 @@ public interface ComplexKeyResource<K extends RecordTemplate, P extends RecordTe
 
 A complex key consists of a @Key@ and @Parameter@ part.   The @Key@ should uniquely identify the entities of the collection while the parameters may optionally be added to allow additional information that is not used to lookup an entity, such as a version tag for concurrency control.
 
-Since the parameters are often not needed and @EmptyRecord@ may be used in the generic signature of a `ComplexKeyResource` to indicate that no "Parameters" are used to key the collection.
+Since the parameters are often not needed and @EmptyRecord@ may be used in the generic signature of a <code>ComplexKeyResource</code> to indicate that no "Parameters" are used to key the collection.
 
 Example:
 
@@ -296,7 +296,7 @@ public class WidgetResource implements extends ComplexKeyResourceTemplate<Widget
 }
 ```
 
-To use `EmptyRecord`, `restli-common` must be in the `dataModel` dependencies for the api project where client bindings are generated, e.g.:
+To use <code>EmptyRecord</code>, <code>restli-common</code> must be in the <code>dataModel</code> dependencies for the api project where client bindings are generated, e.g.:
 
 api/build.gradle:
 ```groovy
@@ -306,7 +306,7 @@ dependencies {
 }
 ```
 
-Where `WidgetKey.pdsc` is defined by the schema:
+Where <code>WidgetKey.pdsc</code> is defined by the schema:
 
 <pre><code>
 {
