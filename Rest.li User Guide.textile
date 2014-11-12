@@ -1657,7 +1657,7 @@ h2. Chapter 3. Rest.li Client Framework
 
 The Rest.li client framework provides support for accessing resources defined using Rest.li.  The client framework consists of two parts:
 * <code>RequestBuilder</code> classes, which provide an interface for creating REST requests to access a specific method of a resource.  Request builders work entirely in-memory, and do not communicate with remote endpoints.
-* <code>RestClient</code> classes, which provides an interface for sending requests to remote endpoints and receiving responses.
+* <code>RestClient</code>, which provides an interface for sending requests to remote endpoints and receiving responses.
 
 The request builder portion of the framework can be further divided into two layers:
 * Built-in request builder classes, which provide generic support for accessing Rest.li resources.  The built-in request builders understand how to construct requests for the different Rest.li resource methods, but do not have knowledge of any specific resources or the methods they support.  Therefore the built-in request builders cannot validate that a request will be supported by the remote endpoint.
@@ -1671,7 +1671,7 @@ h3. Depending on a Service's Client Bindings
 
 Usually, developers building Rest.li services publish Java client bindings for the Rest.li resources their service provides as artifacts into a shared repository such as a maven repo. By adding a dependency to these artifacts, other developers can quickly get their hands on the request builder classes defined in these client bindings to make requests to the resources provided by that service.
 
-To add a dependency from a gradle project, first add the artifact containing the rest client bindings to your dependency list. If you are unsure of the name of the artifact, ask the service owners (they are usually the artifact with a name ending in -client, -api or -rest).  Note that the ""configuration"":http://gradle.org/docs/current/userguide/dependency_management.html#sec:dependency_configurations for the dependency must be set to "restClient":
+To add a dependency from a gradle project, first add the artifact containing the rest client bindings to your dependency list. If you are unsure of the name of the artifact, ask the service owners (they are usually the artifact with a name ending in -client, -api or -rest).  Note that the "configuration":http://gradle.org/docs/current/userguide/dependency_management.html#sec:dependency_configurations for the dependency must be set to <code>restClient</code>:
 
 build.gradle:
 ```groovy
@@ -1698,7 +1698,7 @@ build.gradle
 
 h3. Depending on Data Templates
 
-To add a dependency to java bindings for data models add a "dataTemplate" configured dependency in your product-spec.json and then add a compile dependency in your build.gradle, e.g.:
+To add a dependency to Java bindings for data models add a <code>dataTemplate</code> configured dependency in your product-spec.json and then add a compile dependency in your build.gradle, e.g.:
 
 product_spec.json
 <pre><code>
@@ -1722,15 +1722,15 @@ build.gradle
   ...
 ```
 
-Note that you should not usually need to add such a dependency when adding a "restClient" dependency as the "restClient" should bring in the "dataTemplate" transitively.
+Note that you should not usually need to add such a dependency when adding a <code>restClient</code> dependency as the <code>restClient</code> should bring in the <code>dataTemplate</code> transitively.
 
-Note:   If you are writing pegasus schemas (.pdsc files) and need to add a dependency on other pegasus schemas, then the build.gradle dependency should be:
+Note: If you are writing pegasus schemas (.pdsc files) and need to add a dependency on other pegasus schemas you need to add a <code>dataModel</code> dependency:
 
 build.gradle
 ```groovy
 ...
   dataModel spec.product.example.data
-  ...
+...
 ```
 
 <a id="wiki-Builders"></a>
