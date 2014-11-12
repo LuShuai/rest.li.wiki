@@ -16,7 +16,7 @@ h2. Rest.li 2.0 Protocol Object Notation
 
 In order to simplify the String serialized representation of compound (also known as association) and complex types, as well as to make the representations consistent with each other, the Rest.li 2.0 protocol introduces a new object notation for compound and complex types. 
 
-Compound and complex types have a similar structure: they are essentially a collection of key-value pairs. In other words, they are a map. In both cases the keys are always strings. In compound types the values are primitives (strings, ints, etc.). In complex types the values are primitives, or arrays, or a map.
+Compound and complex types have a similar structure: they are essentially a collection of key-value pairs. In other words, they are a map. In both cases the keys are always strings. In compound types the values are primitives (strings, ints, etc.). In complex types the values are either primitives, arrays, or a map.
 
 h3. URL Representation
 
