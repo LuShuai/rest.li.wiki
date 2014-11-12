@@ -36,9 +36,20 @@ Based on the value, <code>encoded</code> is defined as follows -
 * the value is a map: we encode the map using the Rest.li 2.0 protocol object notation.
 * the value is an array: we encode the array using the <code>List</code> notation described below.
 
-h3. HTTP body representation
+h3. HTTP body and headers representation
 
-In general, keys and values do not have to be URL encoded when present in the HTTP body. *However, since <code>,</code>, <code>(</code>, <code>)</code>, and <code>:</code> are special Rest.li characters those must be URL encoded.*
+h4. Header representation
+
+Complex or compound types can be present as values for the following headers - 
+
+* <code>Location</code> - if present here we simply use the encoding described above to represent the compound or complex type.
+* <code>X-RestLi-Id</code> or <code>X-LinkedIn-Id</code> - we use the body encoding described below.
+
+h4. Body representation
+
+Compound or complex types can be found as keys in the <code>entities</code> map in the <code>BATCH_UPDATE</code> or <code>BATCH_PARTIAL_UPDATE</code> request, or <code>BATCH_GET</code> response.
+
+In general, keys and values (representing the compound or complex type) do not have to be URL encoded when present in the HTTP body. *However, since <code>,</code>, <code>(</code>, <code>)</code>, and <code>:</code> are special Rest.li characters those must be URL encoded.* In other words, we use the same <code>encoded</code> function defined in the section above, with the only exception that we URL encode only <code>,</code>, <code>(</code>, <code>)</code>, and <code>:</code>.
 
 h2. Rest.li 2.0 Protocol Array Notation
 
