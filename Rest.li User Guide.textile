@@ -502,7 +502,7 @@ The return type @GetResult<V>@ allows users to set an arbitrary HTTP status code
 
 h5. BATCH_GET
 
-The BATCH_GET resource method is intended to retrieve multiple entity representations given their keys.  BATCH_GET should not have any visible side effects, i.e., it should be safe to call whenever the client wishes.
+The BATCH_GET resource method is intended to retrieve multiple entity representations given their keys.  BATCH_GET should not have any visible side effects, i.e., it should be safe to call whenever the client wishes. However, this is not something enforced by the framework and it is up to the application developer that there are no side-effects.
 
 Resources providing the BATCH_GET resource method must override the following method signature:
 ```java
@@ -1599,20 +1599,22 @@ public void get(Long key, @CallbackParam Callback<Greeting> callback)
 }
 ```
 
-Furthermore, a @Promise@ based method can take a ParSeq context as an argument.
-```java
-@RestMethod.Get
-public Promise<Greeting> get(final Long a, @ParSeqContext final Context psContext)
-{
-  psContext.run(some task, some other task);
-  psContext.after(prereq).run(dependency);
-  // return a promise that your task completes
-}
-```
-These method signatures can be mixed arbitrarily with the synchronous signatures, including in the same resource class. For instance, simple methods can be implemented synchronously and slow methods can be implemented asynchronously. However, multiple implementations of the same REST method with different signatures may not be provided.
+These method signatures can be mixed arbitrarily with the synchronous signatures, including in the same resource class. For instance, simple methods can be implemented synchronously and slow methods can be implemented asynchronously. However, multiple implementations of the same REST method with different signatures may *not* be provided.
 
+You can also use the asynchronous resource templates in order to implement asynchronous Rest.li resources. The templates are - 
 
-As there are currently no asynchronous templates, all asynchronous methods must be annotated with the appropriate Rest.li annotation. If desired, the synchronous resource templates may be mixed with annotated asynchronous methods. Note that the @Promise@ and @Task@ styles have method signatures identical to the synchronous methods, so a different method name should be used.
+* <code>AssociationResourceAsyncTemplate</code>
+* <code>AssociationResourcePromiseTemplate</code>
+* <code>AssociationResourceTaskTemplate</code>
+* <code>CollectionResourceAsyncTemplate</code>
+* <code>CollectionResourcePromiseTemplate</code>
+* <code>CollectionResourceTaskTemplate</code>
+* <code>ComplexKeyResourceAsyncTemplate</code>
+* <code>ComplexKeyResourcePromiseTemplate</code>
+* <code>ComplexKeyResourceTaskTemplate</code>
+* <code>SimpleResourceAsyncTemplate</code>
+* <code>SimpleResourcePromiseTemplate</code>
+* <code>SimpleResourceTaskTemplate</code>
 
 The Rest.li server will automatically start any @Task@ that is returned by a @Task@-based method by running it through a ParSeq engine. Also, @Promise@-based methods are guaranteed to be run through a @Task@ in the ParSeq engine, including those that do not explicitly take a ParSeq @Context@. @Callback@-based methods do not receive special treatment.
 
