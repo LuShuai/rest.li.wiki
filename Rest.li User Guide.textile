@@ -6,7 +6,7 @@ h2. Chapters
 
 # <a href="#wiki-ArchitectureOverview">Introduction</a>
 # <a href="#wiki-RestliServer">Rest.li Server</a>
-# <a href="#wiki-ClientFramework">Rest.li Client Framework</a>
+# <a href="#chapter-3-restli-client-framework">Rest.li Client Framework</a>
 
 <a id="wiki-ArchitectureOverview"></a>
 
