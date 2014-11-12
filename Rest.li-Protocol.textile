@@ -69,7 +69,7 @@ Based on the value, <code>encoded</code> is defined as follows -
 
 h3. HTTP body representation
 
-In general, values do not have to be URL encoded when present in the HTTP body. *However, since <code>,</code>, <code>(</code>, and <code>)</code> are special Rest.li characters those must be URL encoded.*
+In general, values do not have to be URL encoded when present in the HTTP body. *However, since <code>,</code>, <code>(</code>, and <code>)</code> are special Rest.li characters those must be URL encoded.* In other words, we use the same encoding "described above":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation-1 with the only exception that we URL encode only <code>,</code>, <code>(</code>, and <code>)</code> in values.
 
 h2. Collection Resources
 
