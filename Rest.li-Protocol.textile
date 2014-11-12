@@ -49,7 +49,7 @@ h4. Body representation
 
 Compound or complex types can be found as keys in the <code>entities</code> map in the <code>BATCH_UPDATE</code> or <code>BATCH_PARTIAL_UPDATE</code> request, or <code>BATCH_GET</code> response.
 
-In general, keys and values (representing the compound or complex type) do not have to be URL encoded when present in the HTTP body. *However, since <code>,</code>, <code>(</code>, <code>)</code>, and <code>:</code> are special Rest.li characters those must be URL encoded.* In other words, we use the same <code>encoded</code> function defined in the section above, with the only exception that we URL encode only <code>,</code>, <code>(</code>, <code>)</code>, and <code>:</code>.
+In general, keys and values (representing the compound or complex type) do not have to be URL encoded when present in the HTTP body. *However, since <code>,</code>, <code>(</code>, <code>)</code>, and <code>:</code> are special Rest.li characters those must be URL encoded.* In other words, we use the same <code>encoded</code> function defined in the "section above":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation, with the only exception that we URL encode only <code>,</code>, <code>(</code>, <code>)</code>, and <code>:</code> both in keys and values.
 
 h2. Rest.li 2.0 Protocol Array Notation
 
