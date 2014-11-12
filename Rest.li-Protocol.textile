@@ -42,8 +42,8 @@ h4. Header representation
 
 Complex or compound types can be present as values for the following headers - 
 
-* <code>Location</code> - if present here we simply use the encoding described above to represent the compound or complex type.
-* <code>X-RestLi-Id</code> or <code>X-LinkedIn-Id</code> - we use the body encoding described below.
+* <code>Location</code> - if present here we simply use the encoding described "above"https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation to represent the compound or complex type.
+* <code>X-RestLi-Id</code> or <code>X-LinkedIn-Id</code> - we use the body encoding described "below":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#body-representation.
 
 h4. Body representation
 
