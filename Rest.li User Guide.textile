@@ -1743,7 +1743,7 @@ The client-framework includes a code-generation tool that reads the IDL and gene
 
 h4. Resource Builder Factory
 
-For each resource described in an IDL file, a corresponding builder factory will be generated, named @<Resource>Builders@.  The factory contains a factory method for each resource method supported by the resource.  The factory method returns a request builder object with type-safe bindings for the given method.
+For each resource described in an IDL file, a corresponding builder factory will be generated. For Pegasus version < 1.24.4 the builder factory will be named @<Resource name>Builders@. For Pegasus version >= 1.24.4 the builder factory is named @<Resource name>ResourceBuilders@. The factory contains a factory method for each resource method supported by the resource.  The factory method returns a request builder object with type-safe bindings for the given method.
 
 Standard CRUD methods are named @create()@, @get()@, @update()@, @partialUpdate()@, @delete()@, and @batchGet()@.  Action methods use the name of the action, prefixed by "action", @action<ActionName>()@.  Finder methods use the name of the finder, prefixed by "findBy", @findBy<FinderName>()@
 
