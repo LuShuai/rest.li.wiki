@@ -1773,21 +1773,21 @@ Here is the builder factory for Pegasus >= 1.24.4:
 
 ```java
 public class GreetingsRequestBuilders extends BuilderBase {
-    public GreetingsBuilders()
-    public GreetingsBuilders(String primaryResourceName)
-    public GreetingsCreateBuilder create()
-    public GreetingsGetBuilder get()
-    public GreetingsUpdateBuilder update()
-    public GreetingsPartialUpdateBuilder partialUpdate()
-    public GreetingsDeleteBuilder delete()
-    public GreetingsBatchGetBuilder batchGet()
-    public GreetingsBatchCreateBuilder batchCreate()
-    public GreetingsBatchUpdateBuilder batchUpdate()
-    public GreetingsBatchPartialUpdateBuilder batchPartialUpdate()
-    public GreetingsBatchDeleteBuilder batchDelete()
-    public GreetingsDoSomeActionBuilder actionSomeAction()
+    public GreetingsRequestBuilders()
+    public GreetingsRequestBuilders(String primaryResourceName)
+    public GreetingsCreateRequestBuilder create()
+    public GreetingsGetRequestBuilder get()
+    public GreetingsUpdateRequestBuilder update()
+    public GreetingsPartialUpdateRequestBuilder partialUpdate()
+    public GreetingsDeleteRequestBuilder delete()
+    public GreetingsBatchGetRequestBuilder batchGet()
+    public GreetingsBatchCreateRequestBuilder batchCreate()
+    public GreetingsBatchUpdateRequestBuilder batchUpdate()
+    public GreetingsBatchPartialUpdateRequestBuilder batchPartialUpdate()
+    public GreetingsBatchDeleteRequestBuilder batchDelete()
+    public GreetingsDoSomeActionRequestBuilder actionSomeAction()
     public FindRequestBuilder<Long, com.linkedin.restli.examples.greetings.api.Greeting> find()
-    public GreetingsFindBySearchBuilder findBySearch()
+    public GreetingsFindBySearchRequestBuilder findBySearch()
 }
 ```
 
