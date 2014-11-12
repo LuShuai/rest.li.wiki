@@ -798,7 +798,7 @@ $params.x=a1
 
 h3. Complex types as keys in protocol 2.0
 
-The serialized form of a complex key uses the Rest.li 2.0 protocol object notation. For example, given the complex data:
+The serialized form of a complex key uses the "Rest.li 2.0 protocol object notation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#restli-20-protocol-object-notation . For example, given the complex data:
 
 <pre><code>
 {
@@ -880,7 +880,7 @@ Note how the paths for the keys in the URI are prefixed by an ids array position
 
 h3. Complex keys in batch requests in protocol 2.0
 
-If used in batch requests, each key in the batch is represented as an element in the <code>ids</code> array using the protocol 2.0 array notation.
+If used in batch requests, each key in the batch is represented as an element in the <code>ids</code> array using the "protocol 2.0 array notation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#restli-20-protocol-array-notation .
 
 For example,
 
