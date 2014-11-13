@@ -19,4 +19,4 @@ Note that since `EntityResponse` contains `error` field, the `Map<K, V>` returne
 
 BatchUpdate/BatchPartialUpdate/BatchDelete
 ------------------------------------------
-The response type of the BatchUpdate series methods are not changed. However, similar to `EntityResponse`, we added a new `error` field to `UpdateStatus` (the value type of the BatchUpdate series methods). Furthermore, `BatchKVResponse<K, UpdateStatus>.getResults()` will returns both successful as well as failed entries. `getErrors()` will only return failed entries.
+The response type of the BatchUpdate series methods are not changed. However, similar to `EntityResponse`, we added a new `error` field to `UpdateStatus` (the value type of the `BatchUpdate` series methods). Furthermore, `BatchKVResponse<K, UpdateStatus>.getResults()` will returns both successful as well as failed entries. `getErrors()` will only return failed entries.
