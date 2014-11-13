@@ -2058,6 +2058,10 @@ When a @BatchGetEntityRequest@ is sent using a @RestClient@ we get back (after c
 
 Note that since @EntityResponse@ contains an @error@ field, the @Map<K, V>@ returned by @BatchEntityResponse#getResults()@ contains both successful as well as failed entries. @BatchEntityResponse#getErrors()@ will only return failed entries.
 
+h5. Response from a BATCH_UPDATE, BATCH_PARTIAL_UPDATE, and BATCH_DELETE request
+
+The response type of the @BatchUpdate@ series methods are not changed. However, similar to @EntityResponse@, we added a new @error@ field to @UpdateStatus@ (the value type of the @BatchUpdate@ series methods). Furthermore, @BatchKVResponse<K, UpdateStatus>#getResults()@ will returns both successful as well as failed entries. @getErrors()@ will only return failed entries.
+
 h4. ResponseFuture
 
 The @RestClient@ future-based interface returns @ResponseFuture@, which implements the standard @Future@ interface, and extends it with a @getResponse()@ method.  The advantage of @getResponse()@ is that it is aware of Rest.li exception semantics, throwing @RemoteInvocationException@ instead of @ExecutionException@.
