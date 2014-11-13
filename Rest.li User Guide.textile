@@ -329,28 +329,16 @@ Where <code>WidgetKey.pdsc</code> is defined by the schema:
 }
 </code></pre>
 
-Example request in Rest.li protocol 1.0:
+Example request:
 
 <pre><code>
 curl "http://<hostname:port>/widgets/number=1&thing.make=adruino&thing.model=uno
 </code></pre>
 
-In protocol 1.0, if params are added, they are represented in the URL under the "$params" prefix, like so:
+If params are added, they are represented in the url under the "$params" prefix, like so:
 
 <pre><code>
 curl "http://<hostname:port>/widgets/number=1&thing.make=adruino&thing.model=uno&$params.version=1
-</code></pre>
-
-Example request in Rest.li protocol 2.0:
-
-<pre><code>
-curl "http://<hostname:port>/widgets/(number:1,thing:(make:adruino,model:uno))
-</code></pre>
-
-In protocol 1.0, if params are added, they are represented in the URL under the "$params" prefix, like so:
-
-<pre><code>
-curl "http://<hostname:port>/widgets/(number:1,thing:(make:adruino,model:uno),$params:(version:1))
 </code></pre>
 
 The implementation of complex key collection is identical to the regular @RestLiCollection@ with the exception that it extends @ComplexKeyResourceTemplate@ (or directly implements @ComplexKeyResource@), and takes three ﻿type parameters instead of two - key type, key parameter type and value type, each extending @RecordTemplate.
@@ -403,16 +391,9 @@ public class MembershipsAssociation extends AssociationResourceTemplate<Membersh
 }
 ```
 
-Example request in protocol 1.0:
 <pre><code>
 curl http://<hostname:port>/memberships/memberId=1&groupId=10
 </code></pre>
-
-Example request in protocol 2.0:
-<pre><code>
-curl http://<hostname:port>/memberships/(memberId:1,groupId:10)
-</code></pre>
-
 
 The supported annotation parameters are:
 * @name@ - required, defines the name of the resource.
