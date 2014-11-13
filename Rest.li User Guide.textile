@@ -1743,11 +1743,11 @@ The client-framework includes a code-generation tool that reads the IDL and gene
 
 h4. Resource Builder Factory
 
-For each resource described in an IDL file, a corresponding builder factory will be generated. For Pegasus version < 1.24.4 the builder factory will be named @<Resource name>Builders@. For Pegasus version >= 1.24.4 the builder factory is named @<Resource name>RequestBuilders@. The factory contains a factory method for each resource method supported by the resource.  The factory method returns a request builder object with type-safe bindings for the given method.
+For each resource described in an IDL file, a corresponding builder factory will be generated. For Rest.li version < 1.24.4 the builder factory will be named @<Resource name>Builders@. For Rest.li version >= 1.24.4 the builder factory is named @<Resource name>RequestBuilders@. The factory contains a factory method for each resource method supported by the resource.  The factory method returns a request builder object with type-safe bindings for the given method.
 
 Standard CRUD methods are named @create()@, @get()@, @update()@, @partialUpdate()@, @delete()@, and @batchGet()@.  Action methods use the name of the action, prefixed by "action", @action<ActionName>()@.  Finder methods use the name of the finder, prefixed by "findBy", @findBy<FinderName>()@
 
-An example for a resource named "Greetings" is shown below. Here is the builder factory for Pegasus < 1.24.4:
+An example for a resource named "Greetings" is shown below. Here is the builder factory for Rest.li < 1.24.4:
 
 ```java
 public class GreetingsBuilders {
@@ -1764,12 +1764,11 @@ public class GreetingsBuilders {
     public GreetingsBatchPartialUpdateBuilder batchPartialUpdate()
     public GreetingsBatchDeleteBuilder batchDelete()
     public GreetingsDoSomeActionBuilder actionSomeAction()
-    public FindRequestBuilder<Long, com.linkedin.restli.examples.greetings.api.Greeting> find()
     public GreetingsFindBySearchBuilder findBySearch()
 }
 ```
 
-Here is the builder factory for Pegasus >= 1.24.4:
+Here is the builder factory for Rest.li >= 1.24.4:
 
 ```java
 public class GreetingsRequestBuilders extends BuilderBase {
@@ -1786,7 +1785,6 @@ public class GreetingsRequestBuilders extends BuilderBase {
     public GreetingsBatchPartialUpdateRequestBuilder batchPartialUpdate()
     public GreetingsBatchDeleteRequestBuilder batchDelete()
     public GreetingsDoSomeActionRequestBuilder actionSomeAction()
-    public FindRequestBuilder<Long, com.linkedin.restli.examples.greetings.api.Greeting> find()
     public GreetingsFindBySearchRequestBuilder findBySearch()
 }
 ```
