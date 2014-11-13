@@ -21,8 +21,8 @@ Consider the following functions:
 <code>encoded(v)</code> is defined as follows - 
 
 * if @v@ is a primitive then @encoded(v)@ = the URL encoded value for @v@
-* if @v@ is a map then @encoded(v)@ = the URL encoding for a map as described below
-* if @v@ is an array then @encoded(v)@ = the URL encoding for an array as described below
+* if @v@ is a map then @encoded(v)@ = the URL encoding for a map as "described below":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation
+* if @v@ is an array then @encoded(v)@ = the URL encoding for an array as "described below":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation-1
 
 @reducedEncoded(v)@ is defined as follows - 
 
@@ -77,7 +77,16 @@ An array <code>[a1, a2, a3, ...]</code> is encoded in the URL as -
 List(encoded(a1),encoded(a2),encoded(a3),...)
 </code></pre>
 
-h4. HTTP body representation
+h4. HTTP body and headers representation
+
+h5. Header representation
+
+Arrays can be present as part of a complex type in the values for the following headers -
+
+* <code>Location</code> - if present here we simply use the encoding described "above":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation to represent the array.
+* <code>X-RestLi-Id</code> or <code>X-LinkedIn-Id</code> - we use the body encoding described "below":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#body-representation.
+
+h5. Body representation
 
 An array @[a1, a2, a3, ...]@ is encoded as follows - 
 
