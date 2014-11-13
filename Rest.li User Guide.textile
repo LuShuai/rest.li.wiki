@@ -403,9 +403,16 @@ public class MembershipsAssociation extends AssociationResourceTemplate<Membersh
 }
 ```
 
+Example request in protocol 1.0:
 <pre><code>
 curl http://<hostname:port>/memberships/memberId=1&groupId=10
 </code></pre>
+
+Example request in protocol 2.0:
+<pre><code>
+curl http://<hostname:port>/memberships/(memberId:1,groupId:10)
+</code></pre>
+
 
 The supported annotation parameters are:
 * @name@ - required, defines the name of the resource.
