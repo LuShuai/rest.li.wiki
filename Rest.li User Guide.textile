@@ -164,7 +164,7 @@ This interface implements an HTTP GET:
 
 Note that Rest.li does not automatically use the names of your Java identifiers - class names, method names, and parameter names have no direct bearing on the interface your resource exposes through annotations. 
 
-The above example supports the GET operation by overriding the `CollectionResourceTemplate`, and you can also choose to support other operations by overriding other methods. However, you can also define any method of your class as handling operations by using Resource Annotations, described in detail in the next section.
+The above example supports the GET operation by overriding the @CollectionResourceTemplate@, and you can also choose to support other operations by overriding other methods. However, you can also define any method of your class as handling operations by using Resource Annotations, described in detail in the next section.
 
 <a id="wiki-DocumentingResources"></a>
 
@@ -2093,6 +2093,8 @@ Response<Greeting> getResponse = responseFuture.getResponse();
 // Get the entity from the Response
 Greeting responseGreeting = getResponse.getEntity();
 ```
+
+Please take a look at the @com.linkedin.restli.client.Response@ interface to see what other methods are available for use.
 
 h4. Response API changes in Rest.li >= 1.24.4
 
