@@ -12,48 +12,64 @@ h2. Content Types
 
 The content types of Rest.li data are @application/json@ and @application/pson@. PSON is a compressed version of JSON.
 
-h2. Rest.li 2.0 Protocol Object Notation
+h2. Rest.li Protocol 2.0 Object and List/Array Representation
+
+h3. Definitions
+
+Consider the following functions:
+
+<code>encoded(v)</code> is defined as follows - 
+
+* if @v@ is a primitive then @encoded(v)@ = the URL encoded value for @v@
+* if @v@ is a map then @encoded(v)@ = the URL encoding for a map as described below
+* if @v@ is an array then @encoded(v)@ = the URL encoding for an array as described below
+
+@reducedEncoded(v)@ is defined as follows - 
+
+* if @v@ is a primitive then @reducedEncoded(v)@ = @v@ with the characters @,@, @(@, @)@, @'@, and @:@ URL encoded
+* if @v@ is a map then @reducedEncoded(v)@ = the HTTP body/header encoding for a map as described below
+* if @v@ is an array then @reducedEncoded(v)@ = the HTTP body/header encoding for an array as described below
+
+@encoded@ and @reducedEncoded@ will be used in the following sections.
+
+h3. Rest.li Protocol 2.0 Object Representation
 
 In order to simplify the String serialized representation of compound (also known as association) and complex types, as well as to make the representations consistent with each other, the Rest.li 2.0 protocol introduces a new object notation for compound and complex types. 
 
 Compound and complex types have a similar structure: they are essentially a collection of key-value pairs. In other words, they are a map. In both cases the keys are always strings. In compound types the values are primitives (strings, ints, etc.). In complex types the values are either primitives, arrays, or a map.
 
-h3. URL Representation
+h4. URL Representation
 
 In Rest.li 2.0, the way to represent a complex or compound type in the URL is using <code>key:value</code> pairs. More concretely - 
 
 <pre><code>
-(urlEncoded(k1):encoded(v1),urlEncoded(k2):encoded(v2),...)
+(encoded(k1):encoded(v1),encoded(k2):encoded(v2),...)
 </code></pre>
 
-Since the keys are strings all we need to do is URL encode them.
+Note that all keys are strings.
 
-h4. Encoding the values in the URL
+h4. HTTP body and headers representation
 
-Based on the value, <code>encoded</code> is defined as follows - 
-
-* the value is a primitive: we simply URL encode the value.
-* the value is a map: we encode the map using the Rest.li 2.0 protocol object notation.
-* the value is an array: we encode the array using the <code>List</code> notation described below.
-
-h3. HTTP body and headers representation
-
-h4. Header representation
+h5. Header representation
 
 Complex or compound types can be present as values for the following headers - 
 
 * <code>Location</code> - if present here we simply use the encoding described "above":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation to represent the compound or complex type.
 * <code>X-RestLi-Id</code> or <code>X-LinkedIn-Id</code> - we use the body encoding described "below":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#body-representation.
 
-h4. Body representation
+h5. Body representation
 
 Compound or complex types can be found as keys in the <code>entities</code> map in the <code>BATCH_UPDATE</code> or <code>BATCH_PARTIAL_UPDATE</code> request, or <code>BATCH_GET</code> response.
 
-In general, keys and values (representing the compound or complex type) do not have to be URL encoded when present in the HTTP body. *However, since <code>,</code>, <code>(</code>, <code>)</code>, and <code>:</code> are special Rest.li characters those must be URL encoded.* In other words, we use the same <code>encoded</code> function defined in the "section above":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation, with the only exception that we URL encode only <code>,</code>, <code>(</code>, <code>)</code>, and <code>:</code> both in keys and values.
+Once again, a @key:value@ representation is used. More concretely - 
 
-h2. Rest.li 2.0 Protocol Array Notation
+<pre><code>
+(reducedEncoded(k1):reducedEncoded(v1),reducedEncoded(k2):reducedEncoded(v2),...)
+</code></pre>
 
-h3. URL Representation
+h3. Rest.li 2.0 Protocol Array Notation
+
+h4. URL Representation
 
 An array <code>[a1, a2, a3, ...]</code> is encoded in the URL as -
 
@@ -61,15 +77,13 @@ An array <code>[a1, a2, a3, ...]</code> is encoded in the URL as -
 List(encoded(a1),encoded(a2),encoded(a3),...)
 </code></pre>
 
-Based on the value, <code>encoded</code> is defined as follows - 
+h4. HTTP body representation
 
-* the value is a primitive: we simply URL encode the value.
-* the value is a map: we encode the map using the Rest.li 2.0 protocol object notation described above.
-* the value is an array: we encode the array using the <code>List</code> notation.
+An array @[a1, a2, a3, ...]@ is encoded as follows - 
 
-h3. HTTP body representation
-
-In general, values do not have to be URL encoded when present in the HTTP body. *However, since <code>,</code>, <code>(</code>, and <code>)</code> are special Rest.li characters those must be URL encoded.* In other words, we use the same encoding "described above":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation-1 with the only exception that we URL encode only <code>,</code>, <code>(</code>, and <code>)</code> in values.
+<pre><code>
+List(reducedEncoded(a1),reducedEncoded(a2),reducedEncoded(a3),...)
+</code></pre>
 
 h2. Collection Resources
 
