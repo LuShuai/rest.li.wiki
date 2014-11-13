@@ -2074,9 +2074,25 @@ h4. Making requests using the RestClient and generated RequestBuilders
 
 The standard pattern for making requests using the RestClient is as follows - 
 
-1. Build the request using the generated request builders
-2. Use the @RestClient#sendRequest@ method to send the request and get back a @ResponseFuture@
-3. Call @ResponseFuture#getResponse@ to get the @Response@ that the server returned. *Note that this call blocks!*
+# Build the request using the generated request builders
+# Use the @RestClient#sendRequest@ method to send the request and get back a @ResponseFuture@
+# Call @ResponseFuture#getResponse@ to get the @Response@ that the server returned. *Note that this call blocks until the server responds or there is an error!*
+
+Here is a more concrete example, where a client is making a GET request to the /greetings resource - 
+
+```java
+// First we build the Request. builders is either a GreetingsBuilder or GreetingsRequestBuilder
+Request<Greeting> getRequest = builders.get().id(id).build();
+
+// Send the Request and get back a ResponseFuture representing the response. This call is non-blocking.
+ResponseFuture<Greeting> responseFuture = restClient.sendRequest(getRequest);
+
+// Like the standard Java Future semantics, calling getResponse() here IS blocking!
+Response<Greeting> getResponse = responseFuture.getResponse();
+
+// Get the entity from the Response
+Greeting responseGreeting = getResponse.getEntity();
+```
 
 h4. Response API changes in Rest.li >= 1.24.4
 
