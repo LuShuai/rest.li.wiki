@@ -2070,6 +2070,14 @@ h4. ResponseFuture
 
 The @RestClient@ future-based interface returns @ResponseFuture@, which implements the standard @Future@ interface, and extends it with a @getResponse()@ method. The advantage of @getResponse()@ is that it is aware of Rest.li exception semantics, throwing @RemoteInvocationException@ instead of @ExecutionException@.
 
+h4. Making requests using the RestClient and generated RequestBuilders
+
+The standard pattern for making requests using the RestClient is as follows - 
+
+1. Build the request using the generated request builders
+2. Use the @RestClient#sendRequest@ method to send the request and get back a @ResponseFuture@
+3. Call @ResponseFuture#getResponse@ to get the @Response@ that the server returned. *Note that this call blocks!*
+
 h4. Response API changes in Rest.li >= 1.24.4
 
 Starting with Rest.li 1.24.4 we have introduced a few changes to the @Response@ API.
