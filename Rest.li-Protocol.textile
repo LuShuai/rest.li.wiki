@@ -67,6 +67,49 @@ Once again, a @key:value@ representation is used. More concretely -
 (reducedEncoded(k1):reducedEncoded(v1),reducedEncoded(k2):reducedEncoded(v2),...)
 </code></pre>
 
+h4. Example
+
+Consider the following complex type, which we will call @exampleKey@, expressed in a JSON notation here - 
+
+<pre><code>
+{
+  "k1": "v1",
+  "k2": "value with spaces",
+  "k3": [1, 2, 3],
+  "k4":
+  {
+    "k41": "v41",
+    "k42": "v42"
+  }
+}
+</pre></code>
+
+Suppose that @exampleKey@ is key to a particular entity in the @/greetings@ resource, and we are making a GET request to this resource. Here is how the URL (ignoring host, port, and context path) would look - 
+
+<pre><code>
+/greetings/(k1:v1,k2:value%20with%20spaces,k3:List(1,2,3),k4:(k41:v41,k42:v42))
+</code></pre>
+
+If we created an entity and @exampleKey@ was the key assigned to the entity by the server here is what the HTTP headers would look - 
+
+<pre><code>
+Location: /greetings/(k1:v1,k2:value%20with%20spaces,k3:List(1,2,3),k4:(k41:v41,k42:v42))
+X-RestLi-Id: (k1:v1,k2:value with spaces,k3:List(1,2,3),k4:(k41:v41,k42:v42))
+</code></pre>
+
+If we were doing a BATCH_GET request and @exampleKey@ was one of the keys requested here is how the HTTP body would look - 
+
+<pre><code>
+...
+"entities": {
+  "(k1:v1,k2:value with spaces,k3:List(1,2,3),k4:(k41:v41,k42:v42))": {
+    ...
+  }
+  ...
+}
+...
+</code></pre>
+
 h3. Rest.li 2.0 Protocol Array Notation
 
 h4. URL Representation
@@ -92,6 +135,43 @@ An array @[a1, a2, a3, ...]@ is encoded as follows -
 
 <pre><code>
 List(reducedEncoded(a1),reducedEncoded(a2),reducedEncoded(a3),...)
+</code></pre>
+
+h4. Example
+
+Consider the following complex type, which we will call @exampleKey@, expressed in a JSON notation here - 
+
+<pre><code>
+{
+  "k1": "v1",
+  "k2": ["one", "two with spaces", "third:value"]
+}
+</pre></code>
+
+Suppose that @exampleKey@ is key to a particular entity in the @/greetings@ resource, and we are making a GET request to this resource. Here is how the URL (ignoring host, port, and context path) would look - 
+
+<pre><code>
+/greetings/(k1:v1,k2:List(one,two%20with%20spaces,third%3Avalue))
+</code></pre>
+
+If we created an entity and @exampleKey@ was the key assigned to the entity by the server here is what the HTTP headers would look - 
+
+<pre><code>
+Location: /greetings//greetings/(k1:v1,k2:List(one,two%20with%20spaces,third%3Avalue))
+X-RestLi-Id: (k1:v1,k2:List(one,two with spaces,third%3Avalue))
+</code></pre>
+
+If we were doing a BATCH_GET request and @exampleKey@ was one of the keys requested here is how the HTTP body would look - 
+
+<pre><code>
+...
+"entities": {
+  "(k1:v1,k2:List(one,two with spaces,third%3Avalue))": {
+    ...
+  }
+  ...
+}
+...
 </code></pre>
 
 h2. Collection Resources
