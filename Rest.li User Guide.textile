@@ -2096,9 +2096,23 @@ Greeting responseGreeting = getResponse.getEntity();
 
 Please take a look at the @com.linkedin.restli.client.Response@ interface to see what other methods are available for use.
 
+h4. Request API changes in Rest.li >= 1.24.4
+
+There are two major changes - 
+
+* @CreateIdRequestBuilder@, which is the super class for all CREATE request builders, now returns a @CreateIdRequest<K, V>@ when the @build()@ method is called.
+* @BatchCreateIdRequestBuilder@, which is the super class for all BATCH_CREATE request builders, now returns a @BatchCreateIdRequest<K, V>@ when the @build()@ method is called.
+
 h4. Response API changes in Rest.li >= 1.24.4
 
 Starting with Rest.li 1.24.4 we have introduced a few changes to the @Response@ API.
+
+h5. Response from a CREATE and BATCH_CREATE request
+
+As mentioned in the section above, calling @build()@ on a @CreateIdRequestBuilder@ gives us a @CreateIdRequest<K, V>@.
+When this is sent using a @RestClient@ we get back (after calling @sendRequest(...).getResponse().getEntity()@) an @IdResponse<K>@ that gives us a single, strongly-typed key.
+
+Similarly, when a @RestClient@ is used to send out a @BatchCreateIdRequest<K, V>@ we get back a @BatchCreateIdResponse<K>@, which contains a @List@ of strongly-typed keys.
 
 h5. Response from a BATCH_GET request
 
