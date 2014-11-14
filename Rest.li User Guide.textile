@@ -1985,8 +1985,8 @@ Each RequestBuilder class supports a subset of the following methods, as appropr
 * @id(K id)@ - sets the entity key for the resource.
 * @ids(Collection<K> ids)@ - sets a list of entity keys
 * @name(String name)@ - sets the name for a named resource method
-* @param(String key, Object value)@ - sets a named parameter
-* @reqParam(String key, Object value)@ - sets a required parameter
+* @setParam(String name, Object value)@ - sets a query param named @name@ to @value@
+* @addParam(String name, Object value)@ - adds @value@ to the query param named @name@
 * @assocKey(String key, Object value)@ - sets an association key parameter
 * @pathKey(String key, Object value)@ - sets a path key parameter (entity key of a parent resource)
 * @paginate(int start, int count)@ - sets pagination parameters
