@@ -1996,8 +1996,8 @@ Each RequestBuilder class supports a subset of the following methods, as appropr
 
 The following table summarizes the methods supported by each RequestBuilder type.
 
-|_. Request Builder |_. header |_. id |_. ids |_. name |_. param |_. reqParam |_. assocKey |_. pathKey |_. paginate |_. fields |_. input |_. inputs |
-| Action | -  | -  | | -  | -  | | | -  | | | | |
+|_. Request Builder |_. header |_. id |_. ids |_. name |_. setParam |_. addParam |_. assocKey |_. pathKey |_. paginate |_. fields |_. input |_. inputs |
+| Action | -  | -  | | -  | -  | - | | -  | | | | |
 | Find | -  | | | -  | -  | -  | -  | -  | -  | -  | | |
 | Get | -  | -*  | | | -  | -  | | -  | | -  | | |
 | Create | -  | | | | -  | -  | | -  | | | -  | |
