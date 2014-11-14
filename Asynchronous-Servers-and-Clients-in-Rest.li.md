@@ -10,5 +10,13 @@ As shown above the Rest.li framework is async and non-blocking under the hood.
 
 As a result of this, if you do any blocking work in your method implementation it can negatively impact your application throughput as threads are held up by your application which are needed by Rest.li. **(if you are using Rest.li in async mode)**
 
+There are two main options available to write async server implementations in Rest.li - 
+
+1. Using `com.linkedin.common.Callback`s (included in Rest.li)
+2. Using ParSeq
+
+## Using Callbacks
+
+## Using ParSeq
 
 # Async Client Implementations
