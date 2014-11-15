@@ -75,4 +75,34 @@ It is up to the application developer to execute the `Callback`. **Rest.li does 
 
 ## Using ParSeq
 
+Consider the following example of an async GET implementation that uses ParSeq - 
+
+```java
+@RestMethod.Get
+public Task<Greeting> get(final Long id) {
+  final Task<FileData> fileDataTask = buildFileDataTask();
+  final Task<Greeting> mainTask = Tasks.callable("main", new Callable<Greeting>() {
+    @Override
+    public Greeting call() throws Exception {
+      FileData fileData = fileDataTask.get();
+      return buildGreetingFromFileData(id, fileData);
+    }
+  });
+  return Tasks.seq(fileDataTask, mainTask);
+}
+```
+
+`buildFileDataTask` (implementation not shown here) reads some file on disk using async I/O and returns a `Task<FileData>`, where `FileData` (implementation not shown here) is some abstraction for the data being read.
+
+### Signature
+
+```java
+@RestMethod.Get
+public Task<Greeting> get(final Long id) {
+```
+
+In order to use ParSeq the function implementation must return either a ParSeq `Task<T>` or a `Promise<T>`. `T` here is whatever type you would have returned from a synchronous implementation of the same function. In this case the synchronous implementation would have returned a `Greeting`, which is why we are returning a `Task<Greeting>` here.
+
+### Function Body
+
 # Async Client Implementations
