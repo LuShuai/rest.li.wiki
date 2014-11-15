@@ -92,7 +92,7 @@ public Task<Greeting> get(final Long id) {
 }
 ```
 
-`buildFileDataTask` (implementation not shown here) reads some file on disk using async I/O and returns a `Task<FileData>`, where `FileData` (implementation not shown here) is some abstraction for the data being read.
+`buildFileDataTask` (implementation not shown here) reads some file on disk using async I/O and returns a `Task<FileData>`, where `FileData` (implementation not shown here) is some abstraction for the data being read. We use `FileData` to build a `Greeting` to return to the client.
 
 ### Signature
 
@@ -104,5 +104,29 @@ public Task<Greeting> get(final Long id) {
 In order to use ParSeq the function implementation must return either a ParSeq `Task<T>` or a `Promise<T>`. `T` here is whatever type you would have returned from a synchronous implementation of the same function. In this case the synchronous implementation would have returned a `Greeting`, which is why we are returning a `Task<Greeting>` here.
 
 ### Function Body
+
+```java
+final Task<FileData> fileDataTask = buildFileDataTask();
+final Task<Greeting> mainTask = Tasks.callable("main", new Callable<Greeting>() {
+  @Override
+  public Greeting call() throws Exception {
+    FileData fileData = fileDataTask.get();
+    return buildGreetingFromFileData(id, fileData);
+  }
+});
+return Tasks.seq(fileDataTask, mainTask);
+```
+
+The basic idea to use ParSeq for Rest.li async method implementations is to return `Task`s or `Promise`s.
+
+`fileDataTask` is a `Task` for the `FileData` that we read from disk. We want to transform this `FileData` into a `Greeting` to return to the user. We define a new `Task`, called `mainTask` in the example above, to do this.
+
+Within the `call` method of `mainTask` we obtain the `FileData` from the `fileDataTask`. This is a non-blocking call because of the way we assemble our final call graph (more on this in a bit). Finally, we build a `Greeting` in the `buildGreetingFromFileData` (implementation not shown here) method.
+
+So we have two `Task`s now, `fileDataTask` and `mainTask`, with `mainTask` depending on the result of `fileDataTask`. `mainTask` also builds the `Greeting` object that we want to return to the client. In order to build this dependency between the two `Task`s we use the `Tasks.seq` method.
+
+### Task execution
+
+In the above example `Task.seq(fileDataTask, mainTask)` returns a new `Task` that is **executed for you automatically** using the ParSeq engine within Rest.li. In other words, you do not have to provide a separate ParSeq execution engine to run this `Task`. Rest.li runs the `Task` for you and returns an appropriate response to the client.
 
 # Async Client Implementations
