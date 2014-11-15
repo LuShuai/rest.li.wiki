@@ -1,3 +1,5 @@
+_NOTE: This page assumes that the reader is familiar with [ParSeq](https://github.com/linkedin/parseq) and its [key concepts](https://github.com/linkedin/parseq/wiki/User's-Guide#key-concepts)._
+
 Rest.li is asynchronous and non-blocking under the hood - 
 
 * R2: On the client side R2 uses a [Netty](http://netty.io/) based asynchronous client. On the server side if you are using our experimental Netty server is async and non-blocking. If you are using [Jetty](http://www.eclipse.org/jetty/) you need to configure it to run in async mode.
