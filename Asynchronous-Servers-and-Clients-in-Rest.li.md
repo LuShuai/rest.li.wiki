@@ -134,7 +134,7 @@ In the above example `Task.seq(fileDataTask, mainTask)` returns a new `Task` tha
 There are two main options available to make async requests using Rest.li -
 
 1. Using `com.linkedin.common.Callback`s
-2. Using a `ParSeqRestClient`
+2. Using a `com.linkedin.restli.client.ParSeqRestClient` (included in Rest.li)
 
 ## Using Callbacks
 
@@ -198,4 +198,12 @@ Task<Void> printTask = Tasks.callable("printTask", new Callable<Void> {
 });
 
 _engine.run(Tasks.seq(responseTask, printTask));
-``` 
+```
+
+### Using a ParSeqRestClient
+
+The `ParSeqRestClient` included APIs to get back `Task`s or `Promise`s corresponding to the `Response` of a `Request`. In the example above, we build out a `Request` for a `Greeting` using the standard generated builders. We then use the `createTask` API to get back a `Task<Response<Greeting>>`. **This does not send the request out over the network!** This simply gives you back a `Task`, which, when run on a ParSeq engine, would give you back a `Response<Greeting>`. 
+
+To print out the result we get back from the server we define a second `Task`, namely `printTask`. In this `Task` we get the `Greeting` from `responseTask` and print it out. 
+
+Finally, to express the idea that `responseTask` needs to run before `printTask`, and to actually run both `Task`s, we use `Tasks.seq(responseTask, printTask)` to get back the final `Task` that we run on `_engine`, which is a ParSeq engine.
