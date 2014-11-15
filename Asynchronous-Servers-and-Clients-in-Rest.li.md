@@ -181,3 +181,21 @@ _restClient.sendRequest(getRequest, new RequestContext(), callback);
 We pass the `Callback` we defined previously as the last parameter of the `sendRequest` call. This calls returns right away, because as stated above, Rest.li invokes the `Callback` for you appropriately. 
 
 ## Using a ParSeqRestClient
+
+A `ParSeqRestclient` is simply a wrapper around the standard `RestClient` that returns ParSeq `Task`s and `Promise`s. Here is an example that uses a `ParSeqRestClient` to make an asynchronous Rest.li request and then simply prints out the value that it got back - 
+
+```java
+Request<Greeting> request = BUILDERS.get().id(1).build();
+Task<Response<Greeting>> responseTask = _parseqRestClient.createTask(request);
+
+Task<Void> printTask = Tasks.callable("printTask", new Callable<Void> {
+  @Override
+  public Void call() throws Exception {
+    Greeting greeting = responseTask.get().getEntity();
+    System.out.println(greeting);
+    return null;
+  }
+});
+
+_engine.run(Tasks.seq(responseTask, printTask));
+``` 
