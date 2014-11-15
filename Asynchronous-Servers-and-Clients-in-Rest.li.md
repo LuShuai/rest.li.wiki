@@ -130,3 +130,54 @@ So we have two `Task`s now, `fileDataTask` and `mainTask`, with `mainTask` depen
 In the above example `Task.seq(fileDataTask, mainTask)` returns a new `Task` that is **executed for you automatically** using the ParSeq engine within Rest.li. In other words, you do not have to provide a separate ParSeq execution engine to run this `Task`. Rest.li runs the `Task` for you and returns an appropriate response to the client.
 
 # Async Client Implementations
+
+There are two main options available to make async requests using Rest.li -
+
+1. Using `com.linkedin.common.Callback`s
+2. Using a `ParSeqRestClient`
+
+## Using Callbacks
+
+Here is a partial example of making a GET request to the /greetings resource and then using the result asynchronously - 
+
+```java
+Callback<Response<Greeting>> cb = new Callback() {
+  void onSuccess(Response<Greeting> response) {
+    // do something with the returned Greeting
+  }
+  void onError(Throwable e) {
+    // whoops
+  }
+}
+
+Request<Greeting> getRequest = BUILDERS.get().id(1L).build();
+
+_restClient.sendRequest(getRequest, new RequestContext(), cb);
+
+```
+
+### Defining the Callback
+
+```java
+Callback<Response<Greeting>> cb = new Callback() {
+  void onSuccess(Response<Greeting> response) {
+    // do something with the returned Greeting
+  }
+  void onError(Throwable e) {
+    // whoops
+  }
+}
+```
+
+We need to define the `Callback` that will be executed when we get back a `Response` from the server. `onSuccess` will be invoked by Rest.li on getting a non-exception result (i.e. a `Response`), while `onError` will be invoked by Rest.li in case an `Exception` is thrown. The key concept to note here is that **Rest.li invokes the `Callback` from you once we get a `Response` or an `Exception` is thrown**.
+
+### Sending the Request
+
+```java
+Request<Greeting> getRequest = BUILDERS.get().id(1L).build();
+_restClient.sendRequest(getRequest, new RequestContext(), callback);
+```
+
+We pass the `Callback` we defined previously as the last parameter of the `sendRequest` call. This calls returns right away, because as stated above, Rest.li invokes the `Callback` for you appropriately. 
+
+## Using a ParSeqRestClient
