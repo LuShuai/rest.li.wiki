@@ -17,6 +17,34 @@ There are two main options available to write async server implementations in Re
 
 ## Using Callbacks
 
+Consider the following implementation of a async GET method using `Callback`s. In this example we fetch data from ZooKeeper asynchronously, and based on the data that we get back either return a `404` to the user, or build a `Greeting` `RecordTemplate`. We will use this example to understand how to write `Callback` based Rest.li async method implementations - 
+
+```java
+@RestMethod.Get
+public void get(final Long id, @CallbackParam final Callback<Greeting> callback) {
+  String path = "/data/" + id;
+  _zkClient.getData(path, false, new DataCallback() {
+    public void processResult(int i, String s, Object o, byte[] b, Stat st) {
+      if (b.length == 0) {
+        callback.onError(new RestLiServiceException(HttpStatus.S_404_NOT_FOUND));
+      }
+      else {
+        callback.onSuccess(buildGreeting(b));
+      }
+    }
+  }, null);
+}
+```
+
+### Signature
+
+```java
+@RestMethod.Get
+public void get(final Long id, @CallbackParam final Callback<Greeting> callback) {
+```
+
+In order to use `Callback`s we need to set the return type of the function to be `void` and pass in a `Callback<T>` as a parameter to the function. `T` here is whatever type you would have returned from a synchronous implementation of the same function. In this case the synchronous implementation would have returned a `Greeting`, which is why we are returning a `Callback<Greeting>` here.
+
 ## Using ParSeq
 
 # Async Client Implementations
