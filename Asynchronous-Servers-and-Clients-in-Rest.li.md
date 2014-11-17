@@ -10,16 +10,43 @@ Rest.li is asynchronous and non-blocking under the hood -
 
 As shown above the Rest.li framework is async and non-blocking under the hood.
 
-As a result of this, if you do any blocking work in your method implementation it can negatively impact your application throughput as threads are held up by your application which are needed by Rest.li. **(if you are using Rest.li in async mode)**
+As a result of this, if you do any blocking work in your method implementation it can negatively impact your application throughput as threads are held up by your application which are needed by Rest.li. **(if you enable async mode in your Rest.li server)**
 
 There are two main options available to write async server implementations in Rest.li - 
 
 1. Using `com.linkedin.common.Callback`s (included in Rest.li)
 2. Using ParSeq
 
+## Server configuration
+
+Async request handling is available for Servlet API 3.0 or greater and is enabled by default for 3.0+.
+
+To us async mode in Servlet containers, `async-supported` must be set to `true` in your `web.xml`. Example - 
+
+```xml
+<servlet>
+  ...
+  <async-supported>true</async-supported>
+  ...
+</servlet>
+```
+
+Async can be further configured by the Rest.li `uscAsync` servlet param (which defaults to `true` for servlet API 3.0+ servlet containers). The `asyncTimeout` param can be set to a desired maximum timeout value in milliseconds. Example - 
+ 
+```xml
+<init-param>
+  <param-name>useAysnc</param-name>
+  <param-value>true</param-value>
+</init-param>
+<init-param>
+  <param-name>asyncTimeout</param-name>
+  <param-value>30000</param-value>
+</init-param>
+```
+ 
 ## Using Callbacks
 
-Consider the following implementation of a async GET method using `Callback`s. In this example we fetch data from ZooKeeper asynchronously, and based on the data that we get back either return a `404` to the user, or build a `Greeting` `RecordTemplate`. We will use this example to understand how to write `Callback` based Rest.li async method implementations - 
+Consider the following implementation of an async GET method using `Callback`s. In this example we fetch data from ZooKeeper asynchronously, and based on the data that we get back either return a `404` to the user, or build a `Greeting` `RecordTemplate`. We will use this example to understand how to write `Callback` based Rest.li async method implementations - 
 
 ```java
 @RestMethod.Get
