@@ -17,6 +17,10 @@ There are two main options available to write async server implementations in Re
 1. Using `com.linkedin.common.Callback`s (included in Rest.li)
 2. Using ParSeq
 
+## Async Server Templates
+
+Rest.li also includes templates to make writing async resources slightly easier. There are templates that use `Callback`s, `Promise`s, and `Task`s for each type of Rest.li resource. For example, for collection resources with primitive keys we have `com.linkedin.restli.server.resources.CollectionResourceAsyncTemplate`, `com.linkedin.restli.server.resources.CollectionResourceTaskTemplate`, and `com.linkedin.restli.server.resources.CollectionResourcePromiseTemplate`. There are similar templates for complex key resources, association resources, and simple resources.
+
 ## Server configuration
 
 Async request handling is available for Servlet API 3.0 or greater and is enabled by default for 3.0+.
