@@ -215,28 +215,36 @@ We pass the `Callback` we defined previously as the last parameter of the `sendR
 
 ## Using a ParSeqRestClient
 
-A `ParSeqRestclient` is simply a wrapper around the standard `RestClient` that returns ParSeq `Task`s and `Promise`s. Here is an example that uses a `ParSeqRestClient` to make an asynchronous Rest.li request and then simply prints out the value that it got back - 
+A `ParSeqRestclient` is simply a wrapper around the standard `RestClient` that returns ParSeq `Task`s and `Promise`s. Here is an example that uses a `ParSeqRestClient` to make 2 asynchronous Rest.li requests in parallel and then print out the results - 
 
 ```java
-Request<Greeting> request = BUILDERS.get().id(1).build();
-Task<Response<Greeting>> responseTask = _parseqRestClient.createTask(request);
+Request<Greeting> greetingsRequest = GREETINGS_BUILDERS.get().id(1).build();
+Request<Fortune> fortunesRequest = FORTUNES_BUILDERS.get().id(1).build();
+
+Task<Response<Greeting>> greetingsResponseTask = _parseqRestClient.createTask(greetingsRequest);
+Task<Response<Fortune>> fortunesResponseTask = _parseqRestClient.createTask(fortunesRequest);
 
 Task<Void> printTask = Tasks.callable("printTask", new Callable<Void> {
   @Override
   public Void call() throws Exception {
-    Greeting greeting = responseTask.get().getEntity();
-    System.out.println(greeting);
+    Greeting greeting = greetingsResponseTask.get().getEntity();
+    Fortune fortune = fotunesResponseTask.get().getEntity();
+    System.out.println(greeting + ", " + fortune);
     return null;
   }
 });
 
-_engine.run(Tasks.seq(responseTask, printTask));
+_engine.run(Tasks.seq(Tasks.par(greetingsResponseTask, fortunesResponseTask), printTask));
 ```
 
-### Using a ParSeqRestClient
+### Task creation
 
-The `ParSeqRestClient` included APIs to get back `Task`s or `Promise`s corresponding to the `Response` of a `Request`. In the example above, we build out a `Request` for a `Greeting` using the standard generated builders. We then use the `createTask` API to get back a `Task<Response<Greeting>>`. **This does not send the request out over the network!** This simply gives you back a `Task`, which, when run on a ParSeq engine, would give you back a `Response<Greeting>`. 
+The `ParSeqRestClient` includes APIs to get back `Task`s or `Promise`s corresponding to the `Response` of a `Request`. In the example above, we build out a `Request` for a `Greeting` and `Fortune` using the standard generated builders. We then use the `createTask` API to get back a `Task<Response<Greeting>>` and `Task<Response<Fortune>>`. **This does not send the request out over the network!** This simply gives you back a `Task`, which, when run on a ParSeq engine, would give you back a `Response<Greeting>` or `Response<Fortune>`. 
 
-To print out the result we get back from the server we define a second `Task`, namely `printTask`. In this `Task` we get the `Greeting` from `responseTask` and print it out. 
+To print out the result we get back from the server we define a third `Task`, namely `printTask`. In this `Task` we get the `Greeting` and `Fortune` from the previous `Task`s and print it out. 
 
-Finally, to express the idea that `responseTask` needs to run before `printTask`, and to actually run both `Task`s, we use `Tasks.seq(responseTask, printTask)` to get back the final `Task` that we run on `_engine`, which is a ParSeq engine.
+### Building the call graph and running the Tasks
+
+Now that we have the `Task`s that we want to run we need to build the call graph and execute the `Task`s on a ParSeq engine.
+
+We want to make our Rest.li requests in parallel. To do this we use the `Tasks.par` method to run `greetingsResponseTask` and `fortunesResponseTask` in parallel. We want to run `printTask` after both these `Task`s have completed, which is why we use the `Tasks.seq` method `Tasks.seq(Tasks.par(greetingsResponseTask, fortunesResponseTask), printTask)`. This gives us the final `Task` that we run on our ParSeq engine using the `run` method.
