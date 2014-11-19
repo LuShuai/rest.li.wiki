@@ -25,4 +25,9 @@ However, if you are hard coding URLs, HTTP request/response bodies, or HTTP requ
 
 The basic rules for upgrading and deploying your clients and servers is as follows:
 
-1. Upgrade your server
+1. Upgrade your server to Rest.li 2.x using the instructions described above.
+2. Deploy your server. **Since Rest.li servers running Rest.li 2.x can understand the 1.x protocol this is safe to do**
+3. Upgrade your client to Rest.li 2.x using the instructions described above.
+4. Deploy your client. It should not start sending protocol 2 traffic.
+
+If you have a complicated Rest.li call graph involving multiple Rest.li services start the upgrade and deployment process at the leaf nodes of the graph (i.e. the Rest.li services that don't call other Rest.li services) and work your way backwards.
