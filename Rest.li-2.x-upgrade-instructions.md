@@ -1,6 +1,6 @@
 # Introduction
 
-Rest.li 2.0 introduces a new backwards incompatible URI format, as well as removes several APIs that have been marked as deprecated for quite some time. This page documents the steps needed to upgrade from a 1.x release to a 2.x release.
+Rest.li 2.0 introduces a new backwards incompatible URI format, as well as removes several APIs that have been marked as deprecated for quite some time. You can find details about these changes on our [user guide](https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide) as well as our [protocol documentation](https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol). This page documents the steps needed to upgrade from a 1.x release to a 2.x release.
 
 Having issues with any of the steps listed below? Please [create an issue](https://github.com/linkedin/rest.li/issues) and someone from the Rest.li team will help you out.
 
