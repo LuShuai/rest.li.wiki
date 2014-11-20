@@ -10,7 +10,7 @@ Here are the steps you need to take to make your source code compatible with Res
 
 1. Upgrade your Rest.li dependency to the latest version of Rest.li 1.x.
 2. Compile your code with deprecation warnings turned on. This is typically done by setting the `-Xlint:deprecation` flag when using `javac`. 
-3. Fix all the deprecation warnings related to Rest.li APIs. Almost all APIs marked deprecated in Rest.li 1.x are removed in Rest.li 2.x. To do this, look at the Javadoc for the deprecated API to find out which non-deprecated method to use instead. For example - one of the APIs that we removing in Rest.li 2.x is `com.linkedin.restli.client.Request#getUri`. If you look at the Javadoc for this method we have instructions on what to use instead.
+3. Fix all the deprecation warnings related to Rest.li APIs. Almost all APIs marked deprecated in Rest.li 1.x are removed in Rest.li 2.x. To do this, look at the Javadoc for the deprecated API to find out which non-deprecated method to use instead. For example - one of the APIs that we removing in Rest.li 2.x is `com.linkedin.restli.client.BatchRequest#getIdObjects`. If you look at the Javadoc for this method we have instructions on what to use instead.
 4. Recompile your code with deprecation warnings turned on to make sure you've removed all deprecated Rest.li APIs. 
 5. Upgrade your Rest.li dependency to the latest version of Rest.li 2.x.
 6. Compile your code. If you removed all the deprecated Rest.li APIs in step 3 there should be no issues.
@@ -26,8 +26,8 @@ However, if you are hard coding URLs, HTTP request/response bodies, or HTTP requ
 The basic rules for upgrading and deploying your clients and servers is as follows:
 
 1. Upgrade your server to Rest.li 2.x using the instructions described above.
-2. Deploy your server. **Since Rest.li servers running Rest.li 2.x can understand the 1.x protocol this is safe to do**
+2. Deploy your server. **Since Rest.li servers running Rest.li 2.x can understand the 1.x protocol this is safe to do.**
 3. Upgrade your client to Rest.li 2.x using the instructions described above.
-4. Deploy your client. It should not start sending protocol 2 traffic.
+4. Deploy your client. It should now start sending protocol 2 traffic.
 
-If you have a complicated Rest.li call graph involving multiple Rest.li services start the upgrade and deployment process at the leaf nodes of the graph (i.e. the Rest.li services that don't call other Rest.li services) and work your way backwards.
+If you have a complicated Rest.li call graph involving multiple Rest.li services, start the upgrade and deployment process at the leaf nodes of the graph (i.e. the Rest.li services that don't call other Rest.li services) and work your way backwards.
