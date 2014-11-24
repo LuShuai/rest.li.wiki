@@ -404,7 +404,7 @@ h3. URIs
 
 |_. Feature |_. Base URI Type |_. URI Template |_. Example |
 | Paging | Finder | {+finder_uri}{&start,count} | /statuses?q=search&start=0&count=10 |
-| Projection | Get, BatchGet, Finder | {+base_uri}{&fields} | /groups?q=emailDomain&fields=locale,state |
+| Projection | Get, BatchGet, Finder | {+base_uri}{&fields} | Protocol 1 - /groups?q=emailDomain&fields=locale,state  Protocol 2 - /groups?q=emailDomain&fields=List(locale,state) |
 | Schema Return | Any | {+base_uri}&metaDesc | |
 | Links | Any | {+base_uri}&metaLinks | |
 
