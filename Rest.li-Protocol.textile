@@ -54,7 +54,7 @@ h5. Header representation
 
 Complex or compound types can be present as values for the following headers - 
 
-* <code>Location</code> - if present here we simply use the encoding described "above":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation to represent the compound or complex type.
+* <code>Location</code> - if present here we simply use the URL representation described "above":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation to represent the compound or complex type.
 * <code>X-RestLi-Id</code> or <code>X-LinkedIn-Id</code> - we use the body encoding described "below":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#body-representation.
 
 h5. Body representation
@@ -83,7 +83,7 @@ h5. Header representation
 
 Arrays can be present as part of a complex type in the values for the following headers -
 
-* <code>Location</code> - if present here we simply use the encoding described "above":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation-1 to represent the array.
+* <code>Location</code> - if present here we simply use the URL representation described "above":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation-1 to represent the array.
 * <code>X-RestLi-Id</code> or <code>X-LinkedIn-Id</code> - we use the body encoding described "below":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#body-representation-1
 
 h5. Body representation
@@ -686,9 +686,34 @@ BatchResponse fields:
 ** value is the JSON serialized entity for each map value. This is serialized according to the protocol version.
 * "errors": another map mapping keys which failed to generate a 2xx response to the reason, which is a <code>ErrorResponse</code>
 
+Protocol 1 example - 
 
 <pre><code>
 GET /fortunes?ids=1&ids=2&ids=unacceptableKey&ids=faultyKey
+{
+  "errors": {
+     "unacceptableKey": {
+       "status": 416,
+       "message": "Not Acceptable"
+     },
+     "faultyKey": {
+       "status": 500,
+       "exceptionClass": "org.example.SomeServerException",
+       "stacktrace": "SomeServerException at org.example.SomeClass.someMethod(SomeClass.java:1)\n..."
+     }
+   },
+  "results": {
+    "1": {...},
+    "2": {...}
+    }
+  }
+}
+</code></pre>
+
+Protocol 2 example - 
+
+<pre><code>
+GET /fortunes?ids=List(1,2,unacceptableKey,faultyKey)
 {
   "errors": {
      "unacceptableKey": {
