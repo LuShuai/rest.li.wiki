@@ -34,13 +34,13 @@ Consider the following functions:
 
 h3. Rest.li Protocol 2.0 Object Representation
 
-In order to simplify the String serialized representation of compound (also known as association) and complex types, as well as to make the representations consistent with each other, the Rest.li 2.0 protocol introduces a new object notation for compound and complex types. 
+In order to simplify the String serialized representation of compound (also known as association) keys and complex types and keys, as well as to make the representations consistent with each other, the Rest.li 2.0 protocol introduces a new object notation for compound keys and complex types (all rules for complex types apply to complex keys as well, since a complex key *is* a complex type). 
 
-Compound and complex types have a similar structure: they are essentially a collection of key-value pairs. In other words, they are a map. In both cases the keys are always strings. In compound types the values are primitives (strings, ints, etc.). In complex types the values are either primitives, arrays, or a map.
+Compound keys and complex types have a similar structure: they are essentially a collection of key-value pairs. In other words, they are a map. In both cases the keys are always strings. In compound keys the values are primitives (strings, ints, etc.). In complex types the values are either primitives, arrays, or a map (i.e. another complex type).
 
 h4. URL Representation
 
-In Rest.li 2.0, the way to represent a complex or compound type in the URL is using <code>key:value</code> pairs. More concretely - 
+In Rest.li 2.0, the way to represent a complex type or compound keys in the URL is using <code>key:value</code> pairs. More concretely - 
 
 <pre><code>
 (encoded(k1):encoded(v1),encoded(k2):encoded(v2),...)
@@ -52,14 +52,14 @@ h4. HTTP body and headers representation
 
 h5. Header representation
 
-Complex or compound types can be present as values for the following headers - 
+A complex type or compound key can be present as values for the following headers - 
 
-* <code>Location</code> - if present here we simply use the URL representation described "above":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation to represent the compound or complex type.
+* <code>Location</code> - if present here we simply use the URL representation described "above":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation to represent the compound key or complex type.
 * <code>X-RestLi-Id</code> or <code>X-LinkedIn-Id</code> - we use the body encoding described "below":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#body-representation.
 
 h5. Body representation
 
-Compound or complex types can be found as keys in the <code>entities</code> map in the <code>BATCH_UPDATE</code> or <code>BATCH_PARTIAL_UPDATE</code> request, or <code>BATCH_GET</code> response.
+Compound keys or complex types can be found as keys in the <code>entities</code> map in the <code>BATCH_UPDATE</code> or <code>BATCH_PARTIAL_UPDATE</code> request, or <code>BATCH_GET</code> response.
 
 Once again, a @key:value@ representation is used. More concretely - 
 
@@ -899,7 +899,8 @@ The serialized form of a complex key uses the "Rest.li 2.0 protocol object notat
       "a1",
       "a2"
     ],
-    "y": 123
+    "y": 123,
+    "key.with.dots": "val"
   }
 }
 </code></pre>
@@ -908,7 +909,7 @@ Its serialized form is:
 
 <pre><code>
 // Complex key as a serialized string:
-(key:(x:List(a1,a2)),y:123)
+(key:(x:List(a1,a2)),y:123,key.with.dots:val)
 </code></pre>
 
 The @Params@ of a @ComplexResourceKey@ are always prefixed with "$params." when represented in a URI, e.g.:
@@ -992,7 +993,7 @@ ids=List((keypart1:v1,keypart2:v2),(keypart1:v3,keypart2:v4))
 If <code>$params</code> are in a batch complex key key, they included in the same object as their id portion. e.g. 
 
 <pre><code>
-ids=List($params:(parmkeypart1:v5),keypart1:v1,keypart2:v2)
+ids=List(($params:(parmkeypart1:v5),keypart1:v1,keypart2:v2),($params:(parmkeypart1:v55),keypart1:v11,keypart2:v22))
 </code></pre>
 
 When complex keys are used in batch requests, they are often included both in the URI and in the JSON body.
