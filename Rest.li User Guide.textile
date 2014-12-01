@@ -5,8 +5,8 @@ This document describes how to use Rest.li to build RESTful clients and servers.
 h2. Contents
 
 # "Introduction to Rest.li Client/Server Architecture":#introduction-to-restli-clientserver-architecture
-# <a href="#wiki-RestliServer">Rest.li Server</a>
-# <a href="#restli-client-framework">Rest.li Client Framework</a>
+# "Rest.li Server":#restli-server
+# "Rest.li Client Framework":#restli-client-framework
 
 <a id="wiki-ArchitectureOverview"></a>
 
