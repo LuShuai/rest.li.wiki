@@ -2,15 +2,15 @@ Rest.li is a Java framework that allows you to easily create clients and servers
 
 This document describes how to use Rest.li to build RESTful clients and servers. The first section introduces key architectural elements and provides an overview of the development process. The remainder of the document serves as a detailed reference to Rest.li features. It is not necessary to read this entire document before using Rest.li. Once you understand the basic principles, you can refer to specific sections of this guide when you have questions. If you just want to get started exploring a simple sample implementation, go to "Quickstart Guide - a step-by-step tutorial on the basics":./Quickstart:-A-Tutorial-Introduction-to-Rest.li.
 
-h2. Chapters
+h2. Contents
 
-# <a href="#wiki-ArchitectureOverview">Introduction</a>
+# <a href="#wiki-ArchitectureOverview">Introduction to Rest.li Client/Server Architecture</a>
 # <a href="#wiki-RestliServer">Rest.li Server</a>
 # <a href="#chapter-3-restli-client-framework">Rest.li Client Framework</a>
 
 <a id="wiki-ArchitectureOverview"></a>
 
-h2. Chapter 1. Introduction to Rest.li Client/Server Architecture
+h2. Introduction to Rest.li Client/Server Architecture
 
 Rest.li allows you to build and access RESTful servers and clients, without worrying too much about the details of HTTP or JSON. You simply define a _data model_ (using an schema definition language) and _resources_ (Java classes that that supply or act on the appropriate data in response to HTTP requests), and Rest.li takes care of everything else. In this section, we'll describe the flow of control and data between a Rest.li server and client, and also look briefly at the development process, so you understand what tasks you need to do to develop Rest.li clients and servers, and what Rest.li does for you automatically.
 
@@ -88,9 +88,9 @@ The "Quickstart Guide - a step-by-step tutorial on the basics":/linkedin/rest.li
 
 <a id="wiki-RestliServer"></a>
 
-h2. Chapter 2. Rest.li Server
+h2. Rest.li Server
 
-In this chapter, we will look at Rest.li support for implementing servers.
+In this section, we will look at Rest.li support for implementing servers.
 
 h3. Runtimes
 
@@ -1653,7 +1653,7 @@ h4. Initialize on-line documentation generator
 
 <a id="wiki-ClientFramework"></a>
 
-h2. Chapter 3. Rest.li Client Framework
+h2. Rest.li Client Framework
 
 The Rest.li client framework provides support for accessing resources defined using Rest.li.  The client framework consists of two parts:
 * <code>RequestBuilder</code> classes, which provide an interface for creating REST requests to access a specific method of a resource.  Request builders work entirely in-memory, and do not communicate with remote endpoints.
