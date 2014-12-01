@@ -10,7 +10,7 @@ h2. Contents
 
 <a id="wiki-ArchitectureOverview"></a>
 
-h2. Introduction to Rest.li Client/Server Architectures
+h2. Introduction to Rest.li Client/Server Architecture
 
 Rest.li allows you to build and access RESTful servers and clients, without worrying too much about the details of HTTP or JSON. You simply define a _data model_ (using an schema definition language) and _resources_ (Java classes that that supply or act on the appropriate data in response to HTTP requests), and Rest.li takes care of everything else. In this section, we'll describe the flow of control and data between a Rest.li server and client, and also look briefly at the development process, so you understand what tasks you need to do to develop Rest.li clients and servers, and what Rest.li does for you automatically.
 
