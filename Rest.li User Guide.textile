@@ -33,8 +33,8 @@ Rest.li's client implementation is Netty-based and is designed to work seamlessl
 There are several server implementations:
 
 * "Servlet":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Servlet-Containers -- Battle tested and ready for production use. Containers supporting "Servlet 3.0 API":http://download.oracle.com/otndocs/jcp/servlet-3.0-fr-eval-oth-JSpec/ are required to benefit from asynchronous, non-blocking request processing. Jetty 8.x supports Servlet 3.0 and has been used in large production environments.
-* "Netty":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Netty, Experimental
-* Embedded Jetty, primarily for integration testing as it's trivial to spin up as part of a test suite
+* "Netty":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Netty -- Experimental
+* Embedded Jetty -- Primarily for integration testing as it's trivial to spin up as part of a test suite
 
 See "Asynchronous Resources":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#asynchronous-resources for more details on how to handle requests using non-blocking request processing.
 
@@ -44,15 +44,15 @@ h3. Server Data Flow
 
 Starting with the server (on the right in the diagram above), the following steps occur when a request is submitted to a Rest.li server:
 
- # The R2 transport layer receives a request (HTTP + JSON), and sends it on to Rest.li (R2 is a separate library that provides HTTP transport services - it is independent of Rest.li, but is included with the Rest.li code base, and is designed to work well with Rest.li)
- # Rest.li's routing logic inspects the request's URI path and determines which target _resource_ (a Java class) the server has defined to handle that request
- # Rest.li parses the request to extract any parameters
- # Rest.li creates a new instance of the resource class designated to handle the request
- # Rest.li invokes the appropriate methods of the resource object, passing in any necessary Java parameters
- # The resource object instantiates and returns a response, in the form of a RecordTemplate object
- # Rest.li serializes the response object and passes it back to the requesting client via the R2 transport layer
+ # The R2 transport layer receives a request (HTTP + JSON) and sends it on to Rest.li. (R2 is a separate library that provides HTTP transport services. It is independent of Rest.li but is included with the Rest.li code base. It's designed to work well with Rest.li.)
+ # Rest.li's routing logic inspects the request's URI path and determines which target _resource_ (a Java class) the server has defined to handle that request.
+ # Rest.li parses the request to extract any parameters.
+ # Rest.li creates a new instance of the resource class designated to handle the request.
+ # Rest.li invokes the appropriate methods of the resource object, passing in any necessary Java parameters.
+ # The resource object instantiates and returns a response, in the form of a RecordTemplate object.
+ # Rest.li serializes the response object and passes it back to the requesting client through the R2 transport layer.
 
-We'll look at what you, as a developer, need to do to support this data flow shortly, but you probably noticed that Rest.li does most of the work. The primary task of the developer is to define the data model to be supported by your server, and implement the _resource_ classes that can produce that data. Rest.li handles the details of routing requests, instantiating resource classes and invoking methods on objects at the right time. 
+We'll look at what you, as a developer, need to do to support this data flow shortly. Although, you probably noticed that Rest.li does most of the work. The primary task of the developer is to define the data model to be supported by your server and implement the _resource_ classes that can produce that data. Rest.li handles the details of routing requests, instantiating resource classes, and invoking methods on objects at the right time. 
 
 When writing resource classes, it is important to understand that Rest.li constructs a new instance of the appropriate resource class to handle each request. This means that resource objects cannot store state across multiple requests. Any long-lived resources should be managed separately (see "Dependency Injection":/linkedin/rest.li/wiki/Rest.li-User-Guide/#wiki-DependencyInjection below).
 
