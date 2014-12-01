@@ -108,9 +108,7 @@ Rest.li servers can be configured with different R2 filters, according to your u
   <bean id="loggingFilter" class="com.linkedin.r2.filter.logging.SimpleLoggingFilter" />
 ```
 
-<a href="">Other R2 filters</a> can also be configured in a similar way.
-
-"Other R2 filters":https://github.com/linkedin/rest.li/wiki/List-of-R2-filters can be
+"Other R2 filters":https://github.com/linkedin/rest.li/wiki/List-of-R2-filters can also be configured in a similar way.
 
 <a id="wiki-DefiningDataModels"></a>
 
