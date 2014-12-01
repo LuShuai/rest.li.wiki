@@ -26,13 +26,13 @@ The following diagram provides a high-level view of the interaction and data flo
 
 h3. Asynchronous APIs
 
-Rest.li is built on simple asynchronous APIs.   These APIs allow both servers to run in non-blocking event based frameworks and allow client code to be written to make non-blocking calls.   This has a couple major benefits,  on the server it means that our servers can be leaner and scale to high request throughput because we don't need large, per request, thread pools.   On the client, it makes it easy to stitch together multiple requests to servers in sophisticated flows where independent calls can be made in parallel.
+Rest.li is built on simple asynchronous APIs. These APIs allow both servers to run in non-blocking event based frameworks and allow client code to be written to make non-blocking calls. This approach has a couple major benefits. On the server, it means that our servers can be leaner and scale to high request throughput because we don't need large, per request, thread pools.  On the client, it makes it easy to stitch together multiple requests to servers in sophisticated flows where independent calls can be made in parallel.
 
 Rest.li's client implementation is Netty-based and is designed to work seamlessly with "ParSeq":https://github.com/linkedin/parseq to construct complex asynchronous request flows.
 
 There are several server implementations:
 
-* "Servlet":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Servlet-Containers, Battle tested and ready for production use. Containers supporting "Servlet 3.0 API":http://download.oracle.com/otndocs/jcp/servlet-3.0-fr-eval-oth-JSpec/ are required to benefit from asynchronous, non-blocking request processing.  *Jetty 8.x* supports Servlet 3.0 and has been used in large production environments.
+* "Servlet":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Servlet-Containers, Battle tested and ready for production use. Containers supporting "Servlet 3.0 API":http://download.oracle.com/otndocs/jcp/servlet-3.0-fr-eval-oth-JSpec/ are required to benefit from asynchronous, non-blocking request processing. Jetty 8.x supports Servlet 3.0 and has been used in large production environments.
 * "Netty":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Netty, Experimental
 * Embedded Jetty, primarily for integration testing as it's trivial to spin up as part of a test suite
 
