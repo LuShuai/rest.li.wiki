@@ -62,7 +62,7 @@ h3. Client Data Flow
 
 Rest.li also provides support for writing clients. Clients issue requests by instantiating a RequestBuilder object that supports methods that allow details of the request to be specified. The RequestBuilder object generates a Request object that can be passed to Rest.li and sent to the server using the R2 transport layer. When the server responds (as detailed above), the client receives the request using the R2 transport, and Rest.li produces a RecordTemplate object (matching the object instantiated by the server) and provides the object to the client.
 
-Both client and server work with the same java representations of the server's data model. Note that you do not need to use a Rest.li based client to communicate with a Rest.li server. However, Rest.li supports type-safe data exchange using Java interfaces when using Rest.li for both client and server. 
+Both client and server work with the same Java representations of the server's data model. Note that you do not need to use a Rest.li based client to communicate with a Rest.li server. However, Rest.li supports type-safe data exchange using Java interfaces when using Rest.li for both client and server. 
 
 <a id="wiki-DevelopmentFlow"></a>
 
@@ -90,18 +90,18 @@ The "Quickstart Guide":/linkedin/rest.li/wiki/Quickstart:-A-Tutorial-Introductio
 
 h2. Rest.li Server
 
-In this section, we will look at Rest.li support for implementing servers.
+This section describes Rest.li support for implementing servers.
 
 h3. Runtimes
 
 Rest.li supports the following runtimes:
 
-# "Servlet containers":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Servlet-Containers (e.g. Jetty)
+# "Servlet containers":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Servlet-Containers (for example, Jetty)
 # "Netty":https://github.com/linkedin/rest.li/wiki/Rest.li-with-Netty
 
 h3. R2 Filter Configuration
 
-Rest.li servers can be configured with different R2 filters as per your use case. How the filters are configured depends on which dependency injection framework (if any) you are using. For example, please take a look at <a href="https://github.com/linkedin/rest.li/wiki/Compression">the compression wiki page</a> to see how we can configure a server for compression. Another example: to add a <code>SimpleLoggingFilter</code> with Spring, you would have to do the following (full file <a href="https://github.com/linkedin/rest.li/blob/master/examples/spring-server/server/src/main/webapp/WEB-INF/beans.xml">here</a>): 
+Rest.li servers can be configured with different R2 filters, according to your use case. How the filters are configured depends on which dependency injection framework (if any) you are using. For example, take a look at <a href="https://github.com/linkedin/rest.li/wiki/Compression">the compression wiki page</a> to see how we can configure a server for compression. Another example is to add a <code>SimpleLoggingFilter</code> with Spring, which requires you to do the following (full file <a href="https://github.com/linkedin/rest.li/blob/master/examples/spring-server/server/src/main/webapp/WEB-INF/beans.xml">here</a>): 
 
 ```xml
 <!-- Example of how to add filters,  here we'll enable logging and snappy compression support -->
@@ -109,6 +109,8 @@ Rest.li servers can be configured with different R2 filters as per your use case
 ```
 
 <a href="">Other R2 filters</a> can also be configured in a similar way.
+
+"Other R2 filters":https://github.com/linkedin/rest.li/wiki/List-of-R2-filters can be
 
 <a id="wiki-DefiningDataModels"></a>
 
