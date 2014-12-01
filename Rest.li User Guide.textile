@@ -6,7 +6,7 @@ h2. Contents
 
 # <a href="#wiki-ArchitectureOverview">Introduction to Rest.li Client/Server Architecture</a>
 # <a href="#wiki-RestliServer">Rest.li Server</a>
-# <a href="#chapter-3-restli-client-framework">Rest.li Client Framework</a>
+# <a href="#restli-client-framework">Rest.li Client Framework</a>
 
 <a id="wiki-ArchitectureOverview"></a>
 
