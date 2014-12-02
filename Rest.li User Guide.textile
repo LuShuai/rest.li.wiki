@@ -96,20 +96,20 @@ This section describes Rest.li support for implementing servers:
 * "R2 Filter Configuration":#r2-filter-configuration
 * "Defining Data Models":#defining-data-models
 * "Writing Resources":#writing-resources
-Documenting Resources
-Resource Annotations
-Sub-Resources
-Resource Methods
-ResourceContext
-Resource Templates
-Free-form Resources
-Returning Errors
-Validation
-Field Projection
-Collection Pagination
-Dependency Injection
-Asynchronous Resources
-On-line Documentation
+* "Documenting Resources":#documenting-resources
+* "Resource Annotations":#resource-annotations
+* "Sub-Resources":#sub-resources
+* "Resource Methods":#resource-methods
+* "ResourceContext":#resourcecontext
+* "Resource Templates":#resource-templates
+* "Free-form Resources":#free-form-resources
+* "Returning Errors":#returning-errors
+* "Validation":#validation
+* "Field Projection":#field-projection
+* "Collection Pagination":#collection-pagination
+* "Dependency Injection":#dependency-injection
+* "Asynchronous Resources":#asynchronous-resources
+* "Online Documentation":#online-documentation
 
 h3. Runtimes
 
