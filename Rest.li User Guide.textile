@@ -134,7 +134,7 @@ Steps to define a resource class:
 ** Be annotated with one of the parameter-level annotations described for the Resource Method.
 * All documentation is written in the resource source file using javadoc (or scaladoc, see below for details)
 
-Here is a simple example of a Resource class extends a convenience base class, uses an annotation to defines a REST end-point ("fortunes"), and provides a GET endpoint by overriding the standard signature of the @get()@ method of the base class.
+Here is a simple example of a Resource class. It extends a convenience base class, uses an annotation to defines a REST end-point ("fortunes"), and provides a GET endpoint by overriding the standard signature of the @get()@ method of the base class:
 
 ```java
 /**
