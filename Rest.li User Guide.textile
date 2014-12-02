@@ -90,7 +90,12 @@ The "Quickstart Guide":/linkedin/rest.li/wiki/Quickstart:-A-Tutorial-Introductio
 
 h2. Rest.li Server
 
-This section describes Rest.li support for implementing servers.
+This section describes Rest.li support for implementing servers:
+
+* "Runtimes":#runtimes
+* "R2 Filter Configuration":#r2-filter-configuration
+* "Defining Data Models":#defining-data-models
+* "Writing Resources":#writing-resources
 
 h3. Runtimes
 
@@ -1517,7 +1522,7 @@ Additional details are described in "How to use projections in Java":https://git
 
 <a id="wiki-Pagination"></a>
 
-h3. Collection Pagination
+h4. Collection Pagination
 
 Rest.li provides helper methods to implement collection pagination, but requires each resource to implement core pagination logic itself.  Rest.li pagination uses positional indices to specify page boundaries.
 
