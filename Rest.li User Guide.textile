@@ -4,13 +4,21 @@ This document describes how to use Rest.li to build RESTful clients and servers.
 
 h2. Contents
 
-* "Introduction to Rest.li Client/Server Architecture":#introduction-to-restli-clientserver-architecture
+* "Rest.li Client/Server Architecture":#restli-clientserver-architecture
 * "Rest.li Server":#restli-server
 * "Rest.li Client Framework":#restli-client-framework
 
 <a id="wiki-ArchitectureOverview"></a>
 
-h2. Introduction to Rest.li Client/Server Architecture
+h2. Rest.li Client/Server Architecture
+
+* "Introduction":#introduction
+* "Asynchronous APIs":#asynchronous-apis
+* "Server Data Flow":#server-data-flow
+* "Client Data Flow":#client-data-flow
+* "Development Flow":#development-flow
+
+h3. Introduction
 
 Rest.li allows you to build and access RESTful servers and clients, without worrying too much about the details of HTTP or JSON. You simply define a _data model_ (using an schema definition language) and _resources_ (Java classes that supply or act on the appropriate data in response to HTTP requests), and Rest.li takes care of everything else. In this section, we'll describe the flow of control and data between a Rest.li server and client. We'll also look briefly at the development process, so you understand what tasks you need to do to develop Rest.li clients and servers, including what Rest.li does for you automatically.
 
