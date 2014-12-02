@@ -170,11 +170,11 @@ The above example supports the GET operation by overriding the @CollectionResour
 
 h4. Documenting Resources
 
-Rest.li resources are documented in the resource source files using javadoc.  When writing resources, developers simply add any documentation as javadoc to their java resource classes, methods and method params.  It is recommended that developers follow the "javadoc style guidelines":http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html for all formatting so that their documentation is displayed correctly.
+Rest.li resources are documented in the resource source files using javadoc. When writing resources, developers simply add any documentation as javadoc to their java resource classes, methods, and method params. It is recommended that developers follow the "javadoc style guidelines":http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html for all formatting so that their documentation is displayed correctly.
 
-Rest.li will automatically extract this javadoc and include it in all generated "interface definitions" (.restspec.json files), and generated client bindings.  This allows REST API clients and tools to easily gain access to the documentation.  For example, "Rest.li API Hub":https://github.com/linkedin/rest.li-api-hub is an opensource web UI that displays REST API documentation, including all javadoc, for Rest.li APIs.
+Rest.li will automatically extract this javadoc and include it in all generated "interface definitions" (.restspec.json files) and generated client bindings. This allows REST API clients and tools to easily gain access to the documentation.  For example, "Rest.li API Hub":https://github.com/linkedin/rest.li-api-hub is an opensource web UI that displays REST API documentation, including all javadoc, for Rest.li APIs.
 
-Scaladoc is also supported, see "Scala Integration":https://github.com/linkedin/rest.li/wiki/Scala-Integration for details.
+Scaladoc is also supported. See "Scala Integration":https://github.com/linkedin/rest.li/wiki/Scala-Integration for details.
 
 <a id="wiki-ResourceAnnotations"></a>
 
