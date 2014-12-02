@@ -96,6 +96,20 @@ This section describes Rest.li support for implementing servers:
 * "R2 Filter Configuration":#r2-filter-configuration
 * "Defining Data Models":#defining-data-models
 * "Writing Resources":#writing-resources
+Documenting Resources
+Resource Annotations
+Sub-Resources
+Resource Methods
+ResourceContext
+Resource Templates
+Free-form Resources
+Returning Errors
+Validation
+Field Projection
+Collection Pagination
+Dependency Injection
+Asynchronous Resources
+On-line Documentation
 
 h3. Runtimes
 
@@ -173,7 +187,7 @@ The above example supports the GET operation by overriding the @CollectionResour
 
 <a id="wiki-DocumentingResources"></a>
 
-h4. Documenting Resources
+h3. Documenting Resources
 
 Rest.li resources are documented in the resource source files using javadoc. When writing resources, developers simply add any documentation as javadoc to their java resource classes, methods, and method params. It is recommended that developers follow the "javadoc style guidelines":http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html for all formatting so that their documentation is displayed correctly.
 
@@ -183,7 +197,7 @@ Scaladoc is also supported. See "Scala Integration":https://github.com/linkedin/
 
 <a id="wiki-ResourceAnnotations"></a>
 
-h4. Resource Annotations
+h3. Resource Annotations
 
 Resource annotations are used to mark and register a class as providing as Rest.li resource.  One of a number of annotations may be used, depending on the "Interface Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li the resource is intended to implement. Briefly, the options are:
 
@@ -233,7 +247,7 @@ public class FortunesResource extends CollectionResourceTemplate<Long, Fortune>
 }
 ```
 
-h5. Sub-Resources
+h3. Sub-Resources
 
 Sub-resources may be defined by setting the "parent" field on <code>@RestLiCollection</code> to the class of the parent resource of the sub-resource.
 
@@ -442,7 +456,7 @@ Action set resources do not have a key or value type, and do not need to @implem
 
 <a id="wiki-ResourceMethods"></a>
 
-h4. Resource Methods
+h3. Resource Methods
 
 Resource methods are operations a resource can perform.  Rest.li defines a standard set of resource methods, each with its own interface pattern and intended semantics.
 
@@ -1175,7 +1189,7 @@ It is good practice to make sure that @null@ is never returned in any part of re
 
 <a id="wiki-ResourceContext"></a>
 
-h4. ResourceContext
+h3. ResourceContext
 
 @ResourceContext@ provides access to the context of the current request. @ResourceContext@ is injected into resources that implement the @BaseResource@ interface, by calling @setContext()@.
 
@@ -1185,7 +1199,7 @@ For resources extending @CollectionResourceTemplate@, @AssociationResourceTempla
 
 <a id="wiki-ResourceTemplates"></a>
 
-h4. Resource Templates
+h3. Resource Templates
 
 h5. CollectionResourceTemplate
 
@@ -1239,7 +1253,7 @@ public CreateResponse create(V entity);
 
 <a id="wiki-FreeFormResources"></a>
 
-h4. Free-form Resources
+h3. Free-form Resources
 
 Resource Templates provide a convenient way to implement the recommended signatures for the basic CRUD operations (CREATE, GET, UPDATE, PARTIAL_UPDATE, DELETE, and respective batch operations).  When possible, we recommend using the resource templates to ensure that your interface remains simple and uniform.
 
@@ -1321,7 +1335,7 @@ h4. Things to Remember about Free-form Resources
 
 <a id="wiki-ReturningErrors"></a> 
 
-h4. Returning Errors
+h3. Returning Errors
 
 There are several mechanisms available for resources to report errors to be returned to the caller.  Regardless of which mechanism is used, resources should be aware of the resulting HTTP status code, and ensure that meaningful status codes are used.  Remember that @4xx@ codes should be used to report client errors (errors that the client may be able to resolve), and @5xx@ codes should be used to report server errors.
 
@@ -1436,7 +1450,7 @@ When rest.li server application code throws an exception, if the exception is of
 
 <a id="wiki-Projections"></a>
 
-h4. Validation
+h3. Validation
 
 h5. Basic Data Schema Validation
 
@@ -1466,7 +1480,7 @@ if (validationResult.isValid())
 }
 ```
 
-h5. Custom validation rules
+h5. Custom Validation Rules
 
 Rest.li includes "some customizable validators":https://github.com/linkedin/rest.li/tree/master/data/src/main/java/com/linkedin/data/schema/validator,  such as "strlen" and "regex", that can be added to schemas.  Developers can write additional validators for any specific need.
 
@@ -1508,7 +1522,7 @@ if (!result.isValid()) {
 
 Additional details are described in the javadoc for "DataSchemaAnnotationValidator":https://github.com/linkedin/rest.li/blob/master/data/src/main/java/com/linkedin/data/schema/validator/DataSchemaAnnotationValidator.java.
 
-h4. Field Projection
+h3. Field Projection
 
 Rest.li provides built-in support for field projections, i.e., structural filtering of responses.  The support includes "Java Projection Bindings":https://github.com/linkedin/rest.li/wiki/How-to-use-projections-in-Java and a "JSON Projection wire protocol":https://github.com/linkedin/rest.li/wiki/Projections.  The projection is applied separately to each entity object in the response, i.e., to the value-type of the CollectionResource or AssociationResource. If the invoked method is a FINDER that returns a List, the projection is applied to each element of the list individually. Likewise, if the invoked method is a BATCH_GET that returns a Map<K, V>, the projection is applied to each value in the map individually.
 
@@ -1522,7 +1536,7 @@ Additional details are described in "How to use projections in Java":https://git
 
 <a id="wiki-Pagination"></a>
 
-h4. Collection Pagination
+h3. Collection Pagination
 
 Rest.li provides helper methods to implement collection pagination, but requires each resource to implement core pagination logic itself.  Rest.li pagination uses positional indices to specify page boundaries.
 
@@ -1559,7 +1573,7 @@ $ curl "http://localhost:1338/greetings?q=search&start=4&count=2"
 
 <a id="wiki-DependencyInjection"></a>
 
-h4. Dependency Injection
+h3. Dependency Injection
 
 The Rest.li server framework controls the lifecycle of instances of Resource classes, instantiating a new Resource object for each request.  It is therefore frequently necessary/desirable for resources to use a dependency-injection mechanism to obtain the objects they depend upon, e.g., database connections or other resources.
 
@@ -1576,7 +1590,7 @@ Resource classes may annotate fields with @@Inject@ or @@Named@.  If only @@Inje
 
 <a id="wiki-AsynchResources"></a>
 
-h4. Asynchronous Resources
+h3. Asynchronous Resources
 
 Rest.li allows resources to return results asynchronously through a "ParSeq":https://github.com/linkedin/parseq/wiki @Promise@, @Task@, or @Callback@. For example, a getter can be declared in any of the following ways:
 ```java
@@ -1625,7 +1639,7 @@ The Rest.li server will automatically start any @Task@ that is returned by a @Ta
 
 <a id="wiki-OnlineDocumentation"></a>
 
-h3. On-line Documentation
+h3. Online Documentation
 
 Rest.li has built in an on-line documentation generator that dynamically generates resource IDL and pdsc schemas hosted in the server. The documentation is available in both HTML and JSON formats, and there are 3 approaches to access the documentation:
 
