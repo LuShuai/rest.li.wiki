@@ -282,13 +282,13 @@ h3. Sub-Resources
 
 Sub-resources may be defined by setting the "parent" field on <code>@RestLiCollection</code> to the class of the parent resource of the sub-resource.
 
-For example, a subresource of the fortunes resource would have a URI path of the form:
+For example, a sub-resource of the fortunes resource would have a URI path of the form:
 
 ```
 /fortunes/{fortuneId}/subresource
 ```
 
-Parent resource keys can be accessed by sub-resources.  For example:
+Parent resource keys can be accessed by sub-resources, as shown in the following example:
 
 ```java
 @RestLiCollection(name = "subresource", namespace = "com.example.fortune", parent = FortunesResource.class)
@@ -314,11 +314,11 @@ public SubResourceEntity get(Long subresourceKey)
 
 ```
 
-For details on how to make requests to sub-resources from a client, see: <a href="#wiki-calling-sub-resources">Calling Sub-resources</a>
+For details on how to make requests to sub-resources from a client, see <a href="#wiki-calling-sub-resources">Calling Sub-resources</a>
 
 h5. @RestLiCollection with Complex Key
 
-Classes implmementing @ComplexKeyResource@ can use a record type as key.  This allows for arbitrary complex hierarchical structures to be used to key a collection resource,  unlike CollectionResources, which only support primitive type keys (or typerefs to primitive types).  @ComplexKeyResourceTemplate@ is a convenient base class to extend when implementing a @ComplexKeyResource@.
+Classes implementing @ComplexKeyResource@ can use a record type as key.  This allows for arbitrary complex hierarchical structures to be used to key a collection resource,  unlike CollectionResources, which only support primitive type keys (or typerefs to primitive types).  @ComplexKeyResourceTemplate@ is a convenient base class to extend when implementing a @ComplexKeyResource@.
 
 The full interface is:
 ```java
@@ -327,7 +327,7 @@ public interface ComplexKeyResource<K extends RecordTemplate, P extends RecordTe
 
 A complex key consists of a @Key@ and @Parameter@ part.   The @Key@ should uniquely identify the entities of the collection while the parameters may optionally be added to allow additional information that is not used to lookup an entity, such as a version tag for concurrency control.
 
-Since the parameters are often not needed and @EmptyRecord@ may be used in the generic signature of a <code>ComplexKeyResource</code> to indicate that no "Parameters" are used to key the collection.
+Since the parameters are often not needed, an @EmptyRecord@ may be used in the generic signature of a <code>ComplexKeyResource</code> to indicate that no "Parameters" are used to key the collection.
 
 Example:
 
@@ -346,7 +346,7 @@ public class WidgetResource implements extends ComplexKeyResourceTemplate<Widget
 }
 ```
 
-To use <code>EmptyRecord</code>, <code>restli-common</code> must be in the <code>dataModel</code> dependencies for the api project where client bindings are generated, e.g.:
+To use <code>EmptyRecord</code>, <code>restli-common</code> must be in the <code>dataModel</code> dependencies for the api project where client bindings are generated, as shown in the following example:
 
 api/build.gradle:
 ```groovy
@@ -385,13 +385,13 @@ Example request:
 curl "http://<hostname:port>/widgets/number=1&thing.make=adruino&thing.model=uno
 </code></pre>
 
-If params are added, they are represented in the url under the "$params" prefix, like so:
+If params are added, they are represented in the url under the "$params" prefix like this:
 
 <pre><code>
 curl "http://<hostname:port>/widgets/number=1&thing.make=adruino&thing.model=uno&$params.version=1
 </code></pre>
 
-The implementation of complex key collection is identical to the regular @RestLiCollection@ with the exception that it extends @ComplexKeyResourceTemplate@ (or directly implements @ComplexKeyResource@), and takes three ﻿type parameters instead of two - key type, key parameter type and value type, each extending @RecordTemplate.
+The implementation of complex key collection is identical to the regular @RestLiCollection@ with the exception that it extends @ComplexKeyResourceTemplate@ (or directly implements @ComplexKeyResource@) and takes three ﻿type parameters instead of two: key type, key parameter type, and value type -- each extending @RecordTemplate.
 
 For details on how a complex key is represented in a request URL see "Rest.li Protocol: Complex Types":/linkedin/rest.li/wiki/Rest.li-Protocol#complex-types
 
