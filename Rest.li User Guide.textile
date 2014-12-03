@@ -620,7 +620,7 @@ When returning a CollectionResult from GetAll, the behavior is identical to a fi
 
 h5. FINDER
 
-FINDER methods are intended to model query operations, i.e., they retrieve an ordered list of 0 or more entities based on criteria specified in the query parameters.  Finder results will automatically be paginated by the rest.li framework.  Like GET methods, FINDER methods should not have side effects.
+FINDER methods model query operations. For example, they retrieve an ordered list of 0 or more entities based on criteria specified in the query parameters.  Finder results will automatically be paginated by the Rest.li framework.  Like GET methods, FINDER methods should not have side effects.
 
 Resources may provide zero or more FINDER resource methods.  Each finder method must be annotated with the @@Finder@ annotation.
 
@@ -691,11 +691,11 @@ public CollectionResult<V, MyMetaData> complexFinder(@Context(defaultStart = 10,
 
 h6. Typerefs (Custom Types)
 
-Custom types can be any java type so long as it has a coercer and a typeref schema, even java classes from libraries such as Date.  To create a query parameter that uses a custom type, you will need to write a coercer and a typeref schema for the type you want to use.  See the "typeref documentation":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates for details.
+Custom types can be any Java type, as long as it has a coercer and a typeref schema, even java classes from libraries such as Date.  To create a query parameter that uses a custom type, you will need to write a coercer and a typeref schema for the type you want to use.  See the "typeref documentation":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates for details.
 
 First, for the coercer you will need to write an implementation of DirectCoercer that converts between your custom type and some simpler underlying type, like String or Double.  By convention, the coercer should be an internal class of the custom type it coerces.  Additionally, the custom type should register its own coercer in a static code block.
 
-If this is not possible (for example, if you want to use a java built-in class like Date or URI as a custom type) then you can write a separate coercer class and register the coercer with the private variable declaration
+If this is not possible (for example, if you want to use a java built-in class like Date or URI as a custom type) then you can write a separate coercer class and register the coercer with the private variable declaration:
 
 ```java
 private static final Object REGISTER_COERCER = Custom.registerCoercer(new ObjectCoercer(), CustomObject.class);
@@ -703,7 +703,7 @@ private static final Object REGISTER_COERCER = Custom.registerCoercer(new Object
 
 Typeref Schema
 
-The purpose of the typeref schemas is to keep track of the underlying type of the custom Type, and the location of the custom type's class, and, if necessary, the location of its coercer.  The basic appearance of the typeref schema is shown below:
+The purpose of the typeref schemas is to keep track of the underlying type of the custom Type and the location of the custom type's class, and, if necessary, the location of its coercer.  The basic appearance of the typeref schema is shown below:
 
 <pre><code>{
    "type" : "typeref",
@@ -733,13 +733,13 @@ This typeref can then be referenced in other schemas:
 }
 </code></pre>
 
-And the generated java data templates will automatically coerce from CustomObjectRef to CustomObject when accessing the member field:
+And the generated Java data templates will automatically coerce from CustomObjectRef to CustomObject when accessing the member field:
 
 ```java
   CustomObject o = exampleRecord.getMember();
 ```
 
-Once java data templates are generated, the typeref may also be used in Keys, query parameters or action parameters:
+Once Java data templates are generated, the typeref may also be used in Keys, query parameters, or action parameters:
 
 Keys:
 
