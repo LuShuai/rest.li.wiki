@@ -404,9 +404,9 @@ The supported annotation parameters are:
 * @namespace@ - optional, defines the namespace for the resource.  Default is empty (root namespace).  The namespace of the resource appears in the IDL, and is used as the package name for the generated client builders.
 * @parent@ - optional, defines the parent resource for this resource.  Default is root.
 
-Classes annotated with @@RestLiSimpleResource@ must implement the @SimpleResource@ interface. The @SimpleResource@ interface requires a generic type parameter @V@, which is the value type for the resource, a.k.a., the entity type. The value type for a simple resource must be a pegasus record, any subclass of @RecordTemplate@ generated from a @.pdsc@ schema.
+Classes annotated with @@RestLiSimpleResource@ must implement the @SimpleResource@ interface. The @SimpleResource@ interface requires a generic type parameter @V@, which is the value type for the resource (also known as, the entity type). The value type for a simple resource must be a pegasus record, any subclass of @RecordTemplate@ generated from a @.pdsc@ schema.
 
-For convenience, Simple resources may extend @SimpleResourceTemplate@ rather than directly implementing the @SimpleResource@ interface.
+For convenience, simple resources may extend @SimpleResourceTemplate@ rather than directly implementing the @SimpleResource@ interface.
 
 Examples:
 
@@ -420,7 +420,7 @@ public class TodaysPromotedProductResource extends SimpleResourceTemplate<Produc
 
 h5. @RestLiAssociation
 
-The @@RestLiAssociation@ annotation is applied to classes to mark them as providing a Rest.li association resource.  Association resources model a collection of relationships between entities.  Each relationship is referenced by the keys of the entities it relates, and may define attributes on the relation itself.  See the description of the "Association Resource Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li#wiki-Association for more details.
+The @@RestLiAssociation@ annotation is applied to classes to mark them as providing a Rest.li association resource.  Association resources model a collection of relationships between entities.  Each relationship is referenced by the keys of the entities it relates and may define attributes on the relation itself.  See  "Association Resource Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li#wiki-Association for more details.
 
 For Example:
 
@@ -456,13 +456,13 @@ Classes annotated with @@RestLiAssociation@ must implement the @AssociationResou
 
 The value type for an association resource must be a subclass of @RecordTemplate@ generated from a @.pdsc@ schema.
 
-Note that for association resources, they key type is always @CompoundKey@, with key parts as defined in the @assocKeys@ parameter of the class's annotation.
+Note that for association resources, they key type is always @CompoundKey@, with key parts as defined in the @assocKeys@ parameter of the class' annotation.
 
 For convenience, Association resources may extend @AssociationResourceTemplate@ rather than directly implementing the @AssociationResource@ interface.
 
 h5. @RestLiActions
 
-The @@RestLiActions@ annotation is applied to classes to mark them as providing a Rest.li action set resource.  Action set resources do not model any resource pattern - they simply group together a set of custom actions.
+The @@RestLiActions@ annotation is applied to classes to mark them as providing a Rest.li action set resource.  Action set resources do not model any resource pattern. They simply group together a set of custom actions.
 
 For example:
 
