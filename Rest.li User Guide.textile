@@ -222,7 +222,7 @@ h3. Documenting Resources
 
 Rest.li resources are documented in the resource source files using javadoc. When writing resources, developers simply add any documentation as javadoc to their java resource classes, methods, and method params. It is recommended that developers follow the "javadoc style guidelines":http://www.oracle.com/technetwork/java/javase/documentation/index-137868.html for all formatting so that their documentation is displayed correctly.
 
-Rest.li will automatically extract this javadoc and include it in all generated "interface definitions" (.restspec.json files) and generated client bindings. This allows REST API clients and tools to easily gain access to the documentation.  For example, "Rest.li API Hub":https://github.com/linkedin/rest.li-api-hub is an opensource web UI that displays REST API documentation, including all javadoc, for Rest.li APIs.
+Rest.li will automatically extract this javadoc and include it in all generated "interface definitions" (.restspec.json files) and generated client bindings. This approach allows REST API clients and tools to easily gain access to the documentation. For example, "Rest.li API Hub":https://github.com/linkedin/rest.li-api-hub is an opensource web UI that displays REST API documentation, including all javadoc, for Rest.li APIs.
 
 Scaladoc is also supported. See "Scala Integration":https://github.com/linkedin/rest.li/wiki/Scala-Integration for details.
 
@@ -230,11 +230,11 @@ Scaladoc is also supported. See "Scala Integration":https://github.com/linkedin/
 
 h3. Resource Annotations
 
-Resource annotations are used to mark and register a class as providing as Rest.li resource.  One of a number of annotations may be used, depending on the "Interface Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li the resource is intended to implement. Briefly, the options are:
+Resource annotations are used to mark and register a class as providing as Rest.li resource. One of a number of annotations may be used, depending on the "Interface Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li the resource is intended to implement. Briefly, here are the options:
 
 <a id="wiki-ResourceTypes"></a>
 
-|_. Resource type |_. Annotation |_. Interface or Base class |
+|_. Resource Type |_. Annotation |_. Interface or Base Class |
 | Collection | @RestLiCollection | For simple keys, implement @CollectionResource@ or extend @CollectionResourceTemplate@.  For complex key implement @ComplexKeyResource@, extend @ComplexKeyResourceTemplate@, or implement @KeyValueResource@ for use cases requiring extensive customization |
 | Simple | @RestLiSimpleResource | Implement @SimpleResource@, extend @SimpleResourceTemplate@ or implement @SingleObjectResource@ for use cases requiring extensive customization |
 | Association | @RestLiAssociation | Implement @AssociationResource@, extend @AssociationResourceTemplate@, or implement @KeyValueResource@ for use cases requiring extensive customization |
