@@ -141,27 +141,27 @@ Rest.li servers can be configured with different R2 filters, according to your u
 
 h3. Defining Data Models
 
-The first step in building a Rest.li application is to define your data schema using "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. The Pegasus Data Schema format uses an simple Avro-like syntax to define your data model in a language-independent way. Rest.li provides code generators to create Java classes that implement your data model. See "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates for full details.
+The first step in building a Rest.li application is to define your data schema using "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates. The Pegasus Data Schema format uses a simple Avro-like syntax to define your data model in a language-independent way. Rest.li provides code generators to create Java classes that implement your data model. See "Pegasus Data Schemas":/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates for full details.
 
 <a id="wiki-WritingResources"></a>
 
 h3. Writing Resources
 
-Once you have defined your data models, the principle programming task when implementing a Rest.li server is to create resource classes. In Rest.li, resource classes define the RESTful endpoints your server  provides.  You create a resource class by adding a class level annotation and by implementing or extending a Rest.li interface or base class corresponding to the annotation.  The annotations help describe the mapping from your Java code to the REST interface protocol.  When possible, the framework uses conventions to help minimize the annotations you need to write.
+After you have defined your data models, the principle programming task when implementing a Rest.li server is to create resource classes. In Rest.li, resource classes define the RESTful endpoints your server provides. You create a resource class by adding a class level annotation and by implementing or extending a Rest.li interface or base class corresponding to the annotation. The annotations help describe the mapping from your Java code to the REST interface protocol. When possible, the framework uses conventions to help minimize the annotations you need to write.
 
 Steps to define a resource class:
 * The class must have the default constructor. The default constructor will be used by Rest.li to instantiate the resource class for each request execution.
-* The class must be annotated with one of the Resource Annotations
-* If required by the annotation, the class must @implement@ the necessary Resource interface or extend one of the convenience base classes that implements the interface
+* The class must be annotated with one of the Resource Annotations.
+* If required by the annotation, the class must @implement@ the necessary Resource interface or extend one of the convenience base classes that implements the interface.
 * To expose methods on the resource, each method must either:
 ** Override a standard method from the Resource interface
 ** Include the necessary method-level annotation as described in the Resource Methods section below
 * For each exposed method, each parameter must either:
 ** Be part of the standard signature, for overridden methods
 ** Be annotated with one of the parameter-level annotations described for the Resource Method.
-* All documentation is written in the resource source file using javadoc (or scaladoc, see below for details)
+* All documentation is written in the resource source file using javadoc (or scaladoc, see below for details).
 
-Here is a simple example of a Resource class. It extends a convenience base class, uses an annotation to defines a REST end-point ("fortunes"), and provides a GET endpoint by overriding the standard signature of the @get()@ method of the base class:
+Here is a simple example of a Resource class. It extends a convenience base class, uses an annotation to define a REST end-point ("fortunes"), and provides a GET endpoint by overriding the standard signature of the @get()@ method of the base class:
 
 ```java
 /**
@@ -189,7 +189,7 @@ This interface implements an HTTP GET:
 < { "fortune": "Your lucky color is purple" }
 </code></pre>
 
-Note that Rest.li does not automatically use the names of your Java identifiers - class names, method names, and parameter names have no direct bearing on the interface your resource exposes through annotations. 
+Note that Rest.li does not automatically use the names of your Java identifiers. Class names, method names, and parameter names have no direct bearing on the interface your resource exposes through annotations. 
 
 The above example supports the GET operation by overriding the @CollectionResourceTemplate@, and you can also choose to support other operations by overriding other methods. However, you can also define any method of your class as handling operations by using Resource Annotations, described in detail in the next section.
 
