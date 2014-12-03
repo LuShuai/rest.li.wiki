@@ -511,29 +511,29 @@ In the section below, @K@ is used to denote the resource's key type, and @V@ is 
 
 h5. GET
 
-The GET resource method is intended to retrieve a single entity representation based upon its key or without a key from a simple resource.  GET should not have any visible side effects, i.e., it should be safe to call whenever the client wishes.
+The GET resource method is intended to retrieve a single entity representation based upon its key or without a key from a simple resource.  GET should not have any visible side effects. For example, it should be safe to call whenever the client wishes.
 
-Resources providing the GET resource method must override one of the following method signatures:
+Resources providing the GET resource method must override one of the following method signatures.
 
-for collection and association resources:
+For collection and association resources:
 ```java
 public V get(K key);
 ```
 
-for simple resources:
+For simple resources:
 ```java
 public V get();
 ```
 
-Get methods can also be annotated if not overriding a base class method.  GET supports a method signature with a wrapper return type:
+Get methods can also be annotated if not overriding a base class method.  GET supports a method signature with a wrapper return type.
 
-for collection and association resources:
+For collection and association resources:
 ```java
 @RestMethod.Get
 public GetResult<V> getWithStatus(K key);
 ```
 
-for simple resources:
+For simple resources:
 ```java
 @RestMethod.Get
 public GetResult<V> getWithStatus();
