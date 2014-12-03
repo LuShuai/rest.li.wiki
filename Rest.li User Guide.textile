@@ -243,17 +243,17 @@ Resource annotations are used to mark and register a class as providing as Rest.
 
 h5. @RestLiCollection
 
-The @@RestLiCollection@ annotation is applied to classes to mark them as providing a Rest.li collection resource.  Collection resources model a collection of entities, where each entity is referenced by a key. See the description of the "Collection Resource Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li#wiki-Collection for more details.
+The @@RestLiCollection@ annotation is applied to classes to mark them as providing a Rest.li collection resource.  Collection resources model a collection of entities, where each entity is referenced by a key. See "Collection Resource Pattern":https://github.com/linkedin/rest.li/wiki/Modeling-Resources-with-Rest.li#wiki-Collection for more details.
 
 The supported annotation parameters are:
 * @name@ - required, defines the name of the resource.
-* @namespace@ - optional, defines the namespace for the resource.  Default is empty (root namespace).  The namespace of the resource appears in the IDL, and is used as the package name for the generated client builders.
-* @keyName@ - optional, defines the key name for the resource.  Default is "&lt;ResourceName&gt;Id".
-* @parent@ - optional, defines the parent resource for this resource.  Default is root.
+* @namespace@ - optional, defines the namespace for the resource. Default is empty (root namespace). The namespace of the resource appears in the IDL, and is used as the package name for the generated client builders.
+* @keyName@ - optional, defines the key name for the resource. Default is "&lt;ResourceName&gt;Id".
+* @parent@ - optional, defines the parent resource for this resource. Default is root.
 
 Classes annotated with @@RestLiCollection@ must implement the @CollectionResource@ interface.  The @CollectionResource@ interface requires two generic type parameters:
-* @K@, which is the key type for the resource.
-* @V@, which is the value type for the resource, a.k.a., the entity type.
+* @K@ - the key type for the resource.
+* @V@ - the value type for the resource (also known as, the entity type).
 
 The key type for a collection resource must be one of:
 * @String@
