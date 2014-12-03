@@ -21,7 +21,7 @@ h2. Contents
 ** "Resource Methods":#resource-methods
 ** "ResourceContext":#resourcecontext
 ** "Resource Templates":#resource-templates
-** "Free-form Resources":#free-form-resources
+** "Free-Form Resources":#free-form-resources
 ** "Returning Errors":#returning-errors
 ** "Validation":#validation
 ** "Field Projection":#field-projection
@@ -546,13 +546,13 @@ An annotated get method may also have arbitrary query params added:
 public GetResult<V> get(K key, @QueryParam("viewerId") String viewerId);
 ```
 
-The return type @GetResult<V>@ allows users to set an arbitrary HTTP status code for the response. For more information about the @RestMethod.Get@ annotation, see "Free-form Resources":#free-form-resources.
+The return type @GetResult<V>@ allows users to set an arbitrary HTTP status code for the response. For more information about the @RestMethod.Get@ annotation, see "Free-Form Resources":#free-form-resources.
 
 <a id="BATCH_GET"></a>
 
 h5. BATCH_GET
 
-The BATCH_GET resource method is intended to retrieve multiple entity representations given their keys.  BATCH_GET should not have any visible side effects, i.e., it should be safe to call whenever the client wishes. However, this is not something enforced by the framework and it is up to the application developer that there are no side-effects.
+The BATCH_GET resource method retrieves multiple entity representations given their keys.  BATCH_GET should not have any visible side effects. For example, it should be safe to call whenever the client wishes. However, this is not something enforced by the framework, and it is up to the application developer that there are no side effects.
 
 Resources providing the BATCH_GET resource method must override the following method signature:
 ```java
@@ -585,7 +585,7 @@ Example of a batch get:
   }
 ```
 
-Clients should make requests to a batch resource using @buildKV()@ (not @build()@, it is deprecated), e.g.:
+Clients should make requests to a batch resource using @buildKV()@ (not @build()@, it is deprecated), for example:
 
 ```java
 new FortunesBuilders().batchGet().ids(...).buildKV()
@@ -595,7 +595,7 @@ new FortunesBuilders().batchGet().ids(...).buildKV()
 
 h5. GET_ALL
 
-When a GET is requested on a collection or association resource with no key provided (e.g. /myResource), the GET_ALL resource method is invoked, if present.   The GET_ALL resource method retrieves all entities for the collection and supports the same pagination facilities as a finder.
+When a GET is requested on a collection or association resource with no key provided (for example, /myResource), the GET_ALL resource method is invoked, if present. The GET_ALL resource method retrieves all entities for the collection and supports the same pagination facilities as a finder.
 
 ```java
 public List<V> getAll(@Context PagingContext pagingContext);
@@ -603,7 +603,7 @@ public List<V> getAll(@Context PagingContext pagingContext);
 
 @@RestMethod.GetAll@ may be used to indicate a get all method instead of overriding the getAll method of a base class.
 
-To directly control the total and metadata returned by a get all method, do not override getAll, instead create a new method with the @@RestMethod.GetAll@ annotation and return a @CollectionResult@ rather than a list, e.g.:
+To directly control the total and metadata returned by a get all method, do not override getAll, instead create a new method with the @@RestMethod.GetAll@ annotation and return a @CollectionResult@ rather than a list, for example:
 
 ```java
 @RestMethod.GetAll
@@ -614,7 +614,7 @@ public CollectionResult<Widgets, WidgetsMetadata> getAllWidgets(@Context PagingC
 }
 ```
 
-When returning a CollectionResult from GetAll the behavior is identical to a finder,  see below finder documentation for additional details on use of CollectionResult.
+When returning a CollectionResult from GetAll, the behavior is identical to a finder. See the below finder documentation for additional details about CollectionResult.
 
 <a id="FINDER"></a>
 
@@ -1284,7 +1284,7 @@ public CreateResponse create(V entity);
 
 <a id="wiki-FreeFormResources"></a>
 
-h3. Free-form Resources
+h3. Free-Form Resources
 
 Resource Templates provide a convenient way to implement the recommended signatures for the basic CRUD operations (CREATE, GET, UPDATE, PARTIAL_UPDATE, DELETE, and respective batch operations).  When possible, we recommend using the resource templates to ensure that your interface remains simple and uniform.
 
