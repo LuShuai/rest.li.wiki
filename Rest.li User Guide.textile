@@ -1021,9 +1021,9 @@ public UpdateResponse update(String key, PatchRequest<YourResource> patchRequest
 }
 ```
 
-h5.  Creating partial updates
+h5.  Creating Partial Updates
 
-To create a request to modify field(s), PatchGenerator can be used, .e.g:
+To create a request to modify field(s), PatchGenerator can be used, for example:
 
 ```java
 Fortune fortune = new Fortune().setMessage("Today's your lucky day.");
@@ -1037,7 +1037,7 @@ Request<Fortune> request = new FortunesBuilders().partialUpdate().id(1L).input(p
 
 h5. BATCH_PARTIAL_UPDATE
 
-BATCH_PARTIAL_UPDATE methods are intended to model partial updates of multiple entities given their keys.  BATCH_PARTIAL_UPDATE has side effects, and in general is not guaranteed to be idempotent.
+BATCH_PARTIAL_UPDATE methods model partial updates of multiple entities given their keys.  BATCH_PARTIAL_UPDATE has side effects. In general, it is not guaranteed to be idempotent.
 
 Resources providing the BATCH_PARTIAL_UPDATE resource method must override the following method signature:
 ```java
@@ -1090,16 +1090,16 @@ Example of a batch partial update:
 
 h5. DELETE
 
-DELETE methods are intended to model deleting (removing) an entity with a given key on collection and association resources or without a key on simple resources. DELETE has side effects, but is idempotent.
+DELETE methods model deleting (removing) an entity with a given key on collection and association resources or without a key on simple resources. DELETE has side effects but is idempotent.
 
-Resources providing the DELETE resource method must override one of the following method signatures:
+Resources providing the DELETE resource method must override one of the following method signatures.
 
-for collection and association resources: 
+For collection and association resources: 
 ```java
 public UpdateResponse delete(K key);
 ```
 
-for simple resources: 
+For simple resources: 
 ```java
 public UpdateResponse delete();
 ```
@@ -1112,7 +1112,7 @@ The returned @UpdateResponse@ object indicates the HTTP status code to be return
 
 h5. BATCH_DELETE
 
-BATCH_DELETE methods are intended to model deleting (removing) multiple entities given their keys.  BATCH_DELETE has side effects, but is idempotent.
+BATCH_DELETE methods model deleting (removing) multiple entities given their keys.  BATCH_DELETE has side effects but is idempotent.
 
 Resources providing the BATCH_DELETE resource method must override the following method signature:
 ```java
@@ -1150,7 +1150,7 @@ Example of a batch delete:
 
 h5. ACTION
 
-ACTION methods are very flexible, and do not specify any standard behavior.
+ACTION methods are very flexible and do not specify any standard behavior.
 
 Resources may provide zero or more ACTION resource methods.  Each action must be annotated with the @@Action@ annotation.
 
@@ -1160,7 +1160,7 @@ The @@Action@ annotation supports the following parameters:
 * @returnTyperef@ Optional, defaults to no typeref.  Indicates a Typeref to be used in the IDL for the action's return parameter.  Useful for actions that return primitive types.
 
 Each parameter to an action method must be annotated with @@ActionParam@, which takes the following annotation parameters:
-* @value@ Required, string name for the action parameter.  If this is the only annotation, parameter, it may be specified without being explicitly named, e.g., @@ActionParam("paramName")@
+* @value@ Required, string name for the action parameter.  If this is the only annotation, parameter, it may be specified without being explicitly named, for example, @@ActionParam("paramName")@.
 * @typeref@ Optional, Typeref to be used in the IDL for the parameter.
 
 Parameters of action methods may also be annotated with @@Optional@, which indicates that the parameter is not required in the request.  The @@Optional@ annotation may specify a String value, which specifies the default value to be used if the parameter is not provided in the request.  If the method parameter is of primitive type, a default value must be specified in the @@Optional@ annotation.
@@ -1176,8 +1176,8 @@ Valid parameter types and return types for action are:
 * @Enum@
 * @RecordTemplate@ or a subclass of @RecordTemplate@
 * @FixedTemplate@ or a subclass of @FixedTemplate@
-* @AbstractArrayTemplate@ or a subclass of @AbstractArrayTemplate@, e.g., @StringArray@, @LongArray@, etc.
-* @AbstractMapTemplate@ or a subclass of @AbstractMapTemplate@, e.g., @StringMap@, @LongMap@, etc.
+* @AbstractArrayTemplate@ or a subclass of @AbstractArrayTemplate@, for example, @StringArray@, @LongArray@, and so on.
+* @AbstractMapTemplate@ or a subclass of @AbstractMapTemplate@, for example, @StringMap@, @LongMap@, and so on.
 
 Similar to @GetResult<V>@, since 1.5.8, Rest.li supports an @ActionResult<V>@ wrapper return type that allows you to specify an arbitrary HTTP status code for the response.
 
