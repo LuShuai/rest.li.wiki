@@ -1647,7 +1647,7 @@ public void get(Long key, @CallbackParam Callback<Greeting> callback)
 
 These method signatures can be mixed arbitrarily with the synchronous signatures, including in the same resource class. For instance, simple methods can be implemented synchronously and slow methods can be implemented asynchronously. However, multiple implementations of the same REST method with different signatures may *not* be provided.
 
-You can also use the asynchronous resource templates in order to implement asynchronous Rest.li resources. The templates are - 
+You can also use the asynchronous resource templates in order to implement asynchronous Rest.li resources. The templates are:
 
 * <code>AssociationResourceAsyncTemplate</code>
 * <code>AssociationResourcePromiseTemplate</code>
@@ -1662,15 +1662,15 @@ You can also use the asynchronous resource templates in order to implement async
 * <code>SimpleResourcePromiseTemplate</code>
 * <code>SimpleResourceTaskTemplate</code>
 
-The Rest.li server will automatically start any @Task@ that is returned by a @Task@-based method by running it through a ParSeq engine. Also, @Promise@-based methods are guaranteed to be run through a @Task@ in the ParSeq engine, including those that do not explicitly take a ParSeq @Context@. @Callback@-based methods do not receive special treatment.
+The Rest.li server will automatically start any @Task@ that is returned by a @Task@ based method by running it through a ParSeq engine. Also, @Promise@ based methods are guaranteed to be run through a @Task@ in the ParSeq engine, including those that do not explicitly take a ParSeq @Context@. @Callback@-based methods do not receive special treatment.
 
 <a id="wiki-OnlineDocumentation"></a>
 
 h3. Online Documentation
 
-Rest.li has built in an on-line documentation generator that dynamically generates resource IDL and pdsc schemas hosted in the server. The documentation is available in both HTML and JSON formats, and there are 3 approaches to access the documentation:
+Rest.li has an on-line documentation generator that dynamically generates resource IDL and pdsc schemas hosted in the server. The documentation is available in both HTML and JSON formats, and there are three ways to access the documentation:
 
-# HTML. The relative path to HTML documentation is @restli/docs/@. For example, the documentation URI for resource @http://<host>:<port>/<context-path>/<resource>@ is @GET http://<host>:<port>/<context-path>/restli/docs/rest/<resource>@ (@GET@ is the "HTTP GET method":http://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.3, which is the default for web browser). The root URL, i.e. @http://<host>:<port>/<context-path>/restli/docs@ displays list of all accessible resources and data schemas in the server. Use it as a starting point for HTML documentation. Remember to remove the @<context-path>@ part if there is no context path.
+# HTML. The relative path to HTML documentation is @restli/docs/@. For example, the documentation URI for resource @http://<host>:<port>/<context-path>/<resource>@ is @GET http://<host>:<port>/<context-path>/restli/docs/rest/<resource>@ (@GET@ is the "HTTP GET method":http://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.3, which is the default for the web browser). The root URL, such as @http://<host>:<port>/<context-path>/restli/docs@, displays the list of all accessible resources and data schemas in the server. Use it as a starting point for HTML documentation. Remember to remove the @<context-path>@ part if there is no context path.
 # JSON. There are 2 alternative ways to access the raw JSON data:
 ## Use the @format=json@ query parameter on any of the HTML pages above. For example, @GET http://<host>:<port>/<context-path>/restli/docs/rest/<resource>?format=json@ for resource documentation and @GET http://<host>:<port>/<context-path>/restli/docs/data/<full_name_of_data_schema>?format=json@ for schema documentation. Homepage @GET http://<host>:<port>/<context-path>/restli/docs/?format=json@ is also available, which aggregates all resources and data schemas.
 ## Use the "HTTP OPTIONS method":http://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html#sec9.2. Simply replace the HTTP GET method with the OPTIONS method when accessing a resource without using the @format@ query parameter. This approach only works for resources, and there is no need for the special @restli/docs/@ path. For example, @OPTIONS http://<host>:<port>/<context-path>/<resource>@.
