@@ -1565,11 +1565,11 @@ Additional details are described in "How to use projections in Java":https://git
 
 h3. Collection Pagination
 
-Rest.li provides helper methods to implement collection pagination, but requires each resource to implement core pagination logic itself.  Rest.li pagination uses positional indices to specify page boundaries.
+Rest.li provides helper methods to implement collection pagination, but it requires each resource to implement core pagination logic itself.  Rest.li pagination uses positional indices to specify page boundaries.
 
 The Rest.li server framework automatically recognizes the @"start"@ and @"count"@ parameters for pagination, parses the values of these parameters, and makes them available through a @PagingContext@ object.  FINDER methods may request the @PagingContext@ by declaring a method parameter annotated with @@Context@ (see above).
 
-FINDER methods are expected to honor the @PagingContext@ requirements, i.e., to return only the subset of results with logical indices @>= start@ and @< start+count@.
+FINDER methods are expected to honor the @PagingContext@ requirements, for example, to return only the subset of results with logical indices @>= start@ and @< start+count@.
 
 The Rest.li server framework also includes support for returning CollectionMetadata as part of the response.  CollectionMetadata includes pagination info such as:
 * The requested @start@
@@ -1602,7 +1602,7 @@ $ curl "http://localhost:1338/greetings?q=search&start=4&count=2"
 
 h3. Dependency Injection
 
-The Rest.li server framework controls the lifecycle of instances of Resource classes, instantiating a new Resource object for each request.  It is therefore frequently necessary/desirable for resources to use a dependency-injection mechanism to obtain the objects they depend upon, e.g., database connections or other resources.
+The Rest.li server framework controls the lifecycle of instances of Resource classes, instantiating a new Resource object for each request.  It is therefore frequently necessary/desirable for resources to use a dependency-injection mechanism to obtain the objects they depend upon, for example, database connections or other resources.
 
 Rest.li includes direct support for the following dependency injection frameworks:
 
@@ -1611,7 +1611,7 @@ Rest.li includes direct support for the following dependency injection framework
 
 Other dependency injection frameworks can be used as well.  Rest.li provides an extensible dependency-injection mechanism, through the @ResourceFactory@ interface.
 
-The most broadly used dependency injection mechanism is based on mapping JSR-330 annotations to the Spring ApplicationContext, and is provided by the @InjectResourceFactory@ from @restli-contrib-spring@.  This is the recommended approach, described below.
+The most broadly used dependency injection mechanism is based on mapping JSR-330 annotations to the Spring ApplicationContext, and it is provided by the @InjectResourceFactory@ from @restli-contrib-spring@.  This is the recommended approach.
 
 Resource classes may annotate fields with @@Inject@ or @@Named@.  If only @@Inject@ is specified, the field will be bound to a bean from the Spring ApplicationContext based on the type of the field.  If @@Named@ is used, the field will be bound to a bean with the same name.  All beans must be in the root Spring context.
 
