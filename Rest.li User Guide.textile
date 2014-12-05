@@ -1705,7 +1705,7 @@ h2. Rest.li Client Framework
 * "Depending on a Service's Client Bindings":#depending-on-a-services-client-bindings
 * "Depending on Data Templates":#depending-on-data-templates
 * "Type-Safe Builders":#type-safe-builders
-* "Built-in Request and RequestBuilder classes":#built-in-request-and-requestBuilder-classes
+* "Built-in Request and RequestBuilder classes":#built-in-request-and-requestbuilder-classes
 * "Restspec IDL":#restspec-idl
 * "RestClient":#restclient
 * "ParSeq Integrated Rest Client":#parseq-integrated-rest-client
