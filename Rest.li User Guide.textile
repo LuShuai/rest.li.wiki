@@ -1812,9 +1812,9 @@ The client framework includes a code-generation tool that reads the IDL and gene
 
 h4. Resource Builder Factory
 
-For each resource described in an IDL file, a corresponding builder factory will be generated. For Rest.li version < 1.24.4 the builder factory will be named @<Resource name>Builders@. For Rest.li version >= 1.24.4 the builder factory is named @<Resource name>RequestBuilders@. The factory contains a factory method for each resource method supported by the resource.  The factory method returns a request builder object with type-safe bindings for the given method.
+For each resource described in an IDL file, a corresponding builder factory will be generated. For Rest.li version < 1.24.4, the builder factory will be named @<Resource name>Builders@. For Rest.li version >= 1.24.4, the builder factory is named @<Resource name>RequestBuilders@. The factory contains a factory method for each resource method supported by the resource.  The factory method returns a request builder object with type-safe bindings for the given method.
 
-Standard CRUD methods are named @create()@, @get()@, @update()@, @partialUpdate()@, @delete()@, and @batchGet()@.  Action methods use the name of the action, prefixed by "action", @action<ActionName>()@.  Finder methods use the name of the finder, prefixed by "findBy", @findBy<FinderName>()@
+Standard CRUD methods are named @create()@, @get()@, @update()@, @partialUpdate()@, @delete()@, and @batchGet()@.  Action methods use the name of the action, prefixed by "action", @action<ActionName>()@.  Finder methods use the name of the finder, prefixed by "findBy", @findBy<FinderName>()@.
 
 An example for a resource named "Greetings" is shown below. Here is the builder factory for Rest.li < 1.24.4:
 
@@ -1860,7 +1860,7 @@ public class GreetingsRequestBuilders extends BuilderBase {
 
 h4. GET Request Builder
 
-In Rest.li < 1.24.4 the generated GET request builder for a resource is named @<Resource>GetBuilder@, while in Rest.li >= 1.24.4 the generated GET request builder is named @<Resource>GetRequestBuilder@. Both support the full interface of the built-in @GetRequestBuilder@.
+In Rest.li < 1.24.4, the generated GET request builder for a resource is named @<Resource>GetBuilder@. In Rest.li >= 1.24.4, the generated GET request builder is named @<Resource>GetRequestBuilder@. Both support the full interface of the built-in @GetRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
 ```java
@@ -1871,7 +1871,7 @@ e.g., for a parent pathKey named "groupId" of type @Integer@ in the "Contacts" r
 public ContactsGetBuilder groupIdKey(Integer key)
 ```
 
-In Rest.li >= 1.24.4 it would be:
+In Rest.li >= 1.24.4, it would be:
 ```java
 public ContactsGetRequestBuilder groupIdKey(Integer key)
 ```
