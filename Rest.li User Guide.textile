@@ -30,6 +30,16 @@ h2. Contents
 ** "Asynchronous Resources":#asynchronous-resources
 ** "Online Documentation":#online-documentation
 * "Rest.li Client Framework":#restli-client-framework
+** "Introduction":#introduction
+** "Depending on a Service's Client Bindings":#depending-on-a-services-client-bindings
+** "Depending on Data Templates":#depending-on-data-templates
+** "Type-Safe Builders":#type-safe-builders
+** "Built-in Request and RequestBuilder classes":#built-in-request-and-requestbuilder-classes
+** "Restspec IDL":#restspec-idl
+** "RestClient":#restclient
+** "ParSeq Integrated Rest Client":#parseq-integrated-rest-client
+** "Client Code Generator Tool":#client-code-generator-tool
+** "Rest.li-extras":#restli-extras
 
 <a id="wiki-ArchitectureOverview"></a>
 
@@ -1710,7 +1720,7 @@ h2. Rest.li Client Framework
 * "RestClient":#restclient
 * "ParSeq Integrated Rest Client":#parseq-integrated-rest-client
 * "Client Code Generator Tool":#client-code-generator-tool
-* "Rest.li-extras":#rest.li-extras
+* "Rest.li-extras":#restli-extras
 
 h3. Introduction
 
