@@ -1702,11 +1702,11 @@ h4. Initialize Online Documentation Generator
 h2. Rest.li Client Framework
 
 The Rest.li client framework provides support for accessing resources defined using Rest.li.  The client framework consists of two parts:
-* <code>RequestBuilder</code> classes, which provide an interface for creating REST requests to access a specific method of a resource.  Request builders work entirely in-memory, and do not communicate with remote endpoints.
+* <code>RequestBuilder</code> classes, which provide an interface for creating REST requests to access a specific method of a resource.  Request builders work entirely in-memory and do not communicate with remote endpoints.
 * <code>RestClient</code>, which provides an interface for sending requests to remote endpoints and receiving responses.
 
 The request builder portion of the framework can be further divided into two layers:
-* Built-in request builder classes, which provide generic support for accessing Rest.li resources.  The built-in request builders understand how to construct requests for the different Rest.li resource methods, but do not have knowledge of any specific resources or the methods they support.  Therefore the built-in request builders cannot validate that a request will be supported by the remote endpoint.
+* Built-in request builder classes, which provide generic support for accessing Rest.li resources.  The built-in request builders understand how to construct requests for the different Rest.li resource methods, but they do not have knowledge of any specific resources or the methods they support.  Therefore, the built-in request builders cannot validate that a request will be supported by the remote endpoint.
 * Type-safe request builder classes, which are generated from the server resource's IDL.  The type-safe request builders are tailored to the specific resource methods supported by each resource.  The type-safe builders provide an API that guides the developer towards constructing valid requests.
 
 Most developers should work with the type-safe request builders, unless there is a specific need to work with arbitrary resources whose interfaces are unknown at the time the code is written.
