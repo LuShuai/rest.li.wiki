@@ -1905,7 +1905,7 @@ public ContactsBatchGetRequestBuilder groupIdKey(Integer key)
 
 h4. FINDER Request Builder
 
-In Rest.li < 1.24.4 the generated FINDER request builder for a resource is named @<Resource>FindBy<FinderName>Builder@, while in Rest.li >= 1.24.4 it is named @<Resource>FindBy<FinderName>RequestBuilder@.  Both builders support the full interface of the built-in @FindRequestBuilder@.
+In Rest.li < 1.24.4, the generated FINDER request builder for a resource is named @<Resource>FindBy<FinderName>Builder@, while in Rest.li >= 1.24.4 it is named @<Resource>FindBy<FinderName>RequestBuilder@.  Both builders support the full interface of the built-in @FindRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
 ```java
@@ -1926,9 +1926,9 @@ public <BuilderType> <assocKeyName>Key(<AssocKeyType> value);
 
 h4. CREATE Request Builder
 
-In Rest.li < 1.24.4 the generated CREATE request builder for a resource is named @<Resource>CreateBuilder@. The generated builder supports the full interface of the built-in @CreateRequestBuilder@.
+In Rest.li < 1.24.4, the generated CREATE request builder for a resource is named @<Resource>CreateBuilder@. The generated builder supports the full interface of the built-in @CreateRequestBuilder@.
 
-In Rest.li >= 1.24.4 the generated CREATE request builder for a resource is named @<Resource>CreateRequestBuilder@. The generated builder extends the built-in @CreateIdRequestBuilder@.
+In Rest.li >= 1.24.4, the generated CREATE request builder for a resource is named @<Resource>CreateRequestBuilder@. The generated builder extends the built-in @CreateIdRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
 ```java
@@ -1937,9 +1937,9 @@ public <BuilderType> <pathKeyName>Key(<KeyType> key);
 
 h4. BATCH_CREATE Request Builder
 
-In Rest.li < 1.24.4 the generated BATCH_CREATE request builder for a resource is named @<Resource>BatchCreateBuilder@.  The generated builder supports the full interface of the built-in @BatchCreateRequestBuilder@.
+In Rest.li < 1.24.4, the generated BATCH_CREATE request builder for a resource is named @<Resource>BatchCreateBuilder@.  The generated builder supports the full interface of the built-in @BatchCreateRequestBuilder@.
 
-In Rest.li >= 1.24.4 the generated BATCH_CREATE request builder for a resource is named @<Resource>BatchCreateRequestBuilder@.  The generated builder extends the built-in @BatchCreateIdRequestBuilder@.
+In Rest.li >= 1.24.4, the generated BATCH_CREATE request builder for a resource is named @<Resource>BatchCreateRequestBuilder@.  The generated builder extends the built-in @BatchCreateIdRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
 ```java
@@ -1948,7 +1948,7 @@ public <BuilderType> <pathKeyName>Key(<KeyType> key);
 
 h4. PARTIAL_UPDATE Request Builder
 
-In Rest.li < 1.24.4. the generated PARTIAL_UPDATE request builder for a resource is named @<Resource>PartialUpdateBuilder@, while in Rest.li >= 1.24.4 it is called @<Resource>PartialUpdateRequestBuilder@. Both builders support the full interface of the built-in @PartialUpdateRequestBuilder@.
+In Rest.li < 1.24.4, the generated PARTIAL_UPDATE request builder for a resource is named @<Resource>PartialUpdateBuilder@. Whereas in Rest.li >= 1.24.4, it is called @<Resource>PartialUpdateRequestBuilder@. Both builders support the full interface of the built-in @PartialUpdateRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
 ```java
@@ -1959,7 +1959,7 @@ See "Creating partial updates":https://github.com/linkedin/rest.li/wiki/Rest.li-
 
 h4. BATCH_PARTIAL_UPDATE Request Builder
 
-In Rest.li < 1.24.4 the generated BATCH_PARTIAL_UPDATE request builder for a resource is named @<Resource>BatchPartialUpdateBuilder@, while in Rest.li >= 1.24.4 it is @<Resource>BatchPartialUpdateRequestBuilder@.  Both support the full interface of the built-in @BatchPartialUpdateRequestBuilder@.
+In Rest.li < 1.24.4, the generated BATCH_PARTIAL_UPDATE request builder for a resource is named @<Resource>BatchPartialUpdateBuilder@. Whereas in Rest.li >= 1.24.4, it is @<Resource>BatchPartialUpdateRequestBuilder@.  Both support the full interface of the built-in @BatchPartialUpdateRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
 ```java
@@ -1968,7 +1968,7 @@ public <BuilderType> <pathKeyName>Key(<KeyType> key);
 
 h4. UPDATE Request Builder
 
-In Rest.li < 1.24.4. the generated UPDATE request builder for a resource is named @<Resource>UpdateBuilder@, while in Rest.li >= 1.24.4 it is named @<Resource>UpdateRequestBuilder@. Both builders support the full interface of the built-in @UpdateRequestBuilder@.
+In Rest.li < 1.24.4, the generated UPDATE request builder for a resource is named @<Resource>UpdateBuilder@. Whereas in Rest.li >= 1.24.4, it is named @<Resource>UpdateRequestBuilder@. Both builders support the full interface of the built-in @UpdateRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
 ```java
@@ -1977,7 +1977,7 @@ public <BuilderType> <pathKeyName>Key(<KeyType> key);
 
 h4. BATCH_UPDATE Request Builder
 
-In Rest.li < 1.24.4 the generated BATCH_UPDATE request builder for a resource is named @<Resource>BatchUpdateBuilder@, while in Rest.li >= 1.24.4 it is named @<Resource>BatchUpdateRequestBuilder@. Both builders support the full interface of the built-in @BatchUpdateRequestBuilder@.
+In Rest.li < 1.24.4, the generated BATCH_UPDATE request builder for a resource is named @<Resource>BatchUpdateBuilder@. Whereas in Rest.li >= 1.24.4, it is named @<Resource>BatchUpdateRequestBuilder@. Both builders support the full interface of the built-in @BatchUpdateRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
 ```java
@@ -1995,7 +1995,7 @@ public <BuilderType> <pathKeyName>Key(<KeyType> key);
 
 h4. BATCH_DELETE Request Builder
 
-In Rest.li < 1.24.4 the generated BATCH_DELETE request builder for a resource is named @<Resource>BatchDeleteBuilder@, while in Rest.li >= 1.24.4 the builder is called @<Resource>BatchDeleteRequestBuilder@. Both builders support the full interface of the built-in @BatchDeleteRequestBuilder@.
+In Rest.li < 1.24.4, the generated BATCH_DELETE request builder for a resource is named @<Resource>BatchDeleteBuilder@. Whereas in Rest.li >= 1.24.4, the builder is called @<Resource>BatchDeleteRequestBuilder@. Both builders support the full interface of the built-in @BatchDeleteRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
 ```java
@@ -2004,19 +2004,19 @@ public <BuilderType> <pathKeyName>Key(<KeyType> key);
 
 h4. ACTION Request Builder
 
-In Rest.li < 1.24.4 the generated ACTION request builder for a resource is named @<Resource>Do<ActionName>Builder@, while in Rest.li >= 1.24.4 it is @<Resource>Do<ActionName>RequestBuilder@. Both builders support the full interface of the built-in @ActionRequestBuilder@.
+In Rest.li < 1.24.4, the generated ACTION request builder for a resource is named @<Resource>Do<ActionName>Builder@. Whereas in Rest.li >= 1.24.4, it is @<Resource>Do<ActionName>RequestBuilder@. Both builders support the full interface of the built-in @ActionRequestBuilder@.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
 ```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
 ```
 
-The generated builder will contain a method to set each of the action's parameters. It Rest.li < 1.24.4 it is of the form:
+The generated builder will contain a method to set each of the action's parameters. It Rest.li < 1.24.4, it is of the form:
 ```java
 public <BuilderType> param<ParamName>(<ParamType> value);
 ```
 
-In Rest.li >= 1.24.4 it is of the form:
+In Rest.li >= 1.24.4, it is of the form:
 ```java
 public <BuilderType> <paramName>Param(<ParamType> value);
 ```
