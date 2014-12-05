@@ -1692,10 +1692,10 @@ The JSON format is structured as following:
 
 When accessing the JSON format of data schema, the @resources@ key exists but the value is always empty.
 
-h4. Initialize on-line documentation generator
+h4. Initialize Online Documentation Generator
 
 * @documentationRequestHandler@: instance of @RestLiDocumentationRequestHandler@ class, default to null. Specify which implementation of documentation generator is used in the server. If null, the on-line documentation feature is disabled.
-* @serverNodeUri@: URI prefix of the server without trailing slash, default to empty string (""). The URI prefix is mainly used in the HTML documents by @DefaultDocumentationRequestHandler@ to properly generate links. Usually this should be an absolute path.
+* @serverNodeUri@: URI prefix of the server without trailing slash, default to empty string (""). The URI prefix is mainly used in the HTML documents by @DefaultDocumentationRequestHandler@ to properly generate links. Usually, this should be an absolute path.
 
 <a id="wiki-ClientFramework"></a>
 
