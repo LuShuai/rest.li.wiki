@@ -2027,19 +2027,19 @@ The value *must* be non-null.
 
 h4. Calling Sub-Resources
 
-To call a subresource of the fortunes resource, .e.g:
+To call a subresource of the fortunes resource, for example:
 
 ```
 GET /fortunes/1/subresource/100
 ```
 
-The parent keys can be specified by calling generated setters on the builder.  In this case the @fortunesIdKey()@ method.  E.g.,
+The parent keys can be specified by calling generated setters on the builder.  In this case, the @fortunesIdKey()@ method, for example:
 
 ```java
 new SubresourceBuilders().get().fortunesIdKey(1l).id(100l).build()
 ```
 
-Parent path keys can also be set directly builder classes using the @setPathKey()@ method on the builders classes.  E.g.
+Parent path keys can also be set directly builder classes using the @setPathKey()@ method on the builders classes, for example:
 
 ```java
 .setPathKey("dest", "dest").setPathKey("src", "src")
@@ -2049,13 +2049,13 @@ Parent path keys can also be set directly builder classes using the @setPathKey(
 
 h3. Built-in Request and RequestBuilder classes
 
-The built-in RequestBuilder classes provide generic support for constructing Rest.li requests.  This layer is independent of the IDL for specific resources, and therefore the interface does not enforce that only "valid" requests are constructed.
+The built-in RequestBuilder classes provide generic support for constructing Rest.li requests.  This layer is independent of the IDL for specific resources; therefore, the interface does not enforce that only "valid" requests are constructed.
 
-There is one RequestBuilder subclass for each of the Rest.li resource methods.  Each RequestBuilder provides a @.build()@ method that constructs a @Request@ object that can be used to invoke the corresponding resource method.  Each RequestBuilder constructs the @Request@ subclass that corresponds to the Rest.li method, e.g., @BatchGetRequestBuilder.build()@ returns a @BatchGetRequest@.  The @Request@ subclasses allow framework code to introspect the original type and parameters for a given request.
+There is one RequestBuilder subclass for each of the Rest.li resource methods.  Each RequestBuilder provides a @.build()@ method that constructs a @Request@ object that can be used to invoke the corresponding resource method.  Each RequestBuilder constructs the @Request@ subclass that corresponds to the Rest.li method, for example, @BatchGetRequestBuilder.build()@ returns a @BatchGetRequest@.  The @Request@ subclasses allow framework code to introspect the original type and parameters for a given request.
 
 Each RequestBuilder class supports a subset of the following methods, as appropriate for the corresponding resource method:
-* @header(String key, String value)@ - sets a request header.
-* @id(K id)@ - sets the entity key for the resource.
+* @header(String key, String value)@ - sets a request header
+* @id(K id)@ - sets the entity key for the resource
 * @ids(Collection<K> ids)@ - sets a list of entity keys
 * @name(String name)@ - sets the name for a named resource method
 * @setParam(String name, Object value)@ - sets a query param named @name@ to @value@
@@ -2084,7 +2084,7 @@ The following table summarizes the methods supported by each RequestBuilder type
 | BatchUpdate | -  | | | | -  | -  | | -  | | | | -  |
 *:It is not supported, if the method is defined on a simple resource.
  
-Please refer to the JavaDocs for specific details of RequestBuilder and Request interfaces.
+Refer to the JavaDocs for specific details of RequestBuilder and Request interfaces.
 
 <a id="RestspecIDL"></a>
 
@@ -2092,9 +2092,9 @@ Please refer to the JavaDocs for specific details of RequestBuilder and Request 
 
 h3. Restspec IDL
 
-Rest.li uses a custom format called Restspec (short for REST Specification) as its interface description language (IDL).  The Restspec provides a succinct description of the URI paths, HTTP methods, query parameters, and JSON format which, together, form the interface contract between the server and the client.
+Rest.li uses a custom format called REST Specification (Restspec) as its interface description language (IDL).  The Restspec provides a succinct description of the URI paths, HTTP methods, query parameters, and JSON format. Together, these form the interface contract between the server and the client.
 
-Restspec files are a JSON format, and use the file suffix *.restspec.json.
+Restspec files are JSON format and use the file suffix *.restspec.json.
 
 At a high level, the restspec contains the following information:
 * name of the resource
