@@ -1878,27 +1878,27 @@ public ContactsGetRequestBuilder groupIdKey(Integer key)
 
 h4. BATCH_GET Request Builder
 
-In Rest.li < 1.24.4 the generated BATCH_GET request builder for a resource is named @<Resource>BatchGetBuilder@.  The generated builder supports the full interface of the built-in @BatchGetRequestBuilder@.
+In Rest.li < 1.24.4, the generated BATCH_GET request builder for a resource is named @<Resource>BatchGetBuilder@.  The generated builder supports the full interface of the built-in @BatchGetRequestBuilder@.
 
-In Rest.li >= 1.24.4 the generated BATCH_GET request builder for a resource is named @<Resource>BatchGetRequestBuilder@.  The generated builder extends the built-in @BatchGetEntityRequestBuilder@.
+In Rest.li >= 1.24.4, the generated BATCH_GET request builder for a resource is named @<Resource>BatchGetRequestBuilder@.  The generated builder extends the built-in @BatchGetEntityRequestBuilder@.
 
-When building requests with @BatchGetRequestBuilder@, use the @buildKV()@ method (@build()@ is deprecated), .e.g:
+When building requests with @BatchGetRequestBuilder@, use the @buildKV()@ method (@build()@ is deprecated), for example:
 ```java
 new FortunesBuilders().batchGet().ids(...).buildKV()
 ```
 
-When building requests with the @BatchGetEntityRequestBuilder@ the @build()@ method is used.
+When building requests with the @BatchGetEntityRequestBuilder@, the @build()@ method is used.
 
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
 ```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
 ```
-e.g., for a parent pathKey named "groupId" of type @Integer@ in the "Contacts" resource, the binding method in Rest.li < 1.24.4 would be:
+For example, a parent pathKey named "groupId" of type @Integer@ in the "Contacts" resource will have the binding method in Rest.li < 1.24.4 be this:
 ```java
 public ContactsBatchGetBuilder groupIdKey(Integer key)
 ```
 
-In Rest.li >= 1.24.4 it would be:
+In Rest.li >= 1.24.4, it would be:
 ```java
 public ContactsBatchGetRequestBuilder groupIdKey(Integer key)
 ```
