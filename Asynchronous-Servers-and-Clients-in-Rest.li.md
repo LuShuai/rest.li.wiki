@@ -6,7 +6,7 @@ Rest.li is asynchronous and non-blocking under the hood -
 * D2: All communication with [ZooKeeper](http://zookeeper.apache.org/) uses the async APIs.
 * Rest.li: Rest.li does not handle I/O. All I/O work is done by R2, which is async and non-blocking as explained above. Rest.li uses [ParSeq](https://github.com/linkedin/parseq) to interact with and delegate to server application code. The `RestClient` used to make Rest.li requests on the client-side has several options in order to write async non-blocking code.
 
-# Async Server Implementations
+# Async Server Implementations [async-server-implementations]
 
 As shown above the Rest.li framework is async and non-blocking under the hood.
 
@@ -161,6 +161,16 @@ So we have two `Task`s now, `fileDataTask` and `mainTask`, with `mainTask` depen
 ### Task execution
 
 In the above example `Task.seq(fileDataTask, mainTask)` returns a new `Task` that is **executed for you automatically** using the ParSeq engine within Rest.li. In other words, you do not have to provide a separate ParSeq execution engine to run this `Task`. Rest.li runs the `Task` for you and returns an appropriate response to the client.
+
+### Promise execution
+
+Even though the example above returns a `Task` it is worth pointing out the difference between returning a `Task` and returning a `Promise` from an async method implementation. If you return a `Promise` from a resource method Rest.li creates a `Task` for you to resolve the `Promise`. This `Task` is then run on the underlying ParSeq engine within Rest.li. 
+
+One thing to keep in mind is that if you are returning a `Task` from your method you should **never** return it as a `Promise`! This is because the Rest.li framework will wrap this `Promise` in a new `Task` to execute it, and thus two ParSeq `Task`s are created. In our performance benchmarks we have noticed that this one extra `Task` can lead to a noticeable increase in latency, especially in high QPS scenarios.
+
+### Promise or Task?
+
+If you are using ParSeq you can return either a `Promise` or a `Task` from your resource method implementation. In general - if you are using an async API, for example an async database API, create a `SettablePromise` to wrap the result you get back from the async API and return this `Promise` from your resource method. You should return a `Task` otherwise. 
 
 # Async Client Implementations
 
