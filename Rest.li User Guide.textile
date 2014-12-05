@@ -1701,10 +1701,8 @@ h4. Initialize Online Documentation Generator
 
 h2. Rest.li Client Framework
 
-The following sections are provided:
-
 * "Introduction":#introduction
-* "Depending on a Service's Client Bindings":#Depending-on-a-service's-client-bindings
+* "Depending on a Service's Client Bindings":#Depending-on-a-services-client-bindings
 * "Depending on Data Templates":#depending-on-data-templates
 * "Type-Safe Builders":#type-safe-builders
 * "Built-in Request and RequestBuilder classes":#built-in-request-and-requestBuilder-classes
