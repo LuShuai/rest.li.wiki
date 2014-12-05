@@ -1701,6 +1701,21 @@ h4. Initialize Online Documentation Generator
 
 h2. Rest.li Client Framework
 
+The following sections are provided:
+
+* "Introduction":#introduction
+* "Depending on a Service's Client Bindings":#Depending-on-a-service's-client-bindings
+* "Depending on Data Templates":#depending-on-data-templates
+* "Type-Safe Builders":#type-safe-builders
+* "Built-in Request and RequestBuilder classes":#built-in-request-and-requestBuilder-classes
+* "Restspec IDL":#restspec-idl
+* "RestClient":#restclient
+* "ParSeq Integrated Rest Client":#parseq-integrated-rest-client
+* "Client Code Generator Tool":#client-code-generator-tool
+* "Rest.li-extras":#rest.li-extras
+
+h3. Introduction
+
 The Rest.li client framework provides support for accessing resources defined using Rest.li.  The client framework consists of two parts:
 * <code>RequestBuilder</code> classes, which provide an interface for creating REST requests to access a specific method of a resource.  Request builders work entirely in-memory and do not communicate with remote endpoints.
 * <code>RestClient</code>, which provides an interface for sending requests to remote endpoints and receiving responses.
@@ -1781,7 +1796,7 @@ build.gradle
 
 <a id="wiki-Builders"></a>
 
-h3. Type-safe Builders
+h3. Type-Safe Builders
 
 The client-framework includes a code-generation tool that reads the IDL and generates type-safe Java binding for each resource and its supported methods.  The bindings are represented as RequestBuilder classes.
 
@@ -2002,7 +2017,7 @@ The value *must* be non-null.
 
 <a id="wiki-CallingSubResources"></a>
 
-h4. Calling Sub-resources
+h4. Calling Sub-Resources
 
 To call a subresource of the fortunes resource, .e.g:
 
@@ -2211,7 +2226,7 @@ Failure Scenarios
 
 <a id="wiki-ParSeq"></a>
 
-h3. ParSeq integrated Rest client
+h3. ParSeq Integrated Rest Client
 
 The @ParSeqRestClient@ wrapper facilitates usage with ParSeq by providing methods that return a @Promise@ or a @Task@. For example, users can create multiple requests and use ParSeq to send them in parallel. This feature is independent of the asynchronous resources; in particular, the server resource does not have to be asynchronous.
 
