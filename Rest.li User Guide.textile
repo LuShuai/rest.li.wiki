@@ -1738,9 +1738,9 @@ Most developers should work with the type-safe request builders, unless there is
 
 h3. Depending on a Service's Client Bindings
 
-Usually, developers building Rest.li services publish Java client bindings for the Rest.li resources their service provides as artifacts into a shared repository such as a maven repo. By adding a dependency to these artifacts, other developers can quickly get their hands on the request builder classes defined in these client bindings to make requests to the resources provided by that service.
+Usually, developers building Rest.li services publish Java client bindings for the Rest.li resources their service provides as artifacts into a shared repository, such as a maven repo. By adding a dependency to these artifacts, other developers can quickly get their hands on the request builder classes defined in these client bindings to make requests to the resources provided by that service.
 
-To add a dependency from a gradle project, first add the artifact containing the rest client bindings to your dependency list. If you are unsure of the name of the artifact, ask the service owners (they are usually the artifact with a name ending in -client, -api or -rest).  Note that the "configuration":http://gradle.org/docs/current/userguide/dependency_management.html#sec:dependency_configurations for the dependency must be set to <code>restClient</code>:
+To add a dependency from a gradle project, first add the artifact containing the rest client bindings to your dependency list. If you are unsure of the name of the artifact, ask the service owners. They are usually the artifact with a name ending in -client, -api or -rest.  Note that the "configuration":http://gradle.org/docs/current/userguide/dependency_management.html#sec:dependency_configurations for the dependency must be set to <code>restClient</code>:
 
 build.gradle:
 ```groovy
@@ -1767,7 +1767,7 @@ build.gradle
 
 h3. Depending on Data Templates
 
-To add a dependency to Java bindings for data models add a <code>dataTemplate</code> configured dependency in your product-spec.json and then add a compile dependency in your build.gradle, e.g.:
+To add a dependency to Java bindings for data models, add a <code>dataTemplate</code> configured dependency in your product-spec.json and then add a compile dependency in your build.gradle, for example:
 
 product_spec.json
 <pre><code>
@@ -1791,9 +1791,9 @@ build.gradle
   ...
 ```
 
-Note that you should not usually need to add such a dependency when adding a <code>restClient</code> dependency as the <code>restClient</code> should bring in the <code>dataTemplate</code> transitively.
+Note that you should not usually need to add such a dependency when adding a <code>restClient</code> dependency, as the <code>restClient</code> should bring in the <code>dataTemplate</code> transitively.
 
-Note: If you are writing pegasus schemas (.pdsc files) and need to add a dependency on other pegasus schemas you need to add a <code>dataModel</code> dependency:
+Note: If you are writing pegasus schemas (.pdsc files) and need to add a dependency on other pegasus schemas, you need to add a <code>dataModel</code> dependency:
 
 build.gradle
 ```groovy
@@ -1806,7 +1806,7 @@ build.gradle
 
 h3. Type-Safe Builders
 
-The client-framework includes a code-generation tool that reads the IDL and generates type-safe Java binding for each resource and its supported methods.  The bindings are represented as RequestBuilder classes.
+The client framework includes a code-generation tool that reads the IDL and generates type-safe Java binding for each resource and its supported methods.  The bindings are represented as RequestBuilder classes.
 
 <a id="wiki-BuilderFactories"></a>
 
