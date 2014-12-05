@@ -208,7 +208,7 @@ We need to define the `Callback` that will be executed when we get back a `Respo
 
 ```java
 Request<Greeting> getRequest = BUILDERS.get().id(1L).build();
-_restClient.sendRequest(getRequest, new RequestContext(), callback);
+_restClient.sendRequest(getRequest, new RequestContext(), cb);
 ```
 
 We pass the `Callback` we defined previously as the last parameter of the `sendRequest` call. This calls returns right away, because as stated above, Rest.li invokes the `Callback` for you appropriately. 
