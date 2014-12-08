@@ -1,4 +1,4 @@
-_NOTE: This page assumes that the reader is familiar with [ParSeq](https://github.com/linkedin/parseq) and its [key concepts](https://github.com/linkedin/parseq/wiki/User's-Guide#key-concepts)._
+_Note: This page assumes that the reader is familiar with [ParSeq](https://github.com/linkedin/parseq) and its [key concepts](https://github.com/linkedin/parseq/wiki/User's-Guide#key-concepts)._
 
 Rest.li is asynchronous and non-blocking under the hood:
 
@@ -37,7 +37,9 @@ Example:
 </servlet>
 ```
 
-Async can be further configured by the Rest.li `uscAsync` servlet param (which defaults to `true` for servlet API 3.0+ servlet containers). The `asyncTimeout` param can be set to a desired maximum timeout value in milliseconds. Example - 
+Async can be further configured by the Rest.li `uscAsync` servlet param (which defaults to `true` for servlet API 3.0+ servlet containers). The `asyncTimeout` param can be set to a desired maximum timeout value in milliseconds. 
+
+Example:
  
 ```xml
 <init-param>
@@ -52,7 +54,9 @@ Async can be further configured by the Rest.li `uscAsync` servlet param (which d
  
 ## Using Callbacks
 
-Consider the following implementation of an async GET method using a `Callback`. In this example we fetch data from ZooKeeper asynchronously, and based on the data that we get back either return a `404` to the user, or build a `Greeting` `RecordTemplate`. We will use this example to understand how to write `Callback` based Rest.li async method implementations - 
+Consider the following implementation of an async GET method using a `Callback`. In this example, we fetch data from ZooKeeper asynchronously. Based on the data that we get back, we either return a `404` to the user or build a `Greeting` `RecordTemplate`. We will use this example to understand how to write `Callback` based Rest.li async method implementations.
+
+Example:
 
 ```java
 @RestMethod.Get
@@ -79,7 +83,7 @@ public void get(final Long id, @CallbackParam final Callback<Greeting> callback)
 public void get(final Long id, @CallbackParam final Callback<Greeting> callback) {
 ```
 
-In order to use a `Callback` we need to set the return type of the function to be `void` and pass in a `Callback<T>` as a parameter to the function. `T` here is whatever type you would have returned from a synchronous implementation of the same function. In this case the synchronous implementation would have returned a `Greeting`, which is why we are returning a `Callback<Greeting>` here.
+In order to use a `Callback`, we need to set the return type of the function to be `void` and pass in a `Callback<T>` as a parameter to the function. `T` here is whatever type you would have returned from a synchronous implementation of the same function. In this case the synchronous implementation would have returned a `Greeting`, which is why we are returning a `Callback<Greeting>` here.
 
 ### Function body
 
