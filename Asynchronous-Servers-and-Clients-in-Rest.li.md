@@ -110,11 +110,11 @@ All you have to do is invoke the `onError` or `onSuccess` method within your met
 
 ### Callback Execution
 
-It is up to the application developer to execute the `Callback`. **Rest.li does not execute the `Callback` for you**. In the above example, the `Callback` was executed by the ZooKeeper thread, which is why we didn't have to explicitly execute it. However, once the `onError` or `onSuccess` method has been invoked in the `Callback` Rest.li will translate that into a response to send back to the client. In other words, `Callback` execution is up to the application developer, but sending a response back once the `Callback` has been executed is handled by Rest.li.
+It is up to the application developer to execute the `Callback`. **Rest.li does not execute the `Callback` for you**. In the above example, the `Callback` was executed by the ZooKeeper thread, which is why we didn't have to explicitly execute it. However, once the `onError` or `onSuccess` method has been invoked in the `Callback`, Rest.li will translate that into a response to send back to the client. In other words, `Callback` execution is up to the application developer, but sending a response back once the `Callback` has been executed is handled by Rest.li.
 
 ## Using ParSeq
 
-Consider the following example of an async GET implementation that uses ParSeq - 
+Consider the following example of an async GET implementation that uses ParSeq:
 
 ```java
 @RestMethod.Get
@@ -160,34 +160,34 @@ The basic idea to use ParSeq for Rest.li async method implementations is to retu
 
 `fileDataTask` is a `Task` for the `FileData` that we read from disk. We want to transform this `FileData` into a `Greeting` to return to the user. We define a new `Task`, called `mainTask` in the example above, to do this.
 
-Within the `call` method of `mainTask` we obtain the `FileData` from the `fileDataTask`. This is a non-blocking call because of the way we assemble our final call graph (more on this in a bit). Finally, we build a `Greeting` in the `buildGreetingFromFileData` (implementation not shown here) method.
+Within the `call` method of `mainTask`, we obtain the `FileData` from the `fileDataTask`. This is a non-blocking call because of the way we assemble our final call graph (more on this in a bit). Finally, we build a `Greeting` in the `buildGreetingFromFileData` (implementation not shown here) method.
 
-So we have two `Task`s now, `fileDataTask` and `mainTask`, with `mainTask` depending on the result of `fileDataTask`. `mainTask` also builds the `Greeting` object that we want to return to the client. In order to build this dependency between the two `Task`s we use the `Tasks.seq` method.
+So we have two `Task`s now, `fileDataTask` and `mainTask`, with `mainTask` depending on the result of `fileDataTask`. `mainTask` also builds the `Greeting` object that we want to return to the client. In order to build this dependency between the two `Task`s, we use the `Tasks.seq` method.
 
-### Task execution
+### Task Execution
 
-In the above example `Task.seq(fileDataTask, mainTask)` returns a new `Task` that is **executed for you automatically** using the ParSeq engine within Rest.li. In other words, you do not have to provide a separate ParSeq execution engine to run this `Task`. Rest.li runs the `Task` for you and returns an appropriate response to the client.
+In the above example, `Task.seq(fileDataTask, mainTask)` returns a new `Task` that is **executed for you automatically** using the ParSeq engine within Rest.li. In other words, you do not have to provide a separate ParSeq execution engine to run this `Task`. Rest.li runs the `Task` for you and returns an appropriate response to the client.
 
-### Promise execution
+### Promise Execution
 
-Even though the example above returns a `Task` it is worth pointing out the difference between returning a `Task` and returning a `Promise` from an async method implementation. If you return a `Promise` from a resource method Rest.li creates a `Task` for you to resolve the `Promise`. This `Task` is then run on the underlying ParSeq engine within Rest.li. 
+Even though the example above returns a `Task`, it is worth pointing out the difference between returning a `Task` and returning a `Promise` from an async method implementation. If you return a `Promise` from a resource method, Rest.li creates a `Task` for you to resolve the `Promise`. This `Task` is then run on the underlying ParSeq engine within Rest.li. 
 
-One thing to keep in mind is that if you are returning a `Task` from your method you should **never** return it as a `Promise`! This is because the Rest.li framework will wrap this `Promise` in a new `Task` to execute it, and thus two ParSeq `Task`s are created. In our performance benchmarks we have noticed that this one extra `Task` can lead to a noticeable increase in latency, especially in high QPS scenarios.
+One thing to keep in mind is that if you are returning a `Task` from your method you should **never** return it as a `Promise`! This is because the Rest.li framework will wrap this `Promise` in a new `Task` to execute it, and thus two ParSeq `Task`s are created. In our performance benchmarks, we have noticed that this one extra `Task` can lead to a noticeable increase in latency, especially in high QPS scenarios.
 
 ### Promise or Task?
 
-If you are using ParSeq you can return either a `Promise` or a `Task` from your resource method implementation. In general - if you are using an async API, for example an async database API, create a `SettablePromise` to wrap the result you get back from the async API and return this `Promise` from your resource method. You should return a `Task` otherwise. 
+If you are using ParSeq, you can return either a `Promise` or a `Task` from your resource method implementation. In general, if you are using an async API, for example an async database API, create a `SettablePromise` to wrap the result you get back from the async API and return this `Promise` from your resource method. You should return a `Task` otherwise. 
 
 # Async Client Implementations
 
-There are two main options available to make async requests using Rest.li -
+There are two main options available to make async requests using Rest.li:
 
 1. Using a `com.linkedin.common.Callback`
 2. Using a `com.linkedin.restli.client.ParSeqRestClient` (included in Rest.li)
 
 ## Using Callbacks
 
-Here is a partial example of making a GET request to the /greetings resource and then using the result asynchronously - 
+Here is a partial example of making a GET request to the /greetings resource and then using the result asynchronously:
 
 ```java
 Callback<Response<Greeting>> cb = new Callback() {
@@ -231,7 +231,7 @@ We pass the `Callback` we defined previously as the last parameter of the `sendR
 
 ## Using a ParSeqRestClient
 
-A `ParSeqRestclient` is simply a wrapper around the standard `RestClient` that returns a ParSeq `Task` or `Promise`. Here is an example that uses a `ParSeqRestClient` to make 2 asynchronous Rest.li requests in parallel and then print out the results - 
+A `ParSeqRestclient` is simply a wrapper around the standard `RestClient` that returns a ParSeq `Task` or `Promise`. Here is an example that uses a `ParSeqRestClient` to make two asynchronous Rest.li requests in parallel and then print out the results:
 
 ```java
 Request<Greeting> greetingsRequest = GREETINGS_BUILDERS.get().id(1).build();
@@ -253,14 +253,14 @@ Task<Void> printTask = Tasks.callable("printTask", new Callable<Void> {
 _engine.run(Tasks.seq(Tasks.par(greetingsResponseTask, fortunesResponseTask), printTask));
 ```
 
-### Task creation
+### Task Creation
 
-The `ParSeqRestClient` includes APIs to get back a `Task` or `Promise` corresponding to the `Response` of a `Request`. In the example above, we build out a `Request` for a `Greeting` and `Fortune` using the standard generated builders. We then use the `createTask` API to get back a `Task<Response<Greeting>>` and `Task<Response<Fortune>>`. **This does not send the request out over the network!** This simply gives you back a `Task`, which, when run on a ParSeq engine, would give you back a `Response<Greeting>` or `Response<Fortune>`. 
+The `ParSeqRestClient` includes APIs to get back a `Task` or `Promise` corresponding to the `Response` of a `Request`. In the example above, we build out a `Request` for a `Greeting` and `Fortune` using the standard generated builders. We then use the `createTask` API to get back a `Task<Response<Greeting>>` and `Task<Response<Fortune>>`. **This does not send the request out over the network!** It simply gives you back a `Task`, which, when run on a ParSeq engine, would give you back a `Response<Greeting>` or `Response<Fortune>`. 
 
-To print out the result we get back from the server we define a third `Task`, namely `printTask`. In this `Task` we get the `Greeting` and `Fortune` from the previous `Task`s and print it out. 
+To print out the result we get back from the server, we define a third `Task` named `printTask`. In this `Task`, we get the `Greeting` and `Fortune` from the previous `Task`s and print it out. 
 
-### Building the call graph and running the Tasks
+### Building the Call Graph and Running the Tasks
 
-Now that we have the `Task`s that we want to run we need to build the call graph and execute the `Task`s on a ParSeq engine.
+Now that we have the `Task`s that we want to run, we need to build the call graph and execute the `Task`s on a ParSeq engine.
 
 We want to make our Rest.li requests in parallel. To do this we use the `Tasks.par` method to run `greetingsResponseTask` and `fortunesResponseTask` in parallel. We want to run `printTask` after both these `Task`s have completed, which is why we use the `Tasks.seq` method `Tasks.seq(Tasks.par(greetingsResponseTask, fortunesResponseTask), printTask)`. This gives us the final `Task` that we run on our ParSeq engine using the `run` method.
