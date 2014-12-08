@@ -10,9 +10,9 @@ Rest.li is asynchronous and non-blocking under the hood:
 
 As shown above the Rest.li framework is async and non-blocking under the hood.
 
-As a result of this, if you do any blocking work in your method implementation it can negatively impact your application throughput as threads are held up by your application which are needed by Rest.li. **(if you enable async mode in your Rest.li server)**
+As a result of this, if you do any blocking work in your method implementation, it can negatively impact your application throughput as threads are held up by your application that are needed by Rest.li **(if you enable async mode in your Rest.li server)**.
 
-There are two main options available to write async server implementations in Rest.li - 
+There are two main options available to write async server implementations in Rest.li:
 
 1. Using a `com.linkedin.common.Callback` (included in Rest.li)
 2. Using ParSeq
@@ -21,11 +21,13 @@ There are two main options available to write async server implementations in Re
 
 Rest.li also includes templates to make writing async resources slightly easier. There are templates that use `Callback`s, `Promise`s, and `Task`s for each type of Rest.li resource. For example, for collection resources with primitive keys we have `com.linkedin.restli.server.resources.CollectionResourceAsyncTemplate`, `com.linkedin.restli.server.resources.CollectionResourceTaskTemplate`, and `com.linkedin.restli.server.resources.CollectionResourcePromiseTemplate`. There are similar templates for complex key resources, association resources, and simple resources.
 
-## Server configuration
+## Server Configuration
 
 Async request handling is available for Servlet API 3.0 or greater and is enabled by default for 3.0+.
 
-To us async mode in Servlet containers, `async-supported` must be set to `true` in your `web.xml`. Example - 
+To us async mode in Servlet containers, `async-supported` must be set to `true` in your `web.xml`. 
+
+Example:
 
 ```xml
 <servlet>
