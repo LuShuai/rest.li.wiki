@@ -83,9 +83,9 @@ public void get(final Long id, @CallbackParam final Callback<Greeting> callback)
 public void get(final Long id, @CallbackParam final Callback<Greeting> callback) {
 ```
 
-In order to use a `Callback`, we need to set the return type of the function to be `void` and pass in a `Callback<T>` as a parameter to the function. `T` here is whatever type you would have returned from a synchronous implementation of the same function. In this case the synchronous implementation would have returned a `Greeting`, which is why we are returning a `Callback<Greeting>` here.
+In order to use a `Callback`, we need to set the return type of the function to be `void` and pass in a `Callback<T>` as a parameter to the function. `T` here is whatever type you would have returned from a synchronous implementation of the same function. In this case, the synchronous implementation would have returned a `Greeting`, which is why we are returning a `Callback<Greeting>` here.
 
-### Function body
+### Function Body
 
 ```java
 _zkClient.getData(path, false, new DataCallback() {
@@ -100,15 +100,15 @@ _zkClient.getData(path, false, new DataCallback() {
 }, null);
 ```
 
-We use the async ZooKeeper `getData` API call to fetch data from ZooKeeper. Based on the data we get back from ZooKeeper in the `DataCallback` (which is a **ZooKeeper** construct) we invoke either the `onError` or the `onSuccess` method on the `Callback` interface.
+We use the async ZooKeeper `getData` API call to fetch data from ZooKeeper. Based on the data we get back from ZooKeeper in the `DataCallback` (which is a **ZooKeeper** construct), we invoke either the `onError` or the `onSuccess` method on the `Callback` interface.
 
-`onError` is used to signify that something went wrong. In this case we invoke `onError` with a `RestliServiceException` when the length of data that we get back from ZooKeeper is 0. The Rest.li framework translates this `Exception` into an appropriate REST response to send back to the client.
+`onError` is used to signify that something went wrong. In this case, we invoke `onError` with a `RestliServiceException` when the length of data that we get back from ZooKeeper is 0. The Rest.li framework translates this `Exception` into an appropriate REST response to send back to the client.
 
-In case we get back data that has non-zero length we build a `Greeting` object from it in the `buildGreeting` method (not shown here) and return that to the client by invoking the `onSuccess` method. 
+In case we get back data that has non-zero length, we build a `Greeting` object from it in the `buildGreeting` method (not shown here) and return that to the client by invoking the `onSuccess` method. 
 
-In other words, all you have to do is invoke the `onError` or `onSuccess` method within your method and the Rest.li framework will return data back to the client. This is why the return type for the method is `void`, since the `Callback` is used to return values back to the client.
+All you have to do is invoke the `onError` or `onSuccess` method within your method, and the Rest.li framework will return data back to the client. This is why the return type for the method is `void`, since the `Callback` is used to return values back to the client.
 
-### Callback execution
+### Callback Execution
 
 It is up to the application developer to execute the `Callback`. **Rest.li does not execute the `Callback` for you**. In the above example, the `Callback` was executed by the ZooKeeper thread, which is why we didn't have to explicitly execute it. However, once the `onError` or `onSuccess` method has been invoked in the `Callback` Rest.li will translate that into a response to send back to the client. In other words, `Callback` execution is up to the application developer, but sending a response back once the `Callback` has been executed is handled by Rest.li.
 
