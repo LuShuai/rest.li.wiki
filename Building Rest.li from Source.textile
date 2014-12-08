@@ -1,30 +1,30 @@
 You can use the latest released version of Rest.li or build your own local version.
 
-h2. Using Rest.li jars
+h2. Using Rest.li JARs
 
-If you are not modifying the rest.li source code, you don't need to build rest.li.  You can simply depend on the "artifacts in the maven central repository":http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.linkedin.pegasus%22
+If you are not modifying the Rest.li source code, you don't need to build Rest.li.  You can simply depend on the "artifacts in the maven central repository":http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.linkedin.pegasus%22
 
 The current latest version in Maven Central is 1.20.0.
 
-For details on how to use rest.li via it's maven central artifacts, see: "Quickstart":https://github.com/linkedin/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li
+For details on how to use Rest.li from its maven central artifacts, see: "Quickstart":https://github.com/linkedin/rest.li/wiki/Quickstart:-A-Tutorial-Introduction-to-Rest.li
 
 h2. Building Your Own Copy of Rest.li
 
 You can also checkout, modify, or build your own copy of Rest.li.
 
-h3. Checking out Source
+h3. Checking Out Source
 
-You can get your own copy of the Rest.li respository with:
+You can get your own copy of the Rest.li repository with:
 
 <pre><code>git clone git@github.com:linkedin/rest.li.wiki</code></pre>
 
-Or if you already have a copy of the repository, you can update with
+Or if you already have a copy of the repository, you can update it with:
 
 <pre><code>git pull</code></pre>
 
 h3. Building Rest.li
 
-To do a clean build type:
+To do a clean build type, do this:
 
 <pre><code>gradle clean build</code></pre>
 
