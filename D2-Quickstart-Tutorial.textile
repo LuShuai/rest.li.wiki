@@ -1,6 +1,6 @@
 In this tutorial, we will explain the basic concepts of D2 using a simple client server project. "Apache Zookeeper":http://zookeeper.apache.org/ is required for doing this tutorial. The completed code for this tutorial is available in rest.li's examples/d2-quickstart.
 
-h1. What is D2 in a nutshell?
+h1. What is D2 in a Nutshell
 
 Imagine we have a Service Oriented Architecture. Let's say we have hundreds of servers. Each server can host different set of services. Some of those services maybe partitioned so a server may belong to some specific partitions for those services. We use D2 to store information about which server can serve what service. So this means with D2, a client requesting a particular service doesn't need to know where the physical servers are. The client can ask D2 to route a request to the right server. So D2 is similar to DNS in some ways. At the core, what D2 does is nothing but a layer of indirection between a client and a server. But D2 supports many other goodies like client side load balancing, partitioning and multi-data-center routing.
 
@@ -12,7 +12,7 @@ A client attempting to send request to a service first consults zookeeper to fin
 
 That is all you need to know about D2 in a nutshell.
 
-h1. The tutorial
+h1. The Tutorial
 
 We will create a basic client server application in Java. We use gradle for our build process. The top level structure of our project will have 3 subdirectories:
 <pre><code>/server
@@ -758,7 +758,7 @@ task runClient(type: JavaExec) {
 
 To run the client, run the following command in a different terminal console: <code>../../gradlew runClient</code>
 
-h1. Next steps. 
+h1. Next Steps
 
 Congratulations! You have finished this tutorial. Now you can build your own d2 client/server applications. Next, you can learn the advanced features of D2 examples like the following:
 
