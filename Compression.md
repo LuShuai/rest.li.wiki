@@ -1,3 +1,8 @@
+Contents:
+* [Supported Algorithms](https://github.com/linkedin/rest.li/wiki/Compression#supported-algorithms)
+* [Using Guice](https://github.com/linkedin/rest.li/wiki/Compression#using-guice)
+* [Using Spring](https://github.com/linkedin/rest.li/wiki/Compression#using-spring)
+
 ## Supported Algorithms
 
 The list of supported algorithms are posted here https://github.com/linkedin/rest.li/blob/master/r2/src/main/java/com/linkedin/r2/filter/compression/EncodingType.java.
