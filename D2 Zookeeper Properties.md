@@ -7,7 +7,7 @@
         <ul>
             <li><b>cluster A</b></li>
             <ul>
-                <li><em>cluser level configuration (see below for more info)</em></li>
+                <li><em>cluster level configuration (see below for more info)</em></li>
                 <li>services (all the services that belong to cluster A)</li>
                   <ul>
                       <li><em><b>service A-1</b></em></li>
@@ -69,7 +69,7 @@
     </ul>
 </p>
 <p>
-As you can see there are multiple tiers for configuration. Next we'll enumerate all the
+As you can see, there are multiple tiers for configuration. Next we'll enumerate all the
 levels and the configurations that belong to that level.
 </p>
 <h3>Cluster Level Properties</h3>
