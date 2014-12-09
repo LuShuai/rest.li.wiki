@@ -56,7 +56,7 @@ subprojects {
 
 This tells gradle that it should use pegasus artifact version 1.20.0 from maven central repository. This also tells gradle we have dependencies to r2 and d2 libraries. 
 
-h2. Step 1. Create a server
+h2. Step 1. Create a Server
 
 Create the following project structure in the 'server' sub-directory:
 
@@ -303,7 +303,7 @@ task runServer(type: JavaExec) {
 In order to run the server you run this command
 <code>../../gradlew runServer</code>
 
-h2. Step 2. Create a config runner
+h2. Step 2. Create a Config Runner
 
 Create the following project structure in the 'config' sub-directory:
 
@@ -469,7 +469,7 @@ task runConfigRunner(type: JavaExec) {
 
 In order to run D2Config run <code>../../gradlew runConfigRunner</code>
 
-h2. Step 3. Create a client
+h2. Step 3. Create a Client
 
 Create the following project structure in the 'client' subdirectory:
 
