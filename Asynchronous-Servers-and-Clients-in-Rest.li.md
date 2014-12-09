@@ -3,6 +3,8 @@ This page contains the following sections and assumes that the reader is familia
 * "Async Server Implementations":#async-server-implementations
 * "Async Client Implementations":#async-client-implementations
 
+[test](https://github.com/linkedin/rest.li/wiki/Asynchronous-Servers-and-Clients-in-Rest.li#async-server-implementations)
+
 Rest.li is asynchronous and non-blocking under the hood:
 
 * **R2** - On the client side, R2 uses a [Netty](http://netty.io/) based asynchronous client. On the server side if you are using our experimental Netty server, it is async and non-blocking. If you are using [Jetty](http://www.eclipse.org/jetty/), you need to configure it to run in async mode.
