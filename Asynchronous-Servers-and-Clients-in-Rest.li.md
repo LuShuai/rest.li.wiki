@@ -1,4 +1,7 @@
-_Note: This page assumes that the reader is familiar with [ParSeq](https://github.com/linkedin/parseq) and its [key concepts](https://github.com/linkedin/parseq/wiki/User's-Guide#key-concepts)._
+This page contains the following sections and assumes that the reader is familiar with [ParSeq](https://github.com/linkedin/parseq) and its [key concepts](https://github.com/linkedin/parseq/wiki/User's-Guide#key-concepts):
+
+* "Async Server Implementations":#async-server-implementations
+* "Async Client Implementations":#async-client-implementations
 
 Rest.li is asynchronous and non-blocking under the hood:
 
