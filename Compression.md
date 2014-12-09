@@ -2,22 +2,22 @@
 
 The list of supported algorithms are posted here https://github.com/linkedin/rest.li/blob/master/r2/src/main/java/com/linkedin/r2/filter/compression/EncodingType.java.
 
-_**Note**: There is no hand-shake protocol between the server and the client to make sure that the server supports a particular compression algorithm. If the client sends a request compressed using an algorithm that the server is not configured with then the client request will fail as the server will not be able to decompress it_
+_**Note**: There is no hand-shake protocol between the server and the client to make sure that the server supports a particular compression algorithm. If the client sends a request compressed using an algorithm that the server is not configured with, then the client request will fail as the server will not be able to decompress it._
 
 ## Using Guice
 
 ### Server Configuration
 
-Please take a look at: https://github.com/linkedin/rest.li/blob/master/examples/guice-server/server/src/main/java/com/example/fortune/inject/FortunesGuiceServletConfig.java to see how the server has to be configured.
+To see how the server must be configured, see https://github.com/linkedin/rest.li/blob/master/examples/guice-server/server/src/main/java/com/example/fortune/inject/FortunesGuiceServletConfig.java.
 
-In particular
+In particular:
 ```java
 FilterChain filterChain = FilterChains.create(
     new ServerCompressionFilter(new EncodingType[] { EncodingType.SNAPPY }),
     new SimpleLoggingFilter());
 ```
 
-This instantiates a Rest.li server that supports SNAPPY compression. To support SNAPPY and GZIP for example, you would have to instantiate your server as follows:
+This instantiates a Rest.li server that supports SNAPPY compression. To support SNAPPY and GZIP, for example, you would have to instantiate your server as follows:
 ```java
 FilterChain filterChain = FilterChains.create(
     new ServerCompressionFilter(new EncodingType[] { EncodingType.SNAPPY, EncodingType.GZIP }),
@@ -28,16 +28,17 @@ When we say that a server supports a particular algorithm for compression, it me
 
 ### Client Configuration
 
-Please take a look at: https://github.com/linkedin/rest.li/blob/master/examples/guice-server/client/src/main/java/com/example/fortune/RestLiFortunesClient.java to see how the client has to be configured.
+To see how the client must be configured, see https://github.com/linkedin/rest.li/blob/master/examples/guice-server/client/src/main/java/com/example/fortune/RestLiFortunesClient.java.
 
-In particular
+In particular:
+
 ```java
     final HttpClientFactory http = new HttpClientFactory(FilterChains.create(
         new ClientCompressionFilter(EncodingType.IDENTITY, new EncodingType[]{ EncodingType.SNAPPY}, "*")
     ));
 ```
 
-This snippet instructs Rest.li to use IDENTITY (a.k.a no compression) for requests to the server. In other words, the HTTP "Content-Encoding" header will be set to "identity". Thus, the first argument dictates the value of the "Content-Encoding" header. 
+This snippet instructs Rest.li to use IDENTITY (also known as no compression) for requests to the server. In other words, the HTTP "Content-Encoding" header will be set to "identity". Thus, the first argument dictates the value of the "Content-Encoding" header. 
 
 The second argument dictates the value of the "Accept-Encoding" header. In the snippet above, each request to the server will have "Accept-Encoding" set to "snappy". Why every request? Because the third argument is set to "\*". "\*" means that each and every request to the server will have an "Accept-Encoding" header present. The third argument is a String of comma separated values, where the values can be "*", a method name, or a family.
 
@@ -51,7 +52,7 @@ The above three can be mixed. For example, to have compression on get, batch_get
 
 ### Server Configuration
 
-Please take a look at https://github.com/linkedin/rest.li/blob/master/examples/spring-server/server/src/main/webapp/WEB-INF/beans.xml to see how the server has to be configured.
+To see how the server must be configured, see https://github.com/linkedin/rest.li/blob/master/examples/spring-server/server/src/main/webapp/WEB-INF/beans.xml.
 
 The following snippet from the above file configures the server side compression filter
 ```xml
@@ -60,7 +61,7 @@ The following snippet from the above file configures the server side compression
 </bean>
 ```
 
-The `constructor-arg` is a comma separated list of algorithms you want to support on the server. For e.g. to support gzip and snappy you would you the following:
+The `constructor-arg` is a comma separated list of algorithms you want to support on the server. For example to support gzip and snappy, you would do the following:
 
 ```xml
 <bean id="compressionFilter" class="com.linkedin.r2.filter.compression.ServerCompressionFilter" >
@@ -70,4 +71,4 @@ The `constructor-arg` is a comma separated list of algorithms you want to suppor
 
 ### Client Configuration
 
-Same as the configuration for Guice.
+It's the same as the configuration for Guice.
