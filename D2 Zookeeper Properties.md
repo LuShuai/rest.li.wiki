@@ -1,6 +1,6 @@
 <h3>D2 configuration properties</h3>
 <p>
-    There are tiers of configuration in d2. This is how we structure our
+    There are tiers of configuration in D2. This is how we structure our
     configuration.
     <ul>
       <li>List of all clusters</li>
