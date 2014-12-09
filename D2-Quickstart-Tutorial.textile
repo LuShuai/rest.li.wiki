@@ -1,5 +1,14 @@
 In this tutorial, we will explain the basic concepts of D2 using a simple client server project. "Apache Zookeeper":http://zookeeper.apache.org/ is required for doing this tutorial. The completed code for this tutorial is available in rest.li's examples/d2-quickstart.
 
+Contents:
+
+* "What is D2 in a Nutshell":#what-is-d2-in-a-nutshell
+* "The Tutorial":#the-tutorial
+** "Step 1. Create a Server":#step-1-create-a-server
+** "Step 2. Create a Config Runner":#step-2-create-a-config-runner
+** "Step 3. Create a Client":#step-3-create-a-client
+* "Next Steps":#next-steps
+
 h1. What is D2 in a Nutshell
 
 Imagine we have a Service Oriented Architecture. Let's say we have hundreds of servers. Each server can host different set of services. Some of those services maybe partitioned so a server may belong to some specific partitions for those services. We use D2 to store information about which server can serve what service. So this means with D2, a client requesting a particular service doesn't need to know where the physical servers are. The client can ask D2 to route a request to the right server. So D2 is similar to DNS in some ways. At the core, what D2 does is nothing but a layer of indirection between a client and a server. But D2 supports many other goodies like client side load balancing, partitioning and multi-data-center routing.
