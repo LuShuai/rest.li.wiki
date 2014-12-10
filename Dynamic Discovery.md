@@ -123,7 +123,7 @@ ClusterProperties define's a cluster's name, partioning, preferred schemes, bann
 <ul>
 <li> The schemes are defined in their priority. That is, if a cluster supports both HTTP and Spring RPC, for instance, the order of the schemes defines in which order the load balancer will try to find a client. </li>
 <li> The banned nodes are a list of nodes (URIs) that belong to the cluster, but should not be called. </li>
-<li> The connection properties describe things like what is the maximum size of a response. What is the time out value of an http connection. etc. </li>
+<li> The connection properties describe things like what is the maximum size of a response. What is the time out value of an http connection and so on. </li>
 (Note that we are migrating connection properties to ServiceProperties. This allows users to have a more fine-grained configuration. We estimate the code change will be released in version 1.8.13 and above)
 </ul>
 
@@ -135,11 +135,9 @@ UriProperties define a cluster name and asset of URIs associated with the cluste
 
 D2 Client is a wrapper over other simpler clients. The real implementation of D2 Client is DynamicClient.java. But underneath we use R2 client to shove bits from client to server. So DynamicClient wraps r2 clients with three classes: TrackerClient, RewriteClient, and LazyClient. The underlying R2 clients are: HttpNettyClient, FilterChainClient and FactoryClient.
 
-
 <h4> TrackerClient </h4>
 
 The TrackerClient attaches a CallTracker and Degrader to a URI. When a call is made to this client, it will use call tracker to track it, and then forward all calls to the r2 client. CallTracker keeps track of call statistics like call count, error count, latency, etc.
-
 
 <h4> RewriteClient </h4>
 
