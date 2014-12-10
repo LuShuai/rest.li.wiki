@@ -423,14 +423,13 @@ h3. Running the Code Generator with Gradle
 
 A @dataTemplate.gradle@ script is available in the @build_script/@ directory of pegasus. To use it, add the script to your project, then add this to your @build.gradle@ file:
 
-
 <pre><code>
 apply from: "${buildScriptDirPath}/dataTemplate.gradle"
 </code></pre>
 
 and put the @.pdsc@ files in a directory structure of the form: 'src/\<sourceset\>/pegasus', where typically it would be @src/main/pegasus@. The plugin is set to trigger on this sort of directory structure and have the files laid out like a java source tree, ie if the namespace of my foo schema is "com.linkedin.foo.rest.api", the file would be located at @src/main/pegasus/com/linkedin/foo/rest/api/Foo.pdsc@. See @restli-example-api/build.gradle@ in the Pegasus codebase for an example. This script will generate the required Java classes before the compileJava task, so that other classes can refer to it.
 
-Note: this will only generate the data templates, but that further steps will be needed to generate the rest.li IDL and the clientModel.
+Note this will only generate the data templates, but further steps will be needed to generate the rest.li IDL and the clientModel.
 
 <a name="HowDataisSerializedforTransport"></a>
 
@@ -483,7 +482,7 @@ byte[] jsonBytes = DataMapUtils.dataTemplateToBytes(greeting, true);
 String json = new String(jsonBytes, "UTF-8");
 </pre></code>
 
-h4. How to deserialize JSON to data
+h4. How to Deserialize JSON to Data
 
 To deserialize from JSON to a DataMap:
 
@@ -499,11 +498,11 @@ InputStream in = IOUtils.toInputStream("{'message':'Hi!'}");
 Greeting deserialized = DataMapUtils.read(in, Greeting.class); // Where Greeting is class extending RecordTemplate
 </pre></code>
 
-h4. How to serialize data to PSON
+h4. How to Serialize Data to PSON
 
 PSON is a binary format that can represent any JSON data but is more compact, requires less computation to serialize and deserialize, and can transmit byte strings directly.
 
-PSON serialization/deserialization works similar to JSON (as described above), but uses these two methods:
+PSON serialization/deserialization works similar to JSON (as described above) but uses these two methods:
 <pre><code>
 DataMapUtils.readMapPson()
 DataMapUtils.mapToPsonBytes()
@@ -513,7 +512,7 @@ h1. How Data is Represented in Memory
 
 There are three architectural layers that define how data is stored in-memory and provide the API's used to access this data.
 
-* The first layer is the Data layer. This is the storage layer and is totally generic, i.e. not schema aware.
+* The first layer is the Data layer. This is the storage layer and is totally generic, for example, not schema aware.
 * The second layer is the Data Schema layer. This layer provides the in-memory representation of the data schema.
 * The third layer is the Data Template layer. This layer provides Java type-safe access to data stored by the Data layer.
 
@@ -528,7 +527,7 @@ The main motivations behind the Data layer are:
 
 h3. Constraints
 
-The Data layer implements the following constraints.
+The Data layer implements the following constraints:
 
 * It permits only allowed types to be stored as values.
 * All non-container values (not @DataMap@ and not @DataList@) are immutable.
@@ -556,7 +555,7 @@ h3. Allowed Value Types
 * @com.linkedin.data.DataMap@
 * @com.linkedin.data.DataList@
 
-Note: Enum types are not allowed because enum types are not generic and portable. Enum values are stored as a string.
+Note Enum types are not allowed because enum types are not generic and portable. Enum values are stored as a string.
 
 h3. DataComplex
 
@@ -587,7 +586,7 @@ Note: Details on @CowCommon@, @CowMap@, and @CowList@ have been omitted or cover
 
 h3. DataMap
 
-The @com.linkedin.data.DataMap@ class has the following characteristics.
+The @com.linkedin.data.DataMap@ class has the following characteristics:
 
 * @DataMap@ implements @java.util.Map<String, Object>@.
 * Its @entrySet()@, @keySet()@, and @values()@ methods return unmodifiable set and collection views.
@@ -605,8 +604,8 @@ The @com.linkedin.data.DataList@ class has the following characteristics.
 h2. The Data Schema Layer
 
 The Data Schema layer provides the in-memory representation of the data schema. The Data Schema Layer provides the following main features:
-* Parse a JSON encoded schema into in-memory representation using classes in this layer.
-* Validate a Data object against a schema.
+* Parse a JSON encoded schema into in-memory representation using classes in this layer
+* Validate a Data object against a schema
 
 Their common base class for Data Schema classes is @com.linkedin.data.schema.DataSchema@. It defines the following methods:
 
@@ -1087,7 +1086,6 @@ h2. Map Type
 
 The code generator generates a class that extends @com.linkedin.data.template.DirectMapTemplate<E>@ or @com.linkedin.data.template.WrappingMapTemplate<E extends DataTemplate<?>>@. The latter is used for item types whose Java binding require wrapping. The former is used for items types whose Java binding that do not require wrapping. The @E@ generic type variable is the Java class of the map's value type. By creating a concrete subclass per map type, this binding avoids lost of value type information due to Java generics type erasure.
 
-
 The primary characteristics of both base classes are as follows:
 * They implement @java.util.Map<String, E>@.
 * Their methods perform runtime checks on updates and inserts to ensure that the value types of arguments are either the exact type specified by the type variable or are types that can be coerced to the specified type.
@@ -1443,7 +1441,7 @@ The following table summarizes which complex types will have a generated @Fields
 | map <br /> | A @Fields@ class will be generated if the map directly or indirectly contains a nested record or union. <br /> | A @values()@ method returning a @PathSpec@ will be generated for the map. |
 
 
-h2. Clone method
+h2. Clone Method
 
 For the classes that wrap @DataMap@ or @DataList@, their clone method will clone the underlying @DataMap@ or @DataList@ and then create and return a new @DataTemplate@ of the same class to wrap the clone. This clone operation performs a shallow copy.
 
@@ -1458,7 +1456,7 @@ The Data layer can throw two exceptions:
 * @java.lang.ClassCastException@ - This exception is thrown if the input argument to a method is not the expected type, cannot be cast or coerced to the expected type.
 * @com.linkedin.data.TemplateOutputCastException@ - This exception if the underlying data cannot be wrapped, cast or coerced to the type to type of the output argument.
 
-h2. Translating schemas to and from Avro
+h2. Translating Schemas to and from Avro
 
 The schema and data translators inspect your classpath to determine which version of avro you are using and require you have the matching pegasus `data-avro-<avro_version>` adapter module in your classpath.
 
@@ -1484,7 +1482,7 @@ And to convert to an avro schema, do:
 Schema avroSchema = SchemaTranslator.dataToAvroSchema(pegasusDataSchema, options);
 ```
 
-h2. Translating data to and from Avro
+h2. Translating Data to and from Avro
 
 Data translation is implemented by the `com.linkedin.data.avro.DataTranslator` class.  Translating data requires that one has schemas for both formats (.avsc and .pdsc).  Please see above section section about translating schemas for details.   Once both schemas are available, data can be converted.
 
