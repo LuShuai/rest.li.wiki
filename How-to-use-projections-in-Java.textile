@@ -1,8 +1,8 @@
-h2. What are projections?
+h2. What are Projections
 
 Projections are a way for a client to request only specific fields from an object instead of the entire object.  Using projections when you only need a few fields from an object is a good way to self-document your code, reduce payload of responses and even allow the server to relax an otherwise time consuming computation or IO operation.  You can read more about projections here: "Projections":Projections
 
-h2. What can I project?
+h2. What Can Be Projected
 
 Clients can project the entity object(s) in a response. For example, one can project:
 
@@ -12,7 +12,7 @@ Clients can project the entity object(s) in a response. For example, one can pro
 
 For resource methods returning CollectionResult, the Metadata and Paging that is sent back to the client may also be projected. 
  
-h2. Getting the PathSpec of a field
+h2. Getting the PathSpec of a Field
 
 Using projections in java code relies heavily on @PathSpec@ objects, which represent specific fields of an object.  To get a @PathSpec@ of a field _bar_ of a RecordTemplate object _Foo_, you would write the following:
 
@@ -27,7 +27,7 @@ PathSpec pathSpec = CollectionMetadata.fields().total();
 
 It is not possible to set projections for non-RecordTemplate objects.
 
-h2. How do I make a rest request with projections using the Java Client?
+h2. How To Make a REST Request with Projections using the Java Client
 
 Projections are set by the request builder.  To set a request projection for entity objects in the response, create your builder as you normally would, and then add your projection to it:
 
