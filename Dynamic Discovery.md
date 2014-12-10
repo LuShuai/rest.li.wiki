@@ -15,7 +15,7 @@
     <em>http://myD2service.something.com:9520/someContextPath</em>.
 </p>
 <p>
-    <b>Rest.li</b> uses <b>D2</b> to help decouple a REST resource from the real address of the resource.
+    Rest.li uses D2 to help decouple a REST resource from the real address of the resource.
     D2 also acts as a client side load balancer. </p>
 
 <p> Note that D2 is an <b>optional</b> layer in the rest.li framework.
@@ -39,11 +39,11 @@
 
 <p>
     As we said above, D2 works like DNS. It translates a <em>D2 URI</em> to a real address.
-    D2 works by keeping the state in <b>Zookeeper</b>. We chose Zookeeper because it's distributed
+    D2 works by keeping the state in Zookeeper. We chose Zookeeper because it's distributed
     and fault tolerant.
 </p>
 <p>
-    When a client is about to send a request, the D2 <b>client</b> library extract the <em>service</em> name from the d2 URI.
+    When a client is about to send a request, the D2 client library extract the <em>service</em> name from the d2 URI.
     Then the d2 client library queries zookeeper for the <em>cluster</em> that owns that <em>service</em>.
     Once d2 client know the cluster, it will then queries zookeeper for the available <em>URIs</em> for that cluster.
 
