@@ -3,6 +3,7 @@
 * [What is D2](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#what-is-d2)
 * [Introduction](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#introduction)
 * [D2 and Zookeeper](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#d2-and-zookeeper)
+* [D2 Load Balancer](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#d2-load-balancer)
 * [Operations](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#operations)
 
 ## What is D2
@@ -79,7 +80,7 @@
 </p>
 
 
-<h2> D2 Load Balancer </h2>
+## D2 Load Balancer
 
 As we said above, all the load balancing happened in the client side. D2 client keep tracks of the health of the cluster.
 
