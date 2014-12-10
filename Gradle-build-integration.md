@@ -7,7 +7,7 @@
 * [Underlying Java Classes for Build Integration](https://github.com/linkedin/rest.li/wiki/Gradle-build-integration#underlying-java-classes-for-build-integration)
 
 # Introduction
-Gradle integration is provided as part of Rest.li.  Pegasus simplifies use of Rest.li's code generators and compatibility checking by fully integrating them into the build system. (Note 'pegasus' is also the codename for the Rest.li project).
+Gradle integration is provided as part of Rest.li.  Pegasus simplifies use of Rest.li's code generators and compatibility checking by fully integrating them into the build system. (Note 'pegasus' is also the code name for the Rest.li project).
 
 The underlying Java classes that enable code generation and validation are part of the Rest.li source and could be used to integrate with other build tools.
 
