@@ -9,13 +9,13 @@ Gradle integration is provided as part of Rest.li.  The 'pegasus' pegasus (pegas
 
 The underlying Java classes that enable code generation and validation are part of the Rest.li source and could be used to integrate with other build tools.
 
-Adding the plugin is simple, first add a buildscript dependency on the `com.linkedin.pegasus:pegasus-plugin` artifact and then use `apply plugin 'pegasus'` in your build.gradle files.  This is explained in detail below
+Adding the plugin is simple. First add a buildscript dependency on the `com.linkedin.pegasus:pegasus-plugin` artifact and then use `apply plugin 'pegasus'` in your build.gradle files.  This topic is explained in detail below.
 
 **Gradle 1.8+ is required.**
 
 # An Example
 
-As an example,  let's consider a simple rest.li project with three modules:
+As an example,  let's consider a simple Rest.li project with three modules:
 
 * An `/api` module containing pegasus schema definitions in the `src/main/pegasus` directory.  Also this is where java client bindings for the service will be generated (the client-bindings are sometimes not a separate project, but are put into the '/api' project along with the .pdsc's).
 * A `/server` module containing resources defined in java classes in the `src/main/java` directory under the `com.linkedin.restli.example.impl` namespace  (E.g. com.linkedin.restli.example.impl.RestLiExampleBasicServer.java).
