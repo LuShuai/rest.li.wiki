@@ -1,5 +1,14 @@
 This page will help you model your resource using Rest.li.  Before reading this page, you may want to get a feel for how to write and build code with Rest.li by reading the "quick start guide ":REST - rest.li QuickStart Guide.
 
+h3. Contents
+
+* "Rest.li's Uniform Interface":#restlis-uniform-interface
+* "Rest.li Modeling Tips":#restli-modeling-tips
+* "Common Modeling Challenges":#common-modeling-challenges
+* "Options for Modeling Entity Relationships":#options-for-modeling-entity-relationships
+* "General Tips":#general-tips
+* "When All Else Fails: Non-Uniform Interfaces":#when-all-else-fails-non-uniform-interfaces
+
 h3. Rest.li's Uniform Interface
 
 Rest.li is intended to foster the design of Uniform Interfaces.  The idea of Uniform Interfaces is core to REST because it establishes standard patterns and behaviors that allow clients to explore and make sense of interfaces that they have never seen before.
@@ -186,7 +195,7 @@ In such cases, you have a few options:
 # Create a separate resource for each access path
 # Use FIND methods for some or all of the access paths
 
-h3. Options for modeling entity relationships
+h3. Options for Modeling Entity Relationships
 
 A frequently encountered question is how relationships between entities should be modeled.  Suppose you have two objects, A and B - should you model their relationship by:
 
@@ -218,7 +227,7 @@ Subresources are preferred (B is a subresource of A) when:
 * B models an entity that is dependent on A, but which is not a part of A
 * Each B relates to exactly one A
 
-h3. General Tips:
+h3. General Tips
 
 * Remember that it’s ok to have multiple separate Resources with the same Pegasus schema as value type, as long as each resource represents a distinct pattern of interaction.  Likewise, it’s ok to have separate Resources which access the same underlying implementation.
 
@@ -226,6 +235,6 @@ h3. General Tips:
 
 * Use separate resources for different representations of the same underlying implementation.  If you want to provide more than one representation (Pegasus schema) of the same information, you can create a resource for each representation.  However, if one representation is just a subset of the other, you should use Rest.li’s field projection support.
 
-h3. When all else fails: Non-uniform Interfaces
+h3. When All Else Fails: Non-Uniform Interfaces
 
 Uniform Interfaces give us a powerful way to expose resources to the broadest possible set of clients.  However, if you have a requirement which can’t reasonably be modeled using the uniform interface constructs, Rest.li does provide a loophole to help you.  Actions are a special type of resource method which allow arbitrary RecordTemplate types as input and output parameters, and which have no constraints on semantics.  It should be possible to model any operation as an Action, allowing you to fit your special case within Rest.li.  However, because Actions do not conform to the Uniform Interface, actions cannot easily be used by higher-level frameworks like query languages, etc., which may be built on top of Rest.li.  You should therefore avoid Actions whenever there is another reasonable option.
