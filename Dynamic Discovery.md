@@ -1,6 +1,7 @@
 ## Contents
 
 * [What is D2](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#what-is-d2)
+* [Introduction](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#introduction)
 * [Operations](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#operations)
 
 ## What is D2
@@ -35,7 +36,7 @@
     </ol>
 </p>
 
-<h2>Introduction</h2>
+## Introduction
 
 <h4>Terminology</h4>
 <ul>
