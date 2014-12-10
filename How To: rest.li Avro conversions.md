@@ -1,5 +1,10 @@
 Sometimes it is necessary to convert between Avro and Rest.li formats. That is, either converting schemas (rest.li `DataSchema`s to Avro `Schema`s and vice versa) or converting data (rest.li `DataMap`s to Avro `GenericRecord`s and vice versa). Rest.li provides ways to do this using the data-avro module.
 
+Contents:
+* [Converting Schemas](https://github.com/linkedin/rest.li/wiki/How-To%3A-rest.li-Avro-conversions#converting-schemas)
+* [Converting Data](https://github.com/linkedin/rest.li/wiki/How-To%3A-rest.li-Avro-conversions#converting-data)
+* [Related](https://github.com/linkedin/rest.li/wiki/How-To%3A-rest.li-Avro-conversions#related)
+
 ## Converting Schemas
 The key class for converting schemas is the `SchemaTranslator` class.
 ### Converting Avro to Rest.li
