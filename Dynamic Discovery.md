@@ -1,7 +1,7 @@
 ## Contents
 
 * [What is D2](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#what-is-d2)
-* [Introduction](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#introduction)
+* [Terminology](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#terminology)
 * [D2 and Zookeeper](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#d2-and-zookeeper)
 * [D2 Load Balancer](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#d2-load-balancer)
 * [Operations](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#operations)
@@ -38,9 +38,8 @@
     </ol>
 </p>
 
-## Introduction
+## Terminology
 
-<h4>Terminology</h4>
 <ul>
 <li><b>Service</b>: Represents a REST resource, an endpoint, a thing that you want to interact with. The name of a service must be unique. </li>
 <li><b>Cluster</b>: Represents a set of Services. A service must belong to exactly one cluster only.</li>
