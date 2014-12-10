@@ -2,9 +2,9 @@ This page will help you model your resource using Rest.li.  Before reading this 
 
 h3. Rest.li's Uniform Interface
 
-Rest.li is intended to foster the design of Uniform Interfaces.  The idea of Uniform Interfaces is core to REST because it establishes standard patterns and behaviors that allow clients to explore and make sense of interfaces which they have never seen before.
+Rest.li is intended to foster the design of Uniform Interfaces.  The idea of Uniform Interfaces is core to REST because it establishes standard patterns and behaviors that allow clients to explore and make sense of interfaces that they have never seen before.
 
-Rest.li’s approach to uniform interface is based on REST principles, and comprises the following:
+Rest.li’s approach to uniform interface is based on REST principles and comprises the following:
 * Resource Identifiers
 * Self-descriptive Messages
 * Resource Methods
