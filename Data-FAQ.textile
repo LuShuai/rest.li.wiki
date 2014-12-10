@@ -1,4 +1,4 @@
-h3. *How do I validate a record with default values filled in?*
+h4. *How do I validate a record with default values filled in?*
 
 ```java
 Foo foo = new Foo();
@@ -10,7 +10,7 @@ This will fail if the underlying data is read-only and default values cannot be 
 
 This will also work for partially filled in records. It will only add default values to fields that are absent.
 
-h3. How do I convert a Pegasus data schema to an Avro data schema
+h4. How do I convert a Pegasus data schema to an Avro data schema
 
 Requires data-avro module, or data-avro-*.jar.
 
@@ -34,7 +34,7 @@ java -Dgenerator.resolver.path=src/main/pegasus com.linkedin.data.avro.generator
 
 Classpath must be setup to include data-avro.jar and its dependencies.
 
-h3. How do I use a data type embedded inside a pdsc file?
+h4. How do I use a data type embedded inside a pdsc file?
 
 You may experience errors like the following
 
