@@ -1,6 +1,6 @@
-h2. What are Projections
+h2. What Are Projections
 
-Projections are a way for a client to request only specific fields from an object instead of the entire object.  Using projections when you only need a few fields from an object is a good way to self-document your code, reduce payload of responses and even allow the server to relax an otherwise time consuming computation or IO operation.  You can read more about projections here: "Projections":Projections
+Projections are a way for a client to request only specific fields from an object instead of the entire object.  Using projections when you only need a few fields from an object is a good way to self-document your code, reduce payload of responses, and even allow the server to relax an otherwise time consuming computation or IO operation.  You can read more about projections at "Projections":Projections
 
 h2. What Can Be Projected
 
