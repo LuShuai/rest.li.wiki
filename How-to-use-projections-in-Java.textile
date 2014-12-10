@@ -52,74 +52,7 @@ builder.metadataFields(pathSpec1, pathSpec2);
 builder.pagingFields(CollectionMetadata.fields().total());
 ```
 
-h3. Is it possible to create a negative projection if I want all but a few fields?
-
-No.  If you want a large number of fields you will need to include them all in the @.fields(...)@ method call.
-
-h3. If a field's type is itself a RecordTemplate, can I create a projection on it?
-
-Yes,  the simplest way to is to use the @RecordTemplate.fields()@ method to help construct the appropriate pathspec to pass to the builder's @.fields(...)@ method call.  E.g.
-
-```java
-new ExampleBuilders(options).get().id(id).fields(RootRecord.fields().message().id()).build()
-```
-
-Applies projection on a GET request to a resource where the “message” field of “RootRecord.pdsc” is a record type called “Message.pdsc”, and only the “id” fields of the message is being projected. The same logic can be applied to RecordTemplates within custom Metadata and Paging projection.
-
- 
-h2. Can I examine a request's projections on the server side?
-
-In general, examining  a request's projections on the server side will not be necessary.  When the server returns an object to the client, the rest framework will take care of stripping all unrequested fields.  It is not necessary for the server to examine the projection and strip fields itself.
-
-However, it is possible for the server to examine a request's projection.
-
-```java
-MaskTree entityProjection = getContext().getProjectionMask();
-MaskTree metadataProjection = getContext().getMetadataProjectionMask();
-MaskTree pagingProjection = getContext().getPagingProjectionMask();
-
-```
-
-Or, if you are using free-form resources, you can get the same @MaskTree@ by having it injected in, for example:
-
-```java
-@RestMethod.Get
-public Greeting get(Long key, @ProjectionParam MaskTree projection) {
- // ...
-}
-```
-
-This will get you all possible projections of a request.  If there were no projections available, the respective @MaskTrees@ would be @null@. Note that the use of these annotations is mandatory if you specify @MaskTrees@ in your method signatures.
-
-If there were projections, you can check the status of each field.
-
-```
-MaskOperation mask = projections.getOperations.get(pathSpec);
-
-if (mask == MaskOperation.POSITIVE_MASK_OP)
-{
-  // field is requested.
-}
-else 
-{
-  // field is not requested 
-}
-
-MaskOperation totalMask = pagingProjections.getOperations.get(CollectionMetadata.fields().total());
-
-if (totalMask == MaskOperation.POSITIVE_MASK_OP)
-{
-  // the total field in pagination is requested.
-}
-else 
-{
-  // total is not requested
-}
-```
-
-You can then use this information in whatever way you wish to. For example, resource methods may choose to exclude the calculation of 'total' (thereby passing @null@ for total into @CollectionResult@) if the client decided they didn't need it. 
-
-h4. Turning off the rest.li framework's @AUTOMATIC@ projection
+h2. Turning Off the Rest.li Framework's @AUTOMATIC@ Projection
 
 If you choose to examine and apply projections manually, or if you simply would like to disable them for performance optimization, you can turn off the framework's @AUTOMATIC@ projection processing.
 
@@ -219,3 +152,72 @@ public CollectionResult<SomeEntity, SomeCustomEntity> myFinderResourceMethod(
 }
 ```
 Note that Paging projection is always automatically applied by the Rest.li framework if there is a request by the client to do so. This is because it is the Rest.li framework who is responsible for constructing the pagination (@CollectionMetadata@) which includes items such as the next/prev links . The @MaskTree@ provided for Paging is simply provided as a reference to the resource method with the most common use case being whether or not to pass @null@ for the total in the construction of @CollectionResult@.
+
+h2. FAQ
+
+h3. Is it possible to create a negative projection if I want all but a few fields?
+
+No.  If you want a large number of fields, you will need to include them all in the @.fields(...)@ method call.
+
+h3. If a field's type is itself a RecordTemplate, can I create a projection on it?
+
+Yes,  the simplest way to is to use the @RecordTemplate.fields()@ method to help construct the appropriate pathspec to pass to the builder's @.fields(...)@ method call.  E.g.
+
+```java
+new ExampleBuilders(options).get().id(id).fields(RootRecord.fields().message().id()).build()
+```
+
+Applies projection on a GET request to a resource where the “message” field of “RootRecord.pdsc” is a record type called “Message.pdsc”, and only the “id” fields of the message is being projected. The same logic can be applied to RecordTemplates within custom Metadata and Paging projection.
+
+ 
+h3. Can I examine a request's projections on the server side?
+
+In general, examining  a request's projections on the server side will not be necessary.  When the server returns an object to the client, the REST framework will take care of stripping all unrequested fields.  It is not necessary for the server to examine the projection and strip fields itself.
+
+However, it is possible for the server to examine a request's projection.
+
+```java
+MaskTree entityProjection = getContext().getProjectionMask();
+MaskTree metadataProjection = getContext().getMetadataProjectionMask();
+MaskTree pagingProjection = getContext().getPagingProjectionMask();
+
+```
+
+Or, if you are using free-form resources, you can get the same @MaskTree@ by having it injected in, for example:
+
+```java
+@RestMethod.Get
+public Greeting get(Long key, @ProjectionParam MaskTree projection) {
+ // ...
+}
+```
+
+This will get you all possible projections of a request.  If there were no projections available, the respective @MaskTrees@ would be @null@. Note that the use of these annotations is mandatory if you specify @MaskTrees@ in your method signatures.
+
+If there were projections, you can check the status of each field.
+
+```
+MaskOperation mask = projections.getOperations.get(pathSpec);
+
+if (mask == MaskOperation.POSITIVE_MASK_OP)
+{
+  // field is requested.
+}
+else 
+{
+  // field is not requested 
+}
+
+MaskOperation totalMask = pagingProjections.getOperations.get(CollectionMetadata.fields().total());
+
+if (totalMask == MaskOperation.POSITIVE_MASK_OP)
+{
+  // the total field in pagination is requested.
+}
+else 
+{
+  // total is not requested
+}
+```
+
+You can then use this information in whatever way you wish to. For example, resource methods may choose to exclude the calculation of 'total' (thereby passing @null@ for total into @CollectionResult@) if the client decided they didn't need it. 
