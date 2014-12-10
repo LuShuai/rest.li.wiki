@@ -2,6 +2,7 @@
 
 * [What is D2](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#what-is-d2)
 * [Introduction](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#introduction)
+* [D2 and Zookeeper](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#d2-and-zookeeper)
 * [Operations](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#operations)
 
 ## What is D2
@@ -66,7 +67,9 @@
     in the filesystem. If the zookeeper connection interruption happened for a long period of time (configurable), D2
     will discard the state and will fail to work.
 </p>
-<h2>D2 and Zookeeper</h2>
+
+## D2 and Zookeeper
+
 <p>
     Running D2 requires a Zookeeper ensemble running somewhere. Please download <a href="http://zookeeper.apache.org/">Zookeeper</a>
     if you don't have one yet.
