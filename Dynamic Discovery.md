@@ -251,7 +251,7 @@ By default, none of the stores in Dynamic Discovery are thread safe. To make the
 <center><img src=https://github.com/linkedin/rest.li/wiki/LoadBalancer.png></center>
 
 
-<h2>Operations</h2>
+## Operations
 
 <h3>Populating Zookeeper</h3>
 
