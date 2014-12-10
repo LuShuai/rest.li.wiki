@@ -1,3 +1,7 @@
+## Contents
+
+* [Operations](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#operations)
+
 <h2>What is D2?</h2>
 
 <p>
