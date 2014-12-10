@@ -15,13 +15,13 @@ Rest.li is intended to foster the design of Uniform Interfaces.  The idea of Uni
 
 Rest.li’s approach to uniform interface is based on REST principles and comprises the following:
 * Resource Identifiers
-* Self-descriptive Messages
+* Self-Descriptive Messages
 * Resource Methods
 * Resource Types
 
 h4. Resource Identifiers
 
-Some resource types have an identifier, a name by which it can be accessed.  Rest.li resource identifiers are URIs which follow specific patterns.
+Some resource types have an identifier, a name by which it can be accessed.  Rest.li resource identifiers are URIs that follow specific patterns.
 
 h4. Self-Descriptive Messages
 
@@ -31,19 +31,19 @@ Since Rest.li is built on HTTP, messages may also contain metadata in HTTP heade
 
 h4. Resource Methods
 
-Resources are the nouns in the Rest.li world, and Resource Methods are the verbs.  Rest.li provides a standard set of Resource Methods which describe what clients may do with resources.  These verbs are different than the HTTP verbs (GET, POST, PUT, DELETE...) but map onto them (CREATE is a POST, UPDATE is a PUT, FIND is a GET).
+Resources are the nouns in the Rest.li world, and Resource Methods are the verbs.  Rest.li provides a standard set of Resource Methods that describe what clients may do with the resources.  These verbs are different than the HTTP verbs (GET, POST, PUT, DELETE, and so on) but map onto them (CREATE is a POST, UPDATE is a PUT, FIND is a GET).
 
 * CREATE is used to create an entity.  Create requires that the resource identifier is assigned by the server. (HTTP verb: POST)
-* GET is used to read an entity.  Get may require the client to provide the resource identifier depending on the resource type. (HTTP verb: GET)
-* UPDATE is used to modify an entity.  Update may require the client to provide the resource identifier depending on the resource type. (HTTP verb: PUT)
-* DELETE is used to remove an entity.  Delete  may require the client to provide the resource identifier depending on the resource type. (HTTP verb: DELETE)
+* GET is used to read an entity.  Get may require the client to provide the resource identifier, depending on the resource type. (HTTP verb: GET)
+* UPDATE is used to modify an entity.  Update may require the client to provide the resource identifier, depending on the resource type. (HTTP verb: PUT)
+* DELETE is used to remove an entity.  Delete  may require the client to provide the resource identifier, depending on the resource type. (HTTP verb: DELETE)
 * FIND is used to search for entities.  Find allows the client to provide query parameters for the search.  Find methods return a list of entities. (HTTP verb: GET)
 
-CREATE, GET, UPDATE and DELETE also have a corresponding batch method, e.g. BATCH_GET is used to read multiple entities and requires the client to provide a list of resource identifiers, and returns a map from identifiers to entities.
+CREATE, GET, UPDATE and DELETE also have a corresponding batch method. For example, BATCH_GET is used to read multiple entities and requires the client to provide a list of resource identifiers. It returns a map from identifiers to entities.
 
 h4. Resource Types
 
-Each Rest.li resource endpoint is one of the following types:  Collection, Simple, Association.  Additionally, each resource endpoint may be a subresource of any other resource.
+Each Rest.li resource endpoint is one of the following types:  Collection, Simple, Association.  Additionally, each resource endpoint may be a sub-resource of any other resource.
 
 h5. Collection
 
