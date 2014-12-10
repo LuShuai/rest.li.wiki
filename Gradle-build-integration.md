@@ -1,3 +1,10 @@
+# Contents
+* [An Example](https://github.com/linkedin/rest.li/wiki/Gradle-build-integration#an-example)
+* [Compatibility](https://github.com/linkedin/rest.li/wiki/Gradle-build-integration#compatibility)
+* [Publishing Maven Artifacts](https://github.com/linkedin/rest.li/wiki/Gradle-build-integration#publishing-maven-artifacts)
+* [Pegasus Plugin in Detail](https://github.com/linkedin/rest.li/wiki/Gradle-build-integration#pegasus-plugin-in-detail)
+* [Underlying Java Classes for Build Integration](https://github.com/linkedin/rest.li/wiki/Gradle-build-integration#underlying-java-classes-for-build-integration)
+
 Gradle integration is provided as part of Rest.li.  The 'pegasus' pegasus (pegasus is the codename for the Rest.li project) simplifies use of Rest.li's code generators and compatibility checking by fully integrating them into the build system.  
 
 The underlying Java classes that enable code generation and validation are part of the Rest.li source and could be used to integrate with other build tools.
@@ -145,7 +152,7 @@ To acknowledge a backwards compatible interface change use:
 
 For additional details on compatibility checking, see [Resource Compatibility Checking](https://github.com/linkedin/rest.li/wiki/Snapshots-and-Resource-Compatibility-Checking).
 
-# Publishing maven artifacts
+# Publishing Maven Artifacts
 
 Often, the client bindings need to be accessible to developers outside the project workspace where the service is developed.  
 
@@ -201,7 +208,7 @@ Once published, other projects may import the client bindings by depending on th
       compile "org.example:data-template:0.1"
     }
 
-# Pegasus plugin in detail
+# Pegasus Plugin in Detail
 
 The gradle tasks for pegasus are provided by the 'pegasus' plugin.  The source for this plugin is in `PegasusGeneratorV2Plugin.groovy`.  This plugin defines custom of gradle `SourceDirectorySet`s for the 'idl', 'pegasus' source types and `tasks` for the rest.li code generators.  It also defines custom published artifact "configurations" and dependencies on between these custom published artifact "configurations".
 
