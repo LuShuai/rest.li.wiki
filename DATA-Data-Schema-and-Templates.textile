@@ -35,7 +35,7 @@ The Pegasus schema differs from Avro in the following ways:
 
 h2. Creating a Schema
 
-Each schema should be stored in its own file with an @.pdsc@ extension. The Pegasus code generator implements a resolver that is similar to Java class loaders. If there is a reference to a named schema, the code generator will try to look for a file in the code generator's resolver path. The resolver path is similar to a Java classpath. The fully qualified name of the named schema will be translated to a relative file name. The relative file name is computed by replacing dots (".") in the fully qualified name by the directory path separator (typically "/") and appending an @.pdsc@ extension. This relative file name is appended to each path in the resolver path. The resolver opens each of these files until it finds a file that contains the named schema.
+Each schema should be stored in its own file with a @.pdsc@ extension. The Pegasus code generator implements a resolver that is similar to Java class loaders. If there is a reference to a named schema, the code generator will try to look for a file in the code generator's resolver path. The resolver path is similar to a Java classpath. The fully qualified name of the named schema will be translated to a relative file name. The relative file name is computed by replacing dots (".") in the fully qualified name by the directory path separator (typically "/") and appending a @.pdsc@ extension. This relative file name is appended to each path in the resolver path. The resolver opens each of these files until it finds a file that contains the named schema.
 
 The named schema declarations support the following attributes:
 
@@ -258,7 +258,7 @@ Optional field absent
 See "GetMode":#GetMode for more detailed information on how the code generated data stubs access optional/default fields.
 
 
-h3. Avro's approach to declaring optional fields
+h3. Avro's Approach to Declaring Optional Fields
 
 DO NOT USE UNION WITH NULL TO DECLARE AN OPTIONAL FIELD IN PEGASUS.
 
@@ -293,7 +293,7 @@ optional field absent
 }
 </code></pre>
 
-Note: Avro uses the union approach because Avro serialization is optimized to not include a field identifier in the serialized data.
+Note Avro uses the union approach because Avro serialization is optimized to not include a field identifier in the serialized data.
 
 h2. Default Values
 
@@ -325,7 +325,7 @@ A default value may be declared for a required or an optional field. The default
 
 See "GetMode":#GetMode for more detailed information on how the code generated data stubs access optional/default fields.
 
-h3. Default values for union types
+h3. Default Values for Union Types
 
 An Avro default value for an union type does not include the member type discriminator and the type of the default value must be the first member type in the list of member types.
 
@@ -361,11 +361,11 @@ A Pegasus default value for an union type must include the member types discrimi
 }
 </code></pre>
 
-*Note*: The Avro syntax optimizes the most common union with null pattern that is used to  represent optional fields to be less verbose. However, Pegasus has  explicit support for optional fields and discourages the use of union  with null. This significantly reduces the syntactical sugar benefit of  the Avro optimization.
+Note the Avro syntax optimizes the most common union with null pattern that is used to represent optional fields to be less verbose. However, Pegasus has  explicit support for optional fields and discourages the use of union  with null. This significantly reduces the syntactical sugar benefit of the Avro optimization.
 
 If an union type may be translated to Avro, all default values provided for the union type must be of the first member type in the list of member types. This restriction is because Avro requires default values of an union type to be of the first member type of the union.
 
-h2. Including fields from another record
+h2. Including Fields from Another Record
 
 Pegasus implements the "include" attribute. It is used to include all fields from another record into the current record. It does not include any other attribute of the record. Include is transitive, if record A includes record B and record B includes record C, record A contains all the fields declared in record A, record B and record C.
 
