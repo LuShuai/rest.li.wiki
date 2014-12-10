@@ -1,1 +1,1 @@
-Please see https://github.com/linkedin/rest.li/tree/master/r2/src/main/java/com/linkedin/r2/filter for the filters currently supported by R2.
+See https://github.com/linkedin/rest.li/tree/master/r2/src/main/java/com/linkedin/r2/filter for the filters currently supported by R2.
