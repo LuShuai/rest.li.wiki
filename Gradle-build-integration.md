@@ -1,11 +1,13 @@
 # Contents
+* [Introduction](https://github.com/linkedin/rest.li/wiki/Gradle-build-integration#introduction)
 * [An Example](https://github.com/linkedin/rest.li/wiki/Gradle-build-integration#an-example)
 * [Compatibility](https://github.com/linkedin/rest.li/wiki/Gradle-build-integration#compatibility)
 * [Publishing Maven Artifacts](https://github.com/linkedin/rest.li/wiki/Gradle-build-integration#publishing-maven-artifacts)
 * [Pegasus Plugin in Detail](https://github.com/linkedin/rest.li/wiki/Gradle-build-integration#pegasus-plugin-in-detail)
 * [Underlying Java Classes for Build Integration](https://github.com/linkedin/rest.li/wiki/Gradle-build-integration#underlying-java-classes-for-build-integration)
 
-Gradle integration is provided as part of Rest.li.  The 'pegasus' pegasus (pegasus is the codename for the Rest.li project) simplifies use of Rest.li's code generators and compatibility checking by fully integrating them into the build system.  
+# Introduction
+Gradle integration is provided as part of Rest.li.  Pegasus simplifies use of Rest.li's code generators and compatibility checking by fully integrating them into the build system. (Note 'pegasus' is also the codename for the Rest.li project).
 
 The underlying Java classes that enable code generation and validation are part of the Rest.li source and could be used to integrate with other build tools.
 
