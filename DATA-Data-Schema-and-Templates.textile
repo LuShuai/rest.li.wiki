@@ -8,11 +8,11 @@ h1. Contents
 
 h1. Introduction
 
-The Pegasus Data layer includes:
+The Pegasus Data layer includes the following:
 
-* The schema definition language for specifying the data that will be exchanged among systems.
-* How this data will be serialized for transport.
-* How this data will be represented in memory.
+* The schema definition language for specifying the data that will be exchanged among systems
+* How this data will be serialized for transport
+* How this data will be represented in memory
 * The generic and type-safe Java API's for manipulating data. These generated Java classes are referred to as the 'data templates'.
 
 h1. Schema Definition
@@ -21,7 +21,7 @@ The Pegasus schema definition language is inspired by the "Avro 1.4.1 specificat
 * Pegasus leverages Avro's JSON-based schema definition syntax, type system, and JSON serialization format.
 * Pegasus does not implement or use Avro's binary data serialization format, object container files, protocol wire format, and schema resolution.
 * Pegasus does not require or re-use any Avro implementation.
-* The code generator supports all of Avro's types, i.e. primitive types, records, enums, arrays, maps, unions, fixed.
+* The code generator supports all of Avro's types: primitive types, records, enums, arrays, maps, unions, fixed.
 
 The Pegasus schema differs from Avro in the following ways:
 * Pegasus uses "optional" to indicate that a field in a record is optional. Union with null should not be used to indicate an optional field. Future versions of Pegasus may remove the null type from the schema definition language.
@@ -29,7 +29,7 @@ The Pegasus schema differs from Avro in the following ways:
 * Pegasus implements a mechanism for including all the fields from another record into the current record.
 * Pegasus schema files have file names that ends with @.pdsc@ instead of @.avsc@.
 * The Pegasus code generator also implements resolvers similar to Java class loaders that allow each named schema to be specified in a different source file.
-(Note: The Avro code generator requires all referenced named schemas to be in the same source file. The schema resolver of the Pegasus code generator is unrelated to the schema resolution feature of Avro.)
+(Note the Avro code generator requires all referenced named schemas to be in the same source file. The schema resolver of the Pegasus code generator is unrelated to the schema resolution feature of Avro.)
 * Pegasus ignores the aliases (but allows them in the schema definition). Future versions of Pegasus may remove aliases.
 * Pegasus schema resolution and compatibility rules are different.
 
