@@ -1,3 +1,11 @@
+h1. Contents
+
+* "Introduction":#introduction
+* "Schema Definition":#schema-definition
+* "How Data is Serialized for Transport":#how-data-is-serialized-for-transport
+* "How Data is Represented in Memory":#how-data-is-represented-in-memory
+* "Java Binding":#java-binding
+
 h1. Introduction
 
 The Pegasus Data layer includes:
