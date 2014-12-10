@@ -1,6 +1,6 @@
-Gradle integration is provided as part of rest.li.  The 'pegasus' pegasus (pegasus is the codename for the rest.li project) simplifies use of rest.li's code generators and compatibility checking by fully integrating them into the build system.  
+Gradle integration is provided as part of Rest.li.  The 'pegasus' pegasus (pegasus is the codename for the Rest.li project) simplifies use of Rest.li's code generators and compatibility checking by fully integrating them into the build system.  
 
-The underlying java classes that enable code generation and validation are part of the rest.li source and could be used to integrate with other build tools.
+The underlying Java classes that enable code generation and validation are part of the Rest.li source and could be used to integrate with other build tools.
 
 Adding the plugin is simple, first add a buildscript dependency on the `com.linkedin.pegasus:pegasus-plugin` artifact and then use `apply plugin 'pegasus'` in your build.gradle files.  This is explained in detail below
 
