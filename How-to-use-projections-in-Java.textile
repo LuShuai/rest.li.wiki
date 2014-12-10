@@ -14,7 +14,7 @@ For resource methods returning CollectionResult, the Metadata and Paging that is
  
 h2. Getting the PathSpec of a Field
 
-Using projections in java code relies heavily on @PathSpec@ objects, which represent specific fields of an object.  To get a @PathSpec@ of a field _bar_ of a RecordTemplate object _Foo_, you would write the following:
+Using projections in Java code relies heavily on @PathSpec@ objects, which represent specific fields of an object.  To get a @PathSpec@ of a field _bar_ of a RecordTemplate object _Foo_, you would write the following:
 
 ```java
 PathSpec pathSpec = Foo.fields().bar();
@@ -29,7 +29,7 @@ It is not possible to set projections for non-RecordTemplate objects.
 
 h2. How To Make a REST Request with Projections using the Java Client
 
-Projections are set by the request builder.  To set a request projection for entity objects in the response, create your builder as you normally would, and then add your projection to it:
+Projections are set by the request builder.  To set a request projection for entity objects in the response, create your builder as you normally would and then add your projection to it:
 
 ```java
 builder.fields(pathSpec);
