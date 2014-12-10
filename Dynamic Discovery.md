@@ -1,8 +1,9 @@
 ## Contents
 
+* [What is D2](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#what-is-d2)
 * [Operations](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#operations)
 
-<h2>What is D2?</h2>
+## What is D2
 
 <p>
     Dynamic Discovery (D2) is a layer of indirection similar to DNS for the rest.li framework.
