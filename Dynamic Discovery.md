@@ -4,6 +4,7 @@
 * [Terminology](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#terminology)
 * [D2 and Zookeeper](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#d2-and-zookeeper)
 * [D2 Load Balancer](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#d2-load-balancer)
+* [Stores](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#stores)
 * [Operations](https://github.com/linkedin/rest.li/wiki/Dynamic-Discovery#operations)
 
 ## What is D2
@@ -215,11 +216,12 @@ On the client side:
 <li> In the example, the D2 client code in widget front-end chooses machine #14 for WidgetX backend, machine #5 for WidgetY and machine #33 for WidgetZ backend. </li>
 <li> Then the requests get dispersed to each corresponding machine. </li>
         </ul>
-<h3> Stores</h3>
+
+## Stores
 
 In D2, a store is a way to get/put/delete properties.
 
-<h3> Store type: </h3>
+<h3> Store Type </h3>
 
 <h4> ZooKeeper </h4>
 
