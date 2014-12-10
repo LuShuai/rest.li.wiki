@@ -27,16 +27,6 @@
     If you just need a quick working tutorial for D2 please refer to
     <a href='https://github.com/linkedin/rest.li/wiki/D2-Quickstart-Tutorial'>Dynamic Discovery Quickstart</a>
 </p>
-<p>
-    In this wiki we'll discuss the following topic in order:
-    <ol>
-    <li>Terminology</li>
-    <li>D2 and Zookeeper</li>
-    <li>D2 Load Balancer</li>
-    <li>D2 Usage</li>
-    <li>Extra resources and examples</li>
-    </ol>
-</p>
 
 ## Terminology
 
