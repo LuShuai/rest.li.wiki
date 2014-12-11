@@ -251,7 +251,7 @@ composition of mask1 and mask2:
 }
 </code></pre>
 
-Case of array's $start and $count meta-fields requires extra explanation. Since $start and $count are treated as a positive mask i.e. selection of sub-range of array, composition of two ranges is smallest range that contains both ranges e.g.:
+Case of array's $start and $count meta-fields requires extra explanation. Since $start and $count are treated as a positive mask, for example selection of sub-range of array, composition of two ranges is smallest range that contains both ranges:
 
 mask1:
 <pre><code>"array_field": {
