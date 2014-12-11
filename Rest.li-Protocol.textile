@@ -1030,6 +1030,8 @@ PUT /widgets?ids=List((keypart1:v1,keypart2:v2),(keypart1:v3,keypart2:v4))
 }
 </code></pre>
 
+As long as the "protocol 2.0 array notation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#restli-20-protocol-array-notation is being adhered to no addional escaping is required for complex keys in a batch request.
+
 h3. Query parameters as complex types in protocol 1.0
 
 Complex types work the same for query params as they do for keys.  See the above sections for details.  E.g. for a complex type:
