@@ -30,7 +30,7 @@ Tasks can be executed on per module basis. For example, to only build restli-ser
 
     ./gradlew :restli-server:build
 
-# Run the examples
+# Run the Examples
 
 Pegasus comes with a set of examples to illustrate how server and client interact. We have created Gradle tasks to run the server and client. There are 4 variants, all reside in restli-example-server and restli-example-client modules:
 
