@@ -1,4 +1,4 @@
-# Contents
+## Contents
 
 Follow the steps below to quickly try Pegasus and get a basic idea of how it works:
 
@@ -6,7 +6,7 @@ Follow the steps below to quickly try Pegasus and get a basic idea of how it wor
 * [Run the Examples](https://github.com/linkedin/rest.li/wiki/Quick-Start-Guide#run-the-examples)
 * [API](https://github.com/linkedin/rest.li/wiki/Quick-Start-Guide#api)
 
-# Build
+## Build
 
 Pegasus uses [Gradle](http://www.gradle.org/) as the build system. The following points summarize some basic tasks you can do:
 
@@ -36,7 +36,7 @@ Tasks can be executed on per module basis. For example, to only build restli-ser
 
     ./gradlew :restli-server:build
 
-# Run the Examples
+## Run the Examples
 
 Pegasus comes with a set of examples to illustrate how server and client interact. We have created Gradle tasks to run the server and client. There are 4 variants, all reside in restli-example-server and restli-example-client modules:
 
@@ -45,7 +45,7 @@ Pegasus comes with a set of examples to illustrate how server and client interac
 * Basic Example client without D2 (startExampleBasicClient)
 * Example client with D2 (startExampleD2Client)
 
-## Basic
+### Basic
 To start with, run the basic example server by
 
     ./gradlew startExampleBasicServer
@@ -60,7 +60,7 @@ You should see a JSON object with some "photo" information. To run the client,
 
 The client will make variety of requests to the server, print informative messages and then shutdown. Each time the result may be slightly different.
 
-## D2
+### D2
 
 To use the D2 variants, you need [ZooKeeper](http://zookeeper.apache.org/) 3.3.4 and upward to be downloaded and running on port 2121. Before starting the server, some D2 related data need to be initialized in ZooKeeper:
 
@@ -73,7 +73,7 @@ The D2 example server and client are started by
 
 The client should successfully retrieve some "album" information from server and intentionally make bad request to retrieve non-existent photo, followed by a stack trace.
 
-# API
+## API
 
 Throughout the examples we can frequently see "photo" and "album" object. These data schemas are defined in the restli-example-api module. API module are the interface modules with contents shared by or exchanged between the server and client. Generally speaking, we usually put 3 kinds of files in API:
 
@@ -81,7 +81,7 @@ Throughout the examples we can frequently see "photo" and "album" object. These 
   - restspc.json: these files are Rest.li [IDL](http://en.wikipedia.org/wiki/Interface_description_language) that defines the interface and protocol a Rest.li resource exposes. You can find the "photo" resource idl at [com.linkedin.restli.example.photos.photos.restspec.json](restli-example-api/src/main/idl/com.linkedin.restli.example.photos.photos.restspec.json). For more information, check [Rest.li User Guide](Rest.li-User-Guide).
   - Common Java classes shared by server and client.
 
-## Code generator
+### Code generator
 
 Pegasus comes with many code generators.
 
