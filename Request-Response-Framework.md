@@ -10,8 +10,10 @@ To implement a filter, simply implement the relevant Filter interface (for REST,
 To use a filter, instantiate a Rest.li server/client with a `FilterChain` that contains the filters you want to use in the order that you would like to use them in. Note that the order of processing is as follows:
 * Requests are processed **starting from the beginning of the chain and move towards the end** of the filter chain.
 * Responses are processed **from the end of the filter chain and move back towards the beginning** of the filter chain.
- 
-As an example, consider the example given in the Rest.li client tutorial:
+
+### Filter Example
+
+Consider the example given in the Rest.li client tutorial:
 
 ```java
 final HttpClientFactory http = new HttpClientFactory();
