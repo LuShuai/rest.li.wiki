@@ -4,7 +4,7 @@ Rest.li is fully integrated with the SBT build system through an SBT plugin.  Se
 
 ## Writing Resources in Scala
 
-Rest.li resource classes may be written in Scala.  For example:
+Rest.li resource classes may be written in Scala, for example:
 
 ```scala
 **
@@ -28,7 +28,7 @@ class SampleScalaResource extends CollectionResourceTemplate[java.lang.Long, Sam
 
 ## Scaladoc
 
-[Scaladoc](http://docs.scala-lang.org/style/scaladoc.html) is supported via a plugin.  This is currently ONLY available for scala 2.10.  To enable the plugin in gradle, modify your build.gradle files, adding a dependency on restli-tools-scala and depending on it the module that contains your rest.li resource scala classes.
+[Scaladoc](http://docs.scala-lang.org/style/scaladoc.html) is supported using a plugin.  This is currently ONLY available for scala 2.10.  To enable the plugin in Gradle, modify your build.gradle files, adding a dependency on restli-tools-scala and depending on it the module that contains your Rest.li resource Scala classes.
 
 ```gradle
 project.ext.externalDependency = [
