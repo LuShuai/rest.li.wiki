@@ -98,7 +98,7 @@ public class RestliExampleResponseFilter implements ResponseFilter
 This simple filter prints the HTTP response code along with request
 type and resource name for every outgoing response.
 
-## Verifying a successful response
+## Verifying a Successful Response
 
 It may be helpful for response filters to fail early, if needed, in cases of exceptions returned by the server. See further below on exception handling in response filters for more details.
 
