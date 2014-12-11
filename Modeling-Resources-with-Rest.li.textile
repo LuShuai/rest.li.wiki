@@ -53,7 +53,7 @@ Collections can support all of the Rest.li resource methods described above.
 
 Collections are declared by creating a class that extends CollectionResourceTemplate (or ComplexKeyResourceTemplate for complex keys, see below for details).
 
-For example,
+For example:
 
 ```java
 @RestLiCollection(name="items", ...)
@@ -68,7 +68,7 @@ Defines a resource with a URI of the form:
 
 For keys with complex hierarchical data structures, use ComplexKeyResourceTemplate.
 
-For Example,
+For Example:
 
 ```java
 @RestLiCollection(name="widgets", ...)
@@ -83,11 +83,11 @@ Defines a resource with a URI of the form:
 
 h5. Simple
 
-Simple resource models a singleton entity in a particular scope. Simple resources support the Rest.li resource methods GET, UPDATE and DELETE.
+A simple resource models a singleton entity in a particular scope. Simple resources support the Rest.li resource methods GET, UPDATE and DELETE.
 
 Simple resources are declared by creating a class that extends SimpleResourceTemplate.
 
-For example,
+For example:
 
 ```java
 @RestLiSimple(name="selectedItem", ...)
@@ -102,11 +102,11 @@ Defines a resource with a URI of the form:
 
 h5. Association
 
-Associations are structured like specialized collections, but are used for a different modeling purpose.  Associations model relationships between entities.  Associations are like mapping tables in a database.  Associations have a compound key consisting of multiple partial keys.  Each partial key references one of the associated entities.  Like collections, associations have a value type.  However, in the case of associations, the value type is used to model attributes on the relationship between entities.
+Associations are structured like specialized collections but are used for a different modeling purpose.  Associations model relationships between entities.  Associations are like mapping tables in a database.  Associations have a compound key consisting of multiple partial keys.  Each partial key references one of the associated entities.  Like collections, associations have a value type.  However, in the case of associations, the value type is used to model attributes on the relationship between entities.
 
 Associations support all of the Rest.li resource methods except for Create.  Create requires the server to assign the resource identifier, which is incompatible with the constraint that an association’s partial keys are “foreign” keys from the referenced entities.  Instead of using Create, new association relationships are made by using Update, which allows the client to provide the resource identifier.
 
-For example,
+For example:
 
 ```java
 @RestLiAssociation(name="myRelations", assocKeys={@Key(name="key1", type=long.class), @Key(name="key2", type=long.class)}, ...)
@@ -119,11 +119,11 @@ Defines a child resource with a URI of the form:
 /myRelations/key1={longKey1}&key2={longKey2}
 ```
 
-h5. Child Resources (Subresources)
+h5. Child Resources (Sub-resources)
 
-Child resources are resources which are referenced through a parent resource.  In Rest.li, the resource identifier for a child resource is an extension of the resource identifier for the parent resource.  This means that the child resource has access to all of the information used to access the parent resource, including entity keys.  A common pattern for using child resources is when accessing an element of a collection requires the key of another collection (the parent resource).
+Child resources are resources that are referenced through a parent resource.  In Rest.li, the resource identifier for a child resource is an extension of the resource identifier for the parent resource.  This means that the child resource has access to all of the information used to access the parent resource, including entity keys.  A common pattern for using child resources is when accessing an element of a collection requires the key of another collection (the parent resource).
 
-For example,
+For example:
 
 ```java
 @RestLiCollection(parent=MyParentResource.class, name="mySubResources", ...)
@@ -138,21 +138,21 @@ Defines a child resource with a URI of the form:
 
 h4. Resources Customizations
 
-Rest.li Resources may be customized to handle a variety of use cases.  The most common means of customization is to only implement the methods appropriate for a particular use case.  Rest.li allows you to implement as many or as few of the resource methods as you choose.  The framework will understand which methods you have implemented, and will advertise only those methods to clients.
+Rest.li resources may be customized to handle a variety of use cases.  The most common means of customization is to only implement the methods appropriate for a particular use case.  Rest.li allows you to implement as many or as few of the resource methods as you choose.  The framework will understand which methods you have implemented, and will advertise only those methods to clients.
 
-Here are some examples:
+Here are some examples.
 
 h5. Read-Only Collections
 
-A read-only collection can be used to expose entities which you do not want your clients to be able to modify.  This might be useful if you need to expose a view which is derived from other data, or if you need to expose entities whose lifecycle is managed internally by your domain.
+A read-only collection can be used to expose entities that you do not want your clients to be able to modify.  This might be useful if you need to expose a view which is derived from other data, or if you need to expose entities whose lifecycle is managed internally by your domain.
 
 Read-Only collections can easily be implemented using Rest.li Collections, by only including read methods such as GET, BATCH_GET and FIND.  By omitting any write operations (CREATE, UPDATE, DELETE) the collection becomes read-only.
 
-h5. Natural-Keys
+h5. Natural Keys
 
 Another variation on collections is a "natural key" collection, where the identifier for each entity is one of the domain attributes of the entity itself.  (The alternative is a synthetic key collection, where the identifier is assigned arbitrarily, such as from a sequence number).
 
-Natural-key collections are implemented in Rest.li using Collections, by omitting the implementation for CREATE, and instead using UPDATE to add entities into the Collection.  This is because CREATE is used when the server assigns the key for the entity.  Although the name may be counter-intuitive, using UPDATE for this case is correct, because it is the resource method with the best defined semantics (PUT this entity representation at this location).
+Natural key collections are implemented in Rest.li using Collections, by omitting the implementation for CREATE, and instead using UPDATE to add entities into the Collection.  This is because CREATE is used when the server assigns the key for the entity.  Although the name may be counter-intuitive, using UPDATE for this case is correct, because it is the resource method with the best defined semantics (PUT this entity representation at this location).
 
 h5. Complex Keys
 
