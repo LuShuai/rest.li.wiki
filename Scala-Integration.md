@@ -1,3 +1,9 @@
+## Contents
+
+* [SBT Plugin](https://github.com/linkedin/rest.li/wiki/Scala-Integration#sbt-plugin)
+* [Writing Resources in Scala](https://github.com/linkedin/rest.li/wiki/Scala-Integration#writing-resources-in-scala)
+* [Scaladoc](https://github.com/linkedin/rest.li/wiki/Scala-Integration#scaladoc)
+
 ## SBT Plugin
 
 Rest.li is fully integrated with the SBT build system through an SBT plugin.  See [Rest.li SBT Plugin](https://github.com/linkedin/rest.li-sbt-plugin).
