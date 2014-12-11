@@ -1,10 +1,17 @@
-# Introduction
+## Contents
+
+* [Introduction](https://github.com/linkedin/rest.li/wiki/Rest.li-2.x-upgrade-instructions#introduction)
+* [Source Code Changes](https://github.com/linkedin/rest.li/wiki/Rest.li-2.x-upgrade-instructions#source-code-changes)
+* [Protocol Changes](https://github.com/linkedin/rest.li/wiki/Rest.li-2.x-upgrade-instructions#protocol-changes)
+* [Upgrade and Deployment Ordering](https://github.com/linkedin/rest.li/wiki/Rest.li-2.x-upgrade-instructions#upgrade-and-deployment-ordering)
+
+## Introduction
 
 Rest.li 2.0 introduces a new backwards incompatible URI format, as well as removes several APIs that have been marked as deprecated for quite some time. You can find details about these changes on our [user guide](https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide) as well as our [protocol documentation](https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol). This page documents the steps needed to upgrade from a 1.x release to a 2.x release.
 
 Having issues with any of the steps listed below? Please [create an issue](https://github.com/linkedin/rest.li/issues) and someone from the Rest.li team will help you out.
 
-# Source code changes
+## Source Code Changes
 
 Here are the steps you need to take to make your source code compatible with Rest.li 2.x:
 
@@ -15,13 +22,13 @@ Here are the steps you need to take to make your source code compatible with Res
 5. Upgrade your Rest.li dependency to the latest version of Rest.li 2.x.
 6. Compile your code. If you removed all the deprecated Rest.li APIs in step 3 there should be no issues.
 
-# Protocol changes
+## Protocol Changes
 
 For the most part the protocol changes are taken care off under the hood by Rest.li, and as an application developer you don't have to worry about the Rest.li 2.0 protocol changes.
 
 However, if you are hard coding URLs, HTTP request/response bodies, or HTTP request/response headers in your code you will have to update these to the Rest.li 2.0 protocol format. Details of the protocol can be found on [this page](https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol).
 
-# Upgrade and deployment ordering
+## Upgrade and Deployment Ordering
 
 The basic rules for upgrading and deploying your clients and servers is as follows:
 
