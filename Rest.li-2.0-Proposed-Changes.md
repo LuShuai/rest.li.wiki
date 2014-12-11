@@ -14,7 +14,7 @@
   <li>Significant performance improvements for specific use cases, particularly those that make heavy use of query parameters</li>
   <li>Simpler and more consistent developer API</li>
 </ul>
-<h1>Summary of changes that will affect Rest.li users</h1>
+<h1>Summary of Changes that Will affect Rest.li Users</h1>
 <ol>
   <li>New URI representations (details below)</li>
   <li>Rename <code>X-LinkedIn</code> headers to <code>X-RestLi</code>. Specifically, <code>X-LinkedIn-Error-Response</code> will be renamed to <code>X-RestLi-Error-Response</code>, and <code>X-LinkedIn-Id</code> to <code>X-RestLi-Id</code>.</li>
@@ -196,7 +196,7 @@
 <p>
   <em>*note that Complex Keys in response bodies do not contain their params, and in Rest.li 1.0, they are URI encoded.</em>
 </p>
-<h1>Removing inconsistencies between getContext() and injection of params in resource implementations</h1>
+<h1>Removing Inconsistencies Between getContext() and Injection of Params in Resource Implementations</h1>
 <p>If you want to access a query parameter in a method in your resource implementation you use the <code>@QueryParam</code> annotation. However, if you want to access a header value you have to do <code>getContext().getRequestHeaders(...)</code>. If you are using a free form resource (i.e. one that implements the <code>KeyValueResource</code> interface) there is no way to access the context.</p>
 <p>In order to remove the above inconsistencies we will use injection for query params as well as headers. The following table describes the changes:</p>
 <table>
