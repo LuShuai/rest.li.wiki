@@ -1,4 +1,4 @@
-h3. Contents
+h2. Contents
 
 * "Motivation":#motivation
 * "Goals":#goals
@@ -6,14 +6,14 @@ h3. Contents
 * "REST API":#rest-api
 * "Client API":#client-api
 
-For details on how to use Projections from Java, see "How to use projections in Java":How-to-use-projections-in-Java
+For details on how to use Projections from Java, see "How to use projections in Java":How-to-use-projections-in-Java.
 
 h2. Motivation
 
 Many real life use cases require filtering of objects solely based on their structure. Two main use cases are:
 
-* selecting only subset of object contents for performance reasons e.g. select only names from User profile objects
-* removing certain fields based on security policy e.g. remove private email and phone number fields from User profile objects
+* Selecting only a subset of object contents for performance reasons. For example, select only names from User profile objects.
+* Removing certain fields based on security policy. For example, remove private email and phone number fields from User profile objects.
 
 We call this type of filtering - structural filtering or projections. The following section describes design and implementation of structural filtering in Pegasus.
 
@@ -21,28 +21,28 @@ h2. Goals
 
 Two main goals of structural filtering design are:
 
-* ease of use
-* efficiency
+* Ease of use
+* Efficiency
 
-In order to satisfy those goals it is desirable that:
+In order to satisfy those goals, it is desirable that:
 
-# order in which filters are applied is not important - this simplifies life on the client side
-# filters are composable - this adds flexibility on the server side and allow efficient implementation
+# Order in which filters are applied is not important. This simplifies life on the client side.
+# Filters are composable. This adds flexibility on the server side and allow efficient implementation.
 
 More formally, filters are functions on objects; if f, g and h are filters and x is an object, we would like the have:
 
-# commutativity: f(g(x)) = g(f(x))
-# semantically valid composition function: having f, g define (fg)
-# if possible, associativity: (fg)h(x) = f(gh)(x)
+# Commutativity: f(g(x)) = g(f(x))
+# Semantically valid composition function: having f, g define (fg)
+# If possible, associativity: (fg)h(x) = f(gh)(x)
 
 h2. Proposed Solution
 
-Before going into details, one note on terminology. There is a big overlap between Map and Object types (in general). In many languages they are treated interchangeably. You can think of an object as a map, where map key is field name and map value is a field value. Moreover, JSON does not distinguish between the two. Thus, this document describes only how to define filters for Map data type. All definitions related to Map type also apply to Object type.
+Before going into details, one note on terminology. There is a big overlap between Map and Object types (in general). In many languages, they are treated interchangeably. You can think of an object as a map, where map key is field name and map value is a field value. Moreover, JSON does not distinguish between the two. Thus, this document describes only how to define filters for Map data type. All definitions related to Map type also apply to Object type.
 
 There are two types of structural filters users might want to express:
 
-# positive mask: select only specified fields from the object
-# negative mask: remove specified fields from the object
+# Positive mask: select only specified fields from the object
+# Negative mask: remove specified fields from the object
 
 h3. Negative Projection Support
 
@@ -54,9 +54,9 @@ h3. Syntax
 
 Structural filtering can be expressed as a JSON or any equivalent in memory representation. Ability of expressing filters as JSON objects is beneficial because it can be easily processed by clients and is language agnostic.
 
-h4. Positive mask syntax
+h4. Positive Mask Syntax
 
-Positive mask is a JSON object, with number 1 assigned to selected fields e.g.:
+Positive mask is a JSON object, with number 1 assigned to selected fields, for example:
 
 <pre><code>{
   "person": {
@@ -72,9 +72,9 @@ Positive mask is a JSON object, with number 1 assigned to selected fields e.g.:
 
 is a mask, which selects only phone, first name, last name and current position's job title from User Profile.
 
-h4. Negative mask syntax
+h4. Negative Mask Syntax
 
-Negative mask is a JSON object, with number 0 assigned to selected fields e.g.:
+Negative mask is a JSON object, with number 0 assigned to selected fields, for example:
 
 <pre><code>{
   "profile": {
@@ -196,16 +196,16 @@ If negative mask is applied to an object, all fields specified in the mask will 
 
 In case all fields of an object get removed by the negative mask, then the result is an empty object. Similarly, if object does not have any of fields specified in positive mask, the result is an empty object.
 
-h3. Masks composition
+h3. Masks Composition
 
 h4. Motivation
 
 Two main use cases for mask composition are:
 
-* server side service implementation wants to apply various security policies on top of positive mask obtained from request; for performance reasons it is better to compose masks and apply them in one go, especially if object is big
-* assembly-like engine wants to compose multiple positive masks, send single request to fetch data and return result to requesters; with proposed mask composition semantics this would be possible
+* Server side service implementation wants to apply various security policies on top of positive mask obtained from request; for performance reasons it is better to compose masks and apply them in one go, especially if object is big
+* Assembly-like engine wants to compose multiple positive masks, send single request to fetch data and return result to requesters; with proposed mask composition semantics this would be possible
 
-h4. Masks of the same kind
+h4. Masks of the Same Kind
 
 In terms of JSON representation, composition of 2 or more masks of same kind is just union of objects that JSON represents.
 Composition of two positive masks is mask equivalent to sum of fields requested in separate masks.
@@ -515,19 +515,19 @@ If we first compose masks and apply mask obtained from composition on input obje
 
 h2. REST API
 
-REST API uses syntax similar to LinkedIn public REST API extended with concept of negative masks. The need for concept of negative mask is required to accommodate the following scenario:
-Let's say that User Profile contains a field "emails" which contains mailbox contents in it. Client might want to request User Profile data (without knowing exactly which fields are available) but definitely without "emails" field, which might be huge. The notion of not needing to know which fields are available allows backward compatible evolution of data model without modification of all clients. This use case might appear in mid-tier, where service retrieves objects, do calculations/modify them and return to requesters. It would be beneficial if mid-tier services were oblivious (to some extent) to data model evolution.
+REST API uses syntax similar to LinkedIn public REST API extended with concept of negative masks. The need for concept of negative mask is required to accommodate the following scenario.
+
+Let's assume that User Profile contains a field "emails" which contains mailbox contents in it. Client might want to request User Profile data (without knowing exactly which fields are available) but definitely without "emails" field, which might be huge. The notion of not needing to know which fields are available allows backward compatible evolution of data model without modification of all clients. This use case might appear in mid-tier, where service retrieves objects, do calculations/modify them and return to requesters. It would be beneficial if mid-tier services were oblivious (to some extent) to data model evolution.
 
 The reasons for choosing LinkedIn public API syntax in REST API, instead of encoding JSON are the following:
 
-* it is concise, so filters can be written by hand when needed e.g. during development and testing
-* it is familiar to LinkedIn public API users
-* it is expressive
+* It is concise, so filters can be written by hand when needed (for example, during development and testing).
+* It is familiar to LinkedIn public API users.
+* It is expressive.
 
-Internally, filter expressions and JSON filter expressions will be parsed into the same data structure. This will allow composition of filters e.g. security policies. REST API will not be fully compatible with original LinkeIn public API syntax.
+Internally, filter expressions and JSON filter expressions will be parsed into the same data structure. This will allow composition of filters (for example, security policies). REST API will not be fully compatible with original LinkeIn public API syntax.
 
-Proposed syntax will be used only in REST interface. Composition of simple masks can generate complicated masks. Pegasus will automatically generate correct expression and will be able to parse it. The only time, when developer will deal with projections syntax is during experimenting, debugging etc.
-
+Proposed syntax will be used only in REST interface. Composition of simple masks can generate complicated masks. Pegasus will automatically generate correct expression and will be able to parse it. The only time, when developer will deal with projections syntax is during experimenting, debugging and so on.
 
 For example, the following JSON positive mask:
 
@@ -595,7 +595,7 @@ will be represented as:
 
 h2. Client API
 
-Java client should use helper classes in
+Java client should use helper classes in:
 
 <pre><code>com.linkedin.data.transform.filter.request
 </code></pre>
