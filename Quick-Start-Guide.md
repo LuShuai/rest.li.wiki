@@ -1,6 +1,6 @@
 # Contents
 
-Follow the steps below to quickly start trying Pegasus and get basic idea of how it works.
+Follow the steps below to quickly try Pegasus and get a basic idea of how it works:
 
 * [Build](https://github.com/linkedin/rest.li/wiki/Quick-Start-Guide#build)
 * [Run the Examples](https://github.com/linkedin/rest.li/wiki/Quick-Start-Guide#run-the-examples)
