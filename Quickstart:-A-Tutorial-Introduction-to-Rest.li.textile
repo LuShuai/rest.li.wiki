@@ -18,13 +18,13 @@ h1. Introduction
 
 In this tutorial, we'll take a first look at Rest.li and learn about some of its most basic features. We'll construct a server that responds with "Fortunes" for GET requests and also create a client that sends a request to the server and prints a fortune returned by the server. 
 
-Rest.li uses an "inversion of control" model in which Rest.li defines the client and server architecture and handles many details of constructing, receiving, and processing RESTful requests. On the server-side, Rest.li calls your code at the appropriate time to respond to requests. You only need to worry about your application-specific response to requests. On the client side, Rest.li helps send type-safe requests to the server, and receives type-safe responses.
+Rest.li uses an "inversion of control" model in which Rest.li defines the client and server architecture and handles many details of constructing, receiving, and processing RESTful requests. On the server-side, Rest.li calls your code at the appropriate time to respond to requests. You only need to worry about your application-specific response to requests. On the client side, Rest.li helps send type-safe requests to the server and receives type-safe responses.
 
-To allow Rest.li to perform its tasks, you need to conform to a simple architecture, in which you define a schema for your data, and classes that support REST operations on that data. Your classes will designate handlers for REST operations using Annotations, and return objects that represent your data schema. Rest.li will handle pretty much everything else.
+To allow Rest.li to perform its tasks, you need to conform to a simple architecture, in which you define a schema for your data, and classes that support REST operations on that data. Your classes will designate handlers for REST operations using Annotations, and return objects that represent your data schema. Rest.li will handle mostly everything else.
 
-We'll see how Rest.li helps you perform these actions via automatic code generation, supporting base classes and other infrastructure.
+We'll see how Rest.li helps you perform these actions using automatic code generation, supporting base classes and other infrastructure.
 
-*Note*: You will notice references to "Pegasus" in various places as you work through this tutorial and read other Rest.li documents. Pegasus is the code name for the project that includes Rest.li and some related modules and is used in some package names. 
+*Note*: You will notice references to "Pegasus" in various places as you work through this tutorial and read other Rest.li documents. Pegasus is the code name for the project that includes Rest.li and some related modules. It is also used in some package names. 
 
 h1. Example Source Code - Top Level Structure
 
