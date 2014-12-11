@@ -1,6 +1,6 @@
-Rest.li may be run in a variety of http frameworks. Out of the box, Rest.li supports both Netty and Servlet containers like Jetty.
+Rest.li may be run in a variety of HTTP frameworks. Out of the box, Rest.li supports both Netty and Servlet containers, such as Jetty.
 
-This describes how to run Rest.li with Netty.
+This page describes how to run Rest.li with Netty.
 
 ## Basics
 
@@ -21,11 +21,11 @@ Rest.li includes a `restli-netty-standalone` artifact containing a single class:
 
 Thread pool sizes may also optionally be configured using the overloaded constructor.
 
-## Calling the Netty Launcher from the command line
+## Calling the Netty Launcher from the Command Line
 
     java -cp <classpath> com.linkedin.restli.server.NettyStandaloneLauncher 8080 com.example.fortunes
 
-## Calling the Netty Launcher from a Gradle task
+## Calling the Netty Launcher from a Gradle Task
 
 ```groovy
     task startFortunesServer(type: JavaExec) {
