@@ -1,4 +1,10 @@
-h1. Contents
+h3. Contents
+
+* "Motivation":#motivation
+* "Goals":#goals
+* "Proposed Solution":#proposed-solution
+* "REST API":#rest-api
+* "Client API":#client-api
 
 For details on how to use Projections from Java, see "How to use projections in Java":How-to-use-projections-in-Java
 
@@ -29,7 +35,7 @@ More formally, filters are functions on objects; if f, g and h are filters and x
 # semantically valid composition function: having f, g define (fg)
 # if possible, associativity: (fg)h(x) = f(gh)(x)
 
-h2. Proposed solution
+h2. Proposed Solution
 
 Before going into details, one note on terminology. There is a big overlap between Map and Object types (in general). In many languages they are treated interchangeably. You can think of an object as a map, where map key is field name and map value is a field value. Moreover, JSON does not distinguish between the two. Thus, this document describes only how to define filters for Map data type. All definitions related to Map type also apply to Object type.
 
@@ -506,8 +512,6 @@ input object:
 </code></pre>
 
 If we first compose masks and apply mask obtained from composition on input object the result will contain both fields "a" and "b". However, if we first apply mask1 on input object and then apply mask2 on the result, then final result will be empty object.
-
-
 
 h2. REST API
 
