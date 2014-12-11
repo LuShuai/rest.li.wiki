@@ -1,6 +1,6 @@
-Rest.li uses a RESTSpec JSON schema as it's interface definition language (IDL).
+Rest.li uses a RESTSpec JSON schema as its interface definition language (IDL).
 
-Each RESTSpec file contains the full definition of a root level resource and all it's sub-resources.
+Each RESTSpec file contains the full definition of a root level resource and all its sub-resources.
 
 RESTSpec files use the @.restspec.json@ file extension.  The contents of each file is JSON describing the resource according to the "ResourceSchema":https://github.com/linkedin/rest.li/blob/master/restli-common/src/main/pegasus/com/linkedin/restli/restspec/ResourceSchema.pdsc data schema.
 
