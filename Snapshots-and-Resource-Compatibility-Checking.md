@@ -25,11 +25,11 @@ There are four levels of compatibility. From least permissive to most, they are:
 
 **equivalent** - If the check is run in equivalent mode, no changes to Resources or PDSCs will pass.
 
-**backwards** Changes that are considered backwards compatible will pass, otherwise, changes will fail.
+**backwards** - Changes that are considered backwards compatible will pass, otherwise, changes will fail.
 
-**ignore** The compatibility checker is run, but all changes will pass. All changes, backwards compatible and backwards incompatible, will be printed.
+**ignore** - The compatibility checker is run, but all changes will pass. All changes, backwards compatible and backwards incompatible, will be printed.
 
-**off** The compatibility checker will not be run at all.
+**off** - The compatibility checker will not be run at all.
 
 By default, the compatibility checker will be run on backwards compatibility mode. There are two ways to change the mode the compatibility checker is run on. For one, you can add a flag to the gradle build itself: `--Prest.model.compatibility=<compatLevel>`
 
@@ -39,15 +39,15 @@ Alternately, if you want to change the default compatibility level for all build
 
 Many developers are surprised that adding to an enum is considered a backwards incompatible change.
 
-But, while rest.li is designed with features to make it easier to add symbols to enums, it cannot possibly guarantee that adding a enum symbols is backward compatible.
+But, while Rest.li is designed with features to make it easier to add symbols to enums, it cannot possibly guarantee that adding a enum symbols is backward compatible.
 
-For the java enum class, to make it easier to add enums, when Rest.li generates a java enum class for a enum data schema, it always generates a special "$UKNOWN" symbol.  And whenever rest.li deserializes data that contains a symbol that is not in the java enum, the internal representation is would be the new symbol, when the enum is accessed via accessor implemented by a data template, the accessor will return the new symbol as the java "$UNKNOWN" symbol.  This gives readers of the enum the opportunity to check if the enum is "$UNKNOWN", and if it is, handle is in the best possible way.
+For the Java enum class, to make it easier to add enums, when Rest.li generates a java enum class for a enum data schema, it always generates a special "$UKNOWN" symbol.  And whenever Rest.li deserializes data that contains a symbol that is not in the java enum, the internal representation is would be the new symbol, when the enum is accessed via accessor implemented by a data template, the accessor will return the new symbol as the java "$UNKNOWN" symbol.  This gives readers of the enum the opportunity to check if the enum is "$UNKNOWN", and if it is, handle is in the best possible way.
 
 However, it's still not possible to guarantee backward compatibility, even with the "$UKNOWN" symbol available.  It's possible that clients did not handle the "$UKNOWN" symbol in the best possible way,  and even if they did it may be that they cannot do anything other than fail if they encounter a enum symbol they do not recognize.   In many practical applications,  it is not feasible to assess how all clients have been coded to handle new enum symbols, particularly when there are many clients.  In such cases, adding a new enum symbol might break a unknown number of clients.
 
-It's true that there may be well controlled use case were an enum is used only by a single client and server that are maintained by the same developers.   In these very specific cases it may be easy for the developers to know that new enum symbols can be safely added at any time.  But if additional client might be added in the future,  it is still risky to get in the habit of adding enum symbols "as-if" they are backward compatible changes, because once additional clients start using the API,  adding a symbol could break them.
+It's true that there may be well controlled use case were an enum is used only by a single client and server that are maintained by the same developers.   In these very specific cases, it may be easy for the developers to know that new enum symbols can be safely added at any time.  But if additional clients might be added in the future,  it is still risky to get in the habit of adding enum symbols "as-if" they are backward compatible changes. Once additional clients start using the API,  adding a symbol could break them.
 
-Given all these potential issues with adding a enum symbol.  It's important to think of adding enum symbols as backward incompatible.  If a new symbols is to be added, a migration strategy for adding the enum symbol(s) must be performed just as for any other backward incompatible change.  Note that this is only possible when all clients are known and it is possible to coordinate changes with them.  If this is not the case,  one should consider making a backward compatible change (such as adding a new optional field containing a new enum field with more symbols) and supporting the existing clients, with the existing enum symbols, indefinitely.
+Given all these potential issues with adding a enum symbol, it's important to think of adding enum symbols as backward incompatible.  If a new symbols is to be added, a migration strategy for adding the enum symbol(s) must be performed just as for any other backward incompatible change.  Note that this is only possible when all clients are known and it is possible to coordinate changes with them.  If this is not the case,  one should consider making a backward compatible change (such as adding a new optional field containing a new enum field with more symbols) and supporting the existing clients, with the existing enum symbols, indefinitely.
 
 One possible backwards incompatible migration strategy for adding a enum symbol might be:
 * Add the symbol as a backward incompatible change to the data schema,  use the rest.li [gradle rest.model.compatibility flag](https://github.com/linkedin/rest.li/wiki/Gradle-build-integration#compatibility) to "ignore" the backward incompatible change.  If you are using [semantic versioning](http://semver.org/), you should also increment your MAJOR version number.  Do NOT start writing data that contains the new enum value yet.
@@ -72,9 +72,9 @@ This will tell you what resource is causing the problem, whether the change is b
 
 ## Location of Snapshots/IDLs
 
-The canonical snapshots for a set of resources will be located in the api project associated with those resources. If this project is located in some directory project-api, then the snapshots will be located in `project-api/src/main/snapshot`. Similarly, canonical idls will be located in `project-api/src/main/idl`. Though the files in these directories are generated, we strongly suggest that they be checked in. The IDLs must be checked in to correctly generate builders, and checking in the snapshots ensures that developers will receive accurate compatibility messages when making changes.
+The canonical snapshots for a set of resources will be located in the api project associated with those resources. If this project is located in some directory project-api, then the snapshots will be located in `project-api/src/main/snapshot`. Similarly, canonical IDLs will be located in `project-api/src/main/idl`. Though the files in these directories are generated, we strongly suggest that they be checked in. The IDLs must be checked in to correctly generate builders, and checking in the snapshots ensures that developers will receive accurate compatibility messages when making changes.
 
-The temporary snapshots for a set of resources will be located within the same project as the java Resource files themselves. If the project for the Resource file is in a directory `project-impl`, then the snapshots will be located in `project-impl/src/mainGeneratedRest/snapshot`. Again, similarly, the temporary idls will be located in `project-impl/src/mainGeneratedRest/idl`. Unlike the canonical files, these generated files should **NOT** be checked in.
+The temporary snapshots for a set of resources will be located within the same project as the java Resource files themselves. If the project for the Resource file is in a directory `project-impl`, then the snapshots will be located in `project-impl/src/mainGeneratedRest/snapshot`. Again, similarly, the temporary IDLs will be located in `project-impl/src/mainGeneratedRest/idl`. Unlike the canonical files, these generated files should **NOT** be checked in.
 
 ## The Compatibility Checker and IDLs
 
@@ -82,4 +82,4 @@ The compatibility checker will also do limited IDL checks. By default, IDLs will
 
 ## Continuous Integration Environments
 
-If you are running a continuous integration environment on a rest.li project, you will want to run your compatibility checker on `equivalent`. This will prevent your canonical IDLs and Snapshots from getting out of sync with the Resources they represent. You can do this either by running each build with the flag `-Prest.model.compatibility=equivalent`, or by creating or editing the `~/.gradle/gradle.properties` file to contain the line `rest.model.compatibility=equivalent`
+If you are running a continuous integration environment on a Rest.li project, you will want to run your compatibility checker on `equivalent`. This will prevent your canonical IDLs and Snapshots from getting out of sync with the Resources they represent. You can do this either by running each build with the flag `-Prest.model.compatibility=equivalent`, or by creating or editing the `~/.gradle/gradle.properties` file to contain the line `rest.model.compatibility=equivalent`
