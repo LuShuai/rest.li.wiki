@@ -11,8 +11,8 @@ The following table summarizes the Rest.li response types:
 | BatchEntityResponse | BatchGetEntityRequestBuilder.build() | Yes               | EntityResponse<T> | Yes     |
 
 `EntityResponse` is a new `RecordTemplate` class, which contains three fields:
- - `entity` provides an entity record if the server resource finds a corresponding value for the key;
- - `status` provides an optional status code;
+ - `entity` provides an entity record if the server resource finds a corresponding value for the key.
+ - `status` provides an optional status code.
  - `error` provides the error detail from the server resource (generally `entity` and `error` are mutually exclusive as `null`, but it is ultimately up to the server resource).
 
 Note that since `EntityResponse` contains `error` field, the `Map<K, V>` returned by `BatchEntityResponse.getResults()` contains both successful as well as failed entries. `BatchEntityResponse.getErrors()` will only return failed entries.
