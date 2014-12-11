@@ -13,8 +13,8 @@ On the server side, Rest.li provides a mechanism to intercept
 incoming requests and outgoing responses via filters. Rest.li
 filters are primarily of two kinds: 
 
-1. request filters
-2. response filters  
+1. Request filters
+2. Response filters  
 
 As the name suggests, request filters
 intercept incoming requests, and response filters intercept
