@@ -179,17 +179,17 @@ h3. Rest.li Modeling Tips
 
 h3. Common Modeling Challenges
 
-h4. Common key, different entity type
+h4. Common Key, Different Entity Type
 
-Rest.li collections have a single value type which is used for all of the resource methods supported by the collection.  There are cases where you want to use different entity representations with the same key, e.g., the input to CREATE is a different type than that returned by GET (See Factories section above).  In such cases you have two options:
+Rest.li collections have a single value type that is used for all of the resource methods supported by the collection.  There are cases where you want to use different entity representations with the same key, for example, the input to CREATE is a different type than that returned by GET (See Factories section above).  In such cases, you have two options:
 # Use a union in the Pegasus schema for your value type.
 # Create a different resource for each value type
 
-h4. Common entity type, different keys
+h4. Common Entity Type, Different Keys
 
 Sometimes the same entity can be accessed using different sets of keys.
 
-For example, Products belong to Companies, and are normally accessed efficiently using both the CompanyId and ProductId, so the Product collection is a child resource of the Company collection.  But if there is a legacy access path which uses only ProductId, this method cannot be modeled on the Product resource, because the client does not have a key for the parent Company.
+For example, Products belong to Companies. They are normally accessed efficiently by using both the CompanyId and ProductId, so the Product collection is a child resource of the Company collection.  But if there is a legacy access path which uses only ProductId, this method cannot be modeled on the Product resource because the client does not have a key for the parent Company.
 
 In such cases, you have a few options:
 # Create a separate resource for each access path
@@ -206,16 +206,16 @@ A frequently encountered question is how relationships between entities should b
 Here are some rules of thumb to help answer this question:
 
 Associations are preferred when:
-* A and B have independent lifecycles, i.e., they can both exist without needing to be related
+* A and B have independent lifecycles. For example, they can both exist without needing to be related
 * A and B have a many-to-many / bidirectional relationship (you can lookup in either direction)
 * You need to store attributes on the relationship itself
-* You need to relate more than two objects, e.g., A, B, and C
+* You need to relate more than two objects: A, B, and C
 * There is more than one type of relationship between A and B
 
 Fields are preferred (B is a field of A) when:
 * B exists only as a part (fragment) of A.  A is not complete without B.
 * B does not have its own independent key
-* B models a value, not an entity, i.e., identity is not important, only the values of attributes matter for equality.
+* B models a value, not an entity. For example, identity is not important; only the values of attributes matter for equality.
 * There are a small number of B objects related to any given A object, such that they can all be accessed together.
 * B is usually accessed and modified as part of A
 
@@ -229,7 +229,7 @@ Subresources are preferred (B is a subresource of A) when:
 
 h3. General Tips
 
-* Remember that it’s ok to have multiple separate Resources with the same Pegasus schema as value type, as long as each resource represents a distinct pattern of interaction.  Likewise, it’s ok to have separate Resources which access the same underlying implementation.
+* Remember that it’s ok to have multiple separate Resources with the same Pegasus schema as value type, as long as each resource represents a distinct pattern of interaction.  Likewise, it’s okay to have separate Resources which access the same underlying implementation.
 
 * Resource identifiers are the key (pun intended) to parent/child resource relationships.  A resource should be made a child resource if and only if it depends on the parent resource’s key.  If a resource can be accessed without providing the parent’s key, it should not be a child.
 
