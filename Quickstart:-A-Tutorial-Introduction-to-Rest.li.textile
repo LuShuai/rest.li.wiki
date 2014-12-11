@@ -1,3 +1,21 @@
+h1. Contents
+
+* "Introduction":#introduction
+* "Example Source Code - Top Level Structure":#example-source-code--top-level-structure
+* "Creating a Server":#creating-a-server
+** "Step 1. Data definition":#step-1-data-definition
+** "Step 2. Generating Java Record Templates":#step-2-generating-java-record-templates
+** "Step 3. Creating a Rest.li Server Resource":#step-3-creating-a-restli-server-resource
+** "Step 4. Build and Run the Server":#step-4-build-and-run-the-server
+** "The Server's Public Interface ":#the-servers-public-interface
+* "Creating a Client":#creating-a-client
+** "Step 1. Generating Client Code":#step-1-generating-client-code
+** "Step 2. Creating a Client Class":#step-2-creating-a-client-class
+** "Step 3. Building and Testing the Client":#step-3-building-and-testing-the-client
+* "Recap":#recap
+
+h1. Introduction
+
 In this tutorial, we'll take a first look at Rest.li and learn about some of its most basic features. We'll construct a server that responds with "Fortunes" for GET requests and also create a client that sends a request to the server and prints a fortune returned by the server. 
 
 Rest.li uses an "inversion of control" model in which Rest.li defines the client and server architecture and handles many details of constructing, receiving, and processing RESTful requests. On the server-side, Rest.li calls your code at the appropriate time to respond to requests. You only need to worry about your application-specific response to requests. On the client side, Rest.li helps send type-safe requests to the server, and receives type-safe responses.
@@ -8,7 +26,7 @@ We'll see how Rest.li helps you perform these actions via automatic code generat
 
 *Note*: You will notice references to "Pegasus" in various places as you work through this tutorial and read other Rest.li documents. Pegasus is the code name for the project that includes Rest.li and some related modules and is used in some package names. 
 
-h2. Example Source Code - Top Level Structure
+h1. Example Source Code - Top Level Structure
 
 If you like to do things yourself, you should be able to enter the code in this tutorial into whatever editor you like and construct each step of the process. You can also follow along using the ready-made source directory, in the source repository under the @example-standalone-app@ directory. Using the provided source tree frees you from worrying about the build scripts and directory structure until you want to use Rest.li in your own projects.
 
@@ -267,7 +285,7 @@ The @RestLiCollection@ annotation at the top of the file marks this class as a R
 
 In a real implementation, you would, of course, perform whatever steps are required to retrieve or construct your response to the request, but ultimately, you will return an instance of your data model class that represents the data defines in your schema.
 
-h2. Step 6. Build and Run the Server
+h2. Step 4. Build and Run the Server
 
 We've now completed the bulk of our application-specific server-side code. We've defined our data model, and implemented a Resource class that can respond to a GET request by returning data according to the model. The only thing remaining is to configure a http framework to call our application logic.  We will use Netty, an excellent framework that works great with Rest.li to build fully async services. It's worth mentioning that Rest.li servlet containers such as Jetty as well. For details see: "Rest.li with Servlet Containers":Rest.li-with-Servlet-Containers.
 
