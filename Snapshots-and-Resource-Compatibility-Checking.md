@@ -1,3 +1,14 @@
+## Contents
+
+* [Introduction](https://github.com/linkedin/rest.li/wiki/Snapshots-and-Resource-Compatibility-Checking#introduction)
+* [Running the Compatibility Checker](https://github.com/linkedin/rest.li/wiki/Snapshots-and-Resource-Compatibility-Checking#running-the-compatibility-checker)
+* [Compatibility Levels](https://github.com/linkedin/rest.li/wiki/Snapshots-and-Resource-Compatibility-Checking#compatibility-levels)
+* [Why is Adding to an Enum Considered Backwards Incompatible?](https://github.com/linkedin/rest.li/wiki/Snapshots-and-Resource-Compatibility-Checking#why-is-adding-to-an-enum-considered-backwards-incompatible)
+* [Error Messages](https://github.com/linkedin/rest.li/wiki/Snapshots-and-Resource-Compatibility-Checking#error-messages)
+* [Location of Snapshots/IDLs](https://github.com/linkedin/rest.li/wiki/Snapshots-and-Resource-Compatibility-Checking#location-of-snapshotsidls)
+* [The Compatibility Checker and IDLs](https://github.com/linkedin/rest.li/wiki/Snapshots-and-Resource-Compatibility-Checking#the-compatibility-checker-and-idls)
+* [Continuous Integration Environments](https://github.com/linkedin/rest.li/wiki/Snapshots-and-Resource-Compatibility-Checking#continuous-integration-environments)
+
 ## Introduction
 
 Due to the fact that resources and clients can be upgraded separately, it is very important to developers that they be notified of any changes they make that could break backwards or forwards compatibility issues. To that end, Rest.li uses a form of expanded [IDLs](http://en.wikipedia.org/wiki/Interface_description_language), called **Snapshots**, to keep track of the state of resources and check compatibility between resource iterations.
@@ -24,7 +35,7 @@ By default, the compatibility checker will be run on backwards compatibility mod
 
 Alternately, if you want to change the default compatibility level for all builds on a machine, you can create or edit the file `~/.gradle/gradle.properties` to contain the line `rest.model.compatibility=<compatLevel>`
 
-## Why is adding to an enum considered backwards incompatible?
+## Why is Adding to an Enum Considered Backwards Incompatible?
 
 Many developers are surprised that adding to an enum is considered a backwards incompatible change.
 
