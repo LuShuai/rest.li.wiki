@@ -2,11 +2,11 @@ Rest.li may be run in a variety of HTTP frameworks. Out of the box, Rest.li supp
 
 This page describes how to run Rest.li with Netty.
 
-## Basics
+### Basics
 
 Rest.li includes a `restli-netty-standalone` artifact containing a single class: `com.linkedin.restli.server.NettyStandaloneLauncher`.  This launcher class configures a Netty server to dispatch requests to all Rest.li resources that are both in the current classpath and in the list of package names the launcher is provided when it is created.
 
-## Programmatically calling the Netty Launcher
+### Programmatically calling the Netty Launcher
 
 ```java
     import com.linkedin.restli.server.NettyStandaloneLauncher;
@@ -21,11 +21,11 @@ Rest.li includes a `restli-netty-standalone` artifact containing a single class:
 
 Thread pool sizes may also optionally be configured using the overloaded constructor.
 
-## Calling the Netty Launcher from the Command Line
+### Calling the Netty Launcher from the Command Line
 
     java -cp <classpath> com.linkedin.restli.server.NettyStandaloneLauncher 8080 com.example.fortunes
 
-## Calling the Netty Launcher from a Gradle Task
+### Calling the Netty Launcher from a Gradle Task
 
 ```groovy
     task startFortunesServer(type: JavaExec) {
