@@ -4,7 +4,7 @@ h2. URI Syntax
 
 URIs are described using URI templates as defined in the "IETF Draft Spec":http://tools.ietf.org/html/draft-gregorio-uritemplate-07.
 
-h2. On-line documentation
+h2. Online Documentation
 
 Rest.li provides "on-line documentation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#on-line-documentation for any loaded resource. The documentation shows example request and response for the resource methods, finders and actions. Please use it to help understanding the Rest.li protocols.
 
@@ -389,7 +389,7 @@ h3. Action URIs
 |_. Resource |_. URI Template |_. Example |_. Method |_. Semantics |
 | Collection, Simple, Association, ActionSet | {resource}?action={action} | /accounts?action=register | POST | invokes the specified action |
 
-h2. URI modifiers
+h2. URI Modifiers
 
 The URI templates below assume variables with types as follows:
 <pre><code>
@@ -840,7 +840,7 @@ or complex data type, e.g.:
 }
 </code></pre>
 
-h2. Complex types
+h2. Complex Types
 
 h3. Complex types as keys in protocol 1.0
 
@@ -1034,7 +1034,7 @@ In protocol 2.0 a query param named "param1" of this type would be:
 ...?param1=(a:1,b:2)
 </code></pre>
 
-h2. Empty list parameters
+h2. Empty List Parameters
 
 Suppose you have a finder called <code>search</code> with a parameter called <code>filters</code> which is a list of some type.
 
