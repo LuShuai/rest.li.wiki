@@ -7,15 +7,15 @@ h2. Contents
 
 h2. Introduction
 
-Rest.li may be run in a variety of http frameworks.  Out of the box,  Rest.li supports both "Netty":Rest.li-with-Netty and Servlet containers like Jetty.
+Rest.li may be run in a variety of http frameworks.  Out of the box,  Rest.li supports both "Netty":Rest.li-with-Netty and Servlet containers, such as Jetty.
 
 This describes how to run Rest.li one a servlet container by building a war containing a rest.li servlet.  It also covers how to run Rest.li with Jetty.
 
 h2. Step 1. Creating a web.xml File
 
-Rest.li provides a RestliServlet class to integrate rest.li into any java servlet container.
+Rest.li provides a RestliServlet class to integrate rest.li into any Java servlet container.
 
-To use RestliServlet you will add a web.xml file.  
+To use RestliServlet, you will add a web.xml file.  
 
 For example, below is @example-standalone-app/server/src/main/webapp/WEB-INF/web.xml@, an extremely simple web.xml example that creates a RestliServlet and configures it to load all rest.li resources in the @com.example.fortune.impl@ package.
 
@@ -51,7 +51,7 @@ h4. file: example-standalone-app/server/src/main/webapp/WEB-INF/web.xml
 </web-app>
 ```
 
-The parseq thread count (use to make outbound requests) may optionally be configured by setting the parSeqThreadPoolSize servlet init param, e.g.:
+The parseq thread count (use to make outbound requests) may optionally be configured by setting the parSeqThreadPoolSize servlet init param, for example:
 
 ```xml
       <init-param>
@@ -60,7 +60,7 @@ The parseq thread count (use to make outbound requests) may optionally be config
       </init-param>
 ```
 
-To configure jetty's inbound request thread pool size, see jetty's documentation.
+To configure jetty's inbound request thread pool size, see Jetty's documentation.
 
 h2. Step 2. Building a War
 
@@ -84,7 +84,7 @@ For on the gradle 'war' plugin, see: "Gradle War Plugin":http://www.gradle.org/d
 
 h2. Jetty
 
-To run Rest.li on Jetty, use the war plugin like you would for any other servlet (above).  For convenience,  you can optionally setup a gradle task to run your application in jetty.  Here's an example:
+To run Rest.li on Jetty, use the war plugin like you would for any other servlet (above).  For convenience,  you can optionally setup a Gradle task to run your application in Jetty.  Here's an example:
 
 h4. file: example-standalone-app/server/build.gradle
 
@@ -120,7 +120,7 @@ To start Rest.li on Jetty run:
 gradle JettyRunWar
 ```
 
-The server will start on port 8080 under the /server context path.  E.g.
+The server will start on port 8080 under the /server context path, for example:
 
 ```
 curli http://localhost:8080/fortunes/1
