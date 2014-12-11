@@ -17,7 +17,7 @@ h2. Contents
 * "Complex Types":#complex-types
 * "Empty List Parameters":#empty-string-parameters
 
-*Note* - Any time there is a difference between Rest.li protocol 1.0 and Rest.li protocol 2.0 it will be explicitly mentioned. If nothing is said that means that there is no difference.
+*Note* - Any time there is a difference between Rest.li protocol 1.0 and Rest.li protocol 2.0 it will be explicitly mentioned. If nothing is said, that means that there is no difference.
 
 h2. URI Syntax
 
@@ -25,7 +25,7 @@ URIs are described using URI templates as defined in the "IETF Draft Spec":http:
 
 h2. Online Documentation
 
-Rest.li provides "on-line documentation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#on-line-documentation for any loaded resource. The documentation shows example request and response for the resource methods, finders and actions. Please use it to help understanding the Rest.li protocols.
+Rest.li provides "online documentation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#on-line-documentation for any loaded resource. The documentation shows example request and response for the resource methods, finders, and actions. Use it to document the Rest.li protocols.
 
 h2. Content Types
 
