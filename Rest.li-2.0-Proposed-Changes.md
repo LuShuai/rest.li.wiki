@@ -3,13 +3,13 @@
 <p>The "2.0" (short for 2.0.*) is intended as a semantic version number to indicate the version contains backward incompatible changes,  "2.0" is not a rewrite of Rest.li, nor does it indicate a large set of new features for developers.</p>
 <p>
   <strong>Deprecation Strategy:</strong>   All code marked deprecated in Rest.li 1.* is slated for removal.  We guarantee developers that if they upgrade to the most recent 1.* version of Rest.li and resolve all deprecated warnings,  that their code will compile against Rest.li 2.0 with they migrate to it.</p>
-<h2>What does this mean for the Rest.li project?</h2>
+<h2>What Does This Mean for the Rest.li Project?</h2>
 <ul>
   <li>Remove code that has been marked as deprecated for a long time</li>
   <li>We can simplify key sections of the code base, resulting in less code to maintain and fewer touch points when making changes</li>
   <li>A code base that is easier to build additional features and layers on</li>
 </ul>
-<h2>What does this mean for Rest.li users?</h2>
+<h2>What Does this Mean for Rest.li Users?</h2>
 <ul>
   <li>Significant performance improvements for specific use cases, particularly those that make heavy use of query parameters</li>
   <li>Simpler and more consistent developer API</li>
@@ -28,9 +28,9 @@
   <em>Note: If you are using the generated Java client builders and Java clients, you will not be affected by changes (1) and (2) above as our code internally handles differences between the 1.0 and 2.0 protocols. These changes only come into play if you are not using Java client builders and are handcrafting request URIs and manually parsing responses.</em>
 </p>
 <h1>New URI Representations</h1>
-<h2>Why are we making these changes?</h2>
+<h2>Why are We Making These Changes?</h2>
 <p>URIs in Rest.li 1.0 are currently quite complex and hard to read. There are also several inconsistencies in our URI format. We believe that Rest.li 2.0 would be a good time to reduce this complexity, fix our inconsistencies, and improve our URI format.</p>
-<h2>How the URIs will change</h2>
+<h2>How the URIs Will Change</h2>
 <p>
   <em>(spaces added artificially to improve readability. Actual wire protocol will not use spaces)</em>
 </p>
