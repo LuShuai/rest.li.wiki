@@ -7,7 +7,7 @@ h1. Contents
 ** "Step 2. Generating Java Record Templates":#step-2-generating-java-record-templates
 ** "Step 3. Creating a Rest.li Server Resource":#step-3-creating-a-restli-server-resource
 ** "Step 4. Build and Run the Server":#step-4-build-and-run-the-server
-** "The Server's Public Interface ":#the-servers-public-interface
+** "The Server's Public Interface":#the-servers-public-interface
 * "Creating a Client":#creating-a-client
 ** "Step 1. Generating Client Code":#step-1-generating-client-code
 ** "Step 2. Creating a Client Class":#step-2-creating-a-client-class
