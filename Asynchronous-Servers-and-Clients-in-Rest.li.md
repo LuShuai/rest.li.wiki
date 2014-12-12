@@ -186,6 +186,28 @@ One thing to keep in mind is that if you are returning a `Task` from your method
 
 If you are using ParSeq, you can return either a `Promise` or a `Task` from your resource method implementation. In general, if you are using an async API, for example an async database API, create a `SettablePromise` to wrap the result you get back from the async API and return this `Promise` from your resource method. You should return a `Task` otherwise. 
 
+The [callback example above](https://github.com/linkedin/rest.li/wiki/Asynchronous-Servers-and-Clients-in-Rest.li#using-callbacks) would be a great scenario to return a `Promise` instead. Here is the same example implemented using a `Promise` - 
+
+```java
+@RestMethod.Get
+public Promise<Greeting> get(final Long id) {
+  SettablePromise<Greeting> result = Promises.settable();
+  String path = "/data/" + id;
+  // _zkClient is a regular ZooKeeper client
+  _zkClient.getData(path, false, new DataCallback() {
+    public void processResult(int i, String s, Object o, byte[] b, Stat st) {
+      if (b.length == 0) {
+        result.fail(new RestLiServiceException(HttpStatus.S_404_NOT_FOUND));
+      }
+      else {
+        result.done(buildGreeting(b));
+      }
+    }
+  }, null);
+  return result;
+}
+```
+
 # Async Client Implementations
 
 There are two main options available to make async requests using Rest.li:
@@ -272,3 +294,28 @@ To print out the result we get back from the server, we define a third `Task` na
 Now that we have the `Task`s that we want to run, we need to build the call graph and execute the `Task`s on a ParSeq engine.
 
 We want to make our Rest.li requests in parallel. To do this we use the `Tasks.par` method to run `greetingsResponseTask` and `fortunesResponseTask` in parallel. We want to run `printTask` after both these `Task`s have completed, which is why we use the `Tasks.seq` method `Tasks.seq(Tasks.par(greetingsResponseTask, fortunesResponseTask), printTask)`. This gives us the final `Task` that we run on our ParSeq engine using the `run` method.
+
+### Using Promises
+
+`ParSeqRestClient` also has a `Promise` based API. It is very similar to the `Callback` based approach of sending a request. The main difference is that instead of passing in a `Callback` to the `sendRequest` call we attach a `PromiseListener` that is invoked asynchronously when we get a result from the server. Here is the [Callback example](https://github.com/linkedin/rest.li/wiki/Asynchronous-Servers-and-Clients-in-Rest.li#using-callbacks-1) implemented using the `Promise` API - 
+
+```java
+Request<Greeting> getRequest = BUILDERS.get().id(1L).build();
+
+// this call sends the request over the wire and returns a Promise
+Promise<Response<Greeting>> greetingPromise = _parseqRestClient.sendRequest(getRequest);
+
+greetingPromise.addListener(new PromiseListener<Response<Greeting>>() {
+  @Override
+  public void onResolved(Promise<Response<Greeting>> promise) {
+    if (promise.isFailed()) {
+      Throwable t = promise.getError();
+      // something went wrong
+    }
+    else {
+      Response<Greeting> response = promise.get();
+      // do something with the returned Greeting
+    }
+  }
+});
+```
