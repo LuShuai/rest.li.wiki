@@ -8,13 +8,13 @@ This page contains the following sections and assumes that the reader is familia
 
 Rest.li is asynchronous and non-blocking under the hood:
 
-* **R2** - On the client side, R2 uses a [Netty](http://netty.io/) based asynchronous client. On the server side if you are using our experimental Netty server, it is async and non-blocking. If you are using [Jetty](http://www.eclipse.org/jetty/), you need to configure it to run in async mode.
+* **R2** - On the client side, R2 uses a [Netty](http://netty.io/) based asynchronous client. On the server side if you are using our experimental Netty server, it is async and non-blocking. If you are using [Jetty](http://www.eclipse.org/jetty/), you need to [configure it](https://github.com/linkedin/rest.li/wiki/Asynchronous-Servers-and-Clients-in-Rest.li#server-configuration) to run in async mode.
 * **D2** - All communication with [ZooKeeper](http://zookeeper.apache.org/) uses the async APIs.
 * **Rest.li** - Rest.li does not handle I/O. All I/O work is done by R2, which is async and non-blocking as explained above. Rest.li uses [ParSeq](https://github.com/linkedin/parseq) to interact with and delegate to server application code. The `RestClient` used to make Rest.li requests on the client-side has several options in order to write async non-blocking code.
 
 # Async Server Implementations
 
-As shown above the Rest.li framework is async and non-blocking under the hood. R2 uses non-blocking I/O to serve client traffic, and then resource methods are invoked in an event driven fashion. 
+As shown above the Rest.li framework is async and non-blocking under the hood. R2 uses non-blocking I/O via both Netty and Jetty to serve client traffic using Java NIO. Resource methods are invoked in an event driven fashion. 
 
 As a result of this, if you do any blocking work in your method implementation, it can negatively impact your application throughput as threads are held up by your application that are needed by Rest.li **(if you enable async mode in your Rest.li server)**. It is the responsibility of application developers to ensure that their method implementations are async and use non-blocking I/O.
 
@@ -42,6 +42,8 @@ Example:
   ...
 </servlet>
 ```
+
+[Here](https://github.com/linkedin/rest.li/blob/master/examples/quickstart/server/src/main/webapp/WEB-INF/web.xml#L13) is an example configuration for our quick start example server.
 
 Async can be further configured by the Rest.li `uscAsync` servlet param (which defaults to `true` for servlet API 3.0+ servlet containers). The `asyncTimeout` param can be set to a desired maximum timeout value in milliseconds. 
 
