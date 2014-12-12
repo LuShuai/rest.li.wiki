@@ -14,9 +14,9 @@ Rest.li is asynchronous and non-blocking under the hood:
 
 # Async Server Implementations
 
-As shown above the Rest.li framework is async and non-blocking under the hood.
+As shown above the Rest.li framework is async and non-blocking under the hood. R2 uses non-blocking I/O to serve client traffic, and then resource methods are invoked in an event driven fashion. 
 
-As a result of this, if you do any blocking work in your method implementation, it can negatively impact your application throughput as threads are held up by your application that are needed by Rest.li **(if you enable async mode in your Rest.li server)**.
+As a result of this, if you do any blocking work in your method implementation, it can negatively impact your application throughput as threads are held up by your application that are needed by Rest.li **(if you enable async mode in your Rest.li server)**. It is the responsibility of application developers to ensure that their method implementations are async and use non-blocking I/O.
 
 There are two main options available to write async server implementations in Rest.li:
 
@@ -89,7 +89,7 @@ public void get(final Long id, @CallbackParam final Callback<Greeting> callback)
 public void get(final Long id, @CallbackParam final Callback<Greeting> callback) {
 ```
 
-In order to use a `Callback`, we need to set the return type of the function to be `void` and pass in a `Callback<T>` as a parameter to the function. `T` here is whatever type you would have returned from a synchronous implementation of the same function. In this case, the synchronous implementation would have returned a `Greeting`, which is why we are returning a `Callback<Greeting>` here.
+In order to use a `Callback`, we need to set the return type of the function to be `void` and pass in a `Callback<T>` as a parameter to the function. `T` here is whatever type you would have returned from a synchronous implementation of the same function. In this case, the synchronous implementation would have returned a `Greeting`, which is why we are returning a `Callback<Greeting>` here. The `@CallbackParam` is required.
 
 ### Function Body
 
@@ -137,7 +137,7 @@ public Task<Greeting> get(final Long id) {
 }
 ```
 
-`buildFileDataTask` (implementation not shown here) reads some file on disk using async I/O and returns a `Task<FileData>`, where `FileData` (implementation not shown here) is some abstraction for the data being read. We use `FileData` to build a `Greeting` to return to the client.
+`buildFileDataTask` (implementation not shown here) reads some file on disk using async I/O and returns a `Task<FileData>`, where `FileData` (implementation not shown here) is some abstraction for the data being read. We use `FileData` to build a `Greeting` to return to the client. 
 
 ### Signature
 
