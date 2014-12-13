@@ -30,7 +30,7 @@ public class MyApplication
 }
 ```
 
-To test this method your code might look like this:
+To test this method, your code might look like this:
 
 ```java
 GetRequest<Greeting> expectedRequest = GREETINGS_BUILDERS.get().id(id).build();
@@ -50,18 +50,18 @@ Assert.assertEquals(myClass.getMessage(1L), "test message");
 
 #### MockResponseBuilder
 
-`MockResponseBuilder` is a builder that can be used to easily construct `Response` objects. You can use it to set the headers, entity, HTTP response code, etc. of the `Response` object. The use case that we envision for this class is when you are testing code that uses a version of `sendRequest` in `RestClient` that takes in a `CallBack<Response<T>>` as one of it's parameters. The `CallBack` argument can be filled in using this builder.
+`MockResponseBuilder` is a builder that can be used to easily construct `Response` objects. You can use it to set the headers, entity, HTTP response code, and so on, of the `Response` object. The use case that we envision for this class is when you are testing code that uses a version of `sendRequest` in `RestClient` that takes in a `CallBack<Response<T>>` as one of it's parameters. The `CallBack` argument can be filled in using this builder.
 
 #### MockSuccessfulResponseFutureBuilder
 
-The `MockSuccessfulResponseFutureBuilder` class is used to construct `ResponseFuture`s that represent a successful Rest.li call, i.e. no exceptions are thrown and the HTTP status code is 2xx. This builder can be used to set the entity, HTTP response code, etc. of the response.
+The `MockSuccessfulResponseFutureBuilder` class is used to construct `ResponseFuture`s that represent a successful Rest.li call, for example, no exceptions are thrown and the HTTP status code is 2xx. This builder can be used to set the entity, HTTP response code, and so on, of the response.
 
 #### MockFailedResponseFutureBuilder
 
 The `MockFailedResponseFutureBuilder` class is used to construct `ResponseFuture`s that represent either a failed Rest.li call. This failed call can be of two types:
 
-1. The call failed completely and the server did not return any result. For example you make a GET request but there is no entity for that ID, resulting in a 404.
-2. The call failed but the server still sent a response. For example you make a GET request and the server returns a partially constructed entity with some fields not filled out because of an internal server problem. In this case there is an entity in the response as well as an error.
+1. The call failed completely and the server did not return any result. For example, you make a GET request but there is no entity for that ID, resulting in a 404.
+2. The call failed but the server still sent a response. For example you make a GET request and the server returns a partially constructed entity with some fields not filled out because of an internal server problem. In this case, there is an entity in the response as well as an error.
 
 Please see the JavaDoc on this class for a detailed explanation on how each of the scenarios above can be modeled. This builder also lets us define how server exceptions should be treated using the `setErrorHandlingBehavior(ErrorHandlingBehavior errorHandlingBehavior)` method. Again, please see the JavaDoc for more details.
 
@@ -81,7 +81,7 @@ MockSuccessfulResponseFutureBuilder<CollectionResponse<Greeting>> responseFuture
 
 #### MockHttpServerFactory
 
-The `MockHttpServerFactory` class is used to create a stand-alone Rest.li server easily that you can then write tests against. The primary use case for this class would be to bring up a Rest.li server at the start of the test, and then each test can test a different endpoint that this server supports. This factory also allows us to pass in beans that would have been injected into your Rest.li server by the Rest.li framework. For more information on bean injection in a Rest.li server please see the [documentation on Dependency Injection](https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#dependency-injection). 
+The `MockHttpServerFactory` class is used to create a stand-alone Rest.li server easily that you can then write tests against. The primary use case for this class would be to bring up a Rest.li server at the start of the test, and then each test can test a different endpoint that this server supports. This factory also allows us to pass in beans that would have been injected into your Rest.li server by the Rest.li framework. For more information on bean injection in a Rest.li server, see the [documentation on Dependency Injection](https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#dependency-injection). 
 
 Suppose we want to test that we have implemented the GET method correctly for our resource `GreetingsResource`. Let's assume that `GreetingsResource` needs one bean named "db" of type `DataBase` to be injected. Here is what our test might look like (assuming we are using TestNG):
 
@@ -141,7 +141,7 @@ The `restli-common-testutils` module contains `DataAssert`, a class which allows
 
 #### DataAssert
 
-The `DataAssert` class contains methods which allow you to compare two `DataMap`s, `RecordTemplate`s or `Collection`s of `RecordTemplate`s. These methods print out an easy to read output in case of an inequality, with the error message containing only the field(s) which makes the passed in objects not equal to each other. This is better than using a regular JUnit or TestNG `Assert.assertEquals` method as it might be hard to figure which field(s) caused the inequality, since the vanilla `Assert.assertEquals` print out the `toString()` of both objects which can be hard to read if there are many fields. Internally, this class uses TestNG to run assertions.
+The `DataAssert` class contains methods that allow you to compare two `DataMap`s, `RecordTemplate`s or `Collection`s of `RecordTemplate`s. These methods print out an easy to read output in case of an inequality, with the error message containing only the field(s) which makes the passed in objects not equal to each other. This is better than using a regular JUnit or TestNG `Assert.assertEquals` method as it might be hard to figure which field(s) caused the inequality, since the vanilla `Assert.assertEquals` print out the `toString()` of both objects which can be hard to read if there are many fields. Internally, this class uses TestNG to run assertions.
 
 You can also specify `ValidationOptions` that will be applied to the passed in `RecordTemplate`s before any comparison takes place. Please see the Javadoc for more details. Similarly, when comparing two `DataMap`s you can also specify that `null` is the same as an empty `DataList` or `DataMap`. Again, please see the Javadoc for more details.
 
