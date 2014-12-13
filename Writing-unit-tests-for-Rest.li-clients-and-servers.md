@@ -1,3 +1,12 @@
+### Contents
+
+* [Introduction](https://github.com/linkedin/rest.li/wiki/Writing-unit-tests-for-Rest.li-clients-and-servers#introduction)
+* [Writing Unit Tests for Rest.li Clients](https://github.com/linkedin/rest.li/wiki/Writing-unit-tests-for-Rest.li-clients-and-servers#writing-unit-tests-for-restli-clients)
+* [Writing Unit Tests for Rest.li Servers](https://github.com/linkedin/rest.li/wiki/Writing-unit-tests-for-Rest.li-clients-and-servers#writing-unit-tests-for-restli-servers)
+* [Writing Unit Tests for Rest.li Data (RecordTemplates and DataMaps)](https://github.com/linkedin/rest.li/wiki/Writing-unit-tests-for-Rest.li-clients-and-servers#writing-unit-tests-for-restli-data-recordtemplates-and-datamaps)
+
+### Introduction
+
 The Rest.li team added classes to Rest.li (starting with Rest.li 1.14.7) to make writing unit tests for Rest.li clients and servers easier. These classes are spread across three modules: `restli-client-testutils`, `restli-common-testutils`, and `restli-server-testutils`.
 
 ### Writing Unit Tests for Rest.li Clients
