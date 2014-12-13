@@ -1,6 +1,6 @@
 The Rest.li team added classes to Rest.li (starting with Rest.li 1.14.7) to make writing unit tests for Rest.li clients and servers easier. These classes are spread across three modules: `restli-client-testutils`, `restli-common-testutils`, and `restli-server-testutils`.
 
-### Writing unit tests for Rest.li clients
+### Writing Unit Tests for Rest.li Clients
 
 The classes that help writing unit tests for Rest.li clients are present in `restli-client-testutils`. These classes are mainly builders and factories that help in creating different types of `com.linkedin.restli.client.Response` objects. The expected use case for these classes is where you want to test that your code is able to process a `Response` object that it receives from making a Rest.li request. 
 
@@ -68,7 +68,7 @@ MockSuccessfulResponseFutureBuilder<CollectionResponse<Greeting>> responseFuture
 // use the ResponseFuture that you will get from the builder in tests
 ``` 
 
-### Writing unit tests for Rest.li servers
+### Writing Unit Tests for Rest.li Servers
 
 #### MockHttpServerFactory
 
@@ -126,7 +126,7 @@ public class TestGreetingsResource
 
 ```
 
-### Writing unit tests for Rest.li data (RecordTemplates and DataMaps)
+### Writing Unit Tests for Rest.li Data (RecordTemplates and DataMaps)
 
 The `restli-common-testutils` module contains `DataAssert`, a class which allows you to compare `DataMap`s and `RecordTemplate`s.
 
