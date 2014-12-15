@@ -298,8 +298,9 @@ resource to a error/successful response that's sent to the client.
 
 When a response filter throws an exception, the HTTP status code will be automatically set
 according to this rule:
-(a) If the exception is a `RestLiServiceException`, the status will be taken from the exception.
-(b) If not, the status will be set to 500 (Internal Server Error).
+* If the exception is a `RestLiServiceException`, the status will be taken from the exception.
+* If not, the status will be set to 500 (Internal Server Error).
+
 So if a filter wants to pass a non-`RestLiServiceException` to the next filter, but also set a
 custom status code, it can wrap the exception in a `RestLiServiceException` by setting the exception
 as the cause.
