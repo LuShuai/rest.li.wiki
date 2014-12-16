@@ -288,8 +288,8 @@ to this exception.
 
 2. If an exception is thrown by any filter except the last filter in
 the filter chain, the exception is included in the `RestLiResponseData`.
-The subsequent filters can 'handle/process' this exception. Note that if a filter
-wants to handle the exception, it needs to change the HTTP status code too.
+The subsequent filters can 'handle/process' this exception by setting an entity/collection/batch response
+in the `RestLiResponseData` and changing the HTTP status code in `FilterResponseContext`.
 
 3. The response that is generated as a result of executing the
 response filter chain is the response that is forwarded to the client. Note that the
@@ -301,8 +301,6 @@ according to this rule:
 * If the exception is a `RestLiServiceException`, the status will be taken from the exception.
 * If not, the status will be set to 500 (Internal Server Error).
 
-So if a filter wants to pass a non-`RestLiServiceException` to the next filter, but also set a
-custom status code, it can wrap the exception in a `RestLiServiceException` by setting the exception
-as the cause.
+It is recommended that filters throw a `RestLiServiceException`.
 
 Also, note that response headers will be reset every time a filter throws an exception.
