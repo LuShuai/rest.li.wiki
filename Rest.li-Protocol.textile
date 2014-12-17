@@ -909,7 +909,7 @@ $params.x=a1
 
 h3. Complex types as keys in protocol 2.0
 
-The serialized form of a complex key uses the "Rest.li 2.0 protocol object notation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#restli-20-protocol-object-notation . For example, given the complex data:
+The serialized form of a complex key uses the "Rest.li 2.0 protocol object notation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#restli-protocol-20-object-representation . For example, given the complex data:
 
 <pre><code>
 {
