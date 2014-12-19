@@ -4,6 +4,7 @@ h2. Contents
 * "Online Documentation":#online-documentation
 * "Content Types":#content-types
 * "Rest.li Protocol 2.0 Object and List/Array Representation":#restli-protocol-20-object-and-listarray-representation
+* "Complex types, complex keys, and compound keys in the Rest.li 2.0 Protocol":#complex-types-complex-keys-and-compound-keys-in-the-restli-20-protocol
 * "Collection Resources":#collection-resources
 * "Simple Resources":#simple-resources
 * "Association Resources":#association-resources
@@ -161,7 +162,7 @@ A complex key is a key made up of two parts, @key@ and @$params@, each of which 
 
 A compound key is a complex type with the restriction that all the values are primitives. A compound key cannot have maps or arrays as values for the keys making up its map.
 
-Complex and compound keys have a similar structure: they are essentially a collection of key-value pairs. Because of this similarity in structure we decided to represent both using the Rest.li 2.0 object notation. Any list present as a value in the complex key uses the Rest.li 2.0 list notation. Details can be found in the "Association keys":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#association-keys and complex keys sections.
+Complex and compound keys have a similar structure: they are essentially a collection of key-value pairs. Because of this similarity in structure we decided to represent both using the Rest.li 2.0 object notation. Any list present as a value in the complex key uses the Rest.li 2.0 list notation. Details can be found in the "Association keys":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#association-keys and "complex keys":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#complex-types-as-keys-in-protocol-20 sections.
 
 h2. Collection Resources
 
