@@ -35,6 +35,8 @@ h2. Rest.li Protocol 2.0 Object and List/Array Representation
 
 h3. Definitions
 
+An object, as used in this document, is a map or a dictionary. It is simply a collection of key-value pairs, where the keys are strings and the values are primitives, arrays, or an object. The terms object and map are used interchangeably throughout this document to refer to the same concept.
+
 Consider the following functions:
 
 <code>encoded(v)</code> is defined as follows - 
@@ -53,13 +55,9 @@ Consider the following functions:
 
 h3. Rest.li Protocol 2.0 Object Representation
 
-In order to simplify the String serialized representation of compound (also known as association) keys and complex types and keys, as well as to make the representations consistent with each other, the Rest.li 2.0 protocol introduces a new object notation for compound keys and complex types (all rules for complex types apply to complex keys as well, since a complex key *is* a complex type). 
-
-Compound keys and complex types have a similar structure: they are essentially a collection of key-value pairs. In other words, they are a map. In both cases the keys are always strings. In compound keys the values are primitives (strings, ints, etc.). In complex types the values are either primitives, arrays, or a map (i.e. another complex type).
-
 h4. URL Representation
 
-In Rest.li 2.0, the way to represent a complex type or compound keys in the URL is using <code>key:value</code> pairs. More concretely - 
+In Rest.li 2.0, the way to represent an object in the URL is using <code>key:value</code> pairs. More concretely - 
 
 <pre><code>
 (encoded(k1):encoded(v1),encoded(k2):encoded(v2),...)
@@ -71,16 +69,14 @@ h4. HTTP body and headers representation
 
 h5. Header representation
 
-A complex type or compound key can be present as values for the following headers - 
+An object can be present as values for the following headers - 
 
 * <code>Location</code> - if present here we simply use the "URL representation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation for the compound key or complex type.
 * <code>X-RestLi-Id</code> or <code>X-LinkedIn-Id</code> - we use the "body encoding":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#body-representation.
 
 h5. Body representation
 
-Compound keys or complex types can be found as keys in the <code>entities</code> map in the <code>BATCH_UPDATE</code> or <code>BATCH_PARTIAL_UPDATE</code> request, or <code>BATCH_GET</code> response.
-
-Once again, a @key:value@ representation is used. More concretely - 
+If present in the HTTP body a @key:value@ representation is used. More concretely - 
 
 <pre><code>
 (reducedEncoded(k1):reducedEncoded(v1),reducedEncoded(k2):reducedEncoded(v2),...)
@@ -100,7 +96,7 @@ h4. HTTP body and headers representation
 
 h5. Header representation
 
-Arrays can be present as part of a complex type in the values for the following headers -
+An array can be present as values for the following headers - 
 
 * <code>Location</code> - if present here we simply use the "list URL representation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation-1 for the array.
 * <code>X-RestLi-Id</code> or <code>X-LinkedIn-Id</code> - we use the "body encoding":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#body-representation-1
@@ -115,7 +111,7 @@ List(reducedEncoded(a1),reducedEncoded(a2),reducedEncoded(a3),...)
 
 h3. Example
 
-Consider the following complex type, which we will call @exampleKey@, expressed in a JSON notation here - 
+Consider the object, which we will call @exampleObject@, expressed in a JSON notation here - 
 
 <pre><code>
 {
@@ -131,20 +127,20 @@ Consider the following complex type, which we will call @exampleKey@, expressed 
 }
 </pre></code>
 
-Suppose that @exampleKey@ is key to a particular entity in the @/greetings@ resource, and we are making a GET request to this resource. Here is how the URL (ignoring host, port, and context path) would look - 
+Here is how @exampleObject@ would look if present in the URL - 
 
 <pre><code>
-/greetings/(k1:v1,k2:value%20with%20spaces,k3:List(1,2,3),k4:value%3Awith%3Areserved%3Achar,k5:(k51:v51,k52:v52))
+(k1:v1,k2:value%20with%20spaces,k3:List(1,2,3),k4:value%3Awith%3Areserved%3Achar,k5:(k51:v51,k52:v52))
 </code></pre>
 
-If we created an entity and @exampleKey@ was the key assigned to the entity by the server here is what the HTTP headers would look - 
+Here is how @exampleObject@ would look if present in the HTTP headers - 
 
 <pre><code>
-Location: /greetings/(k1:v1,k2:value%20with%20spaces,k3:List(1,2,3),k4:value%3Awith%3Areserved%3Achar,k5:(k51:v51,k52:v52))
+Location: ...(k1:v1,k2:value%20with%20spaces,k3:List(1,2,3),k4:value%3Awith%3Areserved%3Achar,k5:(k51:v51,k52:v52))
 X-RestLi-Id: (k1:v1,k2:value with spaces,k3:List(1,2,3),k4:value%3Awith%3Areserved%3Achar,k5:(k51:v51,k52:v52))
 </code></pre>
 
-If we were doing a BATCH_GET request and @exampleKey@ was one of the keys requested here is how the HTTP body would look - 
+If we were doing a BATCH_GET request and @exampleObject@ was one of the keys requested here is how the HTTP body would look - 
 
 <pre><code>
 ...
@@ -156,6 +152,16 @@ If we were doing a BATCH_GET request and @exampleKey@ was one of the keys reques
 }
 ...
 </code></pre>
+
+h2. Complex types, complex keys, and compound keys in the Rest.li 2.0 Protocol
+
+A complex type is simply a map.
+
+A complex key is a key made up of two parts, @key@ and @$params@, each of which is a complex type. 
+
+A compound key is a complex type with the restriction that all the values are primitives. A compound key cannot have maps or arrays as values for the keys making up its map.
+
+Complex and compound keys have a similar structure: they are essentially a collection of key-value pairs. Because of this similarity in structure we decided to represent both using the Rest.li 2.0 object notation. Any list present as a value in the complex key uses the Rest.li 2.0 list notation.
 
 h2. Collection Resources
 
@@ -988,7 +994,7 @@ PUT /widgets?ids%5B0%5D.keypart1=v1&ids%5B0%5D.keypart2=v2&ids%5B1%5D.keypart1=v
 }
 </code></pre>
 
-Note how the paths for the keys in the URI are prefixed by an ids array position, but the paths for the keys in the json body are not.
+Note how the paths for the keys in the URI are prefixed by an ids array position, but the paths for the keys in the JSON body are not.
 
 h3. Complex keys in batch requests in protocol 2.0
 
