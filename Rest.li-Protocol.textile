@@ -42,14 +42,14 @@ Consider the following functions:
 <code>encoded(v)</code> is defined as follows - 
 
 * if @v@ is a primitive then @encoded(v)@ = the URL encoded value for @v@
-* if @v@ is a map then @encoded(v)@ = the URL encoding for a map as "described below":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation
-* if @v@ is an array then @encoded(v)@ = the URL encoding for an array as "described below":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation-1
+* if @v@ is a map then @encoded(v)@ = the URL encoding for a map as described in the "Rest.li 2.0 protocol object URL representation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation
+* if @v@ is an array then @encoded(v)@ = the URL encoding for an array as described in the "Rest.li 2.0 protocol array URL representation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation-1
 
 @reducedEncoded(v)@ is defined as follows - 
 
 * if @v@ is a primitive then @reducedEncoded(v)@ = @v@ with the characters @,@, @(@, @)@, @'@, and @:@ URL encoded
-* if @v@ is a map then @reducedEncoded(v)@ = the HTTP body/header encoding for a map as "described below":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#http-body-and-headers-representation
-* if @v@ is an array then @reducedEncoded(v)@ = the HTTP body/header encoding for an array as "described below":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#http-body-and-headers-representation-1
+* if @v@ is a map then @reducedEncoded(v)@ = the HTTP body/header encoding for a map as described in the "Rest.li 2.0 protocol object HTTP body and headers representation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#http-body-and-headers-representation
+* if @v@ is an array then @reducedEncoded(v)@ = the HTTP body/header encoding for an array as described in the "Rest.li 2.0 protocol array HTTP body and headers representation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#http-body-and-headers-representation-1
 
 @encoded@ and @reducedEncoded@ will be used in the sections below.
 
@@ -71,8 +71,8 @@ h5. Header representation
 
 An object can be present as values for the following headers - 
 
-* <code>Location</code> - if present here we simply use the "URL representation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation for the compound key or complex type.
-* <code>X-RestLi-Id</code> or <code>X-LinkedIn-Id</code> - we use the "body encoding":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#body-representation.
+* <code>Location</code> - if present here we simply use the "Rest.li 2.0 protocol object URL representation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation
+* <code>X-RestLi-Id</code> or <code>X-LinkedIn-Id</code> - we use the "Rest.li 2.0 protocol object HTTP body and headers representation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#http-body-and-headers-representation
 
 h5. Body representation
 
@@ -98,8 +98,8 @@ h5. Header representation
 
 An array can be present as values for the following headers - 
 
-* <code>Location</code> - if present here we simply use the "list URL representation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation-1 for the array.
-* <code>X-RestLi-Id</code> or <code>X-LinkedIn-Id</code> - we use the "body encoding":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#body-representation-1
+* <code>Location</code> - if present here we simply use the "Rest.li 2.0 protocol array URL representation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#url-representation-1
+* <code>X-RestLi-Id</code> or <code>X-LinkedIn-Id</code> - we use the "Rest.li 2.0 protocol array HTTP body and headers representation":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#http-body-and-headers-representation-1
 
 h5. Body representation
 
@@ -161,7 +161,7 @@ A complex key is a key made up of two parts, @key@ and @$params@, each of which 
 
 A compound key is a complex type with the restriction that all the values are primitives. A compound key cannot have maps or arrays as values for the keys making up its map.
 
-Complex and compound keys have a similar structure: they are essentially a collection of key-value pairs. Because of this similarity in structure we decided to represent both using the Rest.li 2.0 object notation. Any list present as a value in the complex key uses the Rest.li 2.0 list notation.
+Complex and compound keys have a similar structure: they are essentially a collection of key-value pairs. Because of this similarity in structure we decided to represent both using the Rest.li 2.0 object notation. Any list present as a value in the complex key uses the Rest.li 2.0 list notation. Details can be found in the "Association keys":https://github.com/linkedin/rest.li/wiki/Rest.li-Protocol#association-keys and complex keys sections.
 
 h2. Collection Resources
 
