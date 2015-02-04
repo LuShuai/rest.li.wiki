@@ -53,7 +53,7 @@ h4. file: example-standalone-app/build.gradle
 apply plugin: 'idea'
 apply plugin: 'eclipse'
 
-pegasusVersion = "1.15.9"
+pegasusVersion = "1.24.1"
 spec = [
   "product" : [
     "pegasus" : [
@@ -485,7 +485,9 @@ To generate the interface classes used by the client, change to the @client@ dir
 gradle build
 </code></pre>
 
-Building in the client directory generates java classes that represent the resources and operations on those resources supported by the server. These are basically convenience classes that help you create or "build" requests in a client. In this example, you should see two new java files, FortunesBuilders.java and FortunesGetBuilder.java. These files are placed in the @api@ directory, where they can be shared among multiple clients. FortunesBuilders is a factory class that instantiates the actual request builder. In this example, our Fortune server only supports GET requests, so the process has just generated a FortunesGetBuilder class. You can look at the generated source code under the @api/src/mainGeneratedRest@ directory, if you're interested, but for this tutorial, let's just go on to creating a client and see how a builder is used.
+Building in the client directory generates java classes that represent the resources and operations on those resources supported by the server. These are basically convenience classes that help you create or "build" requests in a client. In this example, you should see some new java files, including FortunesRequestBuilders.java and FortunesGetRequestsBuilder.java. These files are placed in the @api@ directory, where they can be shared among multiple clients. FortunesRequestBuilders is a factory class that instantiates any request builders you may need. In this example, our Fortune server only supports GET requests, so the process has just generated a FortunesGetBuilder class. You can look at the generated source code under the @api/src/mainGeneratedRest@ directory, if you're interested, but for this tutorial, let's just go on to creating a client and see how a builder is used.
+
+Note: You may also see two additional files: FortuneBuilders.java and FortunesGetBuilder.java. These are deprecated interfaces that were used prior to Rest.li 1.24.4. If you are just getting started with Rest.li and using the latest version, you can ignore these files.
 
 h2. Step 2. Creating a Client Class
 
@@ -494,8 +496,8 @@ Creating a client involves using a few classes to handle connecting to the serve
 The following lines of code instantiate a FortunesBuilders factory, and then call its @get()@ method to create a FortunesGetBuilder object. Finally, the FortunesGetBuilder lets you supply the information needed in the request, and builds a Request object.
 
 <pre><code>
-FortunesBuilders _fortunesBuilder = new FortunesBuilders();
-FortunesGetBuilder getBuilder = _fortunesBuilder.get();
+FortunesRequestBuilders _fortunesBuilders = new FortunesRequestBuilders();
+FortunesGetRequestBuilder getBuilder = _fortunesBuilders.get();
 Request<Fortune> getReq = getBuilder.id(fortuneId).build();
 </code></pre>
 
@@ -521,7 +523,6 @@ h4. file: example-standalone-app/client/src/main/java/com/example/fortune/RestLi
 <pre><code>
 package com.example.fortune;
 
-import com.linkedin.common.callback.Callback;
 import com.linkedin.common.callback.FutureCallback;
 import com.linkedin.common.util.None;
 import com.linkedin.r2.transport.common.Client;
@@ -532,7 +533,7 @@ import com.linkedin.restli.client.Request;
 import com.linkedin.restli.client.Response;
 import com.linkedin.restli.client.ResponseFuture;
 import com.linkedin.restli.client.RestClient;
-import com.example.fortune.FortunesBuilders;
+import com.example.fortune.FortunesRequestBuilders;
 import java.util.Collections;
 
 public class RestLiFortunesClient
@@ -555,7 +556,7 @@ public class RestLiFortunesClient
     long fortuneId = (long) (Math.random() * 5);
 
     // Construct a request for the specified fortune
-    FortunesGetBuilder getBuilder = _fortuneBuilder.get();
+    FortunesGetRequestBuilder getBuilder = _fortuneBuilders.get();
     Request<Fortune> getReq = getBuilder.id(fortuneId).build();
 
     // Send the request and wait for a response
@@ -569,7 +570,7 @@ public class RestLiFortunesClient
     restClient.shutdown(new FutureCallback<None>());
     http.shutdown(new FutureCallback<None>());
   }
-  private static final FortunesBuilders _fortuneBuilder = new FortunesBuilders();
+  private static final FortunesRequestBuilders _fortuneBuilders = new FortunesRequestBuilders();
 }
 </code></pre>
 
@@ -630,7 +631,7 @@ We've now completed a quick tour of a few of the most basic features of Rest.li.
 # Create a server that locates our Resource classes and uses
   Netty to dispatch requests
 # Generate IDL (fortune.restpec.json) and java client bindings from
-  the server Resource file (FortunesBuilders.java and FortunesGetBuilder.java)
+  the server Resource file (FortunesRequestBuilders.java and FortunesGetRequestBuilder.java)
 # Create a client that uses RestClient to send requests constructed by
   calling the Builder classes (RestLiFortuneClient.java)
 
