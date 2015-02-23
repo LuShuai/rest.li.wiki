@@ -42,9 +42,11 @@ The named schema declarations support the following attributes:
 * @type@ a JSON string providing the type of the named schema (required).
 * @name@ a JSON string providing the name of the named schema (required).
 * @namespace@ a JSON string that qualifies the namespace for the named schema.
-* @doc@ a JSON string providing documentation to the user of this named schema (optional).
+* @doc@ a JSON string providing documentation to the user of this named schema (optional). 
 
 The named schemas with type "enum" also supports a @symbolDocs@ attribute to provide documentation for each enum symbol. 
+
+*Note:* Due to the addition of doclint in JDK8, anything under the @doc@ or @symbolDocs@ attribute must be W3C HTML 4.01 compliant. This is because the contents of this string will appear as Javadocs in the generated Java 'data template' classes later. Please take this into consideration when writing your documentation.
 
 The following are a few example schemas and their file names.
 
@@ -189,6 +191,8 @@ Typerefs use the type name "typeref" and support the following attributes:
 * @namespace@ a JSON string that qualifies the name;
 * @doc@ a JSON string providing documentation to the user of this schema (optional).
 * @ref@ the schema that the typeref refers to.
+
+*Note:* Due to the addition of doclint in JDK8, anything under the @doc@ attribute must be W3C HTML 4.01 compliant. This is because the contents of this string will appear as Javadocs in the generated Java 'data template' classes later. Please take this into consideration when writing your documentation.
 
 Here are a few examples:
 
@@ -1045,6 +1049,8 @@ public enum Fruits {
     $UNKNOWN;
 }
 </code></pre>
+
+*Note:* Due to the addition of doclint in JDK8, anything under the @symbolDocs@ attribute must be W3C HTML 4.01 compliant. This is because the contents of this string will appear as Javadocs in the generated Java 'data template' classes later. Please take this into consideration when writing your documentation.
 
 h2. Fixed Type
 
