@@ -65,9 +65,9 @@ The `MockFailedResponseFutureBuilder` class is used to construct `ResponseFuture
 
 Please see the JavaDoc on this class for a detailed explanation on how each of the scenarios above can be modeled. This builder also lets us define how server exceptions should be treated using the `setErrorHandlingBehavior(ErrorHandlingBehavior errorHandlingBehavior)` method. Again, please see the JavaDoc for more details.
 
-#### MockBatchKVResponseFactory, MockBatchResponseFactory, and MockCollectionResponseFactory
+#### MockBatchCreateIdResponseFactory, MockBatchKVResponseFactory, MockBatchEntityResponseFactory, MockBatchResponseFactory, and MockCollectionResponseFactory
 
-The other classes in this module, namely `MockBatchKVResponseFactory`, `MockBatchResponseFactory`, and `MockCollectionResponseFactory` are used to construct specific types of `RecordTemplate` objects. The use case for these classes is that they will be used to construct a specific type of entity which can then be used in the `MockResponseBuilder`, `MockSuccessfulResponseFutureBuilder`, or `MockFailedResponseFutureBuilder` as the entity object. For example, say you are making a request to a Rest.li finder on a `/greetings` resource. You can model the fact that this request returns a `CollectionResponse<Greeting>` as follows:
+The other classes in this module, namely `MockBatchCreateIdResponseFactory`, `MockBatchKVResponseFactory`, `MockBatchEntityResponseFactory`, `MockBatchResponseFactory`, and `MockCollectionResponseFactory` are used to construct specific types of `RecordTemplate` objects. The use case for these classes is that they will be used to construct a specific type of entity which can then be used in the `MockResponseBuilder`, `MockSuccessfulResponseFutureBuilder`, or `MockFailedResponseFutureBuilder` as the entity object. For example, say you are making a request to a Rest.li finder on a `/greetings` resource. You can model the fact that this request returns a `CollectionResponse<Greeting>` as follows:
 
 ```java
 // assume "data" is what we want to return
