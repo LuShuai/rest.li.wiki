@@ -56,7 +56,18 @@ When using Java 8, you may experience build failures due to the following:
 * return type: java.util.Set<java.lang.Integer>
 </code></pre>
 
-The root cause is incorrectly formatted string values for anything within the @doc@ or @symbolDocs@ attributes within your pdscs. Due to the addition of doclint in JDK8, anything under the doc or symbolDocs attribute must be W3C HTML 4.01 compliant. This is because the contents of this string will appear as Javadocs in the generated Java ‘data template’ classes later. Please take this into consideration when writing your documentation.
+The root cause is incorrectly formatted string values for anything within the @doc@ or @symbolDocs@ attributes within your pdscs. Due to the addition of doclint in JDK8, anything under the doc or symbolDocs attribute must be W3C HTML 4.01 compliant. This is because the contents of this string will appear as Javadocs in the generated Java ‘data template’ classes later. Please take this into consideration when writing your documentation. 
+
+The alternative is to disable doclint altogether:
+<pre><code>  
+if (JavaVersion.current().isJava8Compatible()) {
+  allprojects {
+    tasks.withType(Javadoc) {
+      options.addStringOption('Xdoclint:none', '-quiet')
+    }
+  }
+}
+</code></pre>
 
 More details on doclint can be found here: "Javadoc has become very strict":http://stackoverflow.com/questions/22528767/jdk8-and-javadoc-has-become-very-strict
 
