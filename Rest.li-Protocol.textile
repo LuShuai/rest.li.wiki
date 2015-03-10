@@ -26,7 +26,7 @@ URIs are described using URI templates as defined in the "IETF Draft Spec":http:
 
 h2. Online Documentation
 
-Rest.li provides "online documentation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#on-line-documentation for any loaded resource. The documentation shows example request and response for the resource methods, finders, and actions. Use it to document the Rest.li protocols.
+Rest.li provides "online documentation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#online-documentation for any loaded resource. The documentation shows example request and response for the resource methods, finders, and actions. Use it to document the Rest.li protocols.
 
 h2. Content Types
 
