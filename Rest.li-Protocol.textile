@@ -458,7 +458,7 @@ h2. Message Headers
 | Response | Location | indicates the URI of a new entity created in a collection. | Location is set on response messages resulting from a successful POST request to create an entity. The header value is set to a URI referencing the newly created entity |
 | Response | Content-Type | | The Content-Type is always set to "application/json" |
 | Request | X-RestLi-Method | Set whenever content is POSTed. Can be "GET_ALL", "GET", "BATCH_GET", "CREATE", "BATCH_CREATE", "UPDATE", "PARTIAL_UPDATE", "DELETE", "BATCH_DELETE", "ACTION", "FINDER", "BATCH_PARTIAL_UPDATE" | Is only required for "BATCH_CREATE", "BATCH_PARTIAL_UPDATE", all other method types can be inferred by a RestLi server from the URI string and HTTP Method. |
-| Request and Response | X-RestLi-Protocol-Version | Version of the Rest.li protocol used to generate the request or response | The version that we get back in the response is dictated by the version sent in the request. They will always be the same. |
+| Request and Response | X-RestLi-Protocol-Version | Version of the Rest.li protocol used to generate the request or response. Example value: "2.0.0"    | The version that we get back in the response is dictated by the version sent in the request. They will always be the same. |
 
 h2. Request Message Body
 
