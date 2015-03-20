@@ -40,7 +40,7 @@ Requirements
 Using Rest.li JARs
 ------------------
 
-If you are not modifying the Rest.li source code, you don't need to build Rest.li. You can simply depend on the [artifacts in the maven central repository](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.linkedin.pegasus%22). The current latest version in Maven Central is 1.20.0
+If you are not modifying the Rest.li source code, you don't need to build Rest.li. You can simply depend on the [artifacts in the maven central repository](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.linkedin.pegasus%22). The current latest version in Maven Central is 2.2.5
 
 To build from source, see [this page](https://github.com/linkedin/rest.li/wiki/Building-Rest.li-from-Source).
 
