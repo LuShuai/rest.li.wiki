@@ -37,6 +37,7 @@ h2. Contents
 ** "Built-in Request and RequestBuilder classes":#built-in-request-and-requestbuilder-classes
 ** "Restspec IDL":#restspec-idl
 ** "RestClient":#restclient
+** "Request Options":#request-options
 ** "ParSeq Integrated Rest Client":#parseq-integrated-rest-client
 ** "Client Code Generator Tool":#client-code-generator-tool
 ** "Rest.li-extras":#restli-extras
