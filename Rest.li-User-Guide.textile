@@ -1718,6 +1718,7 @@ h2. Rest.li Client Framework
 * "Built-in Request and RequestBuilder classes":#built-in-request-and-requestbuilder-classes
 * "Restspec IDL":#restspec-idl
 * "RestClient":#restclient
+* "Request Options":#request-options
 * "ParSeq Integrated Rest Client":#parseq-integrated-rest-client
 * "Client Code Generator Tool":#client-code-generator-tool
 * "Rest.li-extras":#restli-extras
@@ -2233,6 +2234,116 @@ Failure Scenarios
 ** @RemoteInvocationException@ - if an error occurs within the client framework while processing the response.
 
 <a id="wiki-ParSeq"></a>
+
+h3. Request Options
+
+Each request sent to a Rest.li server can be configured with custom options by using an instance of @RestliRequestOptions@. @RestliRequestOptionsBuilder@ is required to
+construct an instance of @RestliRequestOptions@. Once constructed, an instance of @RestliRequestOptions@ can then be passed to Rest.Li generated type-safe request builders. Subsequently, @RestClient@ will construct a 
+@RestRequest@ based on these custom options to send to the Rest.li server. Currently we support specifying the following custom options per Request:
+
+h4. ProtocolVersionOption
+
+When sending a Request, the caller can specify what protocol version option is to be used. 
+The available ProtocolVersionOption(s) are:
+
+h5. FORCE_USE_NEXT
+
+Use the next version of the Rest.li protocol to encode requests, regardless of the 
+version running on the server.  The next version of the Rest.li protocol is the version 
+currently under development. This option should typically  NOT be used for production services.
+**CAUTION**: this can cause requests to fail if the server does not understand the next version of the protocol.  
+"Next version" is defined as @com.linkedin.restli.internal.common.AllProtocolVersions.NEXT_PROTOCOL_VERSION@.
+
+h5. FORCE_USE_LATEST
+
+Use the latest version of the Rest.li protocol to encode requests, regardless of the 
+version running on the server.
+**CAUTION**: this can cause requests to fail if the server does not understand  the latest 
+version of the protocol.  
+"Latest version" is defined as @com.linkedin.restli.internal.common.AllProtocolVersions.LATEST_PROTOCOL_VERSION@.
+
+h5. USE_LATEST_IF_AVAILABLE
+
+Use the latest version of the Rest.li protocol if the server supports it. If the 
+server version is less than the baseline Rest.li protocol version then fail the 
+request. If the server version is greater than the next Rest.li protocol version
+then fail the request. If the server is between the baseline and the latest
+version then use the server version to encode the request.  If the server 
+version is greater than or equal to the latest protocol version then use that to 
+encode the request. 
+* "Baseline version" is defined as @com.linkedin.restli.internal.common.AllProtocolVersions.BASELINE_PROTOCOL_VERSION@.
+* "Latest version" is defined as @com.linkedin.restli.internal.common.AllProtocolVersions.LATEST_PROTOCOL_VERSION@.  
+* "Next version" is defined as @com.linkedin.restli.internal.common.AllProtocolVersions.NEXT_PROTOCOL_VERSION@.
+
+**CAUTION**: Please be very careful setting the non-default FORCE_USE_NEXT or FORCE_USE_LATEST options as the protocol version option in RestLiRequestOptions, since they may cause requests to fail if the server does not understand the desired protocol request. This form of configuration is normally used in migration cases.
+
+h4. CompressionOption
+
+When sending a Request, the caller can force compression on or off for each request.
+
+h5. FORCE_ON
+Compress the request.
+
+h5. FORCE_OFF
+Do not compress the request.
+
+If @null@ is specified, Rest.li @ClientCompressionFilter@ will determine whether we need to do client side compression based on request entity length.
+
+
+h4. ContentType
+
+When sending a Request, the caller can also specify what content type is to be used. The specified value will be set to the HTTP header “Content-Type” for the request.
+
+h5. JSON
+This will set “Content-Type” header value as “application/json”.
+
+h5. PSON
+
+This will set “Content-Type” header value as “application/x-pson”
+
+**NOTE**: Besides @RestliRequestOption@, the caller can also specify the @ContentType@ through the @RestClient@ constructor by passing the contentType parameter (as shown below), which will apply to all requests sent through that client instance. 
+
+```java
+public RestClient(Client client, String uriPrefix, ContentType contentType, List<AcceptType> acceptTypes)
+```
+
+However, this form of configuration has been DEPRECATED. Please use @RestliRequestOptions@ instead to set such custom options. In cases where the caller has configured content type from multiple places, RestClient will resolve request content type based on the following precedence order: 
+# Request header. 
+# RestliRequestOptions.
+# RestClient configuration. 
+If @null@ is specified for content type from these 3 sources, @RestClient@ will use JSON as default.
+
+h4. AcceptType
+
+When sending a Request, the caller can also specify what media types it can accept. The specified value will be set to the HTTP header 
+“Accept” for the request. If more than one AcceptType is specified, we will generate an Accept header by appending each media type by a "q" parameter for indicating a relative quality factor. For example:
+<pre><code>Accept: application/*; q=0.2, application/json</code></pre>
+Quality factors allow the user or user agent to indicate the relative degree of preference for that media type, using the scale from 0 to 1. The default value is q=1. In our case, the quality factor generated is based on the order of each accept type we specified in the list. See http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html for details.
+
+h5. JSON
+
+This will accept media type of “application/json”.
+
+h5. PSON
+This will accept media type of “application/x-pson”.
+
+h5. ANY
+
+This will accept any media type.
+
+**NOTE**: Besides @RestliRequestOption@, the caller can also specify AcceptType through the @RestClient@ constructor by passing the acceptTypes parameter (as shown below), which will apply to all requests sent through that client instance. 
+
+```java  
+public RestClient(Client client, String uriPrefix, List<AcceptType> acceptTypes)
+public RestClient(Client client, String uriPrefix, ContentType contentType, List<AcceptType> acceptTypes)
+```
+However, this form of configuration has been DEPRECATED. Please use @RestliRequestOptions@ instead to set such custom options. In cases where the caller has configured accept types from multiple places, RestClient will resolve request accept type based on the following precedence order:
+# Request header. 
+# RestliRequestOptions.
+# RestClient configuration. 
+If @null@ is specified for the accept type from these 3 sources, @RestClient@ will not set the HTTP “Accept” header. If no accept header field is present, then it is assumed by the Rest.li server that the client accepts all media types based on the HTTP Spec (RFC 2616).
+
+If @RestliRequestOptions@ is not set, or is set to null, the request builders will use @RestliRequestOptions.DEFAULT_OPTIONS(ProtocolVersionOption.USE_LATEST_IF_AVAILABLE, null /*compression*/, null /*content type*/, null /*accept type*/)@ to generate the Request.
 
 h3. ParSeq Integrated Rest Client
 
