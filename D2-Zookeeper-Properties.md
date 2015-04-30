@@ -259,7 +259,7 @@ Properties used to create a client to talk to a server.
         <p>http.poolSize</p>
     </td>
     <td>
-        <p>Maximum size of the underlying HTTP connection pool. Default is 10.</p>
+        <p>Maximum size of the underlying HTTP connection pool. Default is 200.</p>
     </td>
 </tr>
 <tr>
@@ -275,7 +275,7 @@ Properties used to create a client to talk to a server.
         <p>http.idleTimeout</p>
     </td>
     <td>
-        <p>Interval, in ms, after which idle connections will be automatically closed. Default is 30000.</p>
+        <p>Interval, in ms, after which idle connections will be automatically closed. Default is 25000.</p>
     </td>
 </tr>
 <tr>
@@ -291,7 +291,7 @@ Properties used to create a client to talk to a server.
         <p>http.maxResponseSize</p>
     </td>
     <td>
-        <p>Maximum response size, in bytes, that the client can process. Default is 1 MB. </p>
+        <p>Maximum response size, in bytes, that the client can process. Default is 2 MB. </p>
     </td>
 </tr>
 </tbody>
