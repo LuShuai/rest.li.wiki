@@ -7,7 +7,7 @@ h2. Specifying Validation Rules
 Rest.li validates using three types of rules:
 # Required fields should be present (except when there are default values)
 # Custom validation rules (checking whether a number is in some range, matching a string to a regular expression, etc)
-# Rest.li validation annotations (%<code>@ReadOnly</code>% and %<code>@CreateOnly</code>%)
+# Rest.li validation annotations ( %<code>@ReadOnly</code>% and %<code>@CreateOnly</code>%)
 
 The first two rules are specified in the data schema (.pdsc file), and the third one is specified in the resource implementation. This is because the first two rules only deal with information in the data itself, but the third rule also needs additional Rest.li context such as the method type. For example, a read only field shouldn’t be included in a create request, but should be included in a get response.
 
@@ -76,7 +76,7 @@ Including ReadOnly or CreateOnly fields in update requests are valid. This is be
 h3. Specifying Rest.li Validation Annotations
 
 Rest.li validation annotations are specified on top of the resource. For example,
-```
+```java
 @RestLiCollection(name = "photos", namespace = "com.linkedin.restli.example.photos")
 @ReadOnly("urn")
 @CreateOnly({"/id", "/EXIF"})
@@ -134,9 +134,9 @@ ERROR :: /stringB :: field is required but not found and has no default value
 
 h3. Request validation in the resource
 
-To use the Rest.li data validator explicitly, it needs to be declared as a method parameter using the %@ValidatorParam% annotation.
+To use the Rest.li data validator explicitly, it needs to be declared as a method parameter using the %<code>@ValidatorParam</code>% annotation.
 For example, to validate the input of a create request,
-```
+```java
 @RestMethod.Create
 public CreateResponse create(final Fortune entity, @ValidatorParam RestLiDataValidator validator)
 {
@@ -147,8 +147,9 @@ public CreateResponse create(final Fortune entity, @ValidatorParam RestLiDataVal
   }
 ...
 ```
+
 Batch requests have to be validated one by one:
-```
+```java
 @RestMethod.BatchPartialUpdate
 public BatchUpdateResult<Integer, Fortune> batchUpdate(BatchPatchRequest<Integer, Fortune> updates, @ValidatorParam RestLiDataValidator validator)
 {
@@ -168,17 +169,21 @@ public BatchUpdateResult<Integer, Fortune> batchUpdate(BatchPatchRequest<Integer
   }
 ...
 ```
-The ValidationDemoResource class shows how to use the validator for each resource method type.
+
+The "ValidationDemoResource":https://github.com/linkedin/rest.li/blob/master/restli-int-test-server/src/main/java/com/linkedin/restli/examples/greetings/server/ValidationDemoResource.java class shows how to use the validator for each resource method type.
 
 h3. Response validation with the output validation filter
 
-The RestLiOutputValidationFilter discards all invalid responses. The filter sends a 500 error response back to the client if the response is invalid. A sample error message is:
-
+The "RestLiOutputValidationFilter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/validation/RestLiOutputValidationFilter.java discards all invalid responses. The filter sends a 500 error response back to the client if the response is invalid. A sample error message is:
+```
 ERROR :: /stringA :: length of "Lorem ipsum dolor sit amet" is out of range 1...10
 ERROR :: /stringB :: field is required but not found and has no default value
+```
 
 h3. Response validation in the resource
-
+Similar to request validation, the Rest.li data validator needs to be declared as a method parameter.
+For example:
+```java
 @RestMethod.BatchGet
 public Map<Integer, Fortune> batchGet(Set<Integer> ids, @ValidatorParam RestLiDataValidator validator)
 {
@@ -193,13 +198,15 @@ public Map<Integer, Fortune> batchGet(Set<Integer> ids, @ValidatorParam RestLiDa
     }
   }
 ...
+```
 
 h2. Using the Rest.li Data Validator For Clients
 
 h3. Request validation
 
-Clients can validate requests before sending it to the server, to ensure that the request wouldn’t be rejected by the server. Request builders for create, update, partial update and their respective batch operations have validateInput() methods.
+Clients can validate requests before sending it to the server, to ensure that the request wouldn’t be rejected by the server. Request builders for create, update, partial update and their respective batch operations have %validateInput()% methods.
 
+```java
 Photo newPhoto = new Photo().setTitle("New Photo").setFormat(PhotoFormats.PNG)
     .setExif(newExif);
 ValidationResult validationResult = PhotosCreateRequestBuilder.validateInput(newPhoto);
@@ -211,9 +218,11 @@ else
 {
   // fix photo
 }
+```
 
 Input data for batch requests have to be validated one by one:
 
+```java
 for (PatchRequest<Photo> patch : patches)
 {
   ValidationResult validationResult = PhotosPartialUpdateRequestBuilder.validateInput(patch);
@@ -222,16 +231,18 @@ for (PatchRequest<Photo> patch : patches)
     // fix patch
   }
 ...
+```
 
 h3. Response validation
 
-When validating data returned by the server, clients have to use the ValidateDataAgainstSchema class as explained below.
+When validating data returned by the server, clients have to use the @ValidateDataAgainstSchema@ class as explained below.
 
 h2. Validating Data Without Rest.li Context
 
-When ReadOnly or CreateOnly annotations are used, Rest.li context (method type, request vs response) is necessary to validate the data. Otherwise the data and the schema information is enough. Data to Schema Validation explains how to validate data using the ValidateDataAgainstSchema class. If it is used with DataSchemaAnnotationValidator, it will consider the first two types of rules out of three listed in Specifying Validation Rules.
+When ReadOnly or CreateOnly annotations are used, Rest.li context (method type, request vs response) is necessary to validate the data. Otherwise the data and the schema information is enough. "Data to Schema Validation":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates#data-to-schema-validation explains how to validate data using the @ValidateDataAgainstSchema@ class. If it is used with @DataSchemaAnnotationValidator@, it will consider the first two types of rules out of three listed in "Specifying Validation Rules":https://github.com/linkedin/rest.li/wiki/Validation-in-Rest.li#specifying-validation-rules.
 
 For example:
+```java
 // Send the request to the server and get the response
 final Photo photo = restClient.sendRequest(request).getResponse().getEntity();
 DataSchemaAnnotationValidator validator = new DataSchemaAnnotationValidator(photo.schema());
@@ -240,3 +251,4 @@ if (!result.isValid())
 {
   // handle the error
 }
+```
