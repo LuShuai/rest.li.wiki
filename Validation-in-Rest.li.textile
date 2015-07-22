@@ -58,7 +58,7 @@ The "Rest.li data validator":https://github.com/linkedin/rest.li/blob/master/res
 Including the field in the request data is...
 
 |_. |_. Create |_. Partial Update |
-| %<code>@ReadOnly</code>% | %{color:red}Invalid% | %{color:red}Invalid% |
+| <code>@ReadOnly</code> | <span style="color:red;">Invalid</span> | %{color:red}Invalid% |
 | <code>@CreateOnly</code> | %{color:green}Valid% | %{color:red}Invalid% |
 
 Not including the field in the request data is…
@@ -181,6 +181,7 @@ ERROR :: /stringB :: field is required but not found and has no default value
 ```
 
 h3. Response validation in the resource
+
 Similar to request validation, the Rest.li data validator needs to be declared as a method parameter.
 For example:
 ```java
