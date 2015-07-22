@@ -23,7 +23,6 @@ h2. Contents
 ** "Resource Templates":#resource-templates
 ** "Free-Form Resources":#free-form-resources
 ** "Returning Errors":#returning-errors
-** "Validation":#validation
 ** "Field Projection":#field-projection
 ** "Collection Pagination":#collection-pagination
 ** "Dependency Injection":#dependency-injection
@@ -146,7 +145,6 @@ This section describes Rest.li support for implementing servers:
 * "Resource Templates":#resource-templates
 * "Free-form Resources":#free-form-resources
 * "Returning Errors":#returning-errors
-* "Validation":#validation
 * "Field Projection":#field-projection
 * "Collection Pagination":#collection-pagination
 * "Dependency Injection":#dependency-injection
@@ -1487,78 +1485,6 @@ When Rest.li server application code throws an exception, if the exception is of
 ```
 
 <a id="wiki-Projections"></a>
-
-h3. Validation
-
-h5. Basic Data Schema Validation
-
-Data is not validated by default.  If clients or servers need to validate received data, they can do it manually using "Data to Schema Validation":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates#data-to-schema-validation.
-
-For example, to validate the input of a create or update request, one might do the following:
-
-```java
-ValidationResult validationResult = 
-    ValidateDataAgainstSchema.validate(dataTemplate.data(), dataTemplate.schema(), new ValidationOptions());
-if (!validationResult.isValid())
-{
-  throw new RestliServiceException(HttpStatus.S_422_UNPROCESSABLE_ENTITY, validationResult.getMessages().toString());
-}
-```
-
-HTTP 400 status codes are sometimes used in this case as well.  Neither are usually considered "incorrect".  422 is a more specific status code, whereas 400 is more general.  Although 422 is not an official status code according to the HTTP specification, it is well recognized and documented.
-
-Validation may also be used to "fixup" data maps.  This is particularly useful if a data map (a) contains string values that must be coerced to numeric primitives or (b) does not contain values for fields that have defaults but needs to have them populated (since, defaults are usually inferred from the schema when reading fields via data templates and are not materialized automatically).  This can be done by running validation with the desired RequiredMode and CoercionMode and then using the "fixed" data map that is returned by the validator.
-
-```java
-ValidationResult validationResult = ValidateDataAgainstSchema.validate(greeting.data(), greeting.schema(), new ValidationOptions(RequiredMode.FIXUP_ABSENT_WITH_DEFAULT, CoercionMode.STRING_TO_PRIMITIVE));
-if (validationResult.isValid())
-{
-  Greeting fixed = new Greeting((DataMap)validationResult.getFixed());
-  ...
-}
-```
-
-h5. Custom Validation Rules
-
-Rest.li includes "some customizable validators":https://github.com/linkedin/rest.li/tree/master/data/src/main/java/com/linkedin/data/schema/validator,  such as "strlen" and "regex", that can be added to schemas.  Developers can write additional validators for any specific need.
-
-For example, to use "strlen" to validate a string between 1 and 20 chars long,  we add it to the "validate" map of the field in the schema, for example:
-
-```
-{
-  "name": "Fortune",
-  "namespace": "com.example",
-  "type": "record",
-  "fields": [
-    {
-      "name": "message",
-      "type": "string",
-      "validate": {
-        "strlen": {
-          "min": 1,
-          "max": 20
-        }
-      }
-    }
-  ]
-}
-```
-
-Validator names are case sensitive and must have a matching a validator Java class in the current classpath.  Rest.li finds the validator class by uppercasing the first letter of the validator name and appending the "Validator" suffix.  For example, "strlen" maps to "StrlenValidator":https://github.com/linkedin/rest.li/blob/master/data/src/main/java/com/linkedin/data/schema/validator/StrlenValidator.java.  Developers writing additional validators only need to write a class extending @AbstractValidator@ and include it in the classpath to use it.
-
-To enforce validation, use @ValidateDataAgainstSchema.validate()@, passing in a @DataSchemaAnnotationValidator@, for example:
-
-```java
-Fortune record = new Fortune(); // the record template class to validate
-DataSchemaAnnotationValidator validator = DataSchemaAnnotationValidator(record.schema());
-ValidationOptions options = new ValidationOptions(RequiredMode.FIXUP_ABSENT_WITH_DEFAULT, CoercionMode.STRING_TO_PRIMITIVE);
-ValidationResult result = ValidateDataAgainstSchema.validate(record.data(), record.schema(), options, validator);
-if (!result.isValid()) {
-  throw new RestLiServiceException(HttpStatus.S_422_UNPROCESSABLE_ENTITY, result.getMessages().toString());
-}
-```
-
-Additional details are described in the javadoc for "DataSchemaAnnotationValidator":https://github.com/linkedin/rest.li/blob/master/data/src/main/java/com/linkedin/data/schema/validator/DataSchemaAnnotationValidator.java.
 
 h3. Field Projection
 
