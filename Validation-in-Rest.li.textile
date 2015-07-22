@@ -1,4 +1,4 @@
-There are many situations in which incoming or outgoing data should be validated. For example, when creating a record which stores user information, you may want to check that the username field doesn’t contain special characters, or you may want to ensure that all required (non-optional) fields are present before processing the incoming record. When a required field is not present (and doesn’t have a default value either), calling getXXX() will throw a `RequiredFieldNotPresentException`. So validating the entity beforehand can simplify the error handling code because you wouldn’t need to call hasXXX() for every single field before calling getXXX(). Also, you may want to check that clients are not trying to modify certain fields, like server-generated ids or timestamps. Rest.li validation provides a mechanism to perform such validation. 
+There are many situations in which incoming or outgoing data should be validated. For example, when creating a record which stores user information, you may want to check that the username field doesn’t contain special characters, or you may want to ensure that all required (non-optional) fields are present before processing the incoming record. When a required field is not present (and doesn’t have a default value either), calling getXXX() will throw a @RequiredFieldNotPresentException@. So validating the entity beforehand can simplify the error handling code because you wouldn’t need to call hasXXX() for every single field before calling getXXX(). Also, you may want to check that clients are not trying to modify certain fields, like server-generated ids or timestamps. Rest.li validation provides a mechanism to perform such validation. 
 
 To use Rest.li’s validation feature, you need to specify validation rules and choose how to enable validation.
 
@@ -7,7 +7,7 @@ h2. Specifying Validation Rules
 Rest.li validates using three types of rules:
 # Required fields should be present (except when there are default values)
 # Custom validation rules (checking whether a number is in some range, matching a string to a regular expression, etc)
-# Rest.li validation annotations (`@ReadOnly` and `@CreateOnly`)
+# Rest.li validation annotations (%<code>@ReadOnly</code>% and %<code>@CreateOnly</code>%)
 
 The first two rules are specified in the data schema (.pdsc file), and the third one is specified in the resource implementation. This is because the first two rules only deal with information in the data itself, but the third rule also needs additional Rest.li context such as the method type. For example, a read only field shouldn’t be included in a create request, but should be included in a get response.
 
@@ -41,13 +41,13 @@ For example, to use "strlen" to validate a string between 1 and 20 chars long, w
 }
 ```
 
-Validator names are case sensitive and must have a matching validator Java class in the current classpath. Rest.li finds the validator class by uppercasing the first letter of the validator name and appending the "Validator" suffix. For example, “strlen” maps to "StrlenValidator":https://github.com/linkedin/rest.li/blob/master/data/src/main/java/com/linkedin/data/schema/validator/StrlenValidator.java. Developers writing additional validators only need to write a class extending `AbstractValidator` and include it in the classpath to use it.
+Validator names are case sensitive and must have a matching validator Java class in the current classpath. Rest.li finds the validator class by uppercasing the first letter of the validator name and appending the "Validator" suffix. For example, “strlen” maps to "StrlenValidator":https://github.com/linkedin/rest.li/blob/master/data/src/main/java/com/linkedin/data/schema/validator/StrlenValidator.java. Developers writing additional validators only need to write a class extending @AbstractValidator@ and include it in the classpath to use it.
 
 Additional details are described in the javadoc for "DataSchemaAnnotationValidator":https://github.com/linkedin/rest.li/blob/master/data/src/main/java/com/linkedin/data/schema/validator/DataSchemaAnnotationValidator.java.
 
 h2. Rest.li Validation Annotations
 
-Fields in a pegasus data schema can be either required or optional. However, there are certain cases where this distinction is not expressive enough. For example, a client shouldn’t send a server-generated id in a create request (i.e. id is optional), but the server must send the id when responding to a get request (i.e. id is required). To cover cases like this, we introduce two new Rest.li validation annotations: '@ReadOnly' and '@CreateOnly'.
+Fields in a pegasus data schema can be either required or optional. However, there are certain cases where this distinction is not expressive enough. For example, a client shouldn’t send a server-generated id in a create request (i.e. id is optional), but the server must send the id when responding to a get request (i.e. id is required). To cover cases like this, we introduce two new Rest.li validation annotations: %<code>@ReadOnly</code>% and %<code>@CreateOnly</code>%.
 
 A ReadOnly field cannot be set or changed by the client.
 ex. Server generated id field
@@ -58,20 +58,20 @@ The "Rest.li data validator":https://github.com/linkedin/rest.li/blob/master/res
 Including the field in the request data is...
 
 |_. |_. Create |_. Partial Update |
-| `@ReadOnly` | Invalid | Invalid |
-| `@CreateOnly` | Valid | Invalid |
+| %<code>@ReadOnly</code>% | %{color:red}Invalid% | %{color:red}Invalid% |
+| <code>@CreateOnly</code> | %{color:green}Valid% | %{color:red}Invalid% |
 
 Not including the field in the request data is…
 
 |_. |_. Create |_. Partial Update |
-| `@ReadOnly` | Valid | Valid |
-| `@CreateOnly` | Invalid for required field, Valid for optional field | Valid |
+| <code>@ReadOnly</code> | %{color:green}Valid% | %{color:green}Valid% |
+| <code>@CreateOnly</code> | %{color:red}Invalid for required field%, %{color:green}Valid for optional field% | %{color:green}Valid% |
 
 Batch create, batch update, and batch partial update are treated the same as create, update, and partial update respectively. Note that validation is not turned on by default, and servers have to manually call the validator or use the validation filter.
 
 h3. Validation for Update Requests
 
-Including ReadOnly or CreateOnly fields in update requests are valid. This is because update is a PUT method and should contain the whole entity, unlike partial update where non-modified fields can be omitted. In fact, Rest.li does not check ReadOnly or CreateOnly annotations for update requests. The ReadOnly or CreateOnly field is expected to have the same value as the original entity (if the field was missing from the original entity, it should be missing in the update request too). __However, this is not checked by the Rest.li framework and should be checked manually in the resource implementation.__
+Including ReadOnly or CreateOnly fields in update requests are valid. This is because update is a PUT method and should contain the whole entity, unlike partial update where non-modified fields can be omitted. In fact, Rest.li does not check ReadOnly or CreateOnly annotations for update requests. The ReadOnly or CreateOnly field is expected to have the same value as the original entity (if the field was missing from the original entity, it should be missing in the update request too). _However, this is not checked by the Rest.li framework and should be checked manually in the resource implementation._
 
 h3. Specifying Rest.li Validation Annotations
 
@@ -84,8 +84,8 @@ public class PhotoResource extends CollectionResourceTemplate<Long, Photo>
 {
 ...
 ```
-Every path should correspond to a field in a record, and not an enum constant, a member of a union, etc. Paths should be specified in the format used by PathSpec. Note that the first / character can be either specified or omitted. You can check the correct path for a field by getting its PathSpec and calling toString(). For example, if the ValidationDemo record contains an array field like this:
-
+Every path should correspond to a field in a record, and not an enum constant, a member of a union, etc. Paths should be specified in the format used by "PathSpec":https://github.com/linkedin/rest.li/blob/master/data/src/main/java/com/linkedin/data/schema/PathSpec.java. Note that the first / character can be either specified or omitted. You can check the correct path for a field by getting its PathSpec and calling toString(). For example, if the ValidationDemo record contains an array field like this:
+```
 {
  "name": "ArrayWithInlineRecord",
  "type": {
@@ -107,8 +107,8 @@ Every path should correspond to a field in a record, and not an enum constant, a
  },
  "optional": true
 }
-
-ValidationDemo.fields().ArrayWithInlineRecord().items().bar1().toString() will return /ArrayWithInlineRecord/*/bar1.
+```
+@ValidationDemo.fields().ArrayWithInlineRecord().items().bar1().toString()@ will return @/ArrayWithInlineRecord/*/bar1@.
 
 You can also refer to these rules:
 For a non-nested field, put the field name. e.g. "stringA"
@@ -125,18 +125,18 @@ The Rest.li data validator can be called directly or indirectly using the valida
 
 h3. Request validation with the input validation filter
 
-The RestLiInputValidationFilter rejects all invalid requests automatically. It sends a 422 (Unprocessable Entity) error response back to the client if the data is invalid. A sample error message is:
-
+The "RestLiInputValidationFilter":https://github.com/linkedin/rest.li/blob/master/restli-server/src/main/java/com/linkedin/restli/server/validation/RestLiInputValidationFilter.java rejects all invalid requests automatically. It sends a 422 (Unprocessable Entity) error response back to the client if the data is invalid. A sample error message is:
+```
 ERROR :: /stringA :: ReadOnly field present in a create request
 ERROR :: /stringB :: field is required but not found and has no default value
-
-Rest.li Filters - Configuration explains how to install the filter.
+```
+"Rest.li Filters - Configuration":https://github.com/linkedin/rest.li/wiki/Rest.li-Filters#configuring-filters explains how to install the filter.
 
 h3. Request validation in the resource
 
-To use the Rest.li data validator explicitly, it needs to be declared as a method parameter using the @ValidatorParam annotation.
+To use the Rest.li data validator explicitly, it needs to be declared as a method parameter using the %@ValidatorParam% annotation.
 For example, to validate the input of a create request,
-
+```
 @RestMethod.Create
 public CreateResponse create(final Fortune entity, @ValidatorParam RestLiDataValidator validator)
 {
@@ -146,9 +146,9 @@ public CreateResponse create(final Fortune entity, @ValidatorParam RestLiDataVal
     throw new RestLiServiceException(HttpStatus.S_422_UNPROCESSABLE_ENTITY, result.getMessages().toString());
   }
 ...
-
+```
 Batch requests have to be validated one by one:
-
+```
 @RestMethod.BatchPartialUpdate
 public BatchUpdateResult<Integer, Fortune> batchUpdate(BatchPatchRequest<Integer, Fortune> updates, @ValidatorParam RestLiDataValidator validator)
 {
@@ -167,7 +167,7 @@ public BatchUpdateResult<Integer, Fortune> batchUpdate(BatchPatchRequest<Integer
     }
   }
 ...
-
+```
 The ValidationDemoResource class shows how to use the validator for each resource method type.
 
 h3. Response validation with the output validation filter
