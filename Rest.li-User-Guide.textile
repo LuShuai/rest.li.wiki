@@ -1187,6 +1187,7 @@ Valid parameter types and return types for action are:
 * @FixedTemplate@ or a subclass of @FixedTemplate@
 * @AbstractArrayTemplate@ or a subclass of @AbstractArrayTemplate@, for example, @StringArray@, @LongArray@, and so on.
 * @AbstractMapTemplate@ or a subclass of @AbstractMapTemplate@, for example, @StringMap@, @LongMap@, and so on.
+* Custom types
 
 Similar to @GetResult<V>@, since 1.5.8, Rest.li supports an @ActionResult<V>@ wrapper return type that allows you to specify an arbitrary HTTP status code for the response.
 
