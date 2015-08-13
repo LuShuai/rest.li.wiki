@@ -900,6 +900,7 @@ public class ResourceBuilders{
 ```
 An example implementation for resource is like below, note that the return type will be @BatchCreateKVResult@:
 ```java
+@ReturnEntity
 public BatchCreateKVResult<Long, Greeting> batchCreate(BatchCreateRequest<Long, Greeting> entities)
 {
   List<CreateKVResponse<Long, Greeting>> responses = new ArrayList<CreateKVResponse<Long, Greeting>>(entities.getInput().size());
@@ -911,7 +912,7 @@ public BatchCreateKVResult<Long, Greeting> batchCreate(BatchCreateRequest<Long, 
 }
 ```
 
-On the client side, the response will contain an @entity@ field which is of type @IdEntityResponse<K, V>@. Acquire the result entity by calling @getEntity()@ to get sub entity which is the one we want:
+On the client side, the response will contain an @entity@ field which is of a series of @CreateIdEntityStatus@. Acquire the result entity by calling @getEntity()@ on individual entity status to get sub entity which is the value we want:
 ```java
 ...
 // "greetings" is defined in previous context
