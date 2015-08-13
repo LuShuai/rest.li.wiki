@@ -884,6 +884,7 @@ public BatchCreateResult<Long, Greeting> batchCreate(BatchCreateRequest<Long, Gr
 }
 ```
 
+
 @BatchCreateAndGet@: for Rest.li version >= 2.10.3, we provide developer the option to return newly created entity back. See "@Create@":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#create for more information. In order to use this new feature, put a new annotation called @ReturnEntity@ in front of @batchCreate@ function definition to inform request builder generator:
 ```java
 @ReturnEntity
