@@ -825,6 +825,13 @@ IdEntityResponse<Long, Greeting> idEntityResponse = response.getEntity();
 Greeting resultEntity = idEntityResponse.getEntity(); // The returned entity from server
 ```
 
+The projection for returned entity is supported. Same usage below:
+```java
+...
+// "greeting" is defined in previous context
+CreateIdEntityRequest<Long, Greeting> createIdEntityRequest = builders.createAndGet().fields(Greeting.fields().                                          Greeting.fields().id()).input(greeting).build();
+```
+
 <a id="BATCH_CREATE"></a>
 
 h5. BATCH_CREATE
@@ -924,6 +931,12 @@ for (CreateIdEntityStatus<?, ?> individualResponse : entityResponses.getElements
 {
   Greeting entity = (Greeting)individualResponse.getEntity();// The returned individual entity from server
 }
+```
+The projection for returned entities is supported. Same usage below:
+```java
+...
+// "greetings" is defined as a list of greeting in previous context
+BatchCreateIdEntityRequest<Long, Greeting> batchCreateIdEntityRequest = builders.batchCreateAndGet().fields(Greeting.fields().tone(), Greeting.fields().id()).inputs(greetings).build(); 
 ```
 
 <a id="UPDATE"></a>
