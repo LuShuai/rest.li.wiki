@@ -2105,9 +2105,13 @@ The following table summarizes the methods supported by each RequestBuilder type
 | BatchUpdate | -  | | | | -  | -  | | -  | | | | -  |
 *:It is not supported, if the method is defined on a simple resource.
 
-For Rest.li version >= 2.10.7, we enriched the AbstractRequestBuilder on server side and Response class on client side to have the cookie transporting logic:
-* @cookies(List<HttpCookie> cookies)@ - sets the request cookies, or add one cookie at a time.
-This new method is applied to all derived request builders, and user could call @getResponseCookie@ and @addResponseCookie@ on Response<T> type in the client side to handle the interaction with server by cookie. We use "HttpCookie":http://docs.oracle.com/javase/7/docs/api/java/net/HttpCookie.html as the cookie encoding object.  
+For Rest.li version >= 2.10.7, we enriched the @AbstractRequestBuilder@ and @Response@ on client side and @ResourceContext@ class on server side to have the cookie transporting logic:
+@cookies(List<HttpCookie> cookies)@ - sets the request cookies, or add one cookie at a time.
+1.For client to set cookie into a request: use request builder(subclasses of @AbstractRequestBuilder@)
+2.For client to get cookie from a response: the cookie field is defined in Response<T> now
+3.For server to set cookie into a response: use "@ResourceContext@":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#resourcecontext function @setResponseCookies@ to set the cookie
+4.For server to get cookie from a request: use "@ResourceContext@":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#resourcecontext function @getRequestCookies@ to get the cookie
+We use "HttpCookie":http://docs.oracle.com/javase/7/docs/api/java/net/HttpCookie.html as the cookie encoding object.  
 
 Refer to the JavaDocs for specific details of RequestBuilder and Request interfaces.
 
