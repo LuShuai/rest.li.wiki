@@ -791,7 +791,7 @@ The returned @CreateResponse@ object indicates the HTTP status code to be return
 For Rest.li version >= 2.10.3, we provide developer the option to return newly created entity back. The logic behind is that certain use cases exist, when the newly created entity contains other data generated on the server which was not available when the client created the new entity and a second @GET@ request is required. In order to use this new feature, put a new annotation called @ReturnEntity@ in front of @create@ function definition to inform request builder generator:
 ```java
 @ReturnEntity
-public CreateResponse create(V entity);
+public CreateKVResponse create(V entity);
 ```
 The corresponding new @CreateAndGet@ request builder will be generated. Note that @Create@ request builder will still be available for backward compatibility:
 ```java
@@ -802,6 +802,25 @@ public ResourceCreateAndGetBuilder createAndGet();
 ...
 }
 ```
+An example implementation for resource is like below, note that the return type will be @CreateKVResponse@:
+```java
+public CreateKVResponse<Long, Greeting> create(Greeting entity)
+{
+  Long id = 1L;
+  entity.setId(id);
+  return new CreateKVResponse<Long, Greeting>(entity.getId(), entity);
+}
+```
+
+On the client side, the response will contain an @entity@ field which is of type @IdEntityResponse<K, V>@. Acquire the result entity by calling @getEntity()@ to get sub entity which is the one we want:
+```java
+CreateIdEntityRequest<Long, Greeting> createIdEntityRequest = builders.createAndGet().input(greeting).build();
+Response<IdEntityResponse<Long, Greeting>> response = restClient.sendRequest(createIdEntityRequest).getResponse();
+...
+IdEntityResponse<Long, Greeting> idEntityResponse = response.getEntity();
+Greeting resultEntity = idEntityResponse.getEntity(); // The returned entity from server
+```
+
 <a id="BATCH_CREATE"></a>
 
 h5. BATCH_CREATE
