@@ -788,7 +788,8 @@ public CreateResponse create(V entity);
 The returned @CreateResponse@ object indicates the HTTP status code to be returned (defaults to 201 CREATED), as well as an optional ID for the newly created entity.  If provided, the ID will be written into the "X-LinkedIn-Id" header by calling @toString()@ on the ID object.
 
 @@RestMethod.Create@ may be used to indicate a create method instead of overriding the create method of a base class.
-For Rest.li version >= 2.10.3, we provide developer the option to return newly created entity back. The logic behind is that certain use cases exist, when the newly created entity contains other data generated on the server which was not available when the client created the new entity and a second @GET@ request is required. In order to use this new feature, put a new annotation called @ReturnEntity@ in front of @create@ function definition to inform request builder generator:
+
+CreateAndGet: for Rest.li version >= 2.10.3, we provide developer the option to return newly created entity back. The logic behind is that certain use cases exist, when the newly created entity contains other data generated on the server which was not available when the client created the new entity and a second @GET@ request is required. In order to use this new feature, put a new annotation called @ReturnEntity@ in front of @create@ function definition to inform request builder generator:
 ```java
 @ReturnEntity
 public CreateKVResponse create(V entity);
@@ -814,6 +815,8 @@ public CreateKVResponse<Long, Greeting> create(Greeting entity)
 
 On the client side, the response will contain an @entity@ field which is of type @IdEntityResponse<K, V>@. Acquire the result entity by calling @getEntity()@ to get sub entity which is the one we want:
 ```java
+...
+// "greeting" is defined in previous context
 CreateIdEntityRequest<Long, Greeting> createIdEntityRequest = builders.createAndGet().input(greeting).build();
 Response<IdEntityResponse<Long, Greeting>> response = restClient.sendRequest(createIdEntityRequest).getResponse();
 ...
