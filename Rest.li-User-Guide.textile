@@ -829,7 +829,7 @@ The projection for returned entity is supported. Same usage below:
 ```java
 ...
 // "greeting" is defined in previous context
-CreateIdEntityRequest<Long, Greeting> createIdEntityRequest = builders.createAndGet().fields(Greeting.fields().                                          Greeting.fields().id()).input(greeting).build();
+CreateIdEntityRequest<Long, Greeting> createIdEntityRequest = builders.createAndGet().fields(Greeting.fields().tone(), Greeting.fields().id()).input(greeting).build();
 ```
 
 <a id="BATCH_CREATE"></a>
