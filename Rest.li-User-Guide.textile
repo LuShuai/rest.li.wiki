@@ -789,7 +789,7 @@ The returned @CreateResponse@ object indicates the HTTP status code to be return
 
 @@RestMethod.Create@ may be used to indicate a create method instead of overriding the create method of a base class.
 
-@CreateAndGet@: for Rest.li version >= 2.10.3, we provide developer the option to return newly created entity back. The logic behind is that certain use cases exist, when the newly created entity contains other data generated on the server which was not available when the client created the new entity and a second @GET@ request is required. In order to use this new feature, put a new annotation called @ReturnEntity@ in front of @create@ function definition to inform request builder generator:
+@CreateAndGet@: for Rest.li version >= 2.10.3, we provide developer the option to return newly created entity back. The logic behind is that certain use cases exist, when the newly created entity contains other data generated on the server which was not available when the client created the new entity and a second @GET@ request is required. In order to use this new feature, put a new annotation called @@ReturnEntity@ in front of @create@ function definition to inform request builder generator:
 ```java
 @ReturnEntity
 public CreateKVResponse create(V entity);
@@ -805,6 +805,7 @@ public class ResourceBuilders{
 ```
 An example implementation for resource is like below, note that the return type will be @CreateKVResponse@:
 ```java
+@ReturnEntity
 public CreateKVResponse<Long, Greeting> create(Greeting entity)
 {
   Long id = 1L;
@@ -884,8 +885,7 @@ public BatchCreateResult<Long, Greeting> batchCreate(BatchCreateRequest<Long, Gr
 }
 ```
 
-
-@BatchCreateAndGet@: for Rest.li version >= 2.10.3, we provide developer the option to return newly created entity back. See "@Create@":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#create for more information. In order to use this new feature, put a new annotation called @ReturnEntity@ in front of @batchCreate@ function definition to inform request builder generator:
+@BatchCreateAndGet@: for Rest.li version >= 2.10.3, we provide developer the option to return newly created entity back. See "@Create@":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#create for more information. In order to use this new feature, put a new annotation called @@ReturnEntity@ in front of @batchCreate@ function definition to inform request builder generator:
 ```java
 @ReturnEntity
 public BatchCreateKVResult<K, V> batchCreate(BatchCreateRequest<K, V> entities);
@@ -1575,6 +1575,8 @@ The Rest.li server framework recognizes the "fields", "metadataFields" or "pagin
 Projection can also be toggled between @AUTOMATIC@ and @MANUAL@. The latter precludes the Rest.li framework from performing any projection while the former forces the Rest.li framework to perform the projection. 
 
 Additional details are described in "How to use projections in Java":https://github.com/linkedin/rest.li/wiki/How-to-use-projections-in-Java
+
+For Rest.li version >= 2.10.3, we support @create@/@batchCreate@ function to get newly created entity/entities back. The projection for returned entity is also supported. 
 
 <a id="wiki-Pagination"></a>
 
