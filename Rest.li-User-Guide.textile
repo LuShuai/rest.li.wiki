@@ -789,19 +789,13 @@ The returned @CreateResponse@ object indicates the HTTP status code to be return
 
 @@RestMethod.Create@ may be used to indicate a create method instead of overriding the create method of a base class.
 
-@CreateAndGet@: for Rest.li version >= 2.10.3, we provide developer the option to return newly created entity back. The logic behind is that certain use cases exist, when the newly created entity contains other data generated on the server which was not available when the client created the new entity and a second @GET@ request is required. In order to use this new feature, put a new annotation called @@ReturnEntity@ in front of @create@ function definition to inform request builder generator:
+h6. Returning entity in CREATE response
+By default, the newly created entity is not returned in the CREATE response because the client already has the entity when sending the CREATE request. However, there are use cases where the server will attach additional data to the new entity. Returning the entity in the CREATE response saves client another GET request.
+
+Starting in Rest.li version 2.10.3, we provide developer the option to return newly created entity. To use this feature, add @@ReturnEntity@ annotation to the method that implements CREATE. The return type of method must be @CreateKVResponse@.
 ```java
 @ReturnEntity
 public CreateKVResponse create(V entity);
-```
-The corresponding new @CreateAndGet@ request builder will be generated. Note that @Create@ request builder will still be available for backward compatibility:
-```java
-public class ResourceBuilders{
-...
-  public ResourceCreateBuilder create();
-  public ResourceCreateAndGetBuilder createAndGet();
-...
-}
 ```
 An example implementation for resource is like below, note that the return type will be @CreateKVResponse@:
 ```java
@@ -813,25 +807,6 @@ public CreateKVResponse<Long, Greeting> create(Greeting entity)
   return new CreateKVResponse<Long, Greeting>(entity.getId(), entity);
 }
 ```
-
-On the client side, the response will contain an @entity@ field which is of type @IdEntityResponse<K, V>@. Acquire the result entity by calling @getEntity()@ to get sub entity which is the one we want:
-```java
-...
-// "greeting" is defined in previous context
-CreateIdEntityRequest<Long, Greeting> createIdEntityRequest = builders.createAndGet().input(greeting).build();
-Response<IdEntityResponse<Long, Greeting>> response = restClient.sendRequest(createIdEntityRequest).getResponse();
-...
-IdEntityResponse<Long, Greeting> idEntityResponse = response.getEntity();
-Greeting resultEntity = idEntityResponse.getEntity(); // The returned entity from server
-```
-
-The projection for returned entity is supported. Same usage below:
-```java
-...
-// "greeting" is defined in previous context
-CreateIdEntityRequest<Long, Greeting> createIdEntityRequest = builders.createAndGet().fields(Greeting.fields().tone(), Greeting.fields().id()).input(greeting).build();
-```
-
 <a id="BATCH_CREATE"></a>
 
 h5. BATCH_CREATE
@@ -892,20 +867,13 @@ public BatchCreateResult<Long, Greeting> batchCreate(BatchCreateRequest<Long, Gr
 }
 ```
 
-@BatchCreateAndGet@: for Rest.li version >= 2.10.3, we provide developer the option to return newly created entity back. See "@Create@":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#create for more information. In order to use this new feature, put a new annotation called @@ReturnEntity@ in front of @batchCreate@ function definition to inform request builder generator:
+h6. Returning entities in BATCH_CREATE response
+Similar to CREATE, BATCH_CREATE and also return the newly created entities in the response. To do that, add @@ReturnEntity@ annotation to the method implementing BATCH_CREATE. The return type of the method must be @BatchCreateKVResult@.
 ```java
 @ReturnEntity
 public BatchCreateKVResult<K, V> batchCreate(BatchCreateRequest<K, V> entities);
 ```
-The corresponding new @BatchCreateAndGet@ request builder will be generated. Note that @BatchCreate@ request builder will still be available for backward compatibility:
-```java
-public class ResourceBuilders{
-...
-  public ResourceBatchCreateBuilder batchCreate();
-  public ResourceBatchCreateAndGetBuilder batchCreateAndGet();
-...
-}
-```
+
 An example implementation for resource is like below, note that the return type will be @BatchCreateKVResult@:
 ```java
 @ReturnEntity
@@ -920,6 +888,16 @@ public BatchCreateKVResult<Long, Greeting> batchCreate(BatchCreateRequest<Long, 
 }
 ```
 
+The corresponding new @BatchCreateAndGet@ request builder will be generated. Note that @BatchCreate@ request builder will still be available for backward compatibility:
+```java
+public class ResourceBuilders
+{
+...
+  public ResourceBatchCreateBuilder batchCreate();
+  public ResourceBatchCreateAndGetBuilder batchCreateAndGet();
+...
+}
+```
 On the client side, the response will contain an @entity@ field which is of a series of @CreateIdEntityStatus@. Acquire the result entity by calling @getEntity()@ on individual entity status to get sub entity which is the value we want:
 ```java
 ...
@@ -1579,7 +1557,7 @@ When Rest.li server application code throws an exception, if the exception is of
 
 h3. Field Projection
 
-Rest.li provides built-in support for field projections, for example the structural filtering of responses. The support includes "Java Projection Bindings":https://github.com/linkedin/rest.li/wiki/How-to-use-projections-in-Java and a "JSON Projection wire protocol":https://github.com/linkedin/rest.li/wiki/Projections.  The projection is applied separately to each entity object in the response, i.e., to the value-type of the CollectionResource or AssociationResource. If the invoked method is a FINDER that returns a List, the projection is applied to each element of the list individually. Likewise, if the invoked method is a BATCH_GET that returns a Map<K, V>, the projection is applied to each value in the map individually.
+Rest.li provides built-in support for field projections, for example the structural filtering of responses. The support includes "Java Projection Bindings":https://github.com/linkedin/rest.li/wiki/How-to-use-projections-in-Java and a "JSON Projection wire protocol":https://github.com/linkedin/rest.li/wiki/Projections.  The projection is applied separately to each entity object in the response, i.e., to the value-type of the CollectionResource or AssociationResource. If the invoked method is a FINDER that returns a List, the projection is applied to each element of the list individually. Likewise, if the invoked method is a BATCH_GET that returns a Map<K, V>, the projection is applied to each value in the map individually. Project can also be applied to CREATE and BATCH_CREATE when the newly returned entity or entities are returned.
 
 For resource methods that return CollectionResult, the Rest.li framework also provides the ability to project the Metadata and as well as the Paging that is sent back to the client. More info on Collection Pagination is provided below.
 
@@ -1588,8 +1566,6 @@ The Rest.li server framework recognizes the "fields", "metadataFields" or "pagin
 Projection can also be toggled between @AUTOMATIC@ and @MANUAL@. The latter precludes the Rest.li framework from performing any projection while the former forces the Rest.li framework to perform the projection. 
 
 Additional details are described in "How to use projections in Java":https://github.com/linkedin/rest.li/wiki/How-to-use-projections-in-Java
-
-For Rest.li version >= 2.10.3, we support @create@/@batchCreate@ function to get newly created entity/entities back. The projection for returned entity is also supported. 
 
 <a id="wiki-Pagination"></a>
 
@@ -1954,6 +1930,35 @@ In Rest.li >= 1.24.4, the generated CREATE request builder for a resource is nam
 If the resource class is a child resource, the generated builder will include a type-safe path-key binding method for each of the resource's ancestors (recursively following parent resources).  Each binding method is declared as:
 ```java
 public <BuilderType> <pathKeyName>Key(<KeyType> key);
+```
+
+If @@ReturnEntity@ annotation is specified for CREATE implementation, an additional @CreateAndGet@ request builder will be generated. Note that @Create@ request builder is still available so that adding @@ReturnEntity@ is backward compatible for a Java client.
+```java
+public class <Resource>RequestBuilders
+{
+...
+  public <Resource>CreateRequestBuilder create();
+  public <Resource>CreateAndGetRequestBuilder createAndGet();
+...
+}
+```
+The response will be of type @IdEntityResponse<K, V>@ which has a @getEntity()@ method:
+```java
+...
+// "greeting" is defined in previous context
+CreateIdEntityRequest<Long, Greeting> createIdEntityRequest = builders.createAndGet().input(greeting).build();
+Response<IdEntityResponse<Long, Greeting>> response = restClient.sendRequest(createIdEntityRequest).getResponse();
+...
+IdEntityResponse<Long, Greeting> idEntityResponse = response.getEntity();
+ // The returned entity from server
+Greeting resultEntity = idEntityResponse.getEntity();
+```
+
+The projection for returned entity is supported.
+```java
+...
+// "greeting" is defined in previous context
+CreateIdEntityRequest<Long, Greeting> createIdEntityRequest = builders.createAndGet().fields(Greeting.fields().tone(), Greeting.fields().id()).input(greeting).build();
 ```
 
 h4. BATCH_CREATE Request Builder
