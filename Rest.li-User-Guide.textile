@@ -790,6 +790,7 @@ The returned @CreateResponse@ object indicates the HTTP status code to be return
 @@RestMethod.Create@ may be used to indicate a create method instead of overriding the create method of a base class.
 
 h6. Returning entity in CREATE response
+
 By default, the newly created entity is not returned in the CREATE response because the client already has the entity when sending the CREATE request. However, there are use cases where the server will attach additional data to the new entity. Returning the entity in the CREATE response saves client another GET request.
 
 Starting in Rest.li version 2.10.3, we provide developer the option to return newly created entity. To use this feature, add @@ReturnEntity@ annotation to the method that implements CREATE. The return type of method must be @CreateKVResponse@.
