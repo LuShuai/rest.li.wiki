@@ -115,6 +115,9 @@ public class RestliExampleResponseFilter implements ResponseFilter
         envelope.setRecord(new EmptyRecord()); //Modify the response
         break;
       case GET_COLLECTION        // Handles GET_ALL and FINDER responses
+        break;
+      default:
+      // Other types available as well.
     }
   }
 }
