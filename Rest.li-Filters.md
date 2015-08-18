@@ -99,7 +99,7 @@ This simple filter prints the HTTP response code along with request
 type and resource name for every outgoing response.
 
 ## Response Envelope API
-In prior versions of rest.li response filters, an unstructured format was exposed to filter. Based on developer feedback, we decided to change the response API into a structure manner. FilterResponseContext objects now can access a RestLiResponseEnvelope, and based on the specific type, a filter can acquire a specific subtype with methods to access specific values in the corresponding response type. A typical use case is as follows:
+In prior versions of rest.li response filters, a set of unstructured APIs of several parts of potentially populated results was exposed to filter developers. Based on developer feedback, we decided to change the response API into a more structure manner. FilterResponseContext objects now can access a RestLiResponseEnvelope, and based on the specific type, a filter can acquire a specific subtype with methods to access specific values in the corresponding response type. A typical use case is as follows:
 
 ```java
 public class RestliExampleResponseFilter implements ResponseFilter
