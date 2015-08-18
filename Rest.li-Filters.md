@@ -91,12 +91,35 @@ public class RestliExampleResponseFilter implements ResponseFilter
   public void onResponse(FilterRequestContext requestContext, FilterResponseContext responseContext)
   {
     System.out.println(String.format("Responding to %s request for %s resource with status code %d.", requestContext.getMethodType(),
-                                     requestContext.getFilterResourceModel().getResourceName(), responseContext.getHttpStatus().getCode()));
+                                     requestContext.getFilterResourceModel().getResourceName(), responseContext.getResponseEnvelope().getHttpStatus().getCode()));
   }
 }
 ```
 This simple filter prints the HTTP response code along with request
 type and resource name for every outgoing response.
+
+## Response Envelope API
+In prior versions of rest.li response filters, an unstructured format was exposed to filter. Based on developer feedback, we decided to change the response API into a structure manner. FilterResponseContext objects now can access a RestLiResponseEnvelope, and based on the specific type, a filter can acquire a specific subtype with methods to access specific values in the corresponding response type. A typical use case is as follows:
+
+```java
+public class RestliExampleResponseFilter implements ResponseFilter
+{
+  @Override
+  public void onResponse(FilterRequestContext requestContext, FilterResponseContext responseContext)
+  {
+    switch (responseContext.getResponseData().getResponseType()) {
+      case SINGLE_ENTITY:        // Handle GET, ACTION, and CREATE responses
+        RecordResponseEnvelope envelope = responseContext.getResponseData().getRecordResponseEnvelope();
+        someMethod(envelope.getStatus());
+        anotherMethod(envelope.getRecord());
+        envelope.setRecord(new EmptyRecord()); //Modify the response
+        break;
+      case GET_COLLECTION        // Handles GET_ALL and FINDER responses
+    }
+  }
+}
+
+```
 
 ## Verifying a Successful Response
 
