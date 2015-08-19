@@ -305,6 +305,8 @@ A field may be declared to have a default value. The default value will be valid
 
 A default value may be declared for a required or an optional field. The default value is used by the get accessor. Unlike Avro, default values are not assigned to absent fields on de-serialization.
 
+If a default value is declared for a required field, for all three "GetMode":#GetMode, the get accessor behaves the same as that for an optional field with a default value. More specifically, the get accessor doesn't fail even if the field is absent. However, in this case, "data validation":#data-to-schema-validation may fail if "RequiredMode":#requiredmode is set to @MUST_BE_PRESENT@.
+
 <pre><code>
 {
   "type" : "record",
