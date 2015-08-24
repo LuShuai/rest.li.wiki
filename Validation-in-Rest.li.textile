@@ -140,7 +140,7 @@ For example, to validate the input of a create request,
 @RestMethod.Create
 public CreateResponse create(final Fortune entity, @ValidatorParam RestLiDataValidator validator)
 {
-  ValidationResult result = validator.validate(entity);
+  ValidationResult result = validator.validateInput(entity);
   if (!result.isValid())
   {
     throw new RestLiServiceException(HttpStatus.S_422_UNPROCESSABLE_ENTITY, result.getMessages().toString());
@@ -157,7 +157,7 @@ public BatchUpdateResult<Integer, Fortune> batchUpdate(BatchPatchRequest<Integer
   {
     Integer key = entry.getKey();
     PatchRequest<Fortune> patch = entry.getValue();
-    ValidationResult result = validator.validate(patch);
+    ValidationResult result = validator.validateInput(patch);
     if (result.isValid())
     {
         // update entity
@@ -192,7 +192,7 @@ public Map<Integer, Fortune> batchGet(Set<Integer> ids, @ValidatorParam RestLiDa
   ...
   for (Fortune entity : resultMap.values())
   {
-    ValidationResult result = validator.validate(entity);
+    ValidationResult result = validator.validateOutput(entity);
     if (!result.isValid())
     {
       // fix the entity
