@@ -870,7 +870,7 @@ public BatchCreateResult<Long, Greeting> batchCreate(BatchCreateRequest<Long, Gr
 
 h6. Returning entities in BATCH_CREATE response
 
-Similar to CREATE, BATCH_CREATE and also return the newly created entities in the response. To do that, add @@ReturnEntity@ annotation to the method implementing BATCH_CREATE. The return type of the method must be @BatchCreateKVResult@.
+Similar to CREATE, BATCH_CREATE also could return the newly created entities in the response. To do that, add @@ReturnEntity@ annotation to the method implementing BATCH_CREATE. The return type of the method must be @BatchCreateKVResult@.
 ```java
 @ReturnEntity
 public BatchCreateKVResult<K, V> batchCreate(BatchCreateRequest<K, V> entities);
