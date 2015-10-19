@@ -452,9 +452,9 @@ The following table summarizes the JSON encoding.
 | double <br /> | number <br /> | 3.5555555 <br /> |
 | boolean <br /> | true or false <br /> | true <br /> |
 | string <br /> | string <br /> | "hello" <br /> |
-| bytes <br /> | string (bytes encoded as least significant 8-bits of 16-bit character in UTF-8) <br /> | "\u00ba\u00db\u00ad" <br /> |
+| bytes <br /> | string (bytes encoded as least significant 8-bits of 16-bit character) <br /> | "\u00ba\u00db\u00ad" <br /> |
 | enum <br /> | string <br /> | "APPLE" <br /> |
-| fixed <br /> | string (bytes encoded as least significant 8-bits of 16-bit character in UTF-8) | "\u0001\u0002\u0003\u0004" (fixed of size 4) <br /> |
+| fixed <br /> | string (bytes encoded as least significant 8-bits of 16-bit character) | "\u0001\u0002\u0003\u0004" (fixed of size 4) <br /> |
 | array <br /> | array <br /> | [ 1, 2, 3 ] <br /> |
 | map <br /> | object <br /> | { "a" : 95, "b" : 90, "c" : 85 } <br /> |
 | record (error) <br /> | object (each field is encoded using a name/value pair in the object) <br /> | { "intField" : 1, "stringField" : "abc", "fruitsField" : "APPLE" } |
