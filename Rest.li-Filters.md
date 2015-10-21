@@ -118,7 +118,8 @@ In prior versions of rest.li response filters, a set of unstructured APIs of sev
 public class RestliExampleResponseFilter implements ResponseFilter
 {
   @Override
-  public void onResponse(FilterRequestContext requestContext, FilterResponseContext responseContext)
+  public void onResponse(FilterRequestContext requestContext, FilterResponseContext responseContext,
+                         NextResponseFilter nextResponseFilter)
   {
     switch (responseContext.getResponseData().getResponseType()) {
       case SINGLE_ENTITY:        // Handle GET, ACTION, and CREATE responses
@@ -132,6 +133,7 @@ public class RestliExampleResponseFilter implements ResponseFilter
       default:
       // Other types available as well.
     }
+    nextResponseFilter.onResponse(requestContext, responseContext);
   }
 }
 
@@ -270,15 +272,18 @@ public class RestLiExampleFilter implements Filter
 {
   private static final String START_TIME = "StartTime";
   @Override
-  public void onRequest(FilterRequestContext requestContext)
+  public void onRequest(FilterRequestContext requestContext, NextRequestFilter nextRequestFitler)
   {
     requestContext.getFilterScratchpad().put(START_TIME, System.nanoTime());
+    nextRequestFilter.onRequest(requestContext);
   }
   @Override
-  public void onResponse(FilterRequestContext requestContext, FilterResponseContext responseContext)
+  public void onResponse(FilterRequestContext requestContext, FilterResponseContext responseContext,
+                         NextResponseFilter nextResponseFilter)
   {
     final Long startTime = (Long) requestContext.getFilterScratchpad().get(START_TIME);
     System.out.println(String.format("Request processing time: %d us", (System.nanoTime() - startTime) / 1000));
+    nextResponseFilter.onResponse(requestContext, responseContext);
   }
 }
 ```
