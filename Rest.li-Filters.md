@@ -35,30 +35,34 @@ before the actual resource is invoked. The implementation of the
 `onRequest` method is free to modify the incoming request and/or
 reject the incoming request by throwing an exception.
 
-The request filter has access to the `FilterRequestContext`, an
+The request filter has access to the `FilterRequestContext` and `NextRequestFilter`. `FilterRequestContext` is an
 interface that abstracts information regarding the incoming
 request, including the request URI, projection mask, request
 query parameters, and request headers. Please see documentation
-of `FilterRequestContext` for more info.
+of `FilterRequestContext` for more info. 'NextRequestFilter' is an interface that provides access to the next filter in the filter chain. Every request filter should trigger the next filter by invoking the 'onRequest' method on the 'NextRequestFilter'. See 'NextRequestFilter' for more info.
 
 ## Example Request Filter
 
 ```java
+import com.linkedin.restli.server.filter.FilterRequestContext;
+import com.linkedin.restli.server.filter.NextRequestFilter;
 import com.linkedin.restli.server.filter.RequestFilter;
 
 public class RestliExampleRequestFilter implements RequestFilter
 {
   @Override
-  public void onRequest(FilterRequestContext requestContext)
+  public void onRequest(FilterRequestContext requestContext, NextRequestFilter nextRequestFitler)
   {
     log.debug(String.format("Received %s request for %s resource.", requestContext.getMethodType(),
                                      requestContext.getFilterResourceModel().getResourceName()));
+    // Since we done with this filter, trigger the next filter
+    nextRequestFilter.onRequest(requestContext);
   }
 }
 ```
 
 This simple filter print the request type and resource name for
-every incoming request.
+every incoming request and passes the request to the next filter in the filter request chain. Once all the filters in the request chain have been successfully invoked, the nextRequestFilter.onRequest(requestContext) invocation by the last filter in the filter chain passes the request to the Rest.li resource. 
 
 # Response Filters
 
@@ -71,32 +75,41 @@ handed to the underlying R2 stack. The implementation of the
 client by throwing an exception in the implementation of the
 `onResponse` method.
 
-The response filter has access to the `FilterRequestContext` and
-`FilterResponseContext`. The `FilterResponseContext` is an interface
+The response filter has access to the `FilterRequestContext`, 
+`FilterResponseContext` and 'NextResponseFilter'. The `FilterResponseContext` is an interface
 that abstracts information regarding the outgoing response,
 including the response HTTP status, response body, and response
 headers. Please see documentation of `FilterResponseContext` for
-more info.  Rest.li guarantees that for a given request-response
+more info. 'NextResponseFilter' is an interface that provides access to the next response filter. Every resource filter should trigger the next filter by invoking the 'onResponse' method on the 'NextResponseFilter'. See 'NextResponseFilter' for more info.
+
+Rest.li guarantees that for a given request-response
 pair, the same instance of `FilterRequestContext` is made available
 to both the request filter and response filter.
 
 ## Example Response Filter
 
 ```java
+import com.linkedin.restli.server.filter.FilterRequestContext;
+import com.linkedin.restli.server.filter.FilterResponseContext;
+import com.linkedin.restli.server.filter.NextResponseFilter;
 import com.linkedin.restli.server.filter.ResponseFilter;
+
 
 public class RestliExampleResponseFilter implements ResponseFilter
 {
   @Override
-  public void onResponse(FilterRequestContext requestContext, FilterResponseContext responseContext)
+  public void onResponse(FilterRequestContext requestContext, FilterResponseContext responseContext,
+                         NextResponseFilter nextResponseFilter)
   {
     System.out.println(String.format("Responding to %s request for %s resource with status code %d.", requestContext.getMethodType(),
                                      requestContext.getFilterResourceModel().getResourceName(), responseContext.getResponseEnvelope().getHttpStatus().getCode()));
+    // Invoke the next filter.
+    nextResponseFilter.onResponse(requestContext, responseContext);
   }
 }
 ```
 This simple filter prints the HTTP response code along with request
-type and resource name for every outgoing response.
+type and resource name for every outgoing response and hands of the response to the next filter in the chain. Once all the filters in the response chain have been invoked, the nextResponseFilter.onResponse(requestContext, responseContext) invocation by the last filter in the filter chain passes the response to the underlying R2 stack. 
 
 ## Response Envelope API
 In prior versions of rest.li response filters, a set of unstructured APIs of several parts of potentially populated results was exposed to filter developers. Based on developer feedback, we decided to change the response API into a more structure manner. FilterResponseContext objects now can access a RestLiResponseEnvelope, and based on the specific type, a filter can acquire a specific subtype with methods to access specific values in the corresponding response type. A typical use case is as follows:
