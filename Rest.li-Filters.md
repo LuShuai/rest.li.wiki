@@ -348,3 +348,7 @@ according to this rule:
 It is recommended that filters throw a `RestLiServiceException`.
 
 Also, note that response headers will be reset every time a filter throws an exception.
+
+# Making asynchronous blocking calls from filters
+
+Situations may arise where you may need to make external calls within your filter code. Say for example, there's an external Auth service that your service integrates with. Every call that comes to your service should be first routed to the Auth service for approval, and only if the Auth service give you a green light, can your resource process the request. Let's say you have a RestLi filter that abstracts away the invocation of the Auth service. One way to implement this Auth filter is as follows:
