@@ -349,6 +349,32 @@ It is recommended that filters throw a `RestLiServiceException`.
 
 Also, note that response headers will be reset every time a filter throws an exception.
 
-# Making asynchronous blocking calls from filters
+# Making Asynchronous Blocking Calls from Filters
 
 Situations may arise where you may need to make external calls within your filter code. Say for example, there's an external Auth service that your service integrates with. Every call that comes to your service should be first routed to the Auth service for approval, and only if the Auth service give you a green light, can your resource process the request. Let's say you have a RestLi filter that abstracts away the invocation of the Auth service. One way to implement this Auth filter is as follows:
+
+```java
+import com.linkedin.restli.server.filter.FilterRequestContext;
+import com.linkedin.restli.server.filter.NextRequestFilter;
+import com.linkedin.restli.server.filter.RequestFilter;
+
+public class AuthRequestFilter implements RequestFilter
+{
+  @Override
+  public void onRequest(FilterRequestContext requestContext, NextRequestFilter nextRequestFitler)
+  {
+    String resourceName = requestContext.getResourceModel().getResourceName();
+    // Now invoke the auth service.
+    Request<Permission> getRequest = builders.get().resourceName(resourceName).build();
+    Permission permission = getClient().sendRequest(getRequest).getResponse().getEntity();
+    log.debug(String.format("Received permission %s from auth service for request for %s resource.",
+                             requestContext.getMethodType(), resourceName));
+    if (permission.isGranted()) {
+       // Since we have permissions, pass the request along.
+       nextRequestFilter.onRequest(requestContext);
+    } else {
+      throw new RestLiServiceException(HttpStatus.S_401_UNAUTHORIZED, "Permission denied");
+    }
+  }
+}
+```
