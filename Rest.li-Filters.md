@@ -415,7 +415,10 @@ public class AuthRequestFilter implements RequestFilter
           throw new RestLiServiceException(HttpStatus.S_500_INTERNAL_SERVER_ERROR, e);
         }
       }
+    // Invoke the auth service asynchronously. 
+    getClient().sendRequest(getRequest, requestContext, cb);
 
   }
 }
 ```
+The above implementation make a asynchronous blocking calls to the external auth service to authenticate the incoming request. In this implementation, the request processing thread of your service is NOT blocked on an outgoing call to the auth service and is free to process more incoming requests for your service. 
