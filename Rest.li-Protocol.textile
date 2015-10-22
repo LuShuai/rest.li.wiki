@@ -641,7 +641,7 @@ X-RestLi-Method: BATCH_PARTIAL_UPDATE
 
 {
   "entities": {
-    "1": {"patch": { "$set": { "name":"Sam"}}}
+    "1": {"patch": { "$set": { "name":"Sam"}}},
     "2": {"patch": { "$delete": ["name"]}}
    }
 }
