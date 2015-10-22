@@ -378,3 +378,44 @@ public class AuthRequestFilter implements RequestFilter
   }
 }
 ```
+The above implementation make a synchronous call to an external auth service to authenticate the incoming request. Although the above implementation is functionally correct, it is not efficient. Upon close investigation, you'll observe that the request processing thread of your service is now blocked on an outgoing call to the auth service. If the auth service is slow to respond to request, very soon, it's possible that all threads of your service is blocked waiting for response from the auth service.
+
+Another way to implement this filter is to use callbacks provided by the RestLi client. The implementation is shown below:
+```java
+import com.linkedin.restli.server.filter.FilterRequestContext;
+import com.linkedin.restli.server.filter.NextRequestFilter;
+import com.linkedin.restli.server.filter.RequestFilter;
+
+public class AuthRequestFilter implements RequestFilter
+{
+  @Override
+  public void onRequest(FilterRequestContext requestContext, NextRequestFilter nextRequestFitler)
+  {
+    String resourceName = requestContext.getResourceModel().getResourceName();
+    // Now invoke the auth service.
+    Request<Permission> getRequest = builders.get().resourceName(resourceName).build();
+    Callback<Response<Permission>> cb = new Callback<Response<Permission>>()
+      {
+        @Override
+        public void onSuccess(Response<Permission> response)
+        {
+          Permission permission = response.getEntity();
+          log.debug(String.format("Received permission %s from auth service for request for %s resource.",
+                                  requestContext.getMethodType(), resourceName));
+          if (permission.isGranted()) {
+          // Since we have permissions, pass the request along.
+          nextRequestFilter.onRequest(requestContext);
+          } else {
+            throw new RestLiServiceException(HttpStatus.S_401_UNAUTHORIZED, "Permission denied");
+          }
+        }
+        @Override
+        public void onError(Throwable e)
+        {
+          throw new RestLiServiceException(HttpStatus.S_500_INTERNAL_SERVER_ERROR, e);
+        }
+      }
+
+  }
+}
+```
