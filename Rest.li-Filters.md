@@ -378,7 +378,7 @@ public class AuthRequestFilter implements RequestFilter
   }
 }
 ```
-The above implementation make a synchronous call to an external auth service to authenticate the incoming request. Although the above implementation is functionally correct, it is not efficient. Upon close investigation, you'll observe that the request processing thread of your service is now blocked on an outgoing call to the auth service. If the auth service is slow to respond to request, very soon, it's possible that all threads of your service is blocked waiting for response from the auth service.
+The above implementation makes a synchronous call to an external auth service to authenticate the incoming request. Although the above implementation is functionally correct, it is not very efficient. Upon close investigation, you'll observe that the request processing thread of your service is now blocked on an outgoing call to the auth service. If the auth service is slow to respond to requests, very soon it's possible that all threads of your service is blocked waiting for response from the auth service.
 
 Another way to implement this filter is to use callbacks provided by the RestLi client. The implementation is shown below:
 ```java
@@ -421,4 +421,4 @@ public class AuthRequestFilter implements RequestFilter
   }
 }
 ```
-The above implementation make a asynchronous blocking calls to the external auth service to authenticate the incoming request. In this implementation, the request processing thread of your service is NOT blocked on an outgoing call to the auth service and is free to process more incoming requests for your service. 
+The above implementation makes an asynchronous blocking calls to the external auth service to authenticate the incoming request. In this implementation, the request processing thread of your service is NOT blocked on an outgoing call to the auth service and is free to process more incoming requests for your service. By using callbacks, you can make outgoing asynchronous calls from within RestLi filers. 
