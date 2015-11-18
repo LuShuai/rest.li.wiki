@@ -39,7 +39,9 @@ The request filter has access to the `FilterRequestContext` and `NextRequestFilt
 interface that abstracts information regarding the incoming
 request, including the request URI, projection mask, request
 query parameters, and request headers. Please see documentation
-of `FilterRequestContext` for more info. 'NextRequestFilter' is an interface that provides access to the next filter in the filter chain. Every request filter should trigger the next filter by invoking the 'onRequest' method on the 'NextRequestFilter'. See 'NextRequestFilter' for more info.
+of `FilterRequestContext` for more info. 
+
+'NextRequestFilter' is an interface that provides access to the next filter in the filter chain. Every request filter **must** trigger the next filter by invoking the 'onRequest' method on the 'NextRequestFilter'. See 'NextRequestFilter' for more info.
 
 ## Example Request Filter
 
