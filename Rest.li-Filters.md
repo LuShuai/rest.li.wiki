@@ -83,7 +83,7 @@ including the response HTTP status, response body, and response
 headers. Please see documentation of `FilterResponseContext` for
 more info.
 
-`NextResponseFilter` is an interface that provides access to the next response filter. Every response filter **must ** trigger the next filter by invoking the `onResponse` method on the `NextResponseFilter`. See `NextResponseFilter` for more info.
+`NextResponseFilter` is an interface that provides access to the next response filter. Every response filter **must** trigger the next filter by invoking the `onResponse` method on the `NextResponseFilter`. See `NextResponseFilter` for more info.
 
 Rest.li guarantees that for a given request-response
 pair, the same instance of `FilterRequestContext` is made available
