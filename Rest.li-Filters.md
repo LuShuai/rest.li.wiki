@@ -429,4 +429,4 @@ public class AuthRequestFilter implements RequestFilter
   }
 }
 ```
-The above implementation makes an asynchronous blocking call to the external auth service to authenticate the incoming request. In this implementation, the request processing thread of your service is NOT blocked on an outgoing call to the auth service and is free to process more incoming requests for your service. By using callbacks, you can make outgoing asynchronous calls from within RestLi filers. 
+The above implementation makes an asynchronous blocking call to the external auth service to authenticate the incoming request. In this implementation, the request processing thread of your service is NOT blocked on an outgoing call to the auth service and is free to process more incoming requests for your service. By using callbacks, you can make outgoing asynchronous calls from within RestLi filers. Please note that callbacks are not the only way to make asynchronous blocking calls from within RestLi filers. Another approach is to use ParSeq from within the RestLi filters to drive such calls. 
