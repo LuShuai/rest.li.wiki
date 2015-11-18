@@ -61,8 +61,7 @@ public class RestliExampleRequestFilter implements RequestFilter
 }
 ```
 
-This simple filter print the request type and resource name for
-every incoming request and passes the request to the next filter in the filter request chain. Once all the filters in the request chain have been successfully invoked, the nextRequestFilter.onRequest(requestContext) invocation by the last filter in the filter chain passes the request to the Rest.li resource. 
+This simple filter prints the request type and resource name for every incoming request and forwards the request to the next filter in the filter request chain. Once all the filters in the request chain have been successfully invoked, the nextRequestFilter.onRequest(requestContext) invocation by the last filter in the filter chain passes the incoming request to the Rest.li resource. 
 
 # Response Filters
 
@@ -80,7 +79,9 @@ The response filter has access to the `FilterRequestContext`,
 that abstracts information regarding the outgoing response,
 including the response HTTP status, response body, and response
 headers. Please see documentation of `FilterResponseContext` for
-more info. 'NextResponseFilter' is an interface that provides access to the next response filter. Every resource filter should trigger the next filter by invoking the 'onResponse' method on the 'NextResponseFilter'. See 'NextResponseFilter' for more info.
+more info.
+
+'NextResponseFilter' is an interface that provides access to the next response filter. Every response filter **must ** trigger the next filter by invoking the 'onResponse' method on the 'NextResponseFilter'. See 'NextResponseFilter' for more info.
 
 Rest.li guarantees that for a given request-response
 pair, the same instance of `FilterRequestContext` is made available
@@ -108,8 +109,7 @@ public class RestliExampleResponseFilter implements ResponseFilter
   }
 }
 ```
-This simple filter prints the HTTP response code along with request
-type and resource name for every outgoing response and hands of the response to the next filter in the chain. Once all the filters in the response chain have been invoked, the nextResponseFilter.onResponse(requestContext, responseContext) invocation by the last filter in the filter chain passes the response to the underlying R2 stack. 
+This simple filter prints the HTTP response code along with request type and resource name for every outgoing response and passes the outgoing response to the next filter in the chain. Once all the filters in the response chain have been invoked, the nextResponseFilter.onResponse(requestContext, responseContext) invocation by the last filter in the filter chain passes the outgoing response to the underlying R2 stack. 
 
 ## Response Envelope API
 In prior versions of rest.li response filters, a set of unstructured APIs of several parts of potentially populated results was exposed to filter developers. Based on developer feedback, we decided to change the response API into a more structure manner. FilterResponseContext objects now can access a RestLiResponseEnvelope, and based on the specific type, a filter can acquire a specific subtype with methods to access specific values in the corresponding response type. A typical use case is as follows:
@@ -121,7 +121,8 @@ public class RestliExampleResponseFilter implements ResponseFilter
   public void onResponse(FilterRequestContext requestContext, FilterResponseContext responseContext,
                          NextResponseFilter nextResponseFilter)
   {
-    switch (responseContext.getResponseData().getResponseType()) {
+    switch (responseContext.getResponseData().getResponseType()) 
+    {
       case SINGLE_ENTITY:        // Handle GET, ACTION, and CREATE responses
         RecordResponseEnvelope envelope = responseContext.getResponseData().getRecordResponseEnvelope();
         someMethod(envelope.getStatus());
@@ -369,10 +370,13 @@ public class AuthRequestFilter implements RequestFilter
     Permission permission = getClient().sendRequest(getRequest).getResponse().getEntity();
     log.debug(String.format("Received permission %s from auth service for request for %s resource.",
                              requestContext.getMethodType(), resourceName));
-    if (permission.isGranted()) {
+    if (permission.isGranted()) 
+    {
        // Since we have permissions, pass the request along.
        nextRequestFilter.onRequest(requestContext);
-    } else {
+    } 
+    else 
+    {
       throw new RestLiServiceException(HttpStatus.S_401_UNAUTHORIZED, "Permission denied");
     }
   }
@@ -402,10 +406,13 @@ public class AuthRequestFilter implements RequestFilter
           Permission permission = response.getEntity();
           log.debug(String.format("Received permission %s from auth service for request for %s resource.",
                                   requestContext.getMethodType(), resourceName));
-          if (permission.isGranted()) {
-          // Since we have permissions, pass the request along.
-          nextRequestFilter.onRequest(requestContext);
-          } else {
+          if (permission.isGranted()) 
+          {
+            // Since we have permissions, pass the request along.
+            nextRequestFilter.onRequest(requestContext);
+          } 
+          else
+          {
             throw new RestLiServiceException(HttpStatus.S_401_UNAUTHORIZED, "Permission denied");
           }
         }
@@ -417,7 +424,6 @@ public class AuthRequestFilter implements RequestFilter
       }
     // Invoke the auth service asynchronously. 
     getClient().sendRequest(getRequest, requestContext, cb);
-
   }
 }
 ```
