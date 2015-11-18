@@ -41,7 +41,7 @@ request, including the request URI, projection mask, request
 query parameters, and request headers. Please see documentation
 of `FilterRequestContext` for more info. 
 
-'NextRequestFilter' is an interface that provides access to the next filter in the filter chain. Every request filter **must** trigger the next filter by invoking the 'onRequest' method on the 'NextRequestFilter'. See 'NextRequestFilter' for more info.
+`NextRequestFilter` is an interface that provides access to the next filter in the filter chain. Every request filter **must** trigger the next filter by invoking the `onRequest` method on the `NextRequestFilter`. See `NextRequestFilter` for more info.
 
 ## Example Request Filter
 
@@ -77,13 +77,13 @@ client by throwing an exception in the implementation of the
 `onResponse` method.
 
 The response filter has access to the `FilterRequestContext`, 
-`FilterResponseContext` and 'NextResponseFilter'. The `FilterResponseContext` is an interface
+`FilterResponseContext` and `NextResponseFilter`. The `FilterResponseContext` is an interface
 that abstracts information regarding the outgoing response,
 including the response HTTP status, response body, and response
 headers. Please see documentation of `FilterResponseContext` for
 more info.
 
-'NextResponseFilter' is an interface that provides access to the next response filter. Every response filter **must ** trigger the next filter by invoking the 'onResponse' method on the 'NextResponseFilter'. See 'NextResponseFilter' for more info.
+`NextResponseFilter` is an interface that provides access to the next response filter. Every response filter **must ** trigger the next filter by invoking the `onResponse` method on the `NextResponseFilter`. See `NextResponseFilter` for more info.
 
 Rest.li guarantees that for a given request-response
 pair, the same instance of `FilterRequestContext` is made available
@@ -148,7 +148,7 @@ It may be helpful for response filters to fail early, if needed, in cases of exc
 
 In such cases, filter writers should **verify** that the response is not an error before examining the body of a response. 
 
-For example, if an exception is thrown by the server, the `getEntityResponse()` would return null. It would then behoove the filter writer to quickly fail fast if there is an error, otherwise a NullPointerException could arise later on in the response filter. There is one notable exception to this, and that is responses that don't contain data which would require a filter to perform any examination. Such methods include Actions and anything that returns UpdateResponse (Updates and Deletes). Since these responses only contain an HttpStatus and do not contain entities, lists, maps, etc in their responses, it's not possible to run into accidental access of null objects. 
+For example, if an exception is thrown by the server, the `getEntityResponse()` would return null. It would then behoove the filter writer to quickly fail fast if there is an error, otherwise a NullPointerException could arise later on in the response filter. There is one notable exception to this, and that is responses that don`t contain data which would require a filter to perform any examination. Such methods include Actions and anything that returns UpdateResponse (Updates and Deletes). Since these responses only contain an HttpStatus and do not contain entities, lists, maps, etc in their responses, it`s not possible to run into accidental access of null objects. 
 
 Here is an example on how to fail early if there is an error:
 
@@ -297,7 +297,7 @@ response filters are different.
 
 ## Request Filters
 
-If an exception is thrown by a filter that's part of the request
+If an exception is thrown by a filter that`s part of the request
 filter chain, further processing of the request is terminated and
 the error handling logic is invoked on the Rest.li callback. In
 other words, in order for the incoming request to reach the
@@ -335,13 +335,13 @@ to this exception.
 
 2. If an exception is thrown by any filter except the last filter in
 the filter chain, the exception is included in the `RestLiResponseData`.
-The subsequent filters can 'handle/process' this exception by setting an entity/collection/batch response
+The subsequent filters can `handle/process` this exception by setting an entity/collection/batch response
 in the `RestLiResponseData` and changing the HTTP status code in `FilterResponseContext`.
 
 3. The response that is generated as a result of executing the
 response filter chain is the response that is forwarded to the client. Note that the
 response filter chain can transform a successful/error response from the
-resource to a error/successful response that's sent to the client.
+resource to a error/successful response that`s sent to the client.
 
 When a response filter throws an exception, the HTTP status code will be automatically set
 according to this rule:
@@ -354,7 +354,7 @@ Also, note that response headers will be reset every time a filter throws an exc
 
 # Making Asynchronous Blocking Calls from Filters
 
-Situations may arise where you may need to make external calls within your filter code. Say for example, there's an external Auth service that your service integrates with. Every call that comes to your service should be first routed to the Auth service for approval, and only if the Auth service give you a green light, can your resource process the request. Let's say you have a RestLi filter that abstracts away the invocation of the Auth service. One way to implement this Auth filter is as follows:
+Situations may arise where you may need to make external calls within your filter code. Say for example, there`s an external Auth service that your service integrates with. Every call that comes to your service should be first routed to the Auth service for approval, and only if the Auth service give you a green light, can your resource process the request. Let`s say you have a RestLi filter that abstracts away the invocation of the Auth service. One way to implement this Auth filter is as follows:
 
 ```java
 import com.linkedin.restli.server.filter.FilterRequestContext;
@@ -384,7 +384,7 @@ public class AuthRequestFilter implements RequestFilter
   }
 }
 ```
-The above implementation makes a synchronous call to an external auth service to authenticate the incoming request. Although the above implementation is functionally correct, it is not very efficient. Upon close investigation, you'll observe that the request processing thread of your service is now blocked on an outgoing call to the auth service. If the auth service is slow to respond to requests, very soon it's possible that all threads of your service is blocked waiting for response from the auth service.
+The above implementation makes a synchronous call to an external auth service to authenticate the incoming request. Although the above implementation is functionally correct, it is not very efficient. Upon close investigation, you`ll observe that the request processing thread of your service is now blocked on an outgoing call to the auth service. If the auth service is slow to respond to requests, very soon it`s possible that all threads of your service is blocked waiting for response from the auth service.
 
 Another way to implement this filter is to use callbacks provided by the RestLi client. The implementation is shown below:
 ```java
