@@ -72,3 +72,11 @@ if (JavaVersion.current().isJava8Compatible()) {
 More details on doclint can be found here: "Javadoc has become very strict":http://stackoverflow.com/questions/22528767/jdk8-and-javadoc-has-become-very-strict
 
 More details on @doc@ and @symbolDocs@ can be found here: "Data Schemas and Templates":https://github.com/linkedin/rest.li/wiki/DATA-Data-Schema-and-Templates
+
+h4. How does rest.li full update method work with schema evolution?
+
+There is a potential pitfall to be aware of. Consider the following scenario: 
+
+# Suppose a schema begins on version 0 with a single optional field A. We write a client that sends an update request with the field A populated.
+# At some point, we add an optional field B in version 1.
+# Our old client still sends a request with A populated. From the server's perspective, we cannot distinguish a new client that wants to null out field B (e.g. schema version 1) vs. a client that is not aware of field B (e.g. version 0).
