@@ -1104,7 +1104,7 @@ In other words, <code>()</code> denotes an empty map in protocol 2. This applies
 
 h2. Empty string parameters
 
-Empty strings are now a special case. They must be represented with two single quotes <code>''</code>. Previously all empty Strings would simply appear as nothing.
+Empty strings are a special case in Rest.li Protocol 2.0. They must be represented with two single quotes <code>''</code>. This applies if the empty string is a value or a map key. In Rest.li 1.0, empty strings would simply appear as nothing.
 
 |_. Request Details |_. Protocol 1.0 URL |_. Protocol 2.0 URL |
 | FINDER with string param; client attempts to send empty string | /resource?q=finderWithString&myStringParam= | /resource?q=finderWithString&myStringParam='' |
