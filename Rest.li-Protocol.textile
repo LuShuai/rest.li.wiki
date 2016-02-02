@@ -608,7 +608,7 @@ Response:
 
 h3. Partial Update
 
-Partial update is a set of operations on data object, which is also instance of DataMap. Operations are expressed using fields with reserved word names. Every operation relates to the object that contains it i.e. it's parent. Following sections describe all currently supported operations.  See [ENGS:Partial Update] for details.
+Partial update is a set of operations on data object, which is also an instance of DataMap. Operations are expressed using fields with reserved word names. Every operation relates to the object that contains it, i.e., it's parent. The following is an example of setting the zipCode of the businessAddress, setting name and homeAddress, and deleting note and birthday of a record. 
 
 E.g.
 <pre><code>
@@ -617,16 +617,29 @@ Content-Type: application/json
 
 {
   "patch": {
+    "businessAddress": {
+      "$set": {
+        "zipCode": "94086"
+      }
+    },
     "$set": {
       "name": "John",
-      "address": {
+      "homeAddress": {
         "street": "10th",
         "city": "Sunnyvale"
       }
-    }
+    },
+    "$delete": ["note", "birthday"]
   }
 }
 </code></pre>
+
+h4. Patch
+
+A patch object describes the operations needed to change one map to another, which are the underlying data structure for record, union and map. A patch object is represented by a map itself. It has three types keys.
+* "$set" indicates a set operation. Its value is a map, indicating the keys and values to be set. This is commonly used to set fields in a record.
+* "$delete" indicates a delete operation. Its value is a string array, indicating the map entries to be deleted. This is commonly used to delete fields in a record.
+* Other key indicates a patch operation. It must be an existing key, whose value must be a map, of the map to be changed. Its value is another patch object. This is commonly used to partially update a record field in a containing record.
 
 h3. Batch Partial Update
 
