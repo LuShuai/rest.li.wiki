@@ -109,7 +109,7 @@ This gradle build file pulls all required jars from a global Maven repository. I
 
 <pre><code>gradle idea</code></pre>
 
-will generate an Idea project ready to open in Idea. Using Idea of Eclipse is a handy way to explore and follow along as you read this tutorial.
+will generate an Idea project ready to open in Idea. Using Idea or Eclipse is a handy way to explore and follow along as you read this tutorial.
 
 Here's how the structure of your top-level project should look as we begin:
 
@@ -485,7 +485,7 @@ To generate the interface classes used by the client, change to the @client@ dir
 gradle build
 </code></pre>
 
-Building in the client directory generates java classes that represent the resources and operations on those resources supported by the server. These are basically convenience classes that help you create or "build" requests in a client. In this example, you should see some new java files, including FortunesRequestBuilders.java and FortunesGetRequestsBuilder.java. These files are placed in the @api@ directory, where they can be shared among multiple clients. FortunesRequestBuilders is a factory class that instantiates any request builders you may need. In this example, our Fortune server only supports GET requests, so the process has just generated a FortunesGetBuilder class. You can look at the generated source code under the @api/src/mainGeneratedRest@ directory, if you're interested, but for this tutorial, let's just go on to creating a client and see how a builder is used.
+Building in the client directory generates java classes that represent the resources and operations on those resources supported by the server. These are basically convenience classes that help you create or "build" requests in a client. In this example, you should see some new java files, including FortunesRequestBuilders.java and FortunesGetRequestBuilder.java. These files are placed in the @api@ directory, where they can be shared among multiple clients. FortunesRequestBuilders is a factory class that instantiates any request builders you may need. In this example, our Fortune server only supports GET requests, so the process has just generated a FortunesGetRequestBuilder class. You can look at the generated source code under the @api/src/mainGeneratedRest@ directory, if you're interested, but for this tutorial, let's just go on to creating a client and see how a builder is used.
 
 Note: You may also see two additional files: FortuneBuilders.java and FortunesGetBuilder.java. These are deprecated interfaces that were used prior to Rest.li 1.24.4. If you are just getting started with Rest.li and using the latest version, you can ignore these files.
 
@@ -493,7 +493,7 @@ h2. Step 2. Creating a Client Class
 
 Creating a client involves using a few classes to handle connecting to the server, and using the Builder classes generated in the previous step to construct requests. Let's see how that works before we look at the actual client code.
 
-The following lines of code instantiate a FortunesBuilders factory, and then call its @get()@ method to create a FortunesGetBuilder object. Finally, the FortunesGetBuilder lets you supply the information needed in the request, and builds a Request object.
+The following lines of code instantiate a FortunesRequestBuilders factory, and then call its @get()@ method to create a FortunesGetRequestBuilder object. Finally, the FortunesGetRequestBuilder lets you supply the information needed in the request, and builds a Request object.
 
 <pre><code>
 FortunesRequestBuilders _fortunesBuilders = new FortunesRequestBuilders();
