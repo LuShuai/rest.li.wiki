@@ -1283,11 +1283,11 @@ For resources extending @CollectionResourceTemplate@, @AssociationResourceTempla
 
 h3. Resource Templates
 
+Resource Templates provide convenient methods for implementing resource classes by extending them. Subclasses may selectively override relevant methods and for methods that are not overridden, the framework will recognize that your resource does not support this method and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see "Restspec IDL":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-RestspecIDL for details).
+
 h5. CollectionResourceTemplate
 
-@CollectionResourceTemplate@ provides a convenient base class for collection resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see "Restspec IDL":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-RestspecIDL for details).
-
-@CollectionResourceTemplate@ defines methods for all of the CRUD operations.  Subclasses may also implement FINDER and ACTION methods by annotating as described above.
+@CollectionResourceTemplate@ provides a convenient base class for collection resources. @CollectionResourceTemplate@ defines methods for all of the CRUD operations.  Subclasses may also implement FINDER and ACTION methods by annotating as described above.
 
 ```java
 public CreateResponse create(V entity);
@@ -1304,9 +1304,7 @@ public CreateResponse create(V entity);
 
 h5. SimpleResourceTemplate
 
-@SimpleResourceTemplate@ provides a convenient base class for simple resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see "Restspec IDL":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-RestspecIDL for details).
-
-@SimpleResourceTemplate@ defines methods for GET, UPDATE, and DELETE methods. Subclasses may also implement ACTION methods by annotating as described above.
+@SimpleResourceTemplate@ provides a convenient base class for simple resources. @SimpleResourceTemplate@ defines methods for GET, UPDATE, and DELETE methods. Subclasses may also implement ACTION methods by annotating as described above.
 
 ```java
   public V get();
@@ -1316,9 +1314,7 @@ h5. SimpleResourceTemplate
 
 h5. AssociationResourceTemplate
 
-@AssociationResourceTemplate@ provides a convenient base class for association resources.  Subclasses may selectively override relevant methods.  If a method is not overridden, the framework will recognize that your resource does not support this method and will return a 404 if clients attempt to invoke it.  Note that unsupported methods will be omitted from your resources IDL (see description of "Restspec IDL":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#wiki-RestspecIDL for details).
-
-@AssociationResourceTemplate@ defines methods for all of the CRUD operations except CREATE.  Association resources should implement CREATE by providing up-sert semantics on UPDATE.  Subclasses may also implement FINDER and ACTION methods by annotating as described above.
+@AssociationResourceTemplate@ provides a convenient base class for association resources. @AssociationResourceTemplate@ defines methods for all of the CRUD operations except CREATE.  Association resources should implement CREATE by providing up-sert semantics on UPDATE.  Subclasses may also implement FINDER and ACTION methods by annotating as described above.
 
 ```java
 public CreateResponse create(V entity);
