@@ -34,7 +34,7 @@ Community
 Requirements
 ------------
 
-* Java 1.6+
+* Java 1.8+
 * Gradle 1.8+ or SBT 0.13.0+
 
 Using Rest.li JARs
