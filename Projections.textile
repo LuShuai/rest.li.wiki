@@ -466,7 +466,7 @@ yields result:
 }
 </code></pre>
 
-The reason why pushing down the $*=1 mask preserves correct semantics is because simple mask 1 is equivalent to the complex mask: { "$*": 1 }.
+The reason why pushing down the $&#42;=1 mask preserves correct semantics is because simple mask 1 is equivalent to the complex mask: { "$*": 1 }.
 
 It means that the following masks are equivalent:
 
