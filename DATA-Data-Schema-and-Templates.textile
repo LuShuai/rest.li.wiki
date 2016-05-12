@@ -466,6 +466,25 @@ object if value is not null, only one name/value pair in the object, with the na
 { "map" : { "key1" : 10, "key2" : 20, "key3" : 30 } } <br />
 { "com.linkedin.generator.examples.Fruits" : "APPLE" } |
 
+
+NOTE: If you have a typeref in a union schema, then the key for that member is the ref type. E.g. for union
+<pre><code>{
+  "name" : "unionField",
+  "type" : [
+    "int",
+    { "type" : "typeref", "name" : "a.b.c.d.Foo", "ref"  : "string" }
+  ]
+}
+</code></pre>
+
+when serialized the typeref membershould look like 
+
+{ "string" : "Correct key" } 
+
+NOT
+
+{ "a.b.c.d.Foo" : "Wrong key" }
+
 h4. How to serialize data to JSON
 
 @DataMapUtils@ provides convenience methods to serialize and deserialize between data and JSON using @JacksonDataCodec@.
