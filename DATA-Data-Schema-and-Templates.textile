@@ -477,13 +477,13 @@ NOTE: If you have a typeref in a union schema, then the key for that member is t
 }
 </code></pre>
 
-when serialized the typeref membershould look like 
+the JSON encoding for the typeref member should look like 
 
-{ "string" : "Correct key" } 
+<code>{ "string" : "Correct key" }</code>
 
 NOT
 
-{ "a.b.c.d.Foo" : "Wrong key" }
+<code>{ "a.b.c.d.Foo" : "Wrong key" }</code>
 
 h4. How to serialize data to JSON
 
