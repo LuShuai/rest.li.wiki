@@ -16,6 +16,7 @@
 ** "Client":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#chapter-3-restli-client-framework
 ** "Projections":https://github.com/linkedin/rest.li/wiki/Projections
 ** "Filters":https://github.com/linkedin/rest.li/wiki/Rest.li-Filters
+** "Attachment Streaming":https://github.com/linkedin/rest.li/wiki/Attachment-Streaming
 ** Tools
 *** "IDL generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#idl-generator-tool
 *** "Client binding generation":https://github.com/linkedin/rest.li/wiki/Rest.li-User-Guide#client-code-generator-tool
