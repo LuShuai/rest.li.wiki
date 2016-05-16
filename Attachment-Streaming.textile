@@ -1,7 +1,7 @@
 h2. Contents
 
 * "Goals":#goals
-* "Inspiration"#inspiration
+* "Inspiration":#inspiration
 * "New Wire Format":#wire-format
 * "PDSC Modeling":#pdsc-modeling
 * "Writing API":#writing-api
