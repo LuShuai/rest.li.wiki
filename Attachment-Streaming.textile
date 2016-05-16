@@ -180,7 +180,7 @@ public interface RestLiAttachmentDataSourceWriter extends Writer
 }
 </code></pre>
 
-You'll notice this extends <pre><code>Writer</code></pre> which is defined as the following:
+You'll notice this extends <code>Writer</code> which is defined as the following:
 
 <pre><code>
 /**
