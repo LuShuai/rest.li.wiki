@@ -37,15 +37,37 @@ Rest.li attachment streaming is inspired by the "Reactive Streaming Manifesto":h
 
 Therefore attachment streaming in Rest.li, from the bottom (R2) to the top, is based on the following:
 
-* Allows processing a potentially unbounded number of elements
+* Allow processing a potentially unbounded number of elements
 * Ensure that data elements are handled in sequence
 * Asynchronously pass elements between components
 * Mandatory non-blocking backpressure from the bottom (TCP) up
 * The reader should never be forced to buffer data
 
 
+h3. <pre><code>POST /widgets?action=purge HTTP/1.1
+Content-Type: application/json
+{
+  "reason": "spam",
+  "purgedByAdminId": 1
+}</code></pre>
 
-h2. Proposed Solution
+
+h2. New Wire Format
+
+In order to support attachment streaming it became apparent that a modification to the current wire protocol was needed. This was for a number of reasons:
+
+* Current wire formats are JSON and PSON – do not work well for expressing binary attachments
+* Multiple attachments need to be supported
+* Traditional JSON/PSON payload needs to be fully read in before attachments are read in
+* Arbitrarily large attachments need to be supported
+* Each attachment needs some metadata associated with it
+* Desirable to have a wire format that is set up for easy adoption by external consumers and platforms
+* Multipart/MIME best suits our requirements – fully conform to the RFC
+
+
+
+
+
 
 Before going into details, one note on terminology. There is a big overlap between Map and Object types (in general). In many languages, they are treated interchangeably. You can think of an object as a map, where map key is field name and map value is a field value. Moreover, JSON does not distinguish between the two. Thus, this document describes only how to define filters for Map data type. All definitions related to Map type also apply to Object type.
 
