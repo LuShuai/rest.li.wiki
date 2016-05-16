@@ -180,7 +180,7 @@ public interface RestLiAttachmentDataSourceWriter extends Writer
 }
 </code></pre>
 
-You'll notice this extends Writer which is defined as the following:
+You'll notice this extends <pre><code>Writer</code></pre> which is defined as the following:
 
 <pre><code>
 /**
@@ -214,7 +214,7 @@ public interface Writer
 }
 </pre></code>
 
-The <pre><code>Writer</pre></code> class leverages a class called <pre><code>WriteHandle</pre></code> whose interface is as follows:
+The <pre><code>Writer</code></pre> class leverages a class called <pre><code>WriteHandle</code></pre> whose interface is as follows:
 
 <pre><code>
 /**
@@ -251,7 +251,7 @@ public interface WriteHandle
    */
   int remaining();
 }
-</pre></code>
+</code></pre>
 
 These are the essential interfaces to keep in mind when defining an attachment.
 
