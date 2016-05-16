@@ -118,6 +118,10 @@ binary data…..
 --km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB--
 </code></pre>
 
+Note that the regular Rest.li payload becomes the first part in a <code>multipart/related</code> envelope. Each attachment then becomes its own subsequent part separated by the multipart boundary. Since each part in a multipart envelope can have its own headers, the <code>Content-Type</code> header from the regular payload now appears as a header in the first part. Both JSON and PSON are supported as valid Content-Types for the first part. 
+
+Each part after the regular Rest.li represents a blob of data attached to the request or response. Each attachment part has a <code>Content-ID</code> header which uniquely identifies that attachment in the payload. References to this unique identifier should then be placed as fields in the JSON (RecordTemplate backing) payload as pointers to the blobs in the attachments.
+
 
 
 Before going into details, one note on terminology. There is a big overlap between Map and Object types (in general). In many languages, they are treated interchangeably. You can think of an object as a map, where map key is field name and map value is a field value. Moreover, JSON does not distinguish between the two. Thus, this document describes only how to define filters for Map data type. All definitions related to Map type also apply to Object type.
