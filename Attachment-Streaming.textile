@@ -89,9 +89,9 @@ For example:
 
 <pre><code>PUT /widgets?ids=List(1,2,3)   
 HTTP/1.1 X-RestLi-Method: BATCH_UPDATE
-Content-Type: multipart/related; boundary=--km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB—
+Content-Type: multipart/related; boundary=--km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB
 Accept: multipart/related; application/json
---km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB--
+--km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB
 Content-Type: application/json
 {
 	"entities": {
@@ -109,10 +109,10 @@ Content-Type: application/json
 		}
 	}
 }
---km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB--
+--km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB
 Content-ID: <725c0319-b1f1-4b9c-b618-7ee9468870f0>
 binary data…..
---km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB--
+--km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB
 Content-ID: <a4d4133b-0546-4f7b-8104-ffdd644168c6>
 binary data…..
 --km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB--
