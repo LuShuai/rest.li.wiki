@@ -87,10 +87,28 @@ If attachments are present in either a request or a response, the content type b
 
 For example:
 
-<pre><code>PUT /widgets?ids=List(1,2,3)   HTTP/1.1X-RestLi-Method: BATCH_UPDATEContent-Type: multipart/related; boundary=--km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB—
+<pre><code>PUT /widgets?ids=List(1,2,3)   
+HTTP/1.1 X-RestLi-Method: BATCH_UPDATE
+Content-Type: multipart/related; boundary=--km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB—
 Accept: multipart/related; application/json
---km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB--Content-Type: application/json
-{  "entities": {    "1": {"widgetName":"Trebuchet", “myVideo”: "cid:725c0319-b1f1-4b9c-b618-7ee9468870f0"},    "2": {"widgetName":"Gear", “myVideo”: "cid:a4d4133b-0546-4f7b-8104-ffdd644168c6"}    "3": {"widgetName":"Slider", “myVideo”: "cid:725c0319-b1f1-4b9c-b618-7ee9468870f0"}   }}
+--km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB--
+Content-Type: application/json
+{
+	"entities": {
+		"1": {
+			"widgetName": "Trebuchet",
+			"myVideo": "cid:725c0319-b1f1-4b9c-b618-7ee9468870f0"
+		},
+		"2": {
+			"widgetName": "Gear",
+			"myVideo": "cid:a4d4133b-0546-4f7b-8104-ffdd644168c6"
+		}
+		"3": {
+			"widgetName": "Slider",
+			"myVideo": "cid:725c0319-b1f1-4b9c-b618-7ee9468870f0"
+		}
+	}
+}
 --km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB--
 Content-ID: <725c0319-b1f1-4b9c-b618-7ee9468870f0>
 binary data…..
