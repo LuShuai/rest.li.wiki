@@ -26,7 +26,7 @@ The goals of Rest.li attachment streaming therefore are the following:
 * Leverage existing web services infrastructure, namely R2/D2/Rest.li
 * Allow multiple blobs to be sent in a single request or response
 * Establish a wire format that can foster a high adoption rate for external members and platforms
-* Main motivating use case has been Ambry - LinkedIn's version of S3 - "Ambry":https://github.com/linkedin/ambry
+* Solve the immediate business need of our services interacting with our custom distributed object store - LinkedIn's version of S3 - "Ambry":https://github.com/linkedin/ambry
 * Provide clean and intuitive async APIs for our engineers
 
 
