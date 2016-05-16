@@ -2,11 +2,17 @@ h2. Contents
 
 * "Motivation":#motivation
 * "Goals":#goals
-* "Proposed Solution":#proposed-solution
-* "REST API":#rest-api
-* "Client API":#client-api
+* "New Wire Format":#wire-format
+* "PDSC Modeling":#pdsc-modeling
+* "Writing API":#writing-api
+* "Reading API":#reading-api
+* "Chaining API":#chaining-api
+* "Good Programming Practice":#good-practice
+* "Additional Developer Notes":#developer-notes
+* "Streaming Attachments without Rest.li":#attachments-without-restli
+* "Future Enhancements":#future-enhancements
 
-For details on how to use Projections from Java, see "How to use projections in Java":How-to-use-projections-in-Java.
+
 
 h2. Motivation
 
