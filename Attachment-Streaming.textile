@@ -153,9 +153,72 @@ Our recommendation is that anytime you have a field in a PDSC referencing an att
 
 In terms of the actual data supplied at runtime we suggest using Type 1 UUIDs. 
 
-"Type 1 UUIDs":https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_1_.28date-time_.26_MAC_address.29
+"Technical Details on Type 1 UUIDs":https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_1_.28date-time_.26_MAC_address.29
 
 The reason for suggesting Type 1 UUIDs is because it provides the best guarantee of producing a globally unique identifier. The is important since, as shown further below, attachments can be coalesced from different machines/services which may lead to an identifier collision.
+
+
+h2. Creating Attachments
+
+In order to create an attachment, developers must implement the following interface(s):
+
+<pre><code>
+/**
+ * Represents a custom data source that can serve as an attachment.
+ */
+public interface RestLiAttachmentDataSourceWriter extends Writer
+{
+  /**
+   * Denotes a unique identifier for this attachment. It is recommended to choose 
+   * identifiers with a high degree of uniqueness, such as Type 1 UUIDs. 
+   * For most use cases there should be a corresponding String field in a PDSC
+   * to indicate affiliation.
+   *
+   * @return the {@link java.lang.String} representing this attachment.
+   */
+  public String getAttachmentID();
+}
+</code></pre>
+
+You'll notice this extends Writer which is defined as the following:
+
+<pre><code>
+/**
+ * Writer is the producer of data for an EntityStream.
+ */
+public interface Writer
+{
+  /**
+   * This is called when a Reader is set for the EntityStream.
+   *
+   * @param wh the handle to write data to the EntityStream.
+   */
+  void onInit(final WriteHandle wh);
+
+  /**
+   * Invoked when it it possible to write data.
+   *
+   * This method will be invoked the first time as soon as data can be written to the WriteHandle.
+   * Subsequent invocations will only occur if a call to {@link WriteHandle#remaining()} has returned 0
+   * and it has since become possible to write data.
+   */
+  void onWritePossible();
+
+  /**
+   * Invoked when the entity stream is aborted.
+   * Usually writer could do clean up to release any resource it has acquired.
+   *
+   * @param e the throwable that caused the entity stream to abort
+   */
+  void onAbort(Throwable e);
+}
+</pre></code>
+
+
+h2. Applying created attachments to 
+
+
+
 
 
 
