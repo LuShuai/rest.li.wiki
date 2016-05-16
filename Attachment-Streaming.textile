@@ -120,12 +120,16 @@ binary data…..
 
 Note that the regular Rest.li payload becomes the first part in a <code>multipart/related</code> envelope. Each attachment then becomes its own subsequent part separated by the multipart boundary. Since each part in a multipart envelope can have its own headers, the <code>Content-Type</code> header from the regular payload now appears as a header in the first part. Both JSON and PSON are supported as valid Content-Types for the first part. 
 
-Each part after the regular Rest.li represents a blob of data attached to the request or response. Each attachment part has a <code>Content-ID</code> header which uniquely identifies that attachment in the payload. References to this unique identifier should then be placed as fields in the JSON (RecordTemplate backing) payload as pointers to the blobs in the attachments.
+Each part after the regular Rest.li represents a blob of data attached to the request or response. Each attachment part has a <code>Content-ID</code> header which uniquely identifies that attachment in the payload. References to this unique identifier should then be placed as fields in the JSON (RecordTemplate backing) payload as pointers to the blobs in the attachments. In this particular example we have two attachments. Trebuchet and Slider both point to the same attachment while Gear points to the other attachment.
 
 
 
 
 h2. PDSC Modeling
+
+PDSC modeling will not change for streaming, with the exception of the following recommendation. This recommendation is simply to serve as a visual cue and does not impact the generated RecordTemplates or the processing of a streaming request or response. 
+
+Our recommendation is that anytime you have a field in a PDSC referencing an attachment, that a key value pair of "attachment":true is present. This should further be expanded to include documentation mentioning that this field represents a pointer to an attachment. Once again it is important to note that the purpose of these fields is simply to convey that an attachment could be present.
 
 <pre><code>
 {
@@ -147,7 +151,11 @@ h2. PDSC Modeling
    ]
 }</pre></code>
 
+In terms of the actual data supplied at runtime we suggest using Type 1 UUIDs. 
 
+"Type 1 UUIDs":https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_1_.28date-time_.26_MAC_address.29
+
+The reason for suggesting Type 1 UUIDs is because it provides the best guarantee of producing a globally unique identifier. The is important since, as shown further below, attachments can be coalesced from different machines/services which may lead to an identifier collision.
 
 
 
