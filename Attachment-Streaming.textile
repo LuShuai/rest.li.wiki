@@ -77,6 +77,28 @@ X-RestLi-Method: BATCH_PARTIAL_UPDATE
    }
 }</code></pre>
 
+h3. Wire Format for Attachment Streaming
+
+Note that the current wire format described above will still be supported as there are no backward incompatible changes being made.
+
+However for clients sending requests with attachments present or for servers responding with attachments, the wire protocol will change. 
+
+If attachments are present in either a request or a response, the content type becomes <code>multipart/related</code>. If a client can handle attachments back from a server, then an accept type of <code>multipart/related</code> is also added to the <code>Accept</code> header. 
+
+For example:
+
+<pre><code>PUT /widgets?ids=List(1,2,3)   HTTP/1.1X-RestLi-Method: BATCH_UPDATEContent-Type: multipart/related; boundary=--km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB—
+Accept: multipart/related; application/json
+--km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB--Content-Type: application/json
+{  "entities": {    "1": {"widgetName":"Trebuchet", “myVideo”: "cid:725c0319-b1f1-4b9c-b618-7ee9468870f0"},    "2": {"widgetName":"Gear", “myVideo”: "cid:a4d4133b-0546-4f7b-8104-ffdd644168c6"}    "3": {"widgetName":"Slider", “myVideo”: "cid:725c0319-b1f1-4b9c-b618-7ee9468870f0"}   }}
+--km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB--
+Content-ID: <725c0319-b1f1-4b9c-b618-7ee9468870f0>
+binary data…..
+--km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB--
+Content-ID: <a4d4133b-0546-4f7b-8104-ffdd644168c6>
+binary data…..
+--km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB--
+</code></pre>
 
 
 
