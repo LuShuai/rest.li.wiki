@@ -124,6 +124,40 @@ Each part after the regular Rest.li represents a blob of data attached to the re
 
 
 
+
+h2. PDSC Modeling
+
+<pre><code>
+{
+  "type" : "record",
+  "name" : "Greeting",
+  "namespace" : "com.linkedin.greetings.api",
+  "doc" : "A greeting",
+  "fields" : [
+    {
+      "name" : "id",
+      "type" : "long"
+    },
+    {
+      "name" : "content",
+      "type" : "string",
+      "attachment" : true,
+      "doc" : "Type 1 UUID representing a video attachment" 
+    }
+   ]
+}</pre></code>
+
+
+
+
+
+
+
+
+
+
+
+
 Before going into details, one note on terminology. There is a big overlap between Map and Object types (in general). In many languages, they are treated interchangeably. You can think of an object as a map, where map key is field name and map value is a field value. Moreover, JSON does not distinguish between the two. Thus, this document describes only how to define filters for Map data type. All definitions related to Map type also apply to Object type.
 
 There are two types of structural filters users might want to express:
