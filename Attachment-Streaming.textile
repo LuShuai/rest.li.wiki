@@ -1,6 +1,7 @@
 h2. Contents
 
 * "Goals":#goals
+* "Inspiration"#inspiration
 * "New Wire Format":#wire-format
 * "PDSC Modeling":#pdsc-modeling
 * "Writing API":#writing-api
@@ -28,6 +29,19 @@ The goals of Rest.li attachment streaming therefore are the following:
 * Establish a wire format that can foster a high adoption rate for external members and platforms
 * Solve the immediate business need of our services interacting with our custom distributed object store - LinkedIn's version of S3 - "Ambry":https://github.com/linkedin/ambry
 * Provide clean and intuitive async APIs for our engineers
+
+
+h2. Inspiration
+
+Rest.li attachment streaming is inspired by the "Reactive Streaming Manifesto":http://www.reactive-streams.org/
+
+Therefore attachment streaming in Rest.li, from the bottom (R2) to the top, is based on the following:
+
+* Allows processing a potentially unbounded number of elements
+* Ensure that data elements are handled in sequence
+* Asynchronously pass elements between components
+* Mandatory non-blocking backpressure from the bottom (TCP) up
+* The reader should never be forced to buffer data
 
 
 
