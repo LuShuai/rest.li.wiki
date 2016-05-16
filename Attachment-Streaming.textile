@@ -44,13 +44,6 @@ Therefore attachment streaming in Rest.li, from the bottom (R2) to the top, is b
 * The reader should never be forced to buffer data
 
 
-h3. <pre><code>POST /widgets?action=purge HTTP/1.1
-Content-Type: application/json
-{
-  "reason": "spam",
-  "purgedByAdminId": 1
-}</code></pre>
-
 
 h2. New Wire Format
 
@@ -63,6 +56,13 @@ In order to support attachment streaming it became apparent that a modification 
 * Each attachment needs some metadata associated with it
 * Desirable to have a wire format that is set up for easy adoption by external consumers and platforms
 * Multipart/MIME best suits our requirements – fully conform to the RFC
+
+h3. <pre><code>POST /widgets?action=purge HTTP/1.1
+Content-Type: application/json
+{
+  "reason": "spam",
+  "purgedByAdminId": 1
+}</code></pre>
 
 
 
