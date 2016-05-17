@@ -386,9 +386,9 @@ The generated request builders have been augmented to allow developers to append
 Here is sample code on the client side on what attachment creation would look like when constructing a request:
 
 <pre><code>
-...
-..
 .
+..
+...
 final byte[] clientSuppliedBytes = "ClientSupplied".getBytes();
 final GreetingWriter greetingAttachment = new GreetingWriter(ByteString.copy(clientSuppliedBytes));
 final StreamingGreetingsCreateBuilder createBuilder = new StreamingGreetingsBuilders().create();
@@ -416,17 +416,17 @@ h3. Accessing Response Attachments on the Client
 By default the server will not send response attachments back unless a client specifies it can handle them. To explicitly allow response attachments to come back, developers will need to use <code>RestLiRequestOptions</code> as follows when constructing the request builders:
 
 <pre><code>
-...
-..
 .
+..
+...
 final RestliRequestOptions defaultOptions =
         new RestliRequestOptionsBuilder().setProtocolVersionOption(ProtocolVersionOption.USE_LATEST_IF_AVAILABLE)
             .setAcceptResponseAttachments(true)
             .build();
 final StreamingGreetingsBuilders builders = new StreamingGreetingsBuilders(defaultOptions);
-.
-..
 ...
+..
+.
 </code></pre>
 
 Without specifying this explicitly, a server will not be able to send any attachments back. This is because by default the <code>Accept-Type</code> header will not include <code>multipart/related</code> as a valid accept type for the client to handle.
@@ -451,9 +451,9 @@ if (getContext().responseAttachmentsSupported())
 Since the server does not have response builders or any opposite equivalent of the client side, resource methods must assign response attachments using an instance of <code>RestLiResponseAttachments</code>. The APIs exposed by <code>RestLiResponseAttachments</code> are very similar to the client side request builders:
 
 <pre><code>
-...
-..
 .
+..
+...
 /**
      * Append a {@link com.linkedin.restli.common.attachments.RestLiAttachmentDataSourceWriter} to be placed as an attachment.
      *
@@ -480,9 +480,9 @@ Since the server does not have response builders or any opposite equivalent of t
       AttachmentUtils.appendMultipleAttachmentsToBuilder(_responseAttachmentsBuilder, dataSourceIterator);
       return this;
     }
-.
-..
 ...
+..
+.
 </code></pre>
 
 Once this is created, the <code>RestLiResponseAttachments</code> can be assigned to the response via <code>ResourceContext#setResponseAttachments<code>.
@@ -538,6 +538,8 @@ h2. Additional Developer Notes
 
 * There is an <code>InputStream</code> wrapper available that can allow a user specified Java <code>InputStream</code> to function as a data source for a <code>RestLiAttachmentDataSourceWriter</code>. Although its use is discouraged since its an async wrapper around a synchronous library.
 * For clients issuing requests, only PUT or POST HTTP methods are allowed for attachment streaming:
+# # CREATE
+
 * # Create 
 * # Batch Create
 * # Update
