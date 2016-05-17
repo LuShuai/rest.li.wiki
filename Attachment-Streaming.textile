@@ -62,9 +62,11 @@ We came to the conclusion that <code>multipart/mime</code> best suits our requir
 
 "Multipart/MIME RFC":https://tools.ietf.org/html/rfc2046
 
+Within <code>multipart/mime</code> there are several <code>mime</code> subtypes that can be chosen. For our particular use case, since the JSON/PSON payload will be the first part in the mime envelope, we chose <code>multipart/related</code> as the value for the <code>Content-Type</code>. The reason as to why we chose <code>multipart/related</code> is explained "here.":https://en.wikipedia.org/wiki/MIME#Related
+
 h3. Sample Traditional Rest.li  Wire Format
 
-Here are examples of sample regular Rest.li payloads.
+For reference, here are examples of sample regular Rest.li payloads.
 
 <pre><code>POST /widgets?action=purge HTTP/1.1
 Content-Type: application/json
