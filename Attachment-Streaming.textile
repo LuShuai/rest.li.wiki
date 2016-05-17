@@ -509,5 +509,36 @@ It is important to note that attachments cannot be sent to the server for that e
 4. If resource method does not ask for them and client does not send them, then there is no problem and this is completely normal.
 
 
+h2. Good Programming Practice
+
+Given that attachment streaming will be a new experience for Rest.li developers, we encourage all engineers to consider the following when writing their services:
+
+* On the server side, application developers need to fully drain any incoming multipart requests. The Rest.li framework will only abosrb the first part of the incoming request (the regular Rest.li payload). The rest of the payload will need to be consumed by the resource method. Failure to do so can lead to resource leaks (open connections) which can cause server instability.
+* Similarly on the client side, application developers should fully drain response attachments, otherwise the connection pool on the client side will hit its limit.
+* In the event of an exception thrown by the resource method, the Rest.li framework will attempt to drain all the request bytes. However such behavior should not be relied upon. Server developers should make every attempt to fully drain the incoming request even in the face of an exception.
+* If an exception is thrown (i.e bad URL in the request) before a resource method is invoked, Rest.li will fully absorb and drop the payload on the ground.
+* Reduce bandwidth when possible; i.e use partial update to avoid resending unnecessary data across the wire.
+
+
+h2. Additional Developer Notes
+
+* There is an <code>InputStream</code> wrapper available that can allow a user specified Java <code>InputStream</code> to function as a data source for a <code>RestLiAttachmentDataSourceWriter</code>. Although its use is discouraged since its an async wrapper around a synchronous library.
+* For clients issuing requests, only PUT or POST HTTP methods are allowed for attachment streaming:
+#Create 
+#Batch Create
+#Update
+#Batch Update
+#Partial Update
+#Batch Partial Update
+#Actions
+* Servers are allowed to send back attachments for ALL types of endpoints
+* A streaming supported server will need to be deployed
+* Client must explicitly specify that they can handle response attachments. Request builders by default will not specify attachments should be sent back.
+
+
+
+
+
+
 
 
