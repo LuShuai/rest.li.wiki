@@ -268,9 +268,9 @@ The size of the chunk written is up to the developer but keep in mind that the l
 
 h2. Reading Attachments
 
-Reading attachment reading is performed via a <code>RestLiAttachmentReader</code>. This applies whether a client is reading a server's response attachments or a server reading a client's incoming request attachments. Reading attachments using the <code>RestLiAttachmentReader</code> is a multi-step callback driven process. 
+Reading attachments is a multi-step callback driven process which allows developers to asynchronously walk through each attachment. It begins with a top level <code>RestLiAttachmentReader</code> and a <code>SingleRestLiAttachmentReader</code> for each individual attachment encountered. This applies whether a client is reading a server's response attachments or a server reading a client's incoming request attachments. 
 
-The relevant interfaces are the following:
+There are two callbacks involved, one for the <code>RestLiAttachmentReader</code> and one for the <code>SingleRestLiAttachmentReader</code>. The relevant interfaces are as follows:
 
 <pre><code>
 /**
@@ -342,7 +342,12 @@ public interface SingleRestLiAttachmentReaderCallback
 </code></pre>
 
 
-The process begins by registering a callback of type <code>RestLiAttachmentReaderCallback</code> as shown above with the provided <code>RestLiAttachmentReader</code>. 
+The process begins by registering a callback of type <code>RestLiAttachmentReaderCallback</code> as shown above with the provided <code>RestLiAttachmentReader</code>. At some point in time in the future, the <code>RestLiAttachmentReaderCallback</code> will be invoked on <code>RestLiAttachmentReaderCallback#onNewAttachment(SingleRestLiAttachmentReader)</code>. 
+
+The process then continues for each attachment as developers must register a <code>SingleRestLiAttachmentReaderCallback</code> with the provided <code>SingleRestLiAttachmentReader</code>. Once registered, the <code>SingleRestLiAttachmentReader</code> can then be told to produce attachment data via <code>SingleRestLiAttachmentReader#requestAttachmentData()</code>. At some point in time in the future, the <code>SingleRestLiAttachmentReaderCallback</code> will be invoked on <code>SingleRestLiAttachmentReaderCallback#onAttachmentDataAvailable(ByteString)</code> representing the data for the reader to consume.
+
+The Javadocs provided are clear and should provide ther features are documented such as draining. in java docs.
+At some point in the future, the 
 
 Reading of attachments is performed via a RestLiAttachmentReader
 Begin by registering a callback with the RestLiAttachmentReader
