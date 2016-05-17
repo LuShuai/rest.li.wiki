@@ -7,11 +7,11 @@ h2. Contents
 * "Creating Attachments":#creating-attachments
 * "Reading Attachments":#reading-attachments
 * "Chaining (Proxying) Attachments Across Services":#chaining-proxying-attachments-across-services
-* "Client Streaming APIs":#client-apis
-* "Server Streaming APIs":#server-apis
-* "Good Programming Practice":#good-practice
-* "Additional Developer Notes":#developer-notes
-* "Attachment Streaming without Rest.li":#attachments-without-restli
+* "Client Streaming APIs":#client-streaming-apis
+* "Server Streaming APIs":#server-streaming-apis
+* "Good Programming Practice":#good-programming-practice
+* "Additional Developer Notes":#additional-developer-notes
+* "Attachment Streaming without Rest.li":#attachment-streaming--without-restli
 * "Future Enhancements":#future-enhancements
 
 
