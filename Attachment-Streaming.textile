@@ -58,9 +58,7 @@ In order to support attachment streaming it became apparent that a modification 
 * Each attachment needs some metadata associated with it as well. This is outside of the regular Rest.li payload.
 * It is desirable to have a wire format that is set up for easy adoption by external consumers and platforms.
 
-We came to the conclusion that <code>multipart/mime</code> best suits our requirements. Therefore Rest.li attachment streaming's implementation is build upon the formal adoption of the RFC:
-
-"Multipart/MIME RFC":https://tools.ietf.org/html/rfc2046
+We came to the conclusion that <code>multipart/mime</code> best suits our requirements. Therefore Rest.li attachment streaming's implementation is build upon the formal adoption of the "RFC.":https://tools.ietf.org/html/rfc2046
 
 Within <code>multipart/mime</code> there are several <code>mime</code> subtypes that can be chosen. For our particular use case, since the JSON/PSON payload will be the first part in the mime envelope, we chose <code>multipart/related</code> as the value for the <code>Content-Type</code>. The reason as to why we chose <code>multipart/related</code> is explained "here.":https://en.wikipedia.org/wiki/MIME#Related
 
@@ -127,9 +125,9 @@ binary data…..
 --km6cltxBQgkYRIwT8lAgFGfNV0AmQFwDB--
 </code></pre>
 
-Note that the regular Rest.li payload becomes the first part in a <code>multipart/related</code> envelope. Each attachment then becomes its own subsequent part separated by the multipart boundary. Since each part in a multipart envelope can have its own headers, the <code>Content-Type</code> header from the regular payload now appears as a header in the first part. Both JSON and PSON are supported as valid Content-Types for the first part. 
+Note that the regular Rest.li payload becomes the first part in a <code>multipart/related</code> envelope. Each attachment then becomes its own subsequent part separated by the multipart boundary. Since each part in a multipart envelope can have its own headers, the <code>Content-Type</code> header from the regular payload now appears as a header in the first part. Both JSON and PSON are supported as valid <code>Content-Types</code> for the first part. 
 
-Each part after the regular Rest.li represents a blob of data attached to the request or response. Each attachment part has a <code>Content-ID</code> header which uniquely identifies that attachment in the payload. References to this unique identifier should then be placed as fields in the JSON (RecordTemplate backing) payload as pointers to the blobs in the attachments. In this particular example we have two attachments. Trebuchet and Slider both point to the same attachment while Gear points to the other attachment.
+Each part after the regular Rest.li payload represents a blob of data attached to the request or response. Each attachment part has a <code>Content-ID</code> header which uniquely identifies that attachment in the payload. References to this unique identifier should then be placed as fields in the JSON (RecordTemplate backing) payload as pointers to the blobs in the attachments. In this particular example we have two attachments. <code>Trebuchet</code> and <code>Slider</code> both point to the same attachment while <code>Gear</code> points to the other attachment.
 
 
 
@@ -138,7 +136,7 @@ h2. PDSC Modeling
 
 PDSC modeling will not change for streaming, with the exception of the following recommendation. This recommendation is simply to serve as a visual cue and does not impact the generated RecordTemplates or the processing of a streaming request or response. 
 
-Our recommendation is that anytime you have a field in a PDSC referencing an attachment, that a key value pair of "attachment":true is present. This should further be expanded to include documentation mentioning that this field represents a pointer to an attachment. Once again it is important to note that the purpose of these fields is simply to convey that an attachment could be present.
+Our recommendation is that anytime you have a field in a PDSC referencing an attachment, that a key value pair of <code>"attachment":true</code> is present. This should further be expanded to include documentation mentioning that this field represents a pointer to an attachment. Once again it is important to note that the purpose of these fields is simply to convey that an attachment could be present.
 
 <pre><code>
 {
@@ -223,7 +221,7 @@ public interface Writer
 }
 </pre></code>
 
-The <code>Writer</code> class leverages a class called <code>WriteHandle</code> whose interface is as follows:
+The <code>Writer</code> class leverages an interface called <code>WriteHandle</code> which is defined as follows:
 
 <pre><code>
 /**
@@ -264,11 +262,11 @@ public interface WriteHandle
 
 These are the essential interfaces to keep in mind when defining an attachment as they represent how your custom data source will be asked to produce both the metadata as well as the raw bytes for your attachment. 
 
-When it is time for a RestLiAttachmentDataSourceWriter to produce data, it will first be invoked on <code>RestLiAttachmentDataSourceWriter#getAttachmentID()</code>. Implementations should return a unique identifier that should be the same identifier placed in the strongly typed RecordTemplate payload as described earlier.
+When it is time for a <code>RestLiAttachmentDataSourceWriter</code> to produce data, it will first be invoked on <code>RestLiAttachmentDataSourceWriter#getAttachmentID()</code>. Implementations should return a unique identifier that should be the same identifier placed in the strongly typed <code>RecordTemplate</code> payload as described earlier.
 
 Next, the attachment will be invoked on <code>onInit(WriteHandle)</code>. The provided <code>WriteHandle</code> is the object that will be used to perform the actual writing of bytes later, so implementations should save a reference to it. 
 
-Subsequently, at some point in time in the future, the attachment will be invoked on <code>Writer#onWritePossible()</code>. It is as this point that implementations should write raw bytes on <code>WriteHandle#write(ByteString)</code>. The amount of times that the writer may write will be based on what is returned from <code>WriteHandle#remaining</code>. Once the number of writes remaining has been honored, then again at some time in the future the attachment will be invoked again on code>Writer#onWritePossible()</code>. Then the attachment simply repeats the logic above. The Javadoc is clear about this behavior for developers to follow.
+Subsequently, at some point in time in the future, the attachment will be invoked on <code>Writer#onWritePossible()</code>. It is as this point that implementations should write raw bytes on <code>WriteHandle#write(ByteString)</code>. The amount of times that the writer may write will be based on what is returned from <code>WriteHandle#remaining()</code>. Once the number of writes remaining has been honored, then again at some time in the future, the attachment will be invoked again on <code>Writer#onWritePossible()</code>. Then the attachment simply repeats the logic above. The Javadoc is clear about this behavior for developers to follow.
 
 The size of the chunk written is up to the developer but keep in mind that the larger the chunks written, the more memory that may be used by the application at any given time. Furthermore, in order to minimize copies, developers should use <code>ByteString#unsafeWrap(byte[])</code> to wrap byte arrays that need to be written out.
 
@@ -350,7 +348,7 @@ public interface SingleRestLiAttachmentReaderCallback
 </code></pre>
 
 
-The process begins by registering a callback of type <code>RestLiAttachmentReaderCallback</code> as shown above with the provided <code>RestLiAttachmentReader</code>. At some point in time in the future, the <code>RestLiAttachmentReaderCallback</code> will be invoked on <code>RestLiAttachmentReaderCallback#onNewAttachment(SingleRestLiAttachmentReader)</code>. 
+The process begins by registering a callback of type <code>RestLiAttachmentReaderCallback</code> as shown above with the provided <code>RestLiAttachmentReader</code>. At some point in time in the future, the <code>RestLiAttachmentReaderCallback</code> will be invoked on <code>RestLiAttachmentReaderCallback#onNewAttachment(SingleRestLiAttachmentReader)</code>. This <code>SingleRestLiAttachmentReader</code> is what is used to traverse through each individual attachment.
 
 The process then continues for each attachment as developers must register a <code>SingleRestLiAttachmentReaderCallback</code> with the provided <code>SingleRestLiAttachmentReader</code>. Once registered, the <code>SingleRestLiAttachmentReader</code> can then be told to produce attachment data via <code>SingleRestLiAttachmentReader#requestAttachmentData()</code>. Once this is invoked, at some point in time in the future, the <code>SingleRestLiAttachmentReaderCallback</code> will be invoked on <code>SingleRestLiAttachmentReaderCallback#onAttachmentDataAvailable(ByteString)</code> representing the data for the reader to consume. Once the attachment data is consumed, another call may be made to <code>SingleRestLiAttachmentReader#requestAttachmentData()</code> thereby driving through all the data in that attachment.
 
@@ -373,7 +371,7 @@ Here is an outline of what it may look like across multiple services:
 
 Note how these big blobs of data move seamlessly between multiple services without any one service holding the entire blob in memory at once. 
 
-The APIs listed below in the client and server API sections highlight how to perform attachment chaining across multiple services. Note that 
+The APIs listed below in the client and server API sections highlight how to perform attachment chaining across multiple services.
 
 
 h2. Client Streaming APIs
@@ -411,6 +409,8 @@ catch (final RestLiResponseException responseException)
 .
 </code></pre>
 
+The implementation of <code>GreetingWriter</code> has not been provided but it is a trivial implementation of <code>RestLiAttachmentDataSourceWriter</code>.
+
 h3. Accessing Response Attachments on the Client
 
 By default the server will not send response attachments back unless a client specifies it can handle them. To explicitly allow response attachments to come back, developers will need to use <code>RestLiRequestOptions</code> as follows when constructing the request builders:
@@ -423,13 +423,13 @@ final RestliRequestOptions defaultOptions =
         new RestliRequestOptionsBuilder().setProtocolVersionOption(ProtocolVersionOption.USE_LATEST_IF_AVAILABLE)
             .setAcceptResponseAttachments(true)
             .build();
-new StreamingGreetingsBuilders(defaultOptions)
+final StreamingGreetingsBuilders builders = new StreamingGreetingsBuilders(defaultOptions);
 .
 ..
 ...
 </code></pre>
 
-Without specifying this, a server will not be able to send any attachments back.
+Without specifying this explicitly, a server will not be able to send any attachments back. This is because by default the <code>Accept-Type</code> header will not include <code>multipart/related</code> as a valid accept type for the client to handle.
 
 Subsequently, in order for the client to access any response attachments from the server, the <code>Response</code> object has been augmented with two new APIs, <code>Response#hasAttachments()</code> and <code>Response#getAttachmentReader()</code>.
 
@@ -437,7 +437,7 @@ Clients should first see if the response has any attachments, and if so, call <c
 
 h2. Server Streaming APIs
 
-h3. Specifying Outgoing Attachments on the Server
+h3. Specifying Response Attachments on the Server
 
 Even before assigning response attachments, the resource method should first check to see if the client can handle any response attachments. This is done via:
 
@@ -448,12 +448,12 @@ if (getContext().responseAttachmentsSupported())
 }
 </code></pre>
 
-Since the server does not have response builders or any opposite equivalent of the client side, resource methods must assign response attachments using an instance of <code>RestLiResponseAttachments</code>. Once this is created, the <code>RestLiResponseAttachments</code> can be assigned to the response via responseAttachmentsSupported
-
-<code>ResourceContext#
-Subsequently assigning attachments is very similar to the client side request builders:
+Since the server does not have response builders or any opposite equivalent of the client side, resource methods must assign response attachments using an instance of <code>RestLiResponseAttachments</code>. The APIs exposed by <code>RestLiResponseAttachments</code> are very similar to the client side request builders:
 
 <pre><code>
+...
+..
+.
 /**
      * Append a {@link com.linkedin.restli.common.attachments.RestLiAttachmentDataSourceWriter} to be placed as an attachment.
      *
@@ -480,9 +480,14 @@ Subsequently assigning attachments is very similar to the client side request bu
       AttachmentUtils.appendMultipleAttachmentsToBuilder(_responseAttachmentsBuilder, dataSourceIterator);
       return this;
     }
+.
+..
+...
 </code></pre>
 
-Here is a complete example on how a server might response with attachments:
+Once this is created, the <code>RestLiResponseAttachments</code> can be assigned to the response via <code>ResourceContext#setResponseAttachments<code>.
+
+Here is a complete example on how a server might respond with attachments:
 
 <pre><code>
 if (getContext().responseAttachmentsSupported())
@@ -496,10 +501,11 @@ if (getContext().responseAttachmentsSupported())
 }
 </code></pre>
 
+Once again, the implementation of <code>GreetingWriter</code> has not been provided but it is a trivial implementation of <code>RestLiAttachmentDataSourceWriter</code>.
 
 h3. Accepting Request Attachments on the Server
 
-A resource method signifies that it can accept request attachments by declaring <code>RestLiAttachmentReader</code> as a parameter in it's method signature. This parameter must be accompanied by the presence of a new annotation: <code>@RestLiAttachmentsParam</code>. Note that only one parameter of this type can be declared and the <code>@RestLiAttachmentsParam</code> cannot be used with any other parameter type. 
+A resource method expresses that it can accept request attachments by declaring <code>RestLiAttachmentReader</code> as a parameter in it's method signature. This parameter must be accompanied by the presence of a new annotation: <code>@RestLiAttachmentsParam</code>. Note that only one parameter of this type can be declared and the <code>@RestLiAttachmentsParam</code> cannot be used with any other parameter type.
 
 Here is an example what a method signature may look like:
 
@@ -532,13 +538,13 @@ h2. Additional Developer Notes
 
 * There is an <code>InputStream</code> wrapper available that can allow a user specified Java <code>InputStream</code> to function as a data source for a <code>RestLiAttachmentDataSourceWriter</code>. Although its use is discouraged since its an async wrapper around a synchronous library.
 * For clients issuing requests, only PUT or POST HTTP methods are allowed for attachment streaming:
-# Create 
-# Batch Create
-# Update
-# Batch Update
-# Partial Update
-# Batch Partial Update
-# Actions
+* # Create 
+* # Batch Create
+* # Update
+* # Batch Update
+* # Partial Update
+* # Batch Partial Update
+* # Actions
 * Servers are allowed to send back attachments for ALL types of endpoints
 * A streaming supported server will need to be deployed
 * Client must explicitly specify that they can handle response attachments. Request builders by default will not specify attachments should be sent back.
