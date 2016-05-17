@@ -11,7 +11,7 @@ h2. Contents
 * "Server Streaming APIs":#server-streaming-apis
 * "Good Programming Practice":#good-programming-practice
 * "Additional Developer Notes":#additional-developer-notes
-* "Attachment Streaming without Rest.li":#attachment-streaming--without-restli
+* "Attachment Streaming without Rest.li":#attachment-streaming-without-restli
 * "Future Enhancements":#future-enhancements
 
 
