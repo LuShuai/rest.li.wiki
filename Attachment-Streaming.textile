@@ -2,7 +2,7 @@ h2. Contents
 
 * "Goals":#goals
 * "Inspiration":#inspiration
-* "New Wire Format":#wire-format
+* "New Wire Format":#new-wire-format
 * "PDSC Modeling":#pdsc-modeling
 * "Creating Attachments":#creating-attachments
 * "Reading Attachments":#reading-attachments
