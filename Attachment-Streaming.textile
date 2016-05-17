@@ -491,9 +491,23 @@ if (getContext().responseAttachmentsSupported())
 
 h3. Accepting Request Attachments on the Server
 
-A resource method signifies that it can accept request attachments by specifying a parameter in its method signature:
+A resource method signifies that it can accept request attachments by declaring <code>RestLiAttachmentReader</code> as a parameter in it's method signature. This parameter must be accompanied by the presence of a new annotation: <code>@RestLiAttachmentsParam</code>. Note that only one parameter of this type can be declared and the <code>@RestLiAttachmentsParam</code> cannot be used with any other parameter type. 
+
+Here is an example what a method signature may look like:
+
 <pre><code>
-..., @RestLiAttachmentsParam RestLiAttachmentReader attachmentReader, ...
-</code></pre>
+public void create(Greeting greeting, @CallbackParam Callback<CreateResponse> callback,
+                   @RestLiAttachmentsParam RestLiAttachmentReader attachmentReader)
+</code><pre>
+
+If the provided <code>RestLiAttachmentReader</code> is not null, the resource method may walk through it absorbing attachment data as described earlier above.
+
+It is important to note that attachments cannot be sent to the server for that endpoint if the resource method does explicitly allow for them via the parameter declaration shown above. Therefore:
+1. If resource method asks for them and client sends them, then there is no problem and this is completely normal.
+2. If resource method asks for them and client does not send them, the resource method will see null for the <code>RestLiAttachmentReader</code>.
+3. If resource method does not ask for them and client sends them, a bad request is sent back and the attachments are drained by the Rest.li framework.
+4. If resource method does not ask for them and client does not send them, then there is no problem and this is completely normal.
+
+
 
 
