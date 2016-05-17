@@ -266,9 +266,95 @@ The size of the chunk written is up to the developer but keep in mind that the l
 
 
 
-h2. Applying created attachments to 
+h2. Reading Attachments
+
+Reading attachment reading is performed via a <code>RestLiAttachmentReader</code>. This applies whether a client is reading a server's response attachments or a server reading a client's incoming request attachments. Reading attachments using the <code>RestLiAttachmentReader</code> is a multi-step callback driven process. 
+
+The relevant interfaces are the following:
+
+<code><pre>
+/**
+ * Used to register with {@link com.linkedin.restli.common.attachments.RestLiAttachmentReader} to asynchronously
+ * drive through the reading of multiple attachments.
+ */
+public interface RestLiAttachmentReaderCallback
+{
+  /**
+   * Invoked (at some time in the future) upon a registration with a {@link RestLiAttachmentReader}.
+   * Also invoked when previous attachments are finished and new attachments are available.
+   *
+   * @param singleRestLiAttachmentReader the {@link RestLiAttachmentReader.SingleRestLiAttachmentReader}
+   *                                     which can be used to walk through this attachment.
+   */
+  public void onNewAttachment(RestLiAttachmentReader.SingleRestLiAttachmentReader singleRestLiAttachmentReader);
+
+  /**
+   * Invoked when this reader is finished which means all attachments have been consumed.
+   */
+  public void onFinished();
+
+  /**
+   * Invoked as a result of calling {@link RestLiAttachmentReader#drainAllAttachments()}.
+   * This will be invoked at some time in the future when all the attachments in this reader have been drained.
+   */
+  public void onDrainComplete();
+
+  /**
+   * Invoked when there was an error reading attachments.
+   *
+   * @param throwable the Throwable that caused this to happen.
+   */
+  public void onStreamError(Throwable throwable);
+}
+</pre></code>
+
+<code><pre>
+/**
+ * Used to register with {@link com.linkedin.restli.common.attachments.RestLiAttachmentReader.SingleRestLiAttachmentReader}
+ * to asynchronously drive through the reading of a single attachment.
+ */
+public interface SingleRestLiAttachmentReaderCallback
+{
+  /**
+   * Invoked when data is available to be read on the attachment.
+   *
+   * @param attachmentData the {@link com.linkedin.data.ByteString} representing the current window of attachment data.
+   */
+  public void onAttachmentDataAvailable(ByteString attachmentData);
+
+  /**
+   * Invoked when the current attachment is finished being read.
+   */
+  public void onFinished();
+
+  /**
+   * Invoked when the current attachment is finished being drained.
+   */
+  public void onDrainComplete();
+
+  /**
+   * Invoked when there was an error reading the attachments.
+   *
+   * @param throwable the Throwable that caused this to happen.
+   */
+  public void onAttachmentError(Throwable throwable);
+}
+
+</pre></code>
 
 
+The process begins by registering a callback of type <code>RestLiAttachmentReaderCallback</code> as shown above with the provided <code>RestLiAttachmentReader</code>. 
+
+Reading of attachments is performed via a RestLiAttachmentReader
+Begin by registering a callback with the RestLiAttachmentReader
+This callback will be invoked for every single attachment encountered
+Reading of a single attachment is performed via a SingleRestLiAttachmentReader
+Register another callback with every SingleRestLiAttachmentReader to drive through it’s attachment data
+
+
+
+
+actual client side and server side APIs
 
 
 
