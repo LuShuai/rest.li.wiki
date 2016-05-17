@@ -348,20 +348,54 @@ The process then continues for each attachment as developers must register a <co
 
 The Javadocs provided for each class are clear and should provide technical details as to how to use each API. Additional features, such as attachment draining and exception handling, are described in great detail.
 
+
+
 h2. Chaining (Proxying) Attachments across services
 
 Rest.li streaming supports the ability to proxy attachments meaning that:
 
 * A server can take an incoming request and send one or more of its attachments as a request further downstream.
-* A server can take attachments from a response to a downstream request, and then send them back to the original request.
+* A server can take one ore more attachments from a response to a downstream request, and then send them back to the original request.
 * Clients and servers can coalesce multiple attachments from different sources.
-* Useful for observer or authentication patterns.
+* This then becomes useful for observer or authentication patterns.
 
-Here is an outline of what they may look like across multiple services
+Here is an outline of what it may look like across multiple services:
 
 !https://cloud.githubusercontent.com/assets/8562437/15308616/1a858502-1b94-11e6-90e2-1d315dfc6c0d.png!
 
+Note how these big blobs of data move seamlessly between multiple services without any one service holding the entire blob in memory at once. 
 
+The APIs listed below in the client and server API sections highlight how to perform attachment chaining across multiple services. Note that 
+
+
+h2. Client Streaming APIs
+
+The generated request builders have been augmented to allow developers to append attachments to outgoing requests. These APIs are:
+
+1. <code>appendSingleAttachment(RestLiAttachmentDataSourceWriter)</code> to append a single attachment or to proxy an incoming SingleRestLiAttachmentReader. 
+2. code>appendMultipleAttachments(RestLiDataSourceIterator)</code> to append multiple attachments (as defined by the <code>RestLiDataSourceIterator</code> interface) or to proxy an incoming RestLiAttachmentReader.
+
+Here is sample code on the client side on what attachment creation would look like when constructing a request:
+
+<pre><code>
+final byte[] clientSuppliedBytes = "ClientSupplied".getBytes();
+    final GreetingWriter greetingAttachment = new GreetingWriter(ByteString.copy(clientSuppliedBytes));
+    final StreamingGreetingsCreateBuilder createBuilder = new StreamingGreetingsBuilders().create();
+    createBuilder.appendSingleAttachment(greetingAttachment);
+    final Greeting greeting = new Greeting().setMessage("A greeting with an attachment");
+    final Request<EmptyRecord> createRequest = createBuilder.input(greeting).build();
+    try
+    {
+      final Response<EmptyRecord> createResponse = getClient().sendRequest(createRequest).getResponse();
+      Assert.assertEquals(createResponse.getStatus(), 201);
+    }
+    catch (final RestLiResponseException responseException)
+    {
+      Assert.fail("We should not reach here!", responseException);
+    }
+</code></pre>
+
+h2. Server Streaming APIs
 
 
 
