@@ -547,6 +547,13 @@ Rest.li attachment streaming is built atop of a general purpose multipart/mime l
 
 Please see source, tests and examples in the <code>multipart-mime</code> module for more details.
 
+h2. Future Enhancements
+
+LinkedIn will continue to improve and enhance the Rest.li streaming experience. We have plans for:
+
+* Full parseq integration - The current APIs are callback centric
+* Streaming support for Rest.li filters - Allow the filters to view windows of bytes as attachments flow in an out of the server
+* IDL integration + request builders - Elevating the <code>RestLiAttachmentReader</code> parameter on the server side to the IDL and providing a request builder specifically targeted for this parameter. This would require the compat checker to detect any backward incompatible changes as well.
 
 
 
