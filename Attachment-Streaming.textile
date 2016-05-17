@@ -498,7 +498,7 @@ Here is an example what a method signature may look like:
 <pre><code>
 public void create(Greeting greeting, @CallbackParam Callback<CreateResponse> callback,
                    @RestLiAttachmentsParam RestLiAttachmentReader attachmentReader)
-</code><pre>
+</code></pre>
 
 If the provided <code>RestLiAttachmentReader</code> is not null, the resource method may walk through it absorbing attachment data as described earlier above.
 
