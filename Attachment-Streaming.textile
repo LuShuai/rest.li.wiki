@@ -6,7 +6,7 @@ h2. Contents
 * "PDSC Modeling":#pdsc-modeling
 * "Creating Attachments":#creating-attachments
 * "Reading Attachments":#reading-attachments
-* "Chaining (Proxying) Attachments across services":#chaining-api
+* "Chaining (Proxying) Attachments Across Services":#chaining-api
 * "Client Streaming APIs":#client-apis
 * "Server Streaming APIs":#server-apis
 * "Good Programming Practice":#good-practice
@@ -351,7 +351,7 @@ The Javadocs provided for each class are clear and should provide technical deta
 
 
 
-h2. Chaining (Proxying) Attachments across services
+h2. Chaining (Proxying) Attachments Across Services
 
 Rest.li streaming supports the ability to proxy attachments meaning that:
 
