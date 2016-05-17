@@ -51,15 +51,20 @@ h2. New Wire Format
 
 In order to support attachment streaming it became apparent that a modification to the current wire protocol was needed. This was for a number of reasons:
 
-* Current wire formats are JSON and PSON – do not work well for expressing binary attachments
-* Multiple attachments need to be supported
-* Traditional JSON/PSON payload needs to be fully read in before attachments are read in
-* Arbitrarily large attachments need to be supported
-* Each attachment needs some metadata associated with it
-* Desirable to have a wire format that is set up for easy adoption by external consumers and platforms
-* Multipart/MIME best suits our requirements – fully conform to the RFC
+* The current wire formats are JSON and PSON do not work well for expressing binary attachments. They were meant for structured data, so providing big blobs of bytes in them violates the spirit of their original intent.
+* Multiple attachments need to be supported, which is not possible in the current state of Rest.li.
+* The regular Rest.li payload (JSON/PSON) needs to continue to be supported and to be fully read/written before attachments are read/written by developer code.
+* Arbitrarily large attachments need to be supported. This requires a format that is welcoming to very large blobs of bytes.
+* Each attachment needs some metadata associated with it as well. This is outside of the regular Rest.li payload.
+* It is desirable to have a wire format that is set up for easy adoption by external consumers and platforms.
+
+We came to the conclusion that <code>multipart/mime</code> best suits our requirements. Therefore Rest.li attachment streaming's implementation is build upon the formal adoption of the RFC:
+
+"Multipart/MIME RFC":https://tools.ietf.org/html/rfc2046
 
 h3. Sample Traditional Rest.li  Wire Format
+
+Here are examples of sample regular Rest.li payloads.
 
 <pre><code>POST /widgets?action=purge HTTP/1.1
 Content-Type: application/json
