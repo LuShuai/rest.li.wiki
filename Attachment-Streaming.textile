@@ -370,32 +370,123 @@ The APIs listed below in the client and server API sections highlight how to per
 
 h2. Client Streaming APIs
 
+h3. Specifying Outgoing Attachments on the Client
+
 The generated request builders have been augmented to allow developers to append attachments to outgoing requests. These APIs are:
 
-1. <code>appendSingleAttachment(RestLiAttachmentDataSourceWriter)</code> to append a single attachment or to proxy an incoming SingleRestLiAttachmentReader. 
-2. code>appendMultipleAttachments(RestLiDataSourceIterator)</code> to append multiple attachments (as defined by the <code>RestLiDataSourceIterator</code> interface) or to proxy an incoming RestLiAttachmentReader.
+1. <code>appendSingleAttachment(RestLiAttachmentDataSourceWriter)</code> to append a single attachment or to proxy an incoming SingleRestLiAttachmentReader further downstream.
+2. code>appendMultipleAttachments(RestLiDataSourceIterator)</code> to append multiple attachments (as defined by the <code>RestLiDataSourceIterator</code> interface) or to proxy an incoming RestLiAttachmentReader further downstream.
 
 Here is sample code on the client side on what attachment creation would look like when constructing a request:
 
 <pre><code>
+...
+..
+.
 final byte[] clientSuppliedBytes = "ClientSupplied".getBytes();
-    final GreetingWriter greetingAttachment = new GreetingWriter(ByteString.copy(clientSuppliedBytes));
-    final StreamingGreetingsCreateBuilder createBuilder = new StreamingGreetingsBuilders().create();
-    createBuilder.appendSingleAttachment(greetingAttachment);
-    final Greeting greeting = new Greeting().setMessage("A greeting with an attachment");
-    final Request<EmptyRecord> createRequest = createBuilder.input(greeting).build();
-    try
+final GreetingWriter greetingAttachment = new GreetingWriter(ByteString.copy(clientSuppliedBytes));
+final StreamingGreetingsCreateBuilder createBuilder = new StreamingGreetingsBuilders().create();
+createBuilder.appendSingleAttachment(greetingAttachment);
+final Greeting greeting = new Greeting().setMessage("A greeting with an attachment");
+final Request<EmptyRecord> createRequest = createBuilder.input(greeting).build();
+try
+{
+  final Response<EmptyRecord> createResponse = getClient().sendRequest(createRequest).getResponse();
+  Assert.assertEquals(createResponse.getStatus(), 201);
+}
+catch (final RestLiResponseException responseException)
+{
+  Assert.fail("We should not reach here!", responseException);
+}
+...
+..
+.
+</code></pre>
+
+h3. Accessing Response Attachments on the Client
+
+By default the server will not send response attachments back unless a client specifies it can handle them. To explicitly allow response attachments to come back, developers will need to use <code>RestLiRequestOptions</code> as follows when constructing the request builders:
+
+<pre><code>
+...
+..
+.
+final RestliRequestOptions defaultOptions =
+        new RestliRequestOptionsBuilder().setProtocolVersionOption(ProtocolVersionOption.USE_LATEST_IF_AVAILABLE)
+            .setAcceptResponseAttachments(true)
+            .build();
+new StreamingGreetingsBuilders(defaultOptions)
+.
+..
+...
+</code></pre>
+
+Without specifying this, a server will not be able to send any attachments back.
+
+Subsequently, in order for the client to access any response attachments from the server, the <code>Response</code> object has been augmented with two new APIs, <code>Response#hasAttachments()</code> and <code>Response#getAttachmentReader()</code>.
+
+Clients should first see if the response has any attachments, and if so, call <code>getAttachmentReader()</code> to return the <code>RestLiAttachmentReader</code> to walk through all the attachment data.
+
+h2. Server Streaming APIs
+
+h3. Specifying Outgoing Attachments on the Server
+
+Even before assigning response attachments, the resource method should first check to see if the client can handle any response attachments. This is done via:
+
+<pre><code>
+if (getContext().responseAttachmentsSupported())
+{
+   //Client can handle response attachments
+}
+</code></pre>
+
+Since the server does not have response builders or any opposite equivalent of the client side, resource methods must assign response attachments using an instance of <code>RestLiResponseAttachments</code>. Once this is created, the <code>RestLiResponseAttachments</code> can be assigned to the response via responseAttachmentsSupported
+
+<code>ResourceContext#
+Subsequently assigning attachments is very similar to the client side request builders:
+
+<pre><code>
+/**
+     * Append a {@link com.linkedin.restli.common.attachments.RestLiAttachmentDataSourceWriter} to be placed as an attachment.
+     *
+     * @param dataSource the data source to be added.
+     * @return the builder to continue building.
+     */
+    public Builder appendSingleAttachment(final RestLiAttachmentDataSourceWriter dataSource)
     {
-      final Response<EmptyRecord> createResponse = getClient().sendRequest(createRequest).getResponse();
-      Assert.assertEquals(createResponse.getStatus(), 201);
+      AttachmentUtils.appendSingleAttachmentToBuilder(_responseAttachmentsBuilder, dataSource);
+      return this;
     }
-    catch (final RestLiResponseException responseException)
+
+    /**
+     * Append a {@link com.linkedin.restli.common.attachments.RestLiDataSourceIterator} to be used as a data source
+     * within the newly constructed attachment list. All the individual attachments produced from the
+     * {@link com.linkedin.restli.common.attachments.RestLiDataSourceIterator} will be chained and placed as attachments in the new
+     * attachment list.
+     *
+     * @param dataSourceIterator
+     * @return the builder to continue building.
+     */
+    public Builder appendMultipleAttachments(final RestLiDataSourceIterator dataSourceIterator)
     {
-      Assert.fail("We should not reach here!", responseException);
+      AttachmentUtils.appendMultipleAttachmentsToBuilder(_responseAttachmentsBuilder, dataSourceIterator);
+      return this;
     }
 </code></pre>
 
-h2. Server Streaming APIs
+Here is a complete example on how a server might response with attachments:
+
+<pre><code>
+if (getContext().responseAttachmentsSupported())
+{
+   final GreetingWriter greetingWriter = new GreetingWriter(ByteString.copy(greetingBytes));
+   final RestLiResponseAttachments streamingAttachments =
+              new RestLiResponseAttachments.Builder().appendSingleAttachment(greetingWriter).build();
+      getContext().setResponseAttachments(streamingAttachments);
+      callback.onSuccess(new Greeting().setMessage("Your greeting has an attachment since you were kind and "
+              + "decided you wanted to read it!").setId(key));
+}
+</code></pre>
 
 
 
