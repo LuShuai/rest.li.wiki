@@ -7,6 +7,7 @@ h2. Contents
 * "Writing API":#writing-api
 * "Reading API":#reading-api
 * "Chaining API":#chaining-api
+* "Examples":#examples
 * "Good Programming Practice":#good-practice
 * "Additional Developer Notes":#developer-notes
 * "Streaming Attachments without Rest.li":#attachments-without-restli
@@ -214,7 +215,7 @@ public interface Writer
 }
 </pre></code>
 
-The <pre><code>Writer</code></pre> class leverages a class called <pre><code>WriteHandle</code></pre> whose interface is as follows:
+The <code>Writer</code> class leverages a class called <code>WriteHandle</code> whose interface is as follows:
 
 <pre><code>
 /**
@@ -253,7 +254,15 @@ public interface WriteHandle
 }
 </code></pre>
 
-These are the essential interfaces to keep in mind when defining an attachment.
+These are the essential interfaces to keep in mind when defining an attachment as they represent how your custom data source will be asked to produce both the metadata as well as the raw bytes for your attachment. 
+
+When it is time for a RestLiAttachmentDataSourceWriter to produce data, it will first be invoked on <code>RestLiAttachmentDataSourceWriter#getAttachmentID()</code>. Implementations should return a unique identifier that should be the same identifier placed in the strongly typed RecordTemplate payload as described earlier.
+
+Next, the attachment will be invoked on <code>onInit(WriteHandle)</code>. The provided <code>WriteHandle</code> is the object that will be used to perform the actual writing of bytes later, so implementations should save a reference to it. 
+
+Subsequently, at some point in time in the future, the attachment will be invoked on <code>Writer#onWritePossible()</code>. It is as this point that implementations should write raw bytes on <code>WriteHandle#write(ByteString)</code>. The amount of times that the writer may write will be based on what is returned from <code>WriteHandle#remaining</code>. Once the number of writes remaining has been honored, then again at some time in the future the attachment will be invoked again on code>Writer#onWritePossible()</code>. Then the attachment simply repeats the logic above. The Javadoc is clear about this behavior for developers to follow.
+
+The size of the chunk written is up to the developer but keep in mind that the larger the chunks written, the more memory that may be used by the application at any given time. Furthermore, in order to minimize copies, developers should use <code>ByteString#unsafeWrap(byte[])</code> to wrap byte arrays that need to be written out.
 
 
 
