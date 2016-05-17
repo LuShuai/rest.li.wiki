@@ -4,13 +4,14 @@ h2. Contents
 * "Inspiration":#inspiration
 * "New Wire Format":#wire-format
 * "PDSC Modeling":#pdsc-modeling
-* "Writing API":#writing-api
-* "Reading API":#reading-api
-* "Chaining API":#chaining-api
-* "Examples":#examples
+* "Creating Attachments":#creating-attachments
+* "Reading Attachments":#reading-attachments
+* "Chaining (Proxying) Attachments across services":#chaining-api
+* "Client Streaming APIs":#client-apis
+* "Server Streaming APIs":#server-apis
 * "Good Programming Practice":#good-practice
 * "Additional Developer Notes":#developer-notes
-* "Streaming Attachments without Rest.li":#attachments-without-restli
+* "Attachment Streaming without Rest.li":#attachments-without-restli
 * "Future Enhancements":#future-enhancements
 
 
