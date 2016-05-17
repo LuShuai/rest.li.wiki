@@ -357,7 +357,9 @@ Rest.li streaming supports the ability to proxy attachments meaning that:
 * Clients and servers can coalesce multiple attachments from different sources.
 * Useful for observer or authentication patterns.
 
-Here is an outline of what they may look like across multiple services:
+Here is an outline of what they may look like across multiple services
+
+!https://cloud.githubusercontent.com/assets/8562437/15308616/1a858502-1b94-11e6-90e2-1d315dfc6c0d.png!
 
 
 
