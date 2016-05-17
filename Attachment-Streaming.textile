@@ -11,14 +11,14 @@ h2. Contents
 * "Server Streaming APIs":#server-streaming-apis
 * "Good Programming Practice":#good-programming-practice
 * "Additional Developer Notes":#additional-developer-notes
-* "Attachment Streaming without Rest.li":#attachment-streaming-without-restli
+* "Attachment Streaming without Rest.li":#attachment-streaming-without-rest-li
 * "Future Enhancements":#future-enhancements
 
 
 
 h2. Goals
 
-Rest.li is the high performance platform on which web services operate at LinkedIn. As our company moved closer to the formal adoption of large unstructured blobs of data, such as media, we needed a highly performant way to move all this data around. Therefore it became apparent that we needed to perform an overhaul of our service-to-service architecture.  
+Rest.li is the high performance platform on which web services operate at LinkedIn. As our company moved closer to the formal adoption of large unstructured blobs of data, such as media, we needed a highly performant way to move all this data around. Therefore it became apparent that we needed to perform an overhaul of our existing service-to-service architecture.  
 
 The goals of Rest.li attachment streaming therefore are the following:
 
