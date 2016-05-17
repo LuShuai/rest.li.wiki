@@ -344,21 +344,9 @@ public interface SingleRestLiAttachmentReaderCallback
 
 The process begins by registering a callback of type <code>RestLiAttachmentReaderCallback</code> as shown above with the provided <code>RestLiAttachmentReader</code>. At some point in time in the future, the <code>RestLiAttachmentReaderCallback</code> will be invoked on <code>RestLiAttachmentReaderCallback#onNewAttachment(SingleRestLiAttachmentReader)</code>. 
 
-The process then continues for each attachment as developers must register a <code>SingleRestLiAttachmentReaderCallback</code> with the provided <code>SingleRestLiAttachmentReader</code>. Once registered, the <code>SingleRestLiAttachmentReader</code> can then be told to produce attachment data via <code>SingleRestLiAttachmentReader#requestAttachmentData()</code>. At some point in time in the future, the <code>SingleRestLiAttachmentReaderCallback</code> will be invoked on <code>SingleRestLiAttachmentReaderCallback#onAttachmentDataAvailable(ByteString)</code> representing the data for the reader to consume.
+The process then continues for each attachment as developers must register a <code>SingleRestLiAttachmentReaderCallback</code> with the provided <code>SingleRestLiAttachmentReader</code>. Once registered, the <code>SingleRestLiAttachmentReader</code> can then be told to produce attachment data via <code>SingleRestLiAttachmentReader#requestAttachmentData()</code>. At some point in time in the future, the <code>SingleRestLiAttachmentReaderCallback</code> will be invoked on <code>SingleRestLiAttachmentReaderCallback#onAttachmentDataAvailable(ByteString)</code> representing the data for the reader to consume. Once the attachment data is consumed, another call may be made to <code>SingleRestLiAttachmentReader#requestAttachmentData()</code> thereby driving through all the data in that attachment.
 
-The Javadocs provided are clear and should provide ther features are documented such as draining. in java docs.
-At some point in the future, the 
-
-Reading of attachments is performed via a RestLiAttachmentReader
-Begin by registering a callback with the RestLiAttachmentReader
-This callback will be invoked for every single attachment encountered
-Reading of a single attachment is performed via a SingleRestLiAttachmentReader
-Register another callback with every SingleRestLiAttachmentReader to drive through it’s attachment data
-
-
-
-
-actual client side and server side APIs
+The Javadocs provided for each class are clear and should provide technical details as to how to use each API. Additional features, such as attachment draining and exception handling, are described in great detail.
 
 
 
