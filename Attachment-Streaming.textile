@@ -524,17 +524,28 @@ h2. Additional Developer Notes
 
 * There is an <code>InputStream</code> wrapper available that can allow a user specified Java <code>InputStream</code> to function as a data source for a <code>RestLiAttachmentDataSourceWriter</code>. Although its use is discouraged since its an async wrapper around a synchronous library.
 * For clients issuing requests, only PUT or POST HTTP methods are allowed for attachment streaming:
-#Create 
-#Batch Create
-#Update
-#Batch Update
-#Partial Update
-#Batch Partial Update
-#Actions
+# Create 
+# Batch Create
+# Update
+# Batch Update
+# Partial Update
+# Batch Partial Update
+# Actions
 * Servers are allowed to send back attachments for ALL types of endpoints
 * A streaming supported server will need to be deployed
 * Client must explicitly specify that they can handle response attachments. Request builders by default will not specify attachments should be sent back.
 
+
+h2. Attachment Streaming without Rest.li
+
+Rest.li attachment streaming is built atop of a general purpose multipart/mime layer. This layer allows application developers to:
+
+* Deploy a service to receive and send back attachments directly on top of R2 
+* Deploy clients to send and receive attachments directly on top of R2
+* Create multipart/mime requests (client) and responses (server) that conform to the RFC
+* Read multipart/mime responses (client) and requests (server) that conform to the RFC
+
+Please see source, tests and examples in the <code>multipart-mime</code> module for more details.
 
 
 
