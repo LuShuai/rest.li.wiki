@@ -6,7 +6,7 @@ h2. Contents
 * "PDSC Modeling":#pdsc-modeling
 * "Creating Attachments":#creating-attachments
 * "Reading Attachments":#reading-attachments
-* "Chaining (Proxying) Attachments Across Services":#chaining-api
+* "Chaining (Proxying) Attachments Across Services":#chaining-proxying-attachments-across-services
 * "Client Streaming APIs":#client-apis
 * "Server Streaming APIs":#server-apis
 * "Good Programming Practice":#good-practice
