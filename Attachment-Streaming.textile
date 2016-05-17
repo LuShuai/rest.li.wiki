@@ -374,8 +374,8 @@ h3. Specifying Outgoing Attachments on the Client
 
 The generated request builders have been augmented to allow developers to append attachments to outgoing requests. These APIs are:
 
-1. <code>appendSingleAttachment(RestLiAttachmentDataSourceWriter)</code> to append a single attachment or to proxy an incoming SingleRestLiAttachmentReader further downstream.
-2. <code>appendMultipleAttachments(RestLiDataSourceIterator)</code> to append multiple attachments (as defined by the <code>RestLiDataSourceIterator</code> interface) or to proxy an incoming RestLiAttachmentReader further downstream.
+1. <code>appendSingleAttachment(RestLiAttachmentDataSourceWriter)</code> to append a single attachment or to proxy an incoming <code>SingleRestLiAttachmentReader</code> further downstream.
+2. <code>appendMultipleAttachments(RestLiDataSourceIterator)</code> to append multiple attachments (as defined by the <code>RestLiDataSourceIterator</code> interface) or to proxy an incoming <code>RestLiAttachmentReader</code> further downstream.
 
 Here is sample code on the client side on what attachment creation would look like when constructing a request:
 
@@ -489,6 +489,11 @@ if (getContext().responseAttachmentsSupported())
 </code></pre>
 
 
+h3. Accepting Request Attachments on the Server
 
+A resource method signifies that it can accept request attachments by specifying a parameter in its method signature:
+<pre><code>
+..., @RestLiAttachmentsParam RestLiAttachmentReader attachmentReader, ...
+</code></pre>
 
 
