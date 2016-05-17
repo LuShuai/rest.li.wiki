@@ -272,7 +272,7 @@ Reading attachment reading is performed via a <code>RestLiAttachmentReader</code
 
 The relevant interfaces are the following:
 
-<code><pre>
+<pre><code>
 /**
  * Used to register with {@link com.linkedin.restli.common.attachments.RestLiAttachmentReader} to asynchronously
  * drive through the reading of multiple attachments.
@@ -306,9 +306,9 @@ public interface RestLiAttachmentReaderCallback
    */
   public void onStreamError(Throwable throwable);
 }
-</pre></code>
+</code></pre>
 
-<code><pre>
+<pre><code>
 /**
  * Used to register with {@link com.linkedin.restli.common.attachments.RestLiAttachmentReader.SingleRestLiAttachmentReader}
  * to asynchronously drive through the reading of a single attachment.
@@ -339,7 +339,7 @@ public interface SingleRestLiAttachmentReaderCallback
    */
   public void onAttachmentError(Throwable throwable);
 }
-</pre></code>
+</code></pre>
 
 
 The process begins by registering a callback of type <code>RestLiAttachmentReaderCallback</code> as shown above with the provided <code>RestLiAttachmentReader</code>. 
