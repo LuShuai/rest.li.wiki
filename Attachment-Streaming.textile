@@ -49,18 +49,18 @@ Therefore attachment streaming in Rest.li, from the bottom (R2) to the top, is b
 
 h2. New Wire Format
 
-In order to support attachment streaming it became apparent that a modification to the current wire protocol was needed. This was for a number of reasons:
+In order to support attachment streaming, Rest.li leverages a different wire format then what traditional Rest.li traffic uses. This is for a number of reasons:
 
-* The current wire formats are JSON and PSON do not work well for expressing binary attachments. They were meant for structured data, so providing big blobs of bytes in them violates the spirit of their original intent.
+* The current wire formats JSON and PSON do not work well for expressing binary attachments. They were meant for structured data, so providing big blobs of bytes in them violates the spirit of their original intent.
 * Multiple attachments need to be supported, which is not possible in the current state of Rest.li.
 * The regular Rest.li payload (JSON/PSON) needs to continue to be supported and to be fully read/written before attachments are read/written by developer code.
 * Arbitrarily large attachments need to be supported. This requires a format that is welcoming to very large blobs of bytes.
 * Each attachment needs some metadata associated with it as well. This is outside of the regular Rest.li payload.
 * It is desirable to have a wire format that is set up for easy adoption by external consumers and platforms.
 
-We came to the conclusion that <code>multipart/mime</code> best suits our requirements. Therefore Rest.li attachment streaming's implementation is build upon the formal adoption of the "RFC.":https://tools.ietf.org/html/rfc2046
+In order to satisfy these requirements, Rest.li makes use of <code>multipart/mime</code> as the streaming wire format. Therefore Rest.li attachment streaming's implementation is build upon the formal adoption of the "RFC.":https://tools.ietf.org/html/rfc2046
 
-Within <code>multipart/mime</code> there are several <code>mime</code> subtypes that can be chosen. For our particular use case, since the JSON/PSON payload will be the first part in the mime envelope, we chose <code>multipart/related</code> as the value for the <code>Content-Type</code>. The reason as to why we chose <code>multipart/related</code> is explained "here.":https://en.wikipedia.org/wiki/MIME#Related
+Within <code>multipart/mime</code> there are several <code>mime</code> subtypes that can be chosen. Rest.li attachment streaming uses <code>multipart/related</code> as the value for the <code>Content-Type</code> header since the JSON/PSON payload will be the first part in the mime envelope. A more detailed explanation as to the justification of <code>multipart/related</code> is explained "here.":https://en.wikipedia.org/wiki/MIME#Related
 
 h3. Sample Traditional Rest.li  Wire Format
 
@@ -134,7 +134,7 @@ Each part after the regular Rest.li payload represents a blob of data attached t
 
 h2. PDSC Modeling
 
-PDSC modeling will not change for streaming, with the exception of the following recommendation. This recommendation is simply to serve as a visual cue and does not impact the generated RecordTemplates or the processing of a streaming request or response. 
+PDSC modeling is no different for streaming, with the exception of the following recommendation. This recommendation is simply to serve as a visual cue and does not impact the generated RecordTemplates or the processing of a streaming request or response. 
 
 Our recommendation is that anytime you have a field in a PDSC referencing an attachment, that a key value pair of <code>"attachment":true</code> is present. This should further be expanded to include documentation mentioning that this field represents a pointer to an attachment. Once again it is important to note that the purpose of these fields is simply to convey that an attachment could be present.
 
@@ -162,7 +162,7 @@ In terms of the actual data supplied at runtime we suggest using Type 1 UUIDs.
 
 "Technical Details on Type 1 UUIDs":https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_1_.28date-time_.26_MAC_address.29
 
-The reason for suggesting Type 1 UUIDs is because it provides the best guarantee of producing a globally unique identifier. The is important since, as shown further below, attachments can be coalesced from different machines/services which may lead to an identifier collision.
+The reason for suggesting Type 1 UUIDs is because it provides the best guarantee of producing a globally unique identifier. This is important since, as shown further below, attachments can be coalesced from different machines/services which may lead to an identifier collision.
 
 
 h2. Creating Attachments
@@ -266,7 +266,7 @@ When it is time for a <code>RestLiAttachmentDataSourceWriter</code> to produce d
 
 Next, the attachment will be invoked on <code>onInit(WriteHandle)</code>. The provided <code>WriteHandle</code> is the object that will be used to perform the actual writing of bytes later, so implementations should save a reference to it. 
 
-Subsequently, at some point in time in the future, the attachment will be invoked on <code>Writer#onWritePossible()</code>. It is as this point that implementations should write raw bytes on <code>WriteHandle#write(ByteString)</code>. The amount of times that the writer may write will be based on what is returned from <code>WriteHandle#remaining()</code>. Once the number of writes remaining has been honored, then again at some time in the future, the attachment will be invoked again on <code>Writer#onWritePossible()</code>. Then the attachment simply repeats the logic above. The Javadoc is clear about this behavior for developers to follow.
+Subsequently, at some point in time in the future, the attachment will be invoked on <code>Writer#onWritePossible()</code>. It is at this point that implementations should write raw bytes on <code>WriteHandle#write(ByteString)</code>. The amount of times that the writer may write will be based on what is returned from <code>WriteHandle#remaining()</code>. Once the number of writes remaining has been honored, then again at some time in the future, the attachment will be invoked again on <code>Writer#onWritePossible()</code>. Then the attachment simply repeats the logic above. The Javadoc is clear about this behavior for developers to follow.
 
 The size of the chunk written is up to the developer but keep in mind that the larger the chunks written, the more memory that may be used by the application at any given time. Furthermore, in order to minimize copies, developers should use <code>ByteString#unsafeWrap(byte[])</code> to wrap byte arrays that need to be written out.
 
@@ -352,7 +352,7 @@ The process begins by registering a callback of type <code>RestLiAttachmentReade
 
 The process then continues for each attachment as developers must register a <code>SingleRestLiAttachmentReaderCallback</code> with the provided <code>SingleRestLiAttachmentReader</code>. Once registered, the <code>SingleRestLiAttachmentReader</code> can then be told to produce attachment data via <code>SingleRestLiAttachmentReader#requestAttachmentData()</code>. Once this is invoked, at some point in time in the future, the <code>SingleRestLiAttachmentReaderCallback</code> will be invoked on <code>SingleRestLiAttachmentReaderCallback#onAttachmentDataAvailable(ByteString)</code> representing the data for the reader to consume. Once the attachment data is consumed, another call may be made to <code>SingleRestLiAttachmentReader#requestAttachmentData()</code> thereby driving through all the data in that attachment.
 
-The Javadocs provided for each class are clear and should provide technical details as to how to use each API. Additional features, such as attachment draining and exception handling, are described in great detail.
+Refer to the Javadocs provided for each class to obtain technical details as to how to use each API. Additional features, such as attachment draining and exception handling, are also described.
 
 
 
@@ -361,7 +361,7 @@ h2. Chaining (Proxying) Attachments Across Services
 Rest.li streaming supports the ability to proxy attachments meaning that:
 
 * A server can take an incoming request and send one or more of its attachments as a request further downstream.
-* A server can take one ore more attachments from a response to a downstream request, and then send them back to the original request.
+* A server can take one or more attachments from a response to a downstream request, and then send them back to the original request.
 * Clients and servers can coalesce multiple attachments from different sources.
 * This then becomes useful for observer or authentication patterns.
 
@@ -507,7 +507,7 @@ h3. Accepting Request Attachments on the Server
 
 A resource method expresses that it can accept request attachments by declaring <code>RestLiAttachmentReader</code> as a parameter in it's method signature. This parameter must be accompanied by the presence of a new annotation: <code>@RestLiAttachmentsParam</code>. Note that only one parameter of this type can be declared and the <code>@RestLiAttachmentsParam</code> cannot be used with any other parameter type.
 
-Here is an example what a method signature may look like:
+Here is an example of what a method signature may look like:
 
 <pre><code>
 public void create(Greeting greeting, @CallbackParam Callback<CreateResponse> callback,
@@ -536,8 +536,8 @@ Given that attachment streaming will be a new experience for Rest.li developers,
 
 h2. Additional Developer Notes
 
-* There is an <code>InputStream</code> wrapper available that can allow a user specified Java <code>InputStream</code> to function as a data source for a <code>RestLiAttachmentDataSourceWriter</code>. Although its use is discouraged since its an async wrapper around a synchronous library.
-* For clients issuing requests, only PUT or POST HTTP methods are allowed for attachment streaming:
+* There is an <code>InputStream</code> wrapper available that can allow a user specified Java <code>InputStream</code> to function as a data source for a <code>RestLiAttachmentDataSourceWriter</code>. Although its use is discouraged since it is an async wrapper around a synchronous library.
+* For clients issuing requests, only HTTP PUT or POST methods are allowed for attachment streaming:
 ## Create 
 ## Batch Create
 ## Update
@@ -568,7 +568,6 @@ LinkedIn will continue to improve and enhance the Rest.li streaming experience. 
 * Full parseq integration - The current APIs are callback centric
 * Streaming support for Rest.li filters - Allow the filters to view windows of bytes as attachments flow in an out of the server
 * IDL integration + request builders - Elevating the <code>RestLiAttachmentReader</code> parameter on the server side to the IDL and providing a request builder specifically targeted for this parameter. This would require the compat checker to detect any backward incompatible changes as well.
-
 
 
 
