@@ -1572,6 +1572,7 @@ $ curl "http://localhost:1338/greetings?q=search&start=4&count=2"
     }
 }
 </code></pre>
+NOTE that "start" and "count" returned in CollectionMetadata is REQUEST start and REQUEST count, that is​, the paging parameter passed from incoming REQUEST, not metadata for the returned response. If start and count is not passed in Finder or GetAll request, it will return default 0 for start and 10 for count.The rationale behind this is to make it easier for a client to subsequently construct requests for additional pages without having to track the start and count themselves.  Furthermore, there is no point to return a count for number of items returned, since client can easily get that by calling size() for the elements array returned.
 
 <a id="wiki-DependencyInjection"></a>
 
