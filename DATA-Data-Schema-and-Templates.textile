@@ -181,9 +181,9 @@ com/linkedin/pegasus/generator/examples/InlinedExample.pdsc
 h2. Typeref
 
 Pegasus supports a new schema type known as a typeref. A typeref is like a typedef in C. It does not declare a new type but declares an alias to an existing type.
-* Typerefs are useful for differentiating different uses of the same type. For example, we can use to a typeref to differentiate a string field that should hold a URN (uniform resource name) from an arbitrary string or a long field that should a time in milliseconds since Jan 1, 1970 from a generic long value.
+* Typerefs are useful for differentiating different uses of the same type. For example, we can use to a typeref to differentiate a string field that holds an URN (uniform resource name) from an arbitrary string value or a long field that holds an epoch time in milliseconds from a generic long value.
 * A typeref allows additional meta-data to be associated with primitive and unnamed types. This meta-data can be used to provide documentation or support custom properties.
-* A typeref provides a way to refer to common unnamed types such as arrays, maps, and unions. Without typerefs, users may have wrap these unnamed types with a record in order to address them. Alternatively, users may cut-and-paste common type declarations, resulting in unnecessary duplication and potentially causing inconsistency if future changes are not propagated correctly to all copies.
+* A typeref provides a way to refer to common unnamed types such as arrays, maps, and unions. Without typerefs, users may have to wrap these unnamed types with a record in order to address them. Alternatively, users may cut-and-paste common type declarations, resulting in unnecessary duplication and potentially causing inconsistencies if future changes are not propagated correctly to all copies.
 
 Typerefs use the type name "typeref" and support the following attributes:
 
