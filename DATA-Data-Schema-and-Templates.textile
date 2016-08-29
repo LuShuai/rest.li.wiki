@@ -440,7 +440,9 @@ Note this will only generate the data templates, but further steps will be neede
 
 h1. How Data is Serialized for Transport
 
-The schema data is serialized for transport using JSON encoding in following the Avro 1.4.1 specification. The primary different being absent fields are not included in the serialized data. This JSON encoding is also the same as the JSON expression used to describe default values.
+The data is serialized for transport using JSON encoding in following the Avro 1.4.1 specification. This JSON encoding is also the same as the JSON expression used to describe default values.
+
+*One notable difference from the Avro spec is that optional fields with no value are represented by its omission in the serialized data. To phrase it differently, optional fields are never explicitly set to @null@ in the serialized body.* As such, @null@ is never a valid value to appear in the serialized data. The only exception to this rule is if the schema for the data is a union that has a @null@ member.
 
 The following table summarizes the JSON encoding.
 
