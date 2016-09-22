@@ -647,9 +647,9 @@ You can access this FINDER method via /resources/order?q=findOrder&buyerType=1&b
 public class OrderResource extends CollectionResourceTemplate<Integer,Order>
 {
   @Finder("findOrder")
-  public List<Order> findOrder(@Context PagingContext 
-                               @QueryParam("buyerId") Integer 
-                               @QueryParam("buyerType") Integer 
+  public List<Order> findOrder(@Context PagingContext context,
+                               @QueryParam("buyerId") Integer buyerId,
+                               @QueryParam("buyerType") Integer buyerType,
                                @QueryParam("orderId") Integer orderId)
       throws InternalException
   {
