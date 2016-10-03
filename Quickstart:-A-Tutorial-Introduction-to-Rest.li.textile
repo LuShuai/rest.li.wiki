@@ -53,8 +53,8 @@ h4. file: example-standalone-app/build.gradle
 apply plugin: 'idea'
 apply plugin: 'eclipse'
 
-pegasusVersion = "1.24.1"
-spec = [
+def pegasusVersion = "6.0.12"
+def spec = [
   "product" : [
     "pegasus" : [
       "data" : "com.linkedin.pegasus:data:"+pegasusVersion,
@@ -86,7 +86,7 @@ subprojects {
   apply plugin: 'idea'
   apply plugin: 'eclipse'
 
-  sourceCompatibility = JavaVersion.VERSION_1_6 // or 1_7
+  def sourceCompatibility = JavaVersion.VERSION_1_6 // or 1_7
 
   afterEvaluate {
     // add the standard pegasus dependencies wherever the plugin is used
